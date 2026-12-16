@@ -15,8 +15,8 @@ $$ \mathbf E\Bigl[\int u\,d\eta \int v\,d\eta\Bigr]
 
 **Reference.** G. Last and M. Penrose, *Lectures on the Poisson Process*, IMS Textbooks 7,
 Cambridge University Press, 2018 (ISBN 978-1-107-08801-6): §3.4, Exercise 3.11; the product
-formula is the case `m = 2` of the factorial moment formulas of §4.4 (equation (4.26) and
-Exercise 4.9). (`LP §3.4 Exercise 3.11; §4.4`.)
+formula is equation (4.26) of §4.4, the case `m = 2` of the factorial moment formulas of that
+section. (`LP §3.4 Exercise 3.11; §4.4 (4.26)`.)
 
 **Proof formalization notes.**
 * The set version follows from the definition: `η(B₁ ∩ B₂)`, `η(B₁ \ B₂)`, `η(B₂ \ B₁)` are

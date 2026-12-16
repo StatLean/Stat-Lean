@@ -17,15 +17,16 @@ development:
 * `IsPointProcess η` — Definition 2.1;
 * `intensity η P` — the intensity measure `B ↦ E[η(B)]`, Definition 2.5;
 * `laplaceFunctional η P u` — the Laplace functional `E[exp(-∫ u dη)]`, Definition 2.8;
-* `sumDirac k x` — the counting measure `∑_{n < k} δ_{x n}`, and `IsProper η P` — the proper
-  point processes of equation (2.4);
+* `sumDirac k x` — the counting measure `∑_{n < k} δ_{x n}` of equation (2.1), and
+  `IsProper η P` — the proper point processes of equation (2.4);
 * `IsCompletelyIndependent η P` — independence of the counts of pairwise disjoint sets;
 * `IsPoissonProcess η Λ P` — Definition 3.1.
 
 **Reference.** G. Last and M. Penrose, *Lectures on the Poisson Process*, IMS Textbooks 7,
-Cambridge University Press, 2018 (ISBN 978-1-107-08801-6): §2.1 (Definition 2.1 and equation
-(2.4)), §2.2 (Definition 2.5), §2.3 (Definition 2.8), §3.1 (Definition 3.1) and §3.2 (complete
-independence). (`LP §2.1 Def 2.1, (2.4); §2.2 Def 2.5; §2.3 Def 2.8; §3.1 Def 3.1`.)
+Cambridge University Press, 2018 (ISBN 978-1-107-08801-6): §2.1 (Definition 2.1 and equations
+(2.1), (2.4)), §2.2 (Definition 2.5), §2.3 (Definition 2.8) and §3.1 (Definition 3.1 and, in the
+paragraph after it, complete independence).
+(`LP §2.1 Def 2.1, (2.1), (2.4); §2.2 Def 2.5; §2.3 Def 2.8; §3.1 Def 3.1`.)
 
 **Proof formalization notes.**
 * The space of measures on `X` carries Mathlib's Giry σ-algebra
@@ -105,7 +106,7 @@ noncomputable def laplaceFunctional (η : Ω → Measure X) (P : Measure Ω) (u 
 /-! ### Proper point processes -/
 
 /-- The counting measure `∑_{n < k} δ_{x n}` built from a number of points `k ∈ ℕ ∪ {∞}` and a
-sequence of points `x 0, x 1, …` (Last–Penrose (2.4)); only the points `x n` with `n < k`
+sequence of points `x 0, x 1, …` (Last–Penrose (2.1)); only the points `x n` with `n < k`
 matter. -/
 noncomputable def sumDirac [MeasurableSpace X] (k : ℕ∞) (x : ℕ → X) : Measure X :=
   Measure.sum fun n : {n : ℕ // (n : ℕ∞) < k} => Measure.dirac (x n)
@@ -119,7 +120,7 @@ def IsProper (η : Ω → Measure X) (P : Measure Ω) : Prop :=
 
 /-! ### Complete independence and Poisson processes -/
 
-/-- A random measure `η` is **completely independent** (Last–Penrose §3.2, after
+/-- A random measure `η` is **completely independent** (Last–Penrose §3.1, after
 Definition 3.1) if the counts `η(B₁), …, η(B_m)` of pairwise disjoint measurable sets are
 independent random variables. -/
 def IsCompletelyIndependent (η : Ω → Measure X) (P : Measure Ω) : Prop :=

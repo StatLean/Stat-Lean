@@ -73,6 +73,19 @@ import StatLean.TimeSeries.PointProcess.Poisson.Mapping
 import StatLean.TimeSeries.PointProcess.Poisson.Marking
 import StatLean.TimeSeries.PointProcess.Poisson.Thinning
 import StatLean.TimeSeries.PointProcess.Poisson.Homogeneous
+import StatLean.TimeSeries.PointProcess.ForMathlib.MeasureCutoff
+import StatLean.TimeSeries.PointProcess.ForMathlib.RenewalEquation
+import StatLean.TimeSeries.PointProcess.Poisson.Embedding
+import StatLean.TimeSeries.PointProcess.Simple
+import StatLean.TimeSeries.PointProcess.Cox
+import StatLean.TimeSeries.PointProcess.Cluster
+import StatLean.TimeSeries.PointProcess.StochasticIntensity
+import StatLean.TimeSeries.PointProcess.Hawkes.Basic
+import StatLean.TimeSeries.PointProcess.Hawkes.MeanIntensity
+import StatLean.TimeSeries.PointProcess.Hawkes.Construction
+import StatLean.TimeSeries.PointProcess.Hawkes.Causality
+import StatLean.TimeSeries.PointProcess.Hawkes.Measurability
+import StatLean.TimeSeries.PointProcess.Hawkes.Existence
 
 /-!
 # StatLean.TimeSeries — area umbrella
@@ -87,4 +100,13 @@ Press, 2018 (`LP` in tags): the Poisson distribution (ch. 1), point processes, C
 formula and the Laplace functional (ch. 2), Poisson processes, their existence and their
 characterisation by the Laplace functional (ch. 3), the Mecke equation (§4.1), mapping,
 marking and thinning (ch. 5) and the homogeneous Poisson process on the half-line (§7.1).
+
+Further point process theory follows P. Brémaud, *Point Process Calculus in Time and Space*,
+Springer, 2020 (`Br` in tags): simple point processes (§1.1–§1.2), Cox processes (§1.1),
+cluster processes (§1.5), stochastic intensities and the smoothing formula (§5.1), the
+embedding of a point process with a given intensity in a Poisson process (§5.7), and, in
+`StatLean/TimeSeries/PointProcess/Hawkes/`, Hawkes processes (ch. 12): the intensity
+functional and the definition, the Poisson-embedding construction of linear and non-linear
+Hawkes processes (§12.6), and the mean intensity, the renewal equation and extinction
+(§12.1–§12.2).
 -/
