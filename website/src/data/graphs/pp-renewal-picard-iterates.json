@@ -1,0 +1,12 @@
+{
+  "root": "MeasureTheory.renewalIter",
+  "nodes": [
+    {"id":"MeasureTheory.renewalIter","label":"renewalIter","full":"MeasureTheory.renewalIter","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.RenewalEquation"},
+    {"id":"Real","label":"Real","full":"Real","kind":"mathlib","decl":"def","module":"Mathlib.Basic.Real.Basic"},
+    {"id":"ENNReal","label":"ENNReal","full":"ENNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"}
+  ],
+  "edges": [
+    {"source":"MeasureTheory.renewalIter","target":"Real"},
+    {"source":"MeasureTheory.renewalIter","target":"ENNReal"}
+  ]
+}

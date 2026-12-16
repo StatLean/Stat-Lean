@@ -1,0 +1,12 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.map_eq_map_of_forall_map_apply_eq",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.map_eq_map_of_forall_map_apply_eq","label":"map_eq_map_of_forall_map_apply_eq","full":"StatLean.TimeSeries.PointProcess.map_eq_map_of_forall_map_apply_eq","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.LaplaceFunctional"},
+    {"id":"MeasureTheory.Measure.isFiniteMeasure_map","label":"isFiniteMeasure_map","full":"MeasureTheory.Measure.isFiniteMeasure_map","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.Typeclasses.Finite"},
+    {"id":"MeasureTheory.Measure.map_map","label":"map_map","full":"MeasureTheory.Measure.map_map","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.Map"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.map_eq_map_of_forall_map_apply_eq","target":"MeasureTheory.Measure.isFiniteMeasure_map"},
+    {"source":"StatLean.TimeSeries.PointProcess.map_eq_map_of_forall_map_apply_eq","target":"MeasureTheory.Measure.map_map"}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.internalHistory_le",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.internalHistory_le","label":"internalHistory_le","full":"StatLean.TimeSeries.PointProcess.internalHistory_le","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.StochasticIntensity"},
+    {"id":"StatLean.TimeSeries.PointProcess.internalHistory","label":"internalHistory","full":"StatLean.TimeSeries.PointProcess.internalHistory","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.StochasticIntensity"},
+    {"id":"iSup_le","label":"iSup_le","full":"iSup_le","kind":"mathlib","decl":"thm","module":"Mathlib.Order.CompleteLattice.Basic"},
+    {"id":"Measurable.comap_le","label":"comap_le","full":"Measurable.comap_le","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.internalHistory_le","target":"StatLean.TimeSeries.PointProcess.internalHistory"},
+    {"source":"StatLean.TimeSeries.PointProcess.internalHistory_le","target":"iSup_le"},
+    {"source":"StatLean.TimeSeries.PointProcess.internalHistory_le","target":"Measurable.comap_le"}
+  ]
+}

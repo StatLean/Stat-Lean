@@ -1,0 +1,16 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.clusterMeasure",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.clusterMeasure","label":"clusterMeasure","full":"StatLean.TimeSeries.PointProcess.clusterMeasure","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.Cluster"},
+    {"id":"MeasurableSpace","label":"MeasurableSpace","full":"MeasurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"ENat","label":"ENat","full":"ENat","kind":"mathlib","decl":"def","module":"Mathlib.Data.ENat.Defs"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"},
+    {"id":"MeasureTheory.Measure.sum","label":"sum","full":"MeasureTheory.Measure.sum","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.Sum"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.clusterMeasure","target":"MeasurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.clusterMeasure","target":"ENat"},
+    {"source":"StatLean.TimeSeries.PointProcess.clusterMeasure","target":"MeasureTheory.Measure"},
+    {"source":"StatLean.TimeSeries.PointProcess.clusterMeasure","target":"MeasureTheory.Measure.sum"}
+  ]
+}

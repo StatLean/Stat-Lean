@@ -1,0 +1,16 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.IsSimple",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.IsSimple","label":"IsSimple","full":"StatLean.TimeSeries.PointProcess.IsSimple","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.Simple"},
+    {"id":"MeasurableSpace","label":"MeasurableSpace","full":"MeasurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"},
+    {"id":"ENNReal","label":"ENNReal","full":"ENNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"},
+    {"id":"Set","label":"Set","full":"Set","kind":"mathlib","decl":"def","module":"Mathlib.Data.Set.Defs"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.IsSimple","target":"MeasurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsSimple","target":"MeasureTheory.Measure"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsSimple","target":"ENNReal"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsSimple","target":"Set"}
+  ]
+}

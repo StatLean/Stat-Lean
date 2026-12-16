@@ -1,0 +1,43 @@
+{
+  "root": "ProbabilityTheory.lintegral_sq_ePoissonMeasure",
+  "nodes": [
+    {"id":"ProbabilityTheory.lintegral_sq_ePoissonMeasure","label":"lintegral_sq_ePoissonMeasure","full":"ProbabilityTheory.lintegral_sq_ePoissonMeasure","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExtendedPoisson"},
+    {"id":"ProbabilityTheory.ePoissonMeasure","label":"ePoissonMeasure","full":"ProbabilityTheory.ePoissonMeasure","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExtendedPoisson"},
+    {"id":"ProbabilityTheory.lintegral_mul_ePoissonMeasure","label":"lintegral_mul_ePoissonMeasure","full":"ProbabilityTheory.lintegral_mul_ePoissonMeasure","kind":"repo","decl":"thm","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExtendedPoisson"},
+    {"id":"sq","label":"sq","full":"sq","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"},
+    {"id":"MeasureTheory.lintegral_add_right","label":"lintegral_add_right","full":"MeasureTheory.lintegral_add_right","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Integral.Lebesgue.Add"},
+    {"id":"measurable_const","label":"measurable_const","full":"measurable_const","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"ProbabilityTheory.lintegral_id_ePoissonMeasure","label":"lintegral_id_ePoissonMeasure","full":"ProbabilityTheory.lintegral_id_ePoissonMeasure","kind":"repo","decl":"thm","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExtendedPoisson"},
+    {"id":"MeasureTheory.lintegral_const","label":"lintegral_const","full":"MeasureTheory.lintegral_const","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Integral.Lebesgue.Basic"},
+    {"id":"ProbabilityTheory.isProbabilityMeasure_ePoissonMeasure","label":"isProbabilityMeasure_ePoissonMeasure","full":"ProbabilityTheory.isProbabilityMeasure_ePoissonMeasure","kind":"repo","decl":"thm","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExtendedPoisson"},
+    {"id":"Nat.cast_one","label":"cast_one","full":"Nat.cast_one","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"mul_one","label":"mul_one","full":"mul_one","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"},
+    {"id":"eq_or_ne","label":"eq_or_ne","full":"eq_or_ne","kind":"mathlib","decl":"thm","module":"Mathlib.Basic.Logic.Basic"},
+    {"id":"ProbabilityTheory.ePoissonMeasure_top","label":"ePoissonMeasure_top","full":"ProbabilityTheory.ePoissonMeasure_top","kind":"repo","decl":"thm","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExtendedPoisson"},
+    {"id":"MeasureTheory.Measure.dirac.isProbabilityMeasure","label":"isProbabilityMeasure","full":"MeasureTheory.Measure.dirac.isProbabilityMeasure","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.Dirac.Basic"},
+    {"id":"ProbabilityTheory.ePoissonMeasure_of_ne_top","label":"ePoissonMeasure_of_ne_top","full":"ProbabilityTheory.ePoissonMeasure_of_ne_top","kind":"repo","decl":"thm","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExtendedPoisson"}
+  ],
+  "edges": [
+    {"source":"ProbabilityTheory.lintegral_sq_ePoissonMeasure","target":"ProbabilityTheory.ePoissonMeasure"},
+    {"source":"ProbabilityTheory.lintegral_sq_ePoissonMeasure","target":"ProbabilityTheory.lintegral_mul_ePoissonMeasure"},
+    {"source":"ProbabilityTheory.lintegral_sq_ePoissonMeasure","target":"sq"},
+    {"source":"ProbabilityTheory.lintegral_sq_ePoissonMeasure","target":"MeasureTheory.lintegral_add_right"},
+    {"source":"ProbabilityTheory.lintegral_sq_ePoissonMeasure","target":"measurable_const"},
+    {"source":"ProbabilityTheory.lintegral_sq_ePoissonMeasure","target":"ProbabilityTheory.lintegral_id_ePoissonMeasure"},
+    {"source":"ProbabilityTheory.lintegral_sq_ePoissonMeasure","target":"MeasureTheory.lintegral_const"},
+    {"source":"ProbabilityTheory.lintegral_sq_ePoissonMeasure","target":"ProbabilityTheory.isProbabilityMeasure_ePoissonMeasure"},
+    {"source":"ProbabilityTheory.lintegral_sq_ePoissonMeasure","target":"Nat.cast_one"},
+    {"source":"ProbabilityTheory.lintegral_mul_ePoissonMeasure","target":"ProbabilityTheory.ePoissonMeasure"},
+    {"source":"ProbabilityTheory.lintegral_id_ePoissonMeasure","target":"ProbabilityTheory.ePoissonMeasure"},
+    {"source":"ProbabilityTheory.lintegral_id_ePoissonMeasure","target":"mul_one"},
+    {"source":"ProbabilityTheory.lintegral_id_ePoissonMeasure","target":"MeasureTheory.lintegral_const"},
+    {"source":"ProbabilityTheory.lintegral_id_ePoissonMeasure","target":"ProbabilityTheory.isProbabilityMeasure_ePoissonMeasure"},
+    {"source":"ProbabilityTheory.isProbabilityMeasure_ePoissonMeasure","target":"ProbabilityTheory.ePoissonMeasure"},
+    {"source":"ProbabilityTheory.isProbabilityMeasure_ePoissonMeasure","target":"eq_or_ne"},
+    {"source":"ProbabilityTheory.isProbabilityMeasure_ePoissonMeasure","target":"ProbabilityTheory.ePoissonMeasure_top"},
+    {"source":"ProbabilityTheory.isProbabilityMeasure_ePoissonMeasure","target":"MeasureTheory.Measure.dirac.isProbabilityMeasure"},
+    {"source":"ProbabilityTheory.isProbabilityMeasure_ePoissonMeasure","target":"ProbabilityTheory.ePoissonMeasure_of_ne_top"},
+    {"source":"ProbabilityTheory.ePoissonMeasure_top","target":"ProbabilityTheory.ePoissonMeasure"},
+    {"source":"ProbabilityTheory.ePoissonMeasure_of_ne_top","target":"ProbabilityTheory.ePoissonMeasure"}
+  ]
+}

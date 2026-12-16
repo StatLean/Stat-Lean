@@ -1,0 +1,20 @@
+{
+  "root": "ProbabilityTheory.poissonRatio",
+  "nodes": [
+    {"id":"ProbabilityTheory.poissonRatio","label":"poissonRatio","full":"ProbabilityTheory.poissonRatio","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.PoissonDistribution"},
+    {"id":"NNReal","label":"NNReal","full":"NNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.NNReal.Defs"},
+    {"id":"Set.Elem","label":"Elem","full":"Set.Elem","kind":"mathlib","decl":"def","module":"Mathlib.Data.Set.CoeSort"},
+    {"id":"Real","label":"Real","full":"Real","kind":"mathlib","decl":"def","module":"Mathlib.Basic.Real.Basic"},
+    {"id":"unitInterval","label":"unitInterval","full":"unitInterval","kind":"mathlib","decl":"def","module":"Mathlib.Topology.UnitInterval"},
+    {"id":"Set","label":"Set","full":"Set","kind":"mathlib","decl":"def","module":"Mathlib.Data.Set.Defs"},
+    {"id":"NNReal.toReal","label":"toReal","full":"NNReal.toReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.NNReal.Defs"}
+  ],
+  "edges": [
+    {"source":"ProbabilityTheory.poissonRatio","target":"NNReal"},
+    {"source":"ProbabilityTheory.poissonRatio","target":"Set.Elem"},
+    {"source":"ProbabilityTheory.poissonRatio","target":"Real"},
+    {"source":"ProbabilityTheory.poissonRatio","target":"unitInterval"},
+    {"source":"ProbabilityTheory.poissonRatio","target":"Set"},
+    {"source":"ProbabilityTheory.poissonRatio","target":"NNReal.toReal"}
+  ]
+}

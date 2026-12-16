@@ -1,0 +1,12 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.IsMixedBinomial",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.IsMixedBinomial","label":"IsMixedBinomial","full":"StatLean.TimeSeries.PointProcess.IsMixedBinomial","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.Poisson.MixedBinomial"},
+    {"id":"MeasurableSpace","label":"MeasurableSpace","full":"MeasurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.IsMixedBinomial","target":"MeasurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsMixedBinomial","target":"MeasureTheory.Measure"}
+  ]
+}

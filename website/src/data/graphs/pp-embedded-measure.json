@@ -1,0 +1,32 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.embed",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.embed","label":"embed","full":"StatLean.TimeSeries.PointProcess.embed","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.Poisson.Embedding"},
+    {"id":"MeasurableSpace","label":"MeasurableSpace","full":"MeasurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"},
+    {"id":"Real","label":"Real","full":"Real","kind":"mathlib","decl":"def","module":"Mathlib.Basic.Real.Basic"},
+    {"id":"Real.measurableSpace","label":"measurableSpace","full":"Real.measurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Constructions.BorelSpace.Basic"},
+    {"id":"ENNReal","label":"ENNReal","full":"ENNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"},
+    {"id":"MeasureTheory.Measure.map","label":"map","full":"MeasureTheory.Measure.map","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.Map"},
+    {"id":"MeasureTheory.Measure.restrict","label":"restrict","full":"MeasureTheory.Measure.restrict","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.Restrict"},
+    {"id":"StatLean.TimeSeries.PointProcess.underGraph","label":"underGraph","full":"StatLean.TimeSeries.PointProcess.underGraph","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Poisson.Embedding"},
+    {"id":"Set","label":"Set","full":"Set","kind":"mathlib","decl":"def","module":"Mathlib.Data.Set.Defs"},
+    {"id":"Set.ofPred","label":"ofPred","full":"Set.ofPred","kind":"mathlib","decl":"def","module":"Mathlib.Data.Set.Defs"},
+    {"id":"ENNReal.ofReal","label":"ofReal","full":"ENNReal.ofReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.embed","target":"MeasurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.embed","target":"MeasureTheory.Measure"},
+    {"source":"StatLean.TimeSeries.PointProcess.embed","target":"Real"},
+    {"source":"StatLean.TimeSeries.PointProcess.embed","target":"Real.measurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.embed","target":"ENNReal"},
+    {"source":"StatLean.TimeSeries.PointProcess.embed","target":"MeasureTheory.Measure.map"},
+    {"source":"StatLean.TimeSeries.PointProcess.embed","target":"MeasureTheory.Measure.restrict"},
+    {"source":"StatLean.TimeSeries.PointProcess.embed","target":"StatLean.TimeSeries.PointProcess.underGraph"},
+    {"source":"StatLean.TimeSeries.PointProcess.underGraph","target":"ENNReal"},
+    {"source":"StatLean.TimeSeries.PointProcess.underGraph","target":"Set"},
+    {"source":"StatLean.TimeSeries.PointProcess.underGraph","target":"Real"},
+    {"source":"StatLean.TimeSeries.PointProcess.underGraph","target":"Set.ofPred"},
+    {"source":"StatLean.TimeSeries.PointProcess.underGraph","target":"ENNReal.ofReal"}
+  ]
+}

@@ -174,7 +174,7 @@ Browse the library by area on the [website](https://statlean.github.io/website/)
 - **[Semiparametric Statistics](https://statlean.github.io/website/#/category/semiparametric)** — tangent spaces, efficient influence functions, score operators, and the semiparametric convolution and minimax bounds.
 - **[Statistical Learning](https://statlean.github.io/website/#/category/statlearning)** — empirical risk minimization and uniform convergence, PAC and agnostic learnability, VC dimension and growth functions, Rademacher complexity and symmetrization, stability and PAC-Bayes bounds.
 - **[Statistical Models](https://statlean.github.io/website/#/category/statisticalmodels)** — survival analysis with censoring, Kaplan–Meier and the Cox model, linear mixed effects and BLUP, GEE sandwich covariance, missing-data mechanisms with IPW, factor models, and graphical models with d-separation.
-- **[Time Series](https://statlean.github.io/website/#/category/timeseries)** — stationarity and autocovariance, the Herglotz representation and spectral density, linear filters and ARMA, strong-mixing coefficients and their limit theorems, and the ARCH, GARCH and volatility models.
+- **[Time Series](https://statlean.github.io/website/#/category/timeseries)** — stationarity and autocovariance, the Herglotz representation and spectral density, linear filters and ARMA, strong-mixing coefficients and their limit theorems, the ARCH, GARCH and volatility models, and point processes: Poisson processes and the Mecke equation, marking and thinning, Cox and cluster processes, stochastic intensity and Hawkes processes.
 
 Each topic page aligns every result's informal statement with its Lean 4 signature, alongside a reference block and an interactive dependency graph.
 

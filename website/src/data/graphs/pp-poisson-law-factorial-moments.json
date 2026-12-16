@@ -1,0 +1,18 @@
+{
+  "root": "ProbabilityTheory.integral_descFactorial_poissonMeasure",
+  "nodes": [
+    {"id":"ProbabilityTheory.integral_descFactorial_poissonMeasure","label":"integral_descFactorial_poissonMeasure","full":"ProbabilityTheory.integral_descFactorial_poissonMeasure","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.ForMathlib.PoissonDistribution"},
+    {"id":"ProbabilityTheory.integral_poissonMeasure","label":"integral_poissonMeasure","full":"ProbabilityTheory.integral_poissonMeasure","kind":"mathlib","decl":"thm","module":"Mathlib.Probability.Distributions.Poisson.Basic"},
+    {"id":"FiniteDimensional.rclike_to_real","label":"rclike_to_real","full":"FiniteDimensional.rclike_to_real","kind":"mathlib","decl":"thm","module":"Mathlib.Analysis.RCLike.Lemmas"},
+    {"id":"HasSum.tsum_eq","label":"tsum_eq","full":"HasSum.tsum_eq","kind":"mathlib","decl":"thm","module":"Mathlib.Topology.Algebra.InfiniteSum.Defs"},
+    {"id":"TopologicalSpace.t2Space_of_metrizableSpace","label":"t2Space_of_metrizableSpace","full":"TopologicalSpace.t2Space_of_metrizableSpace","kind":"mathlib","decl":"thm","module":"Mathlib.Topology.Metrizable.Basic"},
+    {"id":"EMetricSpace.metrizableSpace","label":"metrizableSpace","full":"EMetricSpace.metrizableSpace","kind":"mathlib","decl":"thm","module":"Mathlib.Topology.Metrizable.Uniformity"}
+  ],
+  "edges": [
+    {"source":"ProbabilityTheory.integral_descFactorial_poissonMeasure","target":"ProbabilityTheory.integral_poissonMeasure"},
+    {"source":"ProbabilityTheory.integral_descFactorial_poissonMeasure","target":"FiniteDimensional.rclike_to_real"},
+    {"source":"ProbabilityTheory.integral_descFactorial_poissonMeasure","target":"HasSum.tsum_eq"},
+    {"source":"ProbabilityTheory.integral_descFactorial_poissonMeasure","target":"TopologicalSpace.t2Space_of_metrizableSpace"},
+    {"source":"ProbabilityTheory.integral_descFactorial_poissonMeasure","target":"EMetricSpace.metrizableSpace"}
+  ]
+}

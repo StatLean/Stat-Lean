@@ -1,0 +1,26 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.homogeneousIntensity",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.homogeneousIntensity","label":"homogeneousIntensity","full":"StatLean.TimeSeries.PointProcess.homogeneousIntensity","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.Poisson.Homogeneous"},
+    {"id":"NNReal","label":"NNReal","full":"NNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.NNReal.Defs"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"},
+    {"id":"Real","label":"Real","full":"Real","kind":"mathlib","decl":"def","module":"Mathlib.Basic.Real.Basic"},
+    {"id":"Real.measurableSpace","label":"measurableSpace","full":"Real.measurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Constructions.BorelSpace.Basic"},
+    {"id":"ENNReal","label":"ENNReal","full":"ENNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"},
+    {"id":"Real.measureSpace","label":"measureSpace","full":"Real.measureSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.Haar.OfBasis"},
+    {"id":"ENNReal.ofNNReal","label":"ofNNReal","full":"ENNReal.ofNNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"},
+    {"id":"MeasureTheory.Measure.restrict","label":"restrict","full":"MeasureTheory.Measure.restrict","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.Restrict"},
+    {"id":"Set.Ici","label":"Ici","full":"Set.Ici","kind":"mathlib","decl":"def","module":"Mathlib.Order.Interval.Set.Defs"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.homogeneousIntensity","target":"NNReal"},
+    {"source":"StatLean.TimeSeries.PointProcess.homogeneousIntensity","target":"MeasureTheory.Measure"},
+    {"source":"StatLean.TimeSeries.PointProcess.homogeneousIntensity","target":"Real"},
+    {"source":"StatLean.TimeSeries.PointProcess.homogeneousIntensity","target":"Real.measurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.homogeneousIntensity","target":"ENNReal"},
+    {"source":"StatLean.TimeSeries.PointProcess.homogeneousIntensity","target":"Real.measureSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.homogeneousIntensity","target":"ENNReal.ofNNReal"},
+    {"source":"StatLean.TimeSeries.PointProcess.homogeneousIntensity","target":"MeasureTheory.Measure.restrict"},
+    {"source":"StatLean.TimeSeries.PointProcess.homogeneousIntensity","target":"Set.Ici"}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.IsPoissonProcess.map_apply_eq_pi",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.map_apply_eq_pi","label":"map_apply_eq_pi","full":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.map_apply_eq_pi","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.Poisson.Basic"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsPoissonProcess","label":"IsPoissonProcess","full":"StatLean.TimeSeries.PointProcess.IsPoissonProcess","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"ProbabilityTheory.ePoissonMeasure","label":"ePoissonMeasure","full":"ProbabilityTheory.ePoissonMeasure","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExtendedPoisson"},
+    {"id":"Equiv.injective","label":"injective","full":"Equiv.injective","kind":"mathlib","decl":"thm","module":"Mathlib.Logic.Equiv.Defs"},
+    {"id":"Equiv.symm_apply_apply","label":"symm_apply_apply","full":"Equiv.symm_apply_apply","kind":"mathlib","decl":"thm","module":"Mathlib.Logic.Equiv.Defs"},
+    {"id":"ProbabilityTheory.iIndepFun.precomp","label":"precomp","full":"ProbabilityTheory.iIndepFun.precomp","kind":"mathlib","decl":"thm","module":"Mathlib.Probability.Independence.Basic"},
+    {"id":"ProbabilityTheory.iIndepFun.hasLaw_pi","label":"hasLaw_pi","full":"ProbabilityTheory.iIndepFun.hasLaw_pi","kind":"mathlib","decl":"thm","module":"Mathlib.Probability.HasLaw"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.map_apply_eq_pi","target":"StatLean.TimeSeries.PointProcess.IsPoissonProcess"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.map_apply_eq_pi","target":"ProbabilityTheory.ePoissonMeasure"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.map_apply_eq_pi","target":"Equiv.injective"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.map_apply_eq_pi","target":"Equiv.symm_apply_apply"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.map_apply_eq_pi","target":"ProbabilityTheory.iIndepFun.precomp"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.map_apply_eq_pi","target":"ProbabilityTheory.iIndepFun.hasLaw_pi"}
+  ]
+}

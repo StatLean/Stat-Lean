@@ -1,0 +1,38 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.intensity_hawkesOfPoisson",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.intensity_hawkesOfPoisson","label":"intensity_hawkesOfPoisson","full":"StatLean.TimeSeries.PointProcess.intensity_hawkesOfPoisson","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.Hawkes.Existence"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsPoissonProcess","label":"IsPoissonProcess","full":"StatLean.TimeSeries.PointProcess.IsPoissonProcess","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"StatLean.TimeSeries.PointProcess.drivingIntensity","label":"drivingIntensity","full":"StatLean.TimeSeries.PointProcess.drivingIntensity","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Existence"},
+    {"id":"StatLean.TimeSeries.PointProcess.intensity","label":"intensity","full":"StatLean.TimeSeries.PointProcess.intensity","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"StatLean.TimeSeries.PointProcess.hawkesOfPoisson","label":"hawkesOfPoisson","full":"StatLean.TimeSeries.PointProcess.hawkesOfPoisson","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Existence"},
+    {"id":"MeasureTheory.renewalSol","label":"renewalSol","full":"MeasureTheory.renewalSol","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.RenewalEquation"},
+    {"id":"StatLean.TimeSeries.PointProcess.hawkesSolution","label":"hawkesSolution","full":"StatLean.TimeSeries.PointProcess.hawkesSolution","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Construction"},
+    {"id":"StatLean.TimeSeries.PointProcess.boundedCutoff","label":"boundedCutoff","full":"StatLean.TimeSeries.PointProcess.boundedCutoff","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Measurability"},
+    {"id":"MeasureTheory.renewalIter","label":"renewalIter","full":"MeasureTheory.renewalIter","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.RenewalEquation"},
+    {"id":"StatLean.TimeSeries.PointProcess.embed","label":"embed","full":"StatLean.TimeSeries.PointProcess.embed","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Poisson.Embedding"},
+    {"id":"StatLean.TimeSeries.PointProcess.hawkesLimitIntensity","label":"hawkesLimitIntensity","full":"StatLean.TimeSeries.PointProcess.hawkesLimitIntensity","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Construction"},
+    {"id":"MeasureTheory.Measure.cutoff","label":"cutoff","full":"MeasureTheory.Measure.cutoff","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.MeasureCutoff"},
+    {"id":"StatLean.TimeSeries.PointProcess.underGraph","label":"underGraph","full":"StatLean.TimeSeries.PointProcess.underGraph","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Poisson.Embedding"},
+    {"id":"StatLean.TimeSeries.PointProcess.nonlinearHawkesIntensity","label":"nonlinearHawkesIntensity","full":"StatLean.TimeSeries.PointProcess.nonlinearHawkesIntensity","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Basic"},
+    {"id":"StatLean.TimeSeries.PointProcess.hawkesIterate","label":"hawkesIterate","full":"StatLean.TimeSeries.PointProcess.hawkesIterate","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Construction"},
+    {"id":"StatLean.TimeSeries.PointProcess.hawkesIntensity","label":"hawkesIntensity","full":"StatLean.TimeSeries.PointProcess.hawkesIntensity","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.intensity_hawkesOfPoisson","target":"StatLean.TimeSeries.PointProcess.IsPoissonProcess"},
+    {"source":"StatLean.TimeSeries.PointProcess.intensity_hawkesOfPoisson","target":"StatLean.TimeSeries.PointProcess.drivingIntensity"},
+    {"source":"StatLean.TimeSeries.PointProcess.intensity_hawkesOfPoisson","target":"StatLean.TimeSeries.PointProcess.intensity"},
+    {"source":"StatLean.TimeSeries.PointProcess.intensity_hawkesOfPoisson","target":"StatLean.TimeSeries.PointProcess.hawkesOfPoisson"},
+    {"source":"StatLean.TimeSeries.PointProcess.intensity_hawkesOfPoisson","target":"MeasureTheory.renewalSol"},
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesOfPoisson","target":"StatLean.TimeSeries.PointProcess.hawkesSolution"},
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesOfPoisson","target":"StatLean.TimeSeries.PointProcess.boundedCutoff"},
+    {"source":"MeasureTheory.renewalSol","target":"MeasureTheory.renewalIter"},
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesSolution","target":"StatLean.TimeSeries.PointProcess.embed"},
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesSolution","target":"StatLean.TimeSeries.PointProcess.hawkesLimitIntensity"},
+    {"source":"StatLean.TimeSeries.PointProcess.boundedCutoff","target":"MeasureTheory.Measure.cutoff"},
+    {"source":"StatLean.TimeSeries.PointProcess.embed","target":"StatLean.TimeSeries.PointProcess.underGraph"},
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesLimitIntensity","target":"StatLean.TimeSeries.PointProcess.nonlinearHawkesIntensity"},
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesLimitIntensity","target":"StatLean.TimeSeries.PointProcess.hawkesIterate"},
+    {"source":"StatLean.TimeSeries.PointProcess.nonlinearHawkesIntensity","target":"StatLean.TimeSeries.PointProcess.hawkesIntensity"}
+  ]
+}

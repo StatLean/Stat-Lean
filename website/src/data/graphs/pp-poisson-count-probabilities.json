@@ -1,0 +1,25 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.IsPoissonProcess.measure_apply_eq_natCast",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.measure_apply_eq_natCast","label":"measure_apply_eq_natCast","full":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.measure_apply_eq_natCast","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.Poisson.Basic"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsPoissonProcess","label":"IsPoissonProcess","full":"StatLean.TimeSeries.PointProcess.IsPoissonProcess","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"ProbabilityTheory.ePoissonMeasure","label":"ePoissonMeasure","full":"ProbabilityTheory.ePoissonMeasure","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExtendedPoisson"},
+    {"id":"ProbabilityTheory.HasLaw.measure_eq","label":"measure_eq","full":"ProbabilityTheory.HasLaw.measure_eq","kind":"mathlib","decl":"thm","module":"Mathlib.Probability.HasLaw"},
+    {"id":"standardBorel_of_polish","label":"standardBorel_of_polish","full":"standardBorel_of_polish","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Constructions.Polish.Basic"},
+    {"id":"ENNReal.borelSpace","label":"borelSpace","full":"ENNReal.borelSpace","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Constructions.BorelSpace.Basic"},
+    {"id":"ProbabilityTheory.ePoissonMeasure_singleton_natCast","label":"ePoissonMeasure_singleton_natCast","full":"ProbabilityTheory.ePoissonMeasure_singleton_natCast","kind":"repo","decl":"thm","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExtendedPoisson"},
+    {"id":"ENNReal.canLift","label":"canLift","full":"ENNReal.canLift","kind":"mathlib","decl":"thm","module":"Mathlib.Basic.ENNReal.Basic"},
+    {"id":"ENNReal.coe_toReal","label":"coe_toReal","full":"ENNReal.coe_toReal","kind":"mathlib","decl":"thm","module":"Mathlib.Basic.ENNReal.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.measure_apply_eq_natCast","target":"StatLean.TimeSeries.PointProcess.IsPoissonProcess"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.measure_apply_eq_natCast","target":"ProbabilityTheory.ePoissonMeasure"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.measure_apply_eq_natCast","target":"ProbabilityTheory.HasLaw.measure_eq"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.measure_apply_eq_natCast","target":"standardBorel_of_polish"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.measure_apply_eq_natCast","target":"ENNReal.borelSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.measure_apply_eq_natCast","target":"ProbabilityTheory.ePoissonMeasure_singleton_natCast"},
+    {"source":"ProbabilityTheory.ePoissonMeasure_singleton_natCast","target":"ProbabilityTheory.ePoissonMeasure"},
+    {"source":"ProbabilityTheory.ePoissonMeasure_singleton_natCast","target":"ENNReal.canLift"},
+    {"source":"ProbabilityTheory.ePoissonMeasure_singleton_natCast","target":"ENNReal.coe_toReal"}
+  ]
+}

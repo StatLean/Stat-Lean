@@ -1,0 +1,12 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.intensity_apply",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.intensity_apply","label":"intensity_apply","full":"StatLean.TimeSeries.PointProcess.intensity_apply","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.Campbell"},
+    {"id":"StatLean.TimeSeries.PointProcess.intensity","label":"intensity","full":"StatLean.TimeSeries.PointProcess.intensity","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"MeasureTheory.Measure.bind_apply","label":"bind_apply","full":"MeasureTheory.Measure.bind_apply","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.GiryMonad"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.intensity_apply","target":"StatLean.TimeSeries.PointProcess.intensity"},
+    {"source":"StatLean.TimeSeries.PointProcess.intensity_apply","target":"MeasureTheory.Measure.bind_apply"}
+  ]
+}

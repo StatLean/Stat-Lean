@@ -1,0 +1,14 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.IsPointProcess.measurable_lintegral",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.IsPointProcess.measurable_lintegral","label":"measurable_lintegral","full":"StatLean.TimeSeries.PointProcess.IsPointProcess.measurable_lintegral","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.Campbell"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsPointProcess","label":"IsPointProcess","full":"StatLean.TimeSeries.PointProcess.IsPointProcess","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"Measurable.comp","label":"comp","full":"Measurable.comp","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"MeasureTheory.Measure.measurable_lintegral","label":"measurable_lintegral","full":"MeasureTheory.Measure.measurable_lintegral","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.GiryMonad"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.IsPointProcess.measurable_lintegral","target":"StatLean.TimeSeries.PointProcess.IsPointProcess"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPointProcess.measurable_lintegral","target":"Measurable.comp"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPointProcess.measurable_lintegral","target":"MeasureTheory.Measure.measurable_lintegral"}
+  ]
+}
