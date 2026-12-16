@@ -73,7 +73,7 @@ the order they appear there):
 | Statistical Models | `statisticalmodels` | Survival analysis & the Cox model, mixed effects & BLUP, GEE, missing data & coarsening, factor models, graphical models |
 | Robust Statistics | `robust` | Contamination & breakdown, influence functions, Huber M-estimation, minimax bias, quantile regression, sub-Gaussian mean estimation under heavy tails |
 | Miscellaneous Results | `probability` | Prékopa–Leindler, Anderson's lemma, Le Cam lemmas, multivariate CLT |
-| Time Series | `timeseries` | Stationarity, Herglotz & spectra, mixing limit theorems, ARMA/ARCH/GARCH/TAR |
+| Time Series | `timeseries` | Stationarity, Herglotz & spectra, mixing limit theorems, ARMA/ARCH/GARCH/TAR, point processes (Poisson, Cox, cluster, Hawkes) |
 | Causal Inference | `causal` | Potential outcomes, Neyman randomization, adjustment & matching, AIPW, IV/LATE |
 | Statistical Learning | `statlearning` | ERM & uniform convergence, PAC learnability, VC dimension, Rademacher, stability, PAC-Bayes |
 | Experimental Design | `expdesign` | Randomization designs, blocking, ANOVA identity, factorial characters, Horvitz–Thompson |

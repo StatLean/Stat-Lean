@@ -109,9 +109,9 @@ export const CATEGORIES: CategoryMeta[] = [
   {
     id: "timeseries",
     name: "Time Series",
-    tagline: "Spectra, mixing & nonlinear models",
+    tagline: "Spectra, mixing, nonlinear models & point processes",
     blurb:
-      "Stationarity and autocovariance, the Herglotz representation and spectral density, linear filters and ARMA, strong-mixing coefficients and their limit theorems, and the ARCH, GARCH and volatility models.",
+      "Stationarity and autocovariance, the Herglotz representation and spectral density, linear filters and ARMA, strong-mixing coefficients and their limit theorems, the ARCH, GARCH and volatility models, and point processes: Poisson processes and the Mecke equation, marking and thinning, Cox and cluster processes, stochastic intensity and Hawkes processes.",
   },
   {
     id: "causal",

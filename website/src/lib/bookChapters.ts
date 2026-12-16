@@ -5,6 +5,8 @@
 
 /** Reference keys that get a chapter-ordered TOC (vs. a flat citing-results list). */
 export const TEXTBOOK_KEYS = new Set([
+  "last-penrose2018",
+  "bremaud2020",
   "ding2024",
   "fanyao2003",
   "shalev2014",
@@ -39,6 +41,44 @@ export function chapterWord(key: string): string {
 }
 
 const CHAPTER_TITLES: Record<string, Record<number, string>> = {
+  "last-penrose2018": {
+    1: "Poisson and Other Discrete Distributions",
+    2: "Point Processes",
+    3: "Poisson Processes",
+    4: "The Mecke Equation and Factorial Measures",
+    5: "Mappings, Markings and Thinnings",
+    6: "Characterisations of the Poisson Process",
+    7: "Poisson Processes on the Real Line",
+    8: "Stationary Point Processes",
+    9: "The Palm Distribution",
+    10: "Extra Heads and Balanced Allocations",
+    11: "Stable Allocations",
+    12: "Poisson Integrals",
+    13: "Random Measures and Cox Processes",
+    14: "Permanental Processes",
+    15: "Compound Poisson Processes",
+    16: "The Boolean Model and the Gilbert Graph",
+    17: "The Boolean Model with General Grains",
+    18: "Fock Space and Chaos Expansion",
+    19: "Perturbation Analysis",
+    20: "Covariance Identities",
+    21: "Normal Approximation",
+    22: "Normal Approximation in the Boolean Model",
+  },
+  "bremaud2020": {
+    1: "Generalities",
+    2: "Poisson Processes on the Line",
+    3: "Spatial Poisson Processes",
+    4: "Renewal and Regenerative Processes",
+    5: "Point Processes with a Stochastic Intensity",
+    6: "Exvisible Intensity of Finite Point Processes",
+    7: "Palm Probability on the Line",
+    8: "Palm Probability in Space",
+    9: "The Power Spectral Measure",
+    10: "The Information Content of Point Processes",
+    11: "Point Processes in Queueing",
+    12: "Hawkes Point Processes",
+  },
   "ding2024": {
     1: "Correlation, Association, and the Yule–Simpson Paradox",
     2: "Potential Outcomes",
