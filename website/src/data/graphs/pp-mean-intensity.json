@@ -1,0 +1,16 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.HasStochasticIntensity.intensity_restrict_Ioi",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.intensity_restrict_Ioi","label":"intensity_restrict_Ioi","full":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.intensity_restrict_Ioi","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.StochasticIntensity"},
+    {"id":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity","label":"HasStochasticIntensity","full":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.StochasticIntensity"},
+    {"id":"StatLean.TimeSeries.PointProcess.intensity","label":"intensity","full":"StatLean.TimeSeries.PointProcess.intensity","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"MeasurableSet.univ","label":"univ","full":"MeasurableSet.univ","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"MeasureTheory.Measure.restrict_univ","label":"restrict_univ","full":"MeasureTheory.Measure.restrict_univ","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.Restrict"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.intensity_restrict_Ioi","target":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity"},
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.intensity_restrict_Ioi","target":"StatLean.TimeSeries.PointProcess.intensity"},
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.intensity_restrict_Ioi","target":"MeasurableSet.univ"},
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.intensity_restrict_Ioi","target":"MeasureTheory.Measure.restrict_univ"}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.laplaceFunctional",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.laplaceFunctional","label":"laplaceFunctional","full":"StatLean.TimeSeries.PointProcess.laplaceFunctional","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"MeasurableSpace","label":"MeasurableSpace","full":"MeasurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"},
+    {"id":"ENNReal","label":"ENNReal","full":"ENNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"},
+    {"id":"MeasureTheory.lintegral","label":"lintegral","full":"MeasureTheory.lintegral","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Integral.Lebesgue.Basic"},
+    {"id":"ENNReal.expNeg","label":"expNeg","full":"ENNReal.expNeg","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExpNeg"},
+    {"id":"EReal.exp","label":"exp","full":"EReal.exp","kind":"mathlib","decl":"def","module":"Mathlib.Analysis.SpecialFunctions.Log.ERealExp"},
+    {"id":"EReal","label":"EReal","full":"EReal","kind":"mathlib","decl":"def","module":"Mathlib.Data.EReal.Basic"},
+    {"id":"ENNReal.toEReal","label":"toEReal","full":"ENNReal.toEReal","kind":"mathlib","decl":"def","module":"Mathlib.Data.EReal.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.laplaceFunctional","target":"MeasurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.laplaceFunctional","target":"MeasureTheory.Measure"},
+    {"source":"StatLean.TimeSeries.PointProcess.laplaceFunctional","target":"ENNReal"},
+    {"source":"StatLean.TimeSeries.PointProcess.laplaceFunctional","target":"MeasureTheory.lintegral"},
+    {"source":"StatLean.TimeSeries.PointProcess.laplaceFunctional","target":"ENNReal.expNeg"},
+    {"source":"ENNReal.expNeg","target":"ENNReal"},
+    {"source":"ENNReal.expNeg","target":"EReal.exp"},
+    {"source":"ENNReal.expNeg","target":"EReal"},
+    {"source":"ENNReal.expNeg","target":"ENNReal.toEReal"}
+  ]
+}

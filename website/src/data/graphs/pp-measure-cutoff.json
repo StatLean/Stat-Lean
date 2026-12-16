@@ -1,0 +1,16 @@
+{
+  "root": "MeasureTheory.Measure.cutoff",
+  "nodes": [
+    {"id":"MeasureTheory.Measure.cutoff","label":"cutoff","full":"MeasureTheory.Measure.cutoff","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.MeasureCutoff"},
+    {"id":"MeasurableSpace","label":"MeasurableSpace","full":"MeasurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"Set","label":"Set","full":"Set","kind":"mathlib","decl":"def","module":"Mathlib.Data.Set.Defs"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"},
+    {"id":"ENNReal","label":"ENNReal","full":"ENNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"}
+  ],
+  "edges": [
+    {"source":"MeasureTheory.Measure.cutoff","target":"MeasurableSpace"},
+    {"source":"MeasureTheory.Measure.cutoff","target":"Set"},
+    {"source":"MeasureTheory.Measure.cutoff","target":"MeasureTheory.Measure"},
+    {"source":"MeasureTheory.Measure.cutoff","target":"ENNReal"}
+  ]
+}

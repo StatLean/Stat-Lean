@@ -1,0 +1,42 @@
+{
+  "root": "MeasureTheory.setLIntegral_Ioi_halfConv",
+  "nodes": [
+    {"id":"MeasureTheory.setLIntegral_Ioi_halfConv","label":"setLIntegral_Ioi_halfConv","full":"MeasureTheory.setLIntegral_Ioi_halfConv","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.ForMathlib.RenewalEquation"},
+    {"id":"MeasureTheory.halfConv","label":"halfConv","full":"MeasureTheory.halfConv","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.RenewalEquation"},
+    {"id":"measurableSet_Ioi","label":"measurableSet_Ioi","full":"measurableSet_Ioi","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Constructions.BorelSpace.Order"},
+    {"id":"BorelSpace.opensMeasurable","label":"opensMeasurable","full":"BorelSpace.opensMeasurable","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Constructions.BorelSpace.Basic"},
+    {"id":"Real.borelSpace","label":"borelSpace","full":"Real.borelSpace","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Constructions.BorelSpace.Basic"},
+    {"id":"HasSolidNorm.orderClosedTopology","label":"orderClosedTopology","full":"HasSolidNorm.orderClosedTopology","kind":"mathlib","decl":"thm","module":"Mathlib.Analysis.Normed.Order.Lattice"},
+    {"id":"mul_comm","label":"mul_comm","full":"mul_comm","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Semigroup"},
+    {"id":"MeasureTheory.lintegral_mul_const","label":"lintegral_mul_const","full":"MeasureTheory.lintegral_mul_const","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Integral.Lebesgue.Add"},
+    {"id":"MeasureTheory.setLIntegral_congr_fun","label":"setLIntegral_congr_fun","full":"MeasureTheory.setLIntegral_congr_fun","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Integral.Lebesgue.Basic"},
+    {"id":"MeasurableSet.inter","label":"inter","full":"MeasurableSet.inter","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"sub_pos","label":"sub_pos","full":"sub_pos","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Group.Unbundled.Basic"},
+    {"id":"IsRightCancelAdd.addRightStrictMono_of_addRightMono","label":"addRightStrictMono_of_addRightMono","full":"IsRightCancelAdd.addRightStrictMono_of_addRightMono","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Defs"},
+    {"id":"addRightReflectLE_of_addLeftReflectLE","label":"addRightReflectLE_of_addLeftReflectLE","full":"addRightReflectLE_of_addLeftReflectLE","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Defs"},
+    {"id":"IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT","label":"addLeftReflectLE_of_addLeftReflectLT","full":"IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Defs"},
+    {"id":"contravariant_lt_of_covariant_le","label":"contravariant_lt_of_covariant_le","full":"contravariant_lt_of_covariant_le","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Defs"},
+    {"id":"IsOrderedAddMonoid.toAddLeftMono","label":"toAddLeftMono","full":"IsOrderedAddMonoid.toAddLeftMono","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Defs"},
+    {"id":"IsOrderedAddMonoid.toAddRightMono","label":"toAddRightMono","full":"IsOrderedAddMonoid.toAddRightMono","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Defs"},
+    {"id":"LT.lt.trans","label":"trans","full":"LT.lt.trans","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Basic"}
+  ],
+  "edges": [
+    {"source":"MeasureTheory.setLIntegral_Ioi_halfConv","target":"MeasureTheory.halfConv"},
+    {"source":"MeasureTheory.setLIntegral_Ioi_halfConv","target":"measurableSet_Ioi"},
+    {"source":"MeasureTheory.setLIntegral_Ioi_halfConv","target":"BorelSpace.opensMeasurable"},
+    {"source":"MeasureTheory.setLIntegral_Ioi_halfConv","target":"Real.borelSpace"},
+    {"source":"MeasureTheory.setLIntegral_Ioi_halfConv","target":"HasSolidNorm.orderClosedTopology"},
+    {"source":"MeasureTheory.setLIntegral_Ioi_halfConv","target":"mul_comm"},
+    {"source":"MeasureTheory.setLIntegral_Ioi_halfConv","target":"MeasureTheory.lintegral_mul_const"},
+    {"source":"MeasureTheory.setLIntegral_Ioi_halfConv","target":"MeasureTheory.setLIntegral_congr_fun"},
+    {"source":"MeasureTheory.setLIntegral_Ioi_halfConv","target":"MeasurableSet.inter"},
+    {"source":"MeasureTheory.setLIntegral_Ioi_halfConv","target":"sub_pos"},
+    {"source":"MeasureTheory.setLIntegral_Ioi_halfConv","target":"IsRightCancelAdd.addRightStrictMono_of_addRightMono"},
+    {"source":"MeasureTheory.setLIntegral_Ioi_halfConv","target":"addRightReflectLE_of_addLeftReflectLE"},
+    {"source":"MeasureTheory.setLIntegral_Ioi_halfConv","target":"IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT"},
+    {"source":"MeasureTheory.setLIntegral_Ioi_halfConv","target":"contravariant_lt_of_covariant_le"},
+    {"source":"MeasureTheory.setLIntegral_Ioi_halfConv","target":"IsOrderedAddMonoid.toAddLeftMono"},
+    {"source":"MeasureTheory.setLIntegral_Ioi_halfConv","target":"IsOrderedAddMonoid.toAddRightMono"},
+    {"source":"MeasureTheory.setLIntegral_Ioi_halfConv","target":"LT.lt.trans"}
+  ]
+}

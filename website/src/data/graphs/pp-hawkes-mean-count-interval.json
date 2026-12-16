@@ -1,0 +1,43 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.IsHawkesProcess.lintegral_apply_Ioc",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.IsHawkesProcess.lintegral_apply_Ioc","label":"lintegral_apply_Ioc","full":"StatLean.TimeSeries.PointProcess.IsHawkesProcess.lintegral_apply_Ioc","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.Hawkes.MeanIntensity"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsHawkesProcess","label":"IsHawkesProcess","full":"StatLean.TimeSeries.PointProcess.IsHawkesProcess","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Basic"},
+    {"id":"StatLean.TimeSeries.PointProcess.meanHawkesIntensity","label":"meanHawkesIntensity","full":"StatLean.TimeSeries.PointProcess.meanHawkesIntensity","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.MeanIntensity"},
+    {"id":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.lintegral_apply_Ioc","label":"lintegral_apply_Ioc","full":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.lintegral_apply_Ioc","kind":"repo","decl":"thm","module":"StatLean.TimeSeries.PointProcess.StochasticIntensity"},
+    {"id":"StatLean.TimeSeries.PointProcess.hawkesIntensity","label":"hawkesIntensity","full":"StatLean.TimeSeries.PointProcess.hawkesIntensity","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Basic"},
+    {"id":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity","label":"HasStochasticIntensity","full":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.StochasticIntensity"},
+    {"id":"Measurable.comp","label":"comp","full":"Measurable.comp","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"measurable_swap","label":"measurable_swap","full":"measurable_swap","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.Constructions"},
+    {"id":"MeasurableSet.univ","label":"univ","full":"MeasurableSet.univ","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"MeasureTheory.Measure.restrict_univ","label":"restrict_univ","full":"MeasureTheory.Measure.restrict_univ","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.Restrict"},
+    {"id":"MeasureTheory.lintegral_lintegral_swap","label":"lintegral_lintegral_swap","full":"MeasureTheory.lintegral_lintegral_swap","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.Prod"},
+    {"id":"MeasureTheory.Measure.IsAddHaarMeasure.sigmaFinite","label":"sigmaFinite","full":"MeasureTheory.Measure.IsAddHaarMeasure.sigmaFinite","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Group.Measure"},
+    {"id":"FiniteDimensional.rclike_to_real","label":"rclike_to_real","full":"FiniteDimensional.rclike_to_real","kind":"mathlib","decl":"thm","module":"Mathlib.Analysis.RCLike.Lemmas"},
+    {"id":"Real.borelSpace","label":"borelSpace","full":"Real.borelSpace","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Constructions.BorelSpace.Basic"},
+    {"id":"SeparableWeaklyLocallyCompactAddGroup.sigmaCompactSpace","label":"sigmaCompactSpace","full":"SeparableWeaklyLocallyCompactAddGroup.sigmaCompactSpace","kind":"mathlib","decl":"thm","module":"Mathlib.Topology.Algebra.Group.Basic"},
+    {"id":"TopologicalSpace.SecondCountableTopology.to_separableSpace","label":"to_separableSpace","full":"TopologicalSpace.SecondCountableTopology.to_separableSpace","kind":"mathlib","decl":"thm","module":"Mathlib.Topology.Bases"},
+    {"id":"locallyCompact_of_proper","label":"locallyCompact_of_proper","full":"locallyCompact_of_proper","kind":"mathlib","decl":"thm","module":"Mathlib.Topology.MetricSpace.ProperSpace"},
+    {"id":"Measurable.aemeasurable","label":"aemeasurable","full":"Measurable.aemeasurable","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.IsHawkesProcess.lintegral_apply_Ioc","target":"StatLean.TimeSeries.PointProcess.IsHawkesProcess"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsHawkesProcess.lintegral_apply_Ioc","target":"StatLean.TimeSeries.PointProcess.meanHawkesIntensity"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsHawkesProcess.lintegral_apply_Ioc","target":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.lintegral_apply_Ioc"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsHawkesProcess.lintegral_apply_Ioc","target":"StatLean.TimeSeries.PointProcess.hawkesIntensity"},
+    {"source":"StatLean.TimeSeries.PointProcess.meanHawkesIntensity","target":"StatLean.TimeSeries.PointProcess.hawkesIntensity"},
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.lintegral_apply_Ioc","target":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity"},
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.lintegral_apply_Ioc","target":"Measurable.comp"},
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.lintegral_apply_Ioc","target":"measurable_swap"},
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.lintegral_apply_Ioc","target":"MeasurableSet.univ"},
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.lintegral_apply_Ioc","target":"MeasureTheory.Measure.restrict_univ"},
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.lintegral_apply_Ioc","target":"MeasureTheory.lintegral_lintegral_swap"},
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.lintegral_apply_Ioc","target":"MeasureTheory.Measure.IsAddHaarMeasure.sigmaFinite"},
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.lintegral_apply_Ioc","target":"FiniteDimensional.rclike_to_real"},
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.lintegral_apply_Ioc","target":"Real.borelSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.lintegral_apply_Ioc","target":"SeparableWeaklyLocallyCompactAddGroup.sigmaCompactSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.lintegral_apply_Ioc","target":"TopologicalSpace.SecondCountableTopology.to_separableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.lintegral_apply_Ioc","target":"locallyCompact_of_proper"},
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.lintegral_apply_Ioc","target":"Measurable.aemeasurable"}
+  ]
+}

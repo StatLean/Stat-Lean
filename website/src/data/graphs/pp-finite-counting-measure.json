@@ -1,0 +1,18 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.IsFiniteCountingMeasure",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.IsFiniteCountingMeasure","label":"IsFiniteCountingMeasure","full":"StatLean.TimeSeries.PointProcess.IsFiniteCountingMeasure","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"MeasurableSpace","label":"MeasurableSpace","full":"MeasurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"},
+    {"id":"Set","label":"Set","full":"Set","kind":"mathlib","decl":"def","module":"Mathlib.Data.Set.Defs"},
+    {"id":"MeasurableSet","label":"MeasurableSet","full":"MeasurableSet","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"ENNReal","label":"ENNReal","full":"ENNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.IsFiniteCountingMeasure","target":"MeasurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsFiniteCountingMeasure","target":"MeasureTheory.Measure"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsFiniteCountingMeasure","target":"Set"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsFiniteCountingMeasure","target":"MeasurableSet"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsFiniteCountingMeasure","target":"ENNReal"}
+  ]
+}

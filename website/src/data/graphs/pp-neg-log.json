@@ -1,0 +1,16 @@
+{
+  "root": "ENNReal.negLog",
+  "nodes": [
+    {"id":"ENNReal.negLog","label":"negLog","full":"ENNReal.negLog","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExpNeg"},
+    {"id":"ENNReal","label":"ENNReal","full":"ENNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"},
+    {"id":"EReal.toENNReal","label":"toENNReal","full":"EReal.toENNReal","kind":"mathlib","decl":"def","module":"Mathlib.Data.EReal.Basic"},
+    {"id":"EReal","label":"EReal","full":"EReal","kind":"mathlib","decl":"def","module":"Mathlib.Data.EReal.Basic"},
+    {"id":"ENNReal.log","label":"log","full":"ENNReal.log","kind":"mathlib","decl":"def","module":"Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog"}
+  ],
+  "edges": [
+    {"source":"ENNReal.negLog","target":"ENNReal"},
+    {"source":"ENNReal.negLog","target":"EReal.toENNReal"},
+    {"source":"ENNReal.negLog","target":"EReal"},
+    {"source":"ENNReal.negLog","target":"ENNReal.log"}
+  ]
+}

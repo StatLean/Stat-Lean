@@ -1,0 +1,29 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.IsProper",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.IsProper","label":"IsProper","full":"StatLean.TimeSeries.PointProcess.IsProper","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"MeasurableSpace","label":"MeasurableSpace","full":"MeasurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"},
+    {"id":"ENat","label":"ENat","full":"ENat","kind":"mathlib","decl":"def","module":"Mathlib.Data.ENat.Defs"},
+    {"id":"Measurable","label":"Measurable","full":"Measurable","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"Filter.Eventually","label":"Eventually","full":"Filter.Eventually","kind":"mathlib","decl":"def","module":"Mathlib.Order.Filter.Defs"},
+    {"id":"StatLean.TimeSeries.PointProcess.sumDirac","label":"sumDirac","full":"StatLean.TimeSeries.PointProcess.sumDirac","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"MeasureTheory.ae","label":"ae","full":"MeasureTheory.ae","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.OuterMeasure.AE"},
+    {"id":"MeasureTheory.Measure.sum","label":"sum","full":"MeasureTheory.Measure.sum","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.Sum"},
+    {"id":"MeasureTheory.Measure.dirac","label":"dirac","full":"MeasureTheory.Measure.dirac","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.Dirac.Def"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.IsProper","target":"MeasurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsProper","target":"MeasureTheory.Measure"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsProper","target":"ENat"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsProper","target":"Measurable"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsProper","target":"Filter.Eventually"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsProper","target":"StatLean.TimeSeries.PointProcess.sumDirac"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsProper","target":"MeasureTheory.ae"},
+    {"source":"StatLean.TimeSeries.PointProcess.sumDirac","target":"MeasurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.sumDirac","target":"ENat"},
+    {"source":"StatLean.TimeSeries.PointProcess.sumDirac","target":"MeasureTheory.Measure"},
+    {"source":"StatLean.TimeSeries.PointProcess.sumDirac","target":"MeasureTheory.Measure.sum"},
+    {"source":"StatLean.TimeSeries.PointProcess.sumDirac","target":"MeasureTheory.Measure.dirac"}
+  ]
+}

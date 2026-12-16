@@ -1,0 +1,22 @@
+{
+  "root": "ProbabilityTheory.ePoissonMeasure",
+  "nodes": [
+    {"id":"ProbabilityTheory.ePoissonMeasure","label":"ePoissonMeasure","full":"ProbabilityTheory.ePoissonMeasure","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExtendedPoisson"},
+    {"id":"ENNReal","label":"ENNReal","full":"ENNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"},
+    {"id":"ENNReal.measurableSpace","label":"measurableSpace","full":"ENNReal.measurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Constructions.BorelSpace.Basic"},
+    {"id":"MeasureTheory.Measure.dirac","label":"dirac","full":"MeasureTheory.Measure.dirac","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.Dirac.Def"},
+    {"id":"MeasureTheory.Measure.map","label":"map","full":"MeasureTheory.Measure.map","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.Map"},
+    {"id":"ProbabilityTheory.poissonMeasure","label":"poissonMeasure","full":"ProbabilityTheory.poissonMeasure","kind":"mathlib","decl":"def","module":"Mathlib.Probability.Distributions.Poisson.Basic"},
+    {"id":"ENNReal.toNNReal","label":"toNNReal","full":"ENNReal.toNNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"}
+  ],
+  "edges": [
+    {"source":"ProbabilityTheory.ePoissonMeasure","target":"ENNReal"},
+    {"source":"ProbabilityTheory.ePoissonMeasure","target":"MeasureTheory.Measure"},
+    {"source":"ProbabilityTheory.ePoissonMeasure","target":"ENNReal.measurableSpace"},
+    {"source":"ProbabilityTheory.ePoissonMeasure","target":"MeasureTheory.Measure.dirac"},
+    {"source":"ProbabilityTheory.ePoissonMeasure","target":"MeasureTheory.Measure.map"},
+    {"source":"ProbabilityTheory.ePoissonMeasure","target":"ProbabilityTheory.poissonMeasure"},
+    {"source":"ProbabilityTheory.ePoissonMeasure","target":"ENNReal.toNNReal"}
+  ]
+}

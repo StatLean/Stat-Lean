@@ -1,0 +1,20 @@
+{
+  "root": "ProbabilityTheory.binomialKernel",
+  "nodes": [
+    {"id":"ProbabilityTheory.binomialKernel","label":"binomialKernel","full":"ProbabilityTheory.binomialKernel","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.PoissonDistribution"},
+    {"id":"Set.Elem","label":"Elem","full":"Set.Elem","kind":"mathlib","decl":"def","module":"Mathlib.Data.Set.CoeSort"},
+    {"id":"Real","label":"Real","full":"Real","kind":"mathlib","decl":"def","module":"Mathlib.Basic.Real.Basic"},
+    {"id":"unitInterval","label":"unitInterval","full":"unitInterval","kind":"mathlib","decl":"def","module":"Mathlib.Topology.UnitInterval"},
+    {"id":"ProbabilityTheory.Kernel","label":"Kernel","full":"ProbabilityTheory.Kernel","kind":"mathlib","decl":"def","module":"Mathlib.Probability.Kernel.Defs"},
+    {"id":"ProbabilityTheory.Kernel.ofFunOfCountable","label":"ofFunOfCountable","full":"ProbabilityTheory.Kernel.ofFunOfCountable","kind":"mathlib","decl":"def","module":"Mathlib.Probability.Kernel.Basic"},
+    {"id":"ProbabilityTheory.binomial","label":"binomial","full":"ProbabilityTheory.binomial","kind":"mathlib","decl":"def","module":"Mathlib.Probability.Distributions.Binomial"}
+  ],
+  "edges": [
+    {"source":"ProbabilityTheory.binomialKernel","target":"Set.Elem"},
+    {"source":"ProbabilityTheory.binomialKernel","target":"Real"},
+    {"source":"ProbabilityTheory.binomialKernel","target":"unitInterval"},
+    {"source":"ProbabilityTheory.binomialKernel","target":"ProbabilityTheory.Kernel"},
+    {"source":"ProbabilityTheory.binomialKernel","target":"ProbabilityTheory.Kernel.ofFunOfCountable"},
+    {"source":"ProbabilityTheory.binomialKernel","target":"ProbabilityTheory.binomial"}
+  ]
+}

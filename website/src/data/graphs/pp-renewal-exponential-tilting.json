@@ -1,0 +1,43 @@
+{
+  "root": "MeasureTheory.renewalSol_exp_mul",
+  "nodes": [
+    {"id":"MeasureTheory.renewalSol_exp_mul","label":"renewalSol_exp_mul","full":"MeasureTheory.renewalSol_exp_mul","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.ForMathlib.RenewalEquation"},
+    {"id":"MeasureTheory.renewalSol","label":"renewalSol","full":"MeasureTheory.renewalSol","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.RenewalEquation"},
+    {"id":"MeasureTheory.renewalIter","label":"renewalIter","full":"MeasureTheory.renewalIter","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.RenewalEquation"},
+    {"id":"ENNReal.mul_iSup","label":"mul_iSup","full":"ENNReal.mul_iSup","kind":"mathlib","decl":"thm","module":"Mathlib.Basic.ENNReal.Inv"},
+    {"id":"iSup_congr","label":"iSup_congr","full":"iSup_congr","kind":"mathlib","decl":"thm","module":"Mathlib.Order.CompleteLattice.Basic"},
+    {"id":"MeasureTheory.renewalIter_exp_mul","label":"renewalIter_exp_mul","full":"MeasureTheory.renewalIter_exp_mul","kind":"repo","decl":"thm","module":"StatLean.TimeSeries.PointProcess.ForMathlib.RenewalEquation"},
+    {"id":"MeasureTheory.halfConv","label":"halfConv","full":"MeasureTheory.halfConv","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.RenewalEquation"},
+    {"id":"MeasureTheory.halfConv_exp_mul","label":"halfConv_exp_mul","full":"MeasureTheory.halfConv_exp_mul","kind":"repo","decl":"thm","module":"StatLean.TimeSeries.PointProcess.ForMathlib.RenewalEquation"},
+    {"id":"mul_add","label":"mul_add","full":"mul_add","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Ring.Defs"},
+    {"id":"Distrib.leftDistribClass","label":"leftDistribClass","full":"Distrib.leftDistribClass","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Ring.Defs"},
+    {"id":"MeasureTheory.lintegral_const_mul'","label":"lintegral_const_mul'","full":"MeasureTheory.lintegral_const_mul'","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Integral.Lebesgue.Add"},
+    {"id":"ENNReal.ofReal_ne_top","label":"ofReal_ne_top","full":"ENNReal.ofReal_ne_top","kind":"mathlib","decl":"thm","module":"Mathlib.Basic.ENNReal.Basic"},
+    {"id":"MeasureTheory.lintegral_congr","label":"lintegral_congr","full":"MeasureTheory.lintegral_congr","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Integral.Lebesgue.Basic"},
+    {"id":"ENNReal.ofReal_mul","label":"ofReal_mul","full":"ENNReal.ofReal_mul","kind":"mathlib","decl":"thm","module":"Mathlib.Basic.ENNReal.Real"},
+    {"id":"LT.lt.le","label":"le","full":"LT.lt.le","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Basic"},
+    {"id":"Real.exp_pos","label":"exp_pos","full":"Real.exp_pos","kind":"mathlib","decl":"thm","module":"Mathlib.Analysis.Complex.Exponential"},
+    {"id":"Real.exp_add","label":"exp_add","full":"Real.exp_add","kind":"mathlib","decl":"thm","module":"Mathlib.Analysis.Complex.Exponential"}
+  ],
+  "edges": [
+    {"source":"MeasureTheory.renewalSol_exp_mul","target":"MeasureTheory.renewalSol"},
+    {"source":"MeasureTheory.renewalSol_exp_mul","target":"MeasureTheory.renewalIter"},
+    {"source":"MeasureTheory.renewalSol_exp_mul","target":"ENNReal.mul_iSup"},
+    {"source":"MeasureTheory.renewalSol_exp_mul","target":"iSup_congr"},
+    {"source":"MeasureTheory.renewalSol_exp_mul","target":"MeasureTheory.renewalIter_exp_mul"},
+    {"source":"MeasureTheory.renewalSol","target":"MeasureTheory.renewalIter"},
+    {"source":"MeasureTheory.renewalIter_exp_mul","target":"MeasureTheory.renewalIter"},
+    {"source":"MeasureTheory.renewalIter_exp_mul","target":"MeasureTheory.halfConv"},
+    {"source":"MeasureTheory.renewalIter_exp_mul","target":"MeasureTheory.halfConv_exp_mul"},
+    {"source":"MeasureTheory.renewalIter_exp_mul","target":"mul_add"},
+    {"source":"MeasureTheory.renewalIter_exp_mul","target":"Distrib.leftDistribClass"},
+    {"source":"MeasureTheory.halfConv_exp_mul","target":"MeasureTheory.halfConv"},
+    {"source":"MeasureTheory.halfConv_exp_mul","target":"MeasureTheory.lintegral_const_mul'"},
+    {"source":"MeasureTheory.halfConv_exp_mul","target":"ENNReal.ofReal_ne_top"},
+    {"source":"MeasureTheory.halfConv_exp_mul","target":"MeasureTheory.lintegral_congr"},
+    {"source":"MeasureTheory.halfConv_exp_mul","target":"ENNReal.ofReal_mul"},
+    {"source":"MeasureTheory.halfConv_exp_mul","target":"LT.lt.le"},
+    {"source":"MeasureTheory.halfConv_exp_mul","target":"Real.exp_pos"},
+    {"source":"MeasureTheory.halfConv_exp_mul","target":"Real.exp_add"}
+  ]
+}

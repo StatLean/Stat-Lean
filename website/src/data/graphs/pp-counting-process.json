@@ -1,0 +1,26 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.countingProcess",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.countingProcess","label":"countingProcess","full":"StatLean.TimeSeries.PointProcess.countingProcess","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.Poisson.Homogeneous"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"},
+    {"id":"Real","label":"Real","full":"Real","kind":"mathlib","decl":"def","module":"Mathlib.Basic.Real.Basic"},
+    {"id":"Real.measurableSpace","label":"measurableSpace","full":"Real.measurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Constructions.BorelSpace.Basic"},
+    {"id":"NNReal","label":"NNReal","full":"NNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.NNReal.Defs"},
+    {"id":"ENNReal.toReal","label":"toReal","full":"ENNReal.toReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"},
+    {"id":"Set","label":"Set","full":"Set","kind":"mathlib","decl":"def","module":"Mathlib.Data.Set.Defs"},
+    {"id":"ENNReal","label":"ENNReal","full":"ENNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"},
+    {"id":"Set.Icc","label":"Icc","full":"Set.Icc","kind":"mathlib","decl":"def","module":"Mathlib.Order.Interval.Set.Defs"},
+    {"id":"NNReal.toReal","label":"toReal","full":"NNReal.toReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.NNReal.Defs"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.countingProcess","target":"MeasureTheory.Measure"},
+    {"source":"StatLean.TimeSeries.PointProcess.countingProcess","target":"Real"},
+    {"source":"StatLean.TimeSeries.PointProcess.countingProcess","target":"Real.measurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.countingProcess","target":"NNReal"},
+    {"source":"StatLean.TimeSeries.PointProcess.countingProcess","target":"ENNReal.toReal"},
+    {"source":"StatLean.TimeSeries.PointProcess.countingProcess","target":"Set"},
+    {"source":"StatLean.TimeSeries.PointProcess.countingProcess","target":"ENNReal"},
+    {"source":"StatLean.TimeSeries.PointProcess.countingProcess","target":"Set.Icc"},
+    {"source":"StatLean.TimeSeries.PointProcess.countingProcess","target":"NNReal.toReal"}
+  ]
+}

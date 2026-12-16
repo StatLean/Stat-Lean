@@ -1,0 +1,32 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.IsCompletelyIndependent",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.IsCompletelyIndependent","label":"IsCompletelyIndependent","full":"StatLean.TimeSeries.PointProcess.IsCompletelyIndependent","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"MeasurableSpace","label":"MeasurableSpace","full":"MeasurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"},
+    {"id":"Set","label":"Set","full":"Set","kind":"mathlib","decl":"def","module":"Mathlib.Data.Set.Defs"},
+    {"id":"MeasurableSet","label":"MeasurableSet","full":"MeasurableSet","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"Pairwise","label":"Pairwise","full":"Pairwise","kind":"mathlib","decl":"def","module":"Mathlib.Logic.Pairwise"},
+    {"id":"Function.onFun","label":"onFun","full":"Function.onFun","kind":"mathlib","decl":"def","module":"Mathlib.Logic.Function.Defs"},
+    {"id":"Disjoint","label":"Disjoint","full":"Disjoint","kind":"mathlib","decl":"def","module":"Mathlib.Order.Disjoint"},
+    {"id":"Order.Frame.toHeytingAlgebra","label":"toHeytingAlgebra","full":"Order.Frame.toHeytingAlgebra","kind":"mathlib","decl":"def","module":"Mathlib.Order.CompleteBooleanAlgebra"},
+    {"id":"CompleteBooleanAlgebra.toCompleteDistribLattice","label":"toCompleteDistribLattice","full":"CompleteBooleanAlgebra.toCompleteDistribLattice","kind":"mathlib","decl":"def","module":"Mathlib.Order.CompleteBooleanAlgebra"},
+    {"id":"ProbabilityTheory.iIndepFun","label":"iIndepFun","full":"ProbabilityTheory.iIndepFun","kind":"mathlib","decl":"def","module":"Mathlib.Probability.Independence.Basic"},
+    {"id":"ENNReal","label":"ENNReal","full":"ENNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"},
+    {"id":"ENNReal.measurableSpace","label":"measurableSpace","full":"ENNReal.measurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Constructions.BorelSpace.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.IsCompletelyIndependent","target":"MeasurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCompletelyIndependent","target":"MeasureTheory.Measure"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCompletelyIndependent","target":"Set"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCompletelyIndependent","target":"MeasurableSet"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCompletelyIndependent","target":"Pairwise"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCompletelyIndependent","target":"Function.onFun"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCompletelyIndependent","target":"Disjoint"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCompletelyIndependent","target":"Order.Frame.toHeytingAlgebra"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCompletelyIndependent","target":"CompleteBooleanAlgebra.toCompleteDistribLattice"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCompletelyIndependent","target":"ProbabilityTheory.iIndepFun"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCompletelyIndependent","target":"ENNReal"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCompletelyIndependent","target":"ENNReal.measurableSpace"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.hawkesIntensity",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.hawkesIntensity","label":"hawkesIntensity","full":"StatLean.TimeSeries.PointProcess.hawkesIntensity","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Basic"},
+    {"id":"Real","label":"Real","full":"Real","kind":"mathlib","decl":"def","module":"Mathlib.Basic.Real.Basic"},
+    {"id":"ENNReal","label":"ENNReal","full":"ENNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"},
+    {"id":"Real.measurableSpace","label":"measurableSpace","full":"Real.measurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Constructions.BorelSpace.Basic"},
+    {"id":"MeasureTheory.lintegral","label":"lintegral","full":"MeasureTheory.lintegral","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Integral.Lebesgue.Basic"},
+    {"id":"MeasureTheory.Measure.restrict","label":"restrict","full":"MeasureTheory.Measure.restrict","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.Restrict"},
+    {"id":"Set.Iio","label":"Iio","full":"Set.Iio","kind":"mathlib","decl":"def","module":"Mathlib.Order.Interval.Set.Defs"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesIntensity","target":"Real"},
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesIntensity","target":"ENNReal"},
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesIntensity","target":"MeasureTheory.Measure"},
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesIntensity","target":"Real.measurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesIntensity","target":"MeasureTheory.lintegral"},
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesIntensity","target":"MeasureTheory.Measure.restrict"},
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesIntensity","target":"Set.Iio"}
+  ]
+}

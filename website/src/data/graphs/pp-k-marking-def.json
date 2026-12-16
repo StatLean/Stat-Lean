@@ -1,0 +1,18 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.IsMarking",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.IsMarking","label":"IsMarking","full":"StatLean.TimeSeries.PointProcess.IsMarking","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.Poisson.Marking"},
+    {"id":"MeasurableSpace","label":"MeasurableSpace","full":"MeasurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"ProbabilityTheory.Kernel","label":"Kernel","full":"ProbabilityTheory.Kernel","kind":"mathlib","decl":"def","module":"Mathlib.Probability.Kernel.Defs"},
+    {"id":"ProbabilityTheory.IsMarkovKernel","label":"IsMarkovKernel","full":"ProbabilityTheory.IsMarkovKernel","kind":"mathlib","decl":"def","module":"Mathlib.Probability.Kernel.Defs"},
+    {"id":"ENat","label":"ENat","full":"ENat","kind":"mathlib","decl":"def","module":"Mathlib.Data.ENat.Defs"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.IsMarking","target":"MeasurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsMarking","target":"ProbabilityTheory.Kernel"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsMarking","target":"ProbabilityTheory.IsMarkovKernel"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsMarking","target":"ENat"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsMarking","target":"MeasureTheory.Measure"}
+  ]
+}

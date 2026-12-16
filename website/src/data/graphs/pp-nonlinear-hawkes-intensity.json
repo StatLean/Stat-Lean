@@ -1,0 +1,28 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.nonlinearHawkesIntensity",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.nonlinearHawkesIntensity","label":"nonlinearHawkesIntensity","full":"StatLean.TimeSeries.PointProcess.nonlinearHawkesIntensity","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Basic"},
+    {"id":"ENNReal","label":"ENNReal","full":"ENNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"},
+    {"id":"Real","label":"Real","full":"Real","kind":"mathlib","decl":"def","module":"Mathlib.Basic.Real.Basic"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"},
+    {"id":"Real.measurableSpace","label":"measurableSpace","full":"Real.measurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Constructions.BorelSpace.Basic"},
+    {"id":"StatLean.TimeSeries.PointProcess.hawkesIntensity","label":"hawkesIntensity","full":"StatLean.TimeSeries.PointProcess.hawkesIntensity","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Basic"},
+    {"id":"MeasureTheory.lintegral","label":"lintegral","full":"MeasureTheory.lintegral","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Integral.Lebesgue.Basic"},
+    {"id":"MeasureTheory.Measure.restrict","label":"restrict","full":"MeasureTheory.Measure.restrict","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.Restrict"},
+    {"id":"Set.Iio","label":"Iio","full":"Set.Iio","kind":"mathlib","decl":"def","module":"Mathlib.Order.Interval.Set.Defs"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.nonlinearHawkesIntensity","target":"ENNReal"},
+    {"source":"StatLean.TimeSeries.PointProcess.nonlinearHawkesIntensity","target":"Real"},
+    {"source":"StatLean.TimeSeries.PointProcess.nonlinearHawkesIntensity","target":"MeasureTheory.Measure"},
+    {"source":"StatLean.TimeSeries.PointProcess.nonlinearHawkesIntensity","target":"Real.measurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.nonlinearHawkesIntensity","target":"StatLean.TimeSeries.PointProcess.hawkesIntensity"},
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesIntensity","target":"Real"},
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesIntensity","target":"ENNReal"},
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesIntensity","target":"MeasureTheory.Measure"},
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesIntensity","target":"Real.measurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesIntensity","target":"MeasureTheory.lintegral"},
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesIntensity","target":"MeasureTheory.Measure.restrict"},
+    {"source":"StatLean.TimeSeries.PointProcess.hawkesIntensity","target":"Set.Iio"}
+  ]
+}
