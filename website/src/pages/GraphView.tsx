@@ -71,9 +71,10 @@ export function GraphView() {
               </pre>
             </div>
             {r.formalizationNotes && (
-              <p className="mt-4 font-serif text-sm text-ink-soft leading-relaxed border-l-2 border-accent pl-3">
-                {r.formalizationNotes}
-              </p>
+              <MathText
+                html={r.formalizationNotes}
+                className="mt-4 font-serif text-sm text-ink-soft leading-relaxed border-l-2 border-accent pl-3"
+              />
             )}
           </div>
         </aside>
