@@ -3053,5 +3053,10 @@
     "key": "bremaud-nappo-torrisi2002",
     "sortKey": "Brémaud",
     "html": "P. Brémaud, G. Nappo and G. Torrisi, \"Rate of convergence to equilibrium of marked Hawkes processes,\" *Journal of Applied Probability* **39**, 2002, pp. 123–136."
+  },
+  {
+    "key": "casella-berger2002",
+    "sortKey": "Casella",
+    "html": "G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed., Duxbury, Pacific Grove, CA, 2002."
   }
 ]
