@@ -1,0 +1,29 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.isNonlinearHawkesProcess_id_iff",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.isNonlinearHawkesProcess_id_iff","label":"isNonlinearHawkesProcess_id_iff","full":"StatLean.TimeSeries.PointProcess.isNonlinearHawkesProcess_id_iff","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.Hawkes.Basic"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsNonlinearHawkesProcess","label":"IsNonlinearHawkesProcess","full":"StatLean.TimeSeries.PointProcess.IsNonlinearHawkesProcess","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Basic"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsHawkesProcess","label":"IsHawkesProcess","full":"StatLean.TimeSeries.PointProcess.IsHawkesProcess","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Basic"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsHawkesProcess.mk","label":"mk","full":"StatLean.TimeSeries.PointProcess.IsHawkesProcess.mk","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Basic"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsNonlinearHawkesProcess.mk","label":"mk","full":"StatLean.TimeSeries.PointProcess.IsNonlinearHawkesProcess.mk","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Basic"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsPointProcess","label":"IsPointProcess","full":"StatLean.TimeSeries.PointProcess.IsPointProcess","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity","label":"HasStochasticIntensity","full":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.StochasticIntensity"},
+    {"id":"StatLean.TimeSeries.PointProcess.hawkesIntensity","label":"hawkesIntensity","full":"StatLean.TimeSeries.PointProcess.hawkesIntensity","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Basic"},
+    {"id":"StatLean.TimeSeries.PointProcess.nonlinearHawkesIntensity","label":"nonlinearHawkesIntensity","full":"StatLean.TimeSeries.PointProcess.nonlinearHawkesIntensity","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.isNonlinearHawkesProcess_id_iff","target":"StatLean.TimeSeries.PointProcess.IsNonlinearHawkesProcess"},
+    {"source":"StatLean.TimeSeries.PointProcess.isNonlinearHawkesProcess_id_iff","target":"StatLean.TimeSeries.PointProcess.IsHawkesProcess"},
+    {"source":"StatLean.TimeSeries.PointProcess.isNonlinearHawkesProcess_id_iff","target":"StatLean.TimeSeries.PointProcess.IsHawkesProcess.mk"},
+    {"source":"StatLean.TimeSeries.PointProcess.isNonlinearHawkesProcess_id_iff","target":"StatLean.TimeSeries.PointProcess.IsNonlinearHawkesProcess.mk"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsHawkesProcess.mk","target":"StatLean.TimeSeries.PointProcess.IsPointProcess"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsHawkesProcess.mk","target":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsHawkesProcess.mk","target":"StatLean.TimeSeries.PointProcess.hawkesIntensity"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsHawkesProcess.mk","target":"StatLean.TimeSeries.PointProcess.IsHawkesProcess"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsNonlinearHawkesProcess.mk","target":"StatLean.TimeSeries.PointProcess.IsPointProcess"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsNonlinearHawkesProcess.mk","target":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsNonlinearHawkesProcess.mk","target":"StatLean.TimeSeries.PointProcess.nonlinearHawkesIntensity"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsNonlinearHawkesProcess.mk","target":"StatLean.TimeSeries.PointProcess.IsNonlinearHawkesProcess"},
+    {"source":"StatLean.TimeSeries.PointProcess.nonlinearHawkesIntensity","target":"StatLean.TimeSeries.PointProcess.hawkesIntensity"}
+  ]
+}

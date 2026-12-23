@@ -22,22 +22,21 @@ The shared substrate for every sampling and resampling algorithm in the area:
 
 **Proof formalization notes.**
 
-* This is a laptop-only Defs surface: definitions and `rfl`-level lemmas only,
-  0-sorry; all lemma content lives in the sibling files.
+* This is a Defs surface: definitions and `rfl`-level lemmas only;
+  all lemma content lives in the sibling files.
 * Weights are **real** (`w : Fin n → ℝ`), converted by `ENNReal.ofReal`; negative
   weights are silently clipped to `0`, and the probability-measure instance in
-  `Core/EmpiricalMeasure.lean` carries the simplex hypotheses explicitly.  This
-  matches the simplex conventions of `StatLean.Bayesian.multinomialWeight`.
+  `StatLean/ComputationalStatistics/Core/EmpiricalMeasure.lean` carries the simplex hypotheses
+  explicitly.  This matches the simplex conventions of `StatLean.Bayesian.multinomialWeight`.
 * Edge behaviour: for `n = 0`, `empiricalMeasure` is the zero measure
   (`(0 : ℝ≥0∞)⁻¹ = ∞` collapses against the empty sum) and `mcEstimate` is junk
   `0` (`(0 : ℝ)⁻¹ = 0`); probability statements carry `[NeZero n]`.
 * `empiricalMeasure` and `mcEstimate` deliberately **coexist** with
   `AsymptoticStatistics.EmpiricalProcess.empiricalMeasure` /
-  `AsymptoticStatistics.empiricalAvg` (vdV lane),
-  `StatLean.HypothesisTesting.empiricalMeasure` (bootstrap-asymptotics lane) and
-  `StatLean.StatisticalLearning.empRisk` (SSBD lane): each area states its book's
-  objects in its own vocabulary, per the per-area-reference convention.  A future
-  promotion to a shared home is deliberately deferred.
+  `AsymptoticStatistics.empiricalAvg` (asymptotic statistics),
+  `StatLean.HypothesisTesting.empiricalMeasure` (bootstrap asymptotics) and
+  `StatLean.StatisticalLearning.empRisk` (statistical learning): each area states
+  its reference text's objects in its own vocabulary.
 
 **Bibliographic comments.** The empirical distribution as a surrogate population
 is Efron's bootstrap principle (B. Efron, "Bootstrap methods: another look at the
@@ -59,7 +58,7 @@ variable {𝓧 : Type*} [MeasurableSpace 𝓧]
 
 (ECS ch. 4, p. 83: the sample viewed as a finite population).  Edge behaviour:
 for `n = 0` this is the zero measure; the `IsProbabilityMeasure` instance is
-stated under `[NeZero n]` in `Core/EmpiricalMeasure.lean`. -/
+stated under `[NeZero n]` in `StatLean/ComputationalStatistics/Core/EmpiricalMeasure.lean`. -/
 noncomputable def empiricalMeasure {n : ℕ} (x : Fin n → 𝓧) : Measure 𝓧 :=
   (n : ℝ≥0∞)⁻¹ • ∑ i : Fin n, Measure.dirac (x i)
 

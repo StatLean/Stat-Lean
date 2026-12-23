@@ -1,0 +1,29 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.boundedCutoff",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.boundedCutoff","label":"boundedCutoff","full":"StatLean.TimeSeries.PointProcess.boundedCutoff","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.Hawkes.Measurability"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"},
+    {"id":"Real","label":"Real","full":"Real","kind":"mathlib","decl":"def","module":"Mathlib.Basic.Real.Basic"},
+    {"id":"Real.measurableSpace","label":"measurableSpace","full":"Real.measurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Constructions.BorelSpace.Basic"},
+    {"id":"MeasureTheory.Measure.cutoff","label":"cutoff","full":"MeasureTheory.Measure.cutoff","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.MeasureCutoff"},
+    {"id":"Metric.closedBall","label":"closedBall","full":"Metric.closedBall","kind":"mathlib","decl":"def","module":"Mathlib.Topology.MetricSpace.Pseudo.Defs"},
+    {"id":"Prod.pseudoMetricSpaceMax","label":"pseudoMetricSpaceMax","full":"Prod.pseudoMetricSpaceMax","kind":"mathlib","decl":"def","module":"Mathlib.Topology.MetricSpace.Pseudo.Constructions"},
+    {"id":"Real.pseudoMetricSpace","label":"pseudoMetricSpace","full":"Real.pseudoMetricSpace","kind":"mathlib","decl":"def","module":"Mathlib.Topology.MetricSpace.Pseudo.Defs"},
+    {"id":"MeasurableSpace","label":"MeasurableSpace","full":"MeasurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"Set","label":"Set","full":"Set","kind":"mathlib","decl":"def","module":"Mathlib.Data.Set.Defs"},
+    {"id":"ENNReal","label":"ENNReal","full":"ENNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.boundedCutoff","target":"MeasureTheory.Measure"},
+    {"source":"StatLean.TimeSeries.PointProcess.boundedCutoff","target":"Real"},
+    {"source":"StatLean.TimeSeries.PointProcess.boundedCutoff","target":"Real.measurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.boundedCutoff","target":"MeasureTheory.Measure.cutoff"},
+    {"source":"StatLean.TimeSeries.PointProcess.boundedCutoff","target":"Metric.closedBall"},
+    {"source":"StatLean.TimeSeries.PointProcess.boundedCutoff","target":"Prod.pseudoMetricSpaceMax"},
+    {"source":"StatLean.TimeSeries.PointProcess.boundedCutoff","target":"Real.pseudoMetricSpace"},
+    {"source":"MeasureTheory.Measure.cutoff","target":"MeasurableSpace"},
+    {"source":"MeasureTheory.Measure.cutoff","target":"Set"},
+    {"source":"MeasureTheory.Measure.cutoff","target":"MeasureTheory.Measure"},
+    {"source":"MeasureTheory.Measure.cutoff","target":"ENNReal"}
+  ]
+}

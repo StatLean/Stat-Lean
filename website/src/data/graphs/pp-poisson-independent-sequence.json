@@ -1,0 +1,10 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.exists_iIndepFun_isPoissonProcess",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.exists_iIndepFun_isPoissonProcess","label":"exists_iIndepFun_isPoissonProcess","full":"StatLean.TimeSeries.PointProcess.exists_iIndepFun_isPoissonProcess","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.Poisson.Existence"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsPoissonProcess","label":"IsPoissonProcess","full":"StatLean.TimeSeries.PointProcess.IsPoissonProcess","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.exists_iIndepFun_isPoissonProcess","target":"StatLean.TimeSeries.PointProcess.IsPoissonProcess"}
+  ]
+}

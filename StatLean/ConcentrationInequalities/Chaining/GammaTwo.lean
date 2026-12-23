@@ -13,7 +13,7 @@ $|T_0| = 1$ and $|T_k| \le 2^{2^k}$, and
 $$ \gamma_2(T, d) \;=\; \inf_{(T_k)} \; \sup_{t \in T}
      \sum_{k=0}^{\infty} 2^{k/2}\, d(t, T_k), $$
 the infimum over admissible sequences. Concept-layer file (no probability);
-consumed by `Chaining/GenericChaining.lean`.
+consumed by `StatLean/ConcentrationInequalities/Chaining/GenericChaining.lean`.
 
 **Reference.** Roman Vershynin, *High-Dimensional Probability*, 2nd ed.,
 Cambridge University Press, §8.5.1, Definition 8.5.1, Eqs. (8.43) (admissible
@@ -31,9 +31,7 @@ the exhausting sequence `seq k = T` once `2^{2^k} ≥ |T|`. The book's "there
 must be some `K` with `T_K = T`" step becomes the pseudometric-safe
 `AdmissibleSequence.exists_eventually_dist_zero`: finite `T` + finite
 functional ⇒ series terms → 0 ⇒ eventually a net point at distance `0`
-(X-values are then a.e.-identified downstream). Named-sorry fallback of this
-work item: `AdmissibleSequence.exists_eventually_dist_zero` (definitions,
-finiteness, and the diameter lemmas proved).
+(X-values are then a.e.-identified downstream).
 
 **Bibliographic comments.** The γ₂ functional and generic chaining are due to
 M. Talagrand, "Regularity of Gaussian processes," *Acta Math.* 159 (1987),

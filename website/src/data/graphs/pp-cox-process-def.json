@@ -1,0 +1,12 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.IsCoxProcess",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.IsCoxProcess","label":"IsCoxProcess","full":"StatLean.TimeSeries.PointProcess.IsCoxProcess","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.Cox"},
+    {"id":"MeasurableSpace","label":"MeasurableSpace","full":"MeasurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.IsCoxProcess","target":"MeasurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCoxProcess","target":"MeasureTheory.Measure"}
+  ]
+}

@@ -29,7 +29,7 @@ anchored form IS Theorem 8.1.3. Absolute forms use
 Cambridge University Press, §8.1, Theorem 8.1.3, Eqs. (8.13), (8.14),
 (8.16); the uncountable forms realize the p. 227 footnote ("the general
 case typically follows by approximation") through separable versions
-(`Chaining/SeparableProcess.lean`).
+(`StatLean/ConcentrationInequalities/Chaining/SeparableProcess.lean`).
 
 **Proof formalization notes.** Frozen constants unchanged from the
 per-finite-subset family: `12√3` (anchored/mean-zero), `40` (absolute),
@@ -42,8 +42,7 @@ run pointwise under `filter_upwards` (the shape `φ` captures `X t₀ ω`).
 The published `dudley_inequality_countable` (pairwise-distance cap, fused
 `ENNReal.ofReal (40 * K)` constant) is unchanged; the forms here
 standardize on `Metric.diam T ≤ D` and the per-`F` constant shape
-`ENNReal.ofReal 40 * ↑K`. Named-sorry fallback of this work item:
-`dudley_inequality_abs_pair_separable` (the pair transport composition).
+`ENNReal.ofReal 40 * ↑K`.
 
 **Bibliographic comments.** R. M. Dudley, *J. Funct. Anal.* 1 (1967),
 290–330; separable versions per J. L. Doob, *Stochastic Processes*, Wiley
@@ -62,7 +61,7 @@ variable {E : Type*} [PseudoMetricSpace E]
 `F ⊆ T`, with the anchor `t₀` required only in `T` (not in `F`): the ψ₂
 bounds come from `hinc` against the diameter of `T`, which is finite by
 `isBounded_of_coveringNumber_ne_top`. Replay of the leg block of
-`dudley_inequality_abs_pair` (`Chaining/Dudley.lean`). -/
+`dudley_inequality_abs_pair` (`StatLean/ConcentrationInequalities/Chaining/Dudley.lean`). -/
 private lemma integrable_sup'_abs_sub_of_coveringNumber {X : E → Ω → ℝ}
     {K : ℝ≥0} {T : Set E} [IsProbabilityMeasure μ]
     (hcov : ∀ ε : ℝ, 0 < ε → coveringNumber T ε ≠ ⊤)
@@ -164,9 +163,9 @@ theorem dudley_inequality_abs_countable_subset {X : E → Ω → ℝ} {K : ℝ�
     -- LEAN-ONLY: positive cap
     (hD0 : 0 < D)
     {C : Set E}
-    -- LEAN-ONLY: the countable approximating subfamily (sup policy)
+    -- LEAN-ONLY: the countable approximating subfamily
     (hC : C ⊆ T)
-    -- LEAN-ONLY: countability of the subfamily (sup policy)
+    -- LEAN-ONLY: countability of the subfamily
     (hCcnt : C.Countable) :
     ∫⁻ ω, ⨆ t ∈ C, ENNReal.ofReal |X t ω - X t₀ ω| ∂μ
       ≤ ENNReal.ofReal 40 * K * dudleyLIntegral T D := by
@@ -211,9 +210,9 @@ theorem dudley_inequality_anchored_countable_subset {X : E → Ω → ℝ}
     -- LEAN-ONLY: positive cap
     (hD0 : 0 < D)
     {C : Set E}
-    -- LEAN-ONLY: the countable approximating subfamily (sup policy)
+    -- LEAN-ONLY: the countable approximating subfamily
     (hC : C ⊆ T)
-    -- LEAN-ONLY: countability of the subfamily (sup policy)
+    -- LEAN-ONLY: countability of the subfamily
     (hCcnt : C.Countable) :
     ∫⁻ ω, ⨆ t ∈ C, ENNReal.ofReal (X t ω - X t₀ ω) ∂μ
       ≤ ENNReal.ofReal (12 * Real.sqrt 3) * K * dudleyLIntegral T D := by
@@ -364,7 +363,7 @@ theorem dudley_inequality_abs_countable {X : E → Ω → ℝ} {K : ℝ≥0}
     {T : Set E}
     -- USER-INPUT: probability-space context; HDP §8.1
     [IsProbabilityMeasure μ]
-    -- LEAN-ONLY: countable T per the sup policy
+    -- LEAN-ONLY: countable T
     (hcnt : T.Countable)
     -- USER-INPUT: finite covering numbers at all positive radii; HDP §8.1
     (hcov : ∀ ε : ℝ, 0 < ε → coveringNumber T ε ≠ ⊤)
@@ -392,7 +391,7 @@ theorem dudley_inequality_anchored_countable {X : E → Ω → ℝ} {K : ℝ≥0
     {T : Set E}
     -- USER-INPUT: probability-space context; HDP §8.1
     [IsProbabilityMeasure μ]
-    -- LEAN-ONLY: countable T per the sup policy
+    -- LEAN-ONLY: countable T
     (hcnt : T.Countable)
     -- USER-INPUT: finite covering numbers at all positive radii; HDP §8.1
     (hcov : ∀ ε : ℝ, 0 < ε → coveringNumber T ε ≠ ⊤)
@@ -483,7 +482,7 @@ theorem dudley_inequality_abs_countable_real {X : E → Ω → ℝ} {K : ℝ≥0
     {T : Set E}
     -- USER-INPUT: probability-space context; HDP §8.1
     [IsProbabilityMeasure μ]
-    -- LEAN-ONLY: countable T per the sup policy
+    -- LEAN-ONLY: countable T
     (hcnt : T.Countable)
     -- USER-INPUT: finite covering numbers at all positive radii; HDP §8.1
     (hcov : ∀ ε : ℝ, 0 < ε → coveringNumber T ε ≠ ⊤)
@@ -573,9 +572,9 @@ theorem dudley_inequality_abs_pair_countable_subset {X : E → Ω → ℝ}
     -- LEAN-ONLY: positive cap
     (hD0 : 0 < D)
     {C : Set E}
-    -- LEAN-ONLY: the countable approximating subfamily (sup policy)
+    -- LEAN-ONLY: the countable approximating subfamily
     (hC : C ⊆ T)
-    -- LEAN-ONLY: countability of the subfamily (sup policy)
+    -- LEAN-ONLY: countability of the subfamily
     (hCcnt : C.Countable) :
     ∫⁻ ω, ⨆ t ∈ C, ⨆ s ∈ C, ENNReal.ofReal |X t ω - X s ω| ∂μ
       ≤ ENNReal.ofReal 80 * K * dudleyLIntegral T D := by

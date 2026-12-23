@@ -1,0 +1,18 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.underGraph",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.underGraph","label":"underGraph","full":"StatLean.TimeSeries.PointProcess.underGraph","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.Poisson.Embedding"},
+    {"id":"ENNReal","label":"ENNReal","full":"ENNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"},
+    {"id":"Set","label":"Set","full":"Set","kind":"mathlib","decl":"def","module":"Mathlib.Data.Set.Defs"},
+    {"id":"Real","label":"Real","full":"Real","kind":"mathlib","decl":"def","module":"Mathlib.Basic.Real.Basic"},
+    {"id":"Set.ofPred","label":"ofPred","full":"Set.ofPred","kind":"mathlib","decl":"def","module":"Mathlib.Data.Set.Defs"},
+    {"id":"ENNReal.ofReal","label":"ofReal","full":"ENNReal.ofReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.underGraph","target":"ENNReal"},
+    {"source":"StatLean.TimeSeries.PointProcess.underGraph","target":"Set"},
+    {"source":"StatLean.TimeSeries.PointProcess.underGraph","target":"Real"},
+    {"source":"StatLean.TimeSeries.PointProcess.underGraph","target":"Set.ofPred"},
+    {"source":"StatLean.TimeSeries.PointProcess.underGraph","target":"ENNReal.ofReal"}
+  ]
+}

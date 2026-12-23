@@ -1,0 +1,41 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.isSimple_sumDirac_iff",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.isSimple_sumDirac_iff","label":"isSimple_sumDirac_iff","full":"StatLean.TimeSeries.PointProcess.isSimple_sumDirac_iff","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.Simple"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsSimple","label":"IsSimple","full":"StatLean.TimeSeries.PointProcess.IsSimple","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Simple"},
+    {"id":"StatLean.TimeSeries.PointProcess.sumDirac","label":"sumDirac","full":"StatLean.TimeSeries.PointProcess.sumDirac","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"LE.le.trans","label":"trans","full":"LE.le.trans","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Basic"},
+    {"id":"ENNReal.sum_le_tsum","label":"sum_le_tsum","full":"ENNReal.sum_le_tsum","kind":"mathlib","decl":"thm","module":"Mathlib.Topology.Algebra.InfiniteSum.ENNReal"},
+    {"id":"StatLean.TimeSeries.PointProcess.sumDirac_apply","label":"sumDirac_apply","full":"StatLean.TimeSeries.PointProcess.sumDirac_apply","kind":"repo","decl":"thm","module":"StatLean.TimeSeries.PointProcess.CountingMeasure"},
+    {"id":"Set.indicator_of_mem","label":"indicator_of_mem","full":"Set.indicator_of_mem","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Notation.Indicator"},
+    {"id":"Set.mem_singleton","label":"mem_singleton","full":"Set.mem_singleton","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Set.Insert"},
+    {"id":"one_add_one_eq_two","label":"one_add_one_eq_two","full":"one_add_one_eq_two","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"Finset.sum_pair","label":"sum_pair","full":"Finset.sum_pair","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Basic"},
+    {"id":"not_le","label":"not_le","full":"not_le","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Defs.LinearOrder"},
+    {"id":"ENNReal.one_lt_two","label":"one_lt_two","full":"ENNReal.one_lt_two","kind":"mathlib","decl":"thm","module":"Mathlib.Basic.ENNReal.Basic"},
+    {"id":"tsum_eq_single","label":"tsum_eq_single","full":"tsum_eq_single","kind":"mathlib","decl":"thm","module":"Mathlib.Topology.Algebra.InfiniteSum.Basic"},
+    {"id":"Set.indicator_of_notMem","label":"indicator_of_notMem","full":"Set.indicator_of_notMem","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Notation.Indicator"},
+    {"id":"tsum_zero","label":"tsum_zero","full":"tsum_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Topology.Algebra.InfiniteSum.Basic"},
+    {"id":"MeasureTheory.Measure.sum_apply","label":"sum_apply","full":"MeasureTheory.Measure.sum_apply","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.Sum"},
+    {"id":"MeasureTheory.Measure.dirac_apply'","label":"dirac_apply'","full":"MeasureTheory.Measure.dirac_apply'","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.Dirac.Def"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.isSimple_sumDirac_iff","target":"StatLean.TimeSeries.PointProcess.IsSimple"},
+    {"source":"StatLean.TimeSeries.PointProcess.isSimple_sumDirac_iff","target":"StatLean.TimeSeries.PointProcess.sumDirac"},
+    {"source":"StatLean.TimeSeries.PointProcess.isSimple_sumDirac_iff","target":"LE.le.trans"},
+    {"source":"StatLean.TimeSeries.PointProcess.isSimple_sumDirac_iff","target":"ENNReal.sum_le_tsum"},
+    {"source":"StatLean.TimeSeries.PointProcess.isSimple_sumDirac_iff","target":"StatLean.TimeSeries.PointProcess.sumDirac_apply"},
+    {"source":"StatLean.TimeSeries.PointProcess.isSimple_sumDirac_iff","target":"Set.indicator_of_mem"},
+    {"source":"StatLean.TimeSeries.PointProcess.isSimple_sumDirac_iff","target":"Set.mem_singleton"},
+    {"source":"StatLean.TimeSeries.PointProcess.isSimple_sumDirac_iff","target":"one_add_one_eq_two"},
+    {"source":"StatLean.TimeSeries.PointProcess.isSimple_sumDirac_iff","target":"Finset.sum_pair"},
+    {"source":"StatLean.TimeSeries.PointProcess.isSimple_sumDirac_iff","target":"not_le"},
+    {"source":"StatLean.TimeSeries.PointProcess.isSimple_sumDirac_iff","target":"ENNReal.one_lt_two"},
+    {"source":"StatLean.TimeSeries.PointProcess.isSimple_sumDirac_iff","target":"tsum_eq_single"},
+    {"source":"StatLean.TimeSeries.PointProcess.isSimple_sumDirac_iff","target":"Set.indicator_of_notMem"},
+    {"source":"StatLean.TimeSeries.PointProcess.isSimple_sumDirac_iff","target":"tsum_zero"},
+    {"source":"StatLean.TimeSeries.PointProcess.sumDirac_apply","target":"StatLean.TimeSeries.PointProcess.sumDirac"},
+    {"source":"StatLean.TimeSeries.PointProcess.sumDirac_apply","target":"MeasureTheory.Measure.sum_apply"},
+    {"source":"StatLean.TimeSeries.PointProcess.sumDirac_apply","target":"MeasureTheory.Measure.dirac_apply'"}
+  ]
+}

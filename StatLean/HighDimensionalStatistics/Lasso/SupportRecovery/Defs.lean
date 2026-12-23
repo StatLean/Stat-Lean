@@ -42,7 +42,7 @@ the zero-subgradient/KKT condition is §7.5.2, Eq (7.48); the regularization con
 the $\ell^\infty$ bound $B(\lambda; X)$ is Eq (7.45) (Theorem 7.21(c)); the column-normalization
 condition is Corollary 7.22.
 
-**Proof formalization notes.** These are the concept-layer (laptop-only) predicates and
+**Proof formalization notes.** These are the concept-layer predicates and
 quantities consumed by the support-recovery assembly:
 
 * `LowerEigenvalue X S cmin` — condition (A3), Eq (7.43a), in Rayleigh-quotient form.
@@ -56,8 +56,8 @@ quantities consumed by the support-recovery assembly:
   $\ell^\infty$ error bound of Theorem 7.21(c), Eq (7.45).
 * `projNoiseLinf X S w`      — the projected-noise quantity on the RHS of Eq (7.44).
 
-The **Lasso objective itself is reused** from `Lasso/Defs.lean` (`lassoObjective`,
-`IsLassoEstimator`) — identical to Wainwright's Lagrangian Lasso (7.18). Reuses
+The **Lasso objective itself is reused** from `StatLean/HighDimensionalStatistics/Lasso/Defs.lean`
+(`lassoObjective`, `IsLassoEstimator`) — identical to Wainwright's Lagrangian Lasso (7.18). Reuses
 `designSub` / `Xsub` / `col` (`SupportSubmatrix.lean`), `gram` / `gramInv` / `matLinftyNorm`
 (`GramMatrix.lean`), and `designMap` / `restrict` (`LinearModel`, `VecNorms`).
 

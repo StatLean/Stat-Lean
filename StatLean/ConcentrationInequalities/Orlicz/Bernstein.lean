@@ -25,15 +25,14 @@ engine first (`measure_sum_ge_le_of_subExponentialNorm_le`), two-sided by the
 `X ↦ −X` symmetry of the ψ₁ norm and a union bound. `hK : ∀ i, 0 < K i` is a
 mild strengthening over the book (a zero bound forces the degenerate
 `X_i = 0` a.e., removable by reindexing); documented, not laundered. The
-work item's single named-sorry fallback is the **bonus** weighted Corollary
-2.9.2 (`bernstein_subexponential_weighted`); Theorem 2.9.1 itself must close.
+weighted Corollary 2.9.2 is `bernstein_subexponential_weighted`.
 
 **Bibliographic comments.** Bernstein-type inequalities for unbounded
 variables under exponential-moment conditions go back to S. N. Bernstein
 (1920s–1930s); the ψ₁-norm formulation is the modern synthesis due to
 Vershynin. The moment-condition
-variant is formalized separately in `Bernstein/Bernstein.lean` (Lu-BDA); the
-two are deliberately distinct results.
+variant is formalized separately in `StatLean/ConcentrationInequalities/Bernstein/Bernstein.lean`
+(Lu-BDA); the two are deliberately distinct results.
 -/
 
 open MeasureTheory ProbabilityTheory
@@ -179,7 +178,7 @@ theorem measure_sum_ge_le_of_subExponentialNorm_le
 book's absolute constant realized as `c = 1/16` quadratic / `1/4` linear):
 two-sided tail for sums of independent mean-zero sub-exponential variables.
 Name avoids the taken `bernstein_inequality` (moment-condition version in
-`Bernstein/Bernstein.lean`). -/
+`StatLean/ConcentrationInequalities/Bernstein/Bernstein.lean`). -/
 theorem bernstein_subexponential
     -- LEAN-ONLY: probability measure; Chernoff/MGF machinery requires it
     [IsProbabilityMeasure μ] {n : ℕ} {X : Fin n → Ω → ℝ} {K : Fin n → ℝ≥0}
@@ -237,9 +236,8 @@ theorem bernstein_subexponential
           (t / (4 * ((Finset.univ.sup K : ℝ≥0) : ℝ)))))) := by
         rw [← ENNReal.ofReal_add (Real.exp_nonneg _) (Real.exp_nonneg _)]; congr 1; ring
 
-/-- **Weighted Bernstein** (HDP Corollary 2.9.2; BONUS — this file's allowed
-named-sorry debt): tail for `∑ aᵢ Xᵢ` with uniform ψ₁ bound `K`, exponent
-`min (t²/(16 K² ‖a‖₂²)) (t/(4 K ‖a‖_∞))`. -/
+/-- **Weighted Bernstein** (HDP Corollary 2.9.2): tail for `∑ aᵢ Xᵢ` with uniform ψ₁ bound `K`,
+exponent `min (t²/(16 K² ‖a‖₂²)) (t/(4 K ‖a‖_∞))`. -/
 theorem bernstein_subexponential_weighted
     -- LEAN-ONLY: probability measure
     [IsProbabilityMeasure μ] {n : ℕ} {X : Fin n → Ω → ℝ} {K : ℝ≥0}

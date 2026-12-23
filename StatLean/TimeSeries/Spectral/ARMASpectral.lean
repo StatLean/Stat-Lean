@@ -156,8 +156,8 @@ theorem IsWhiteNoise.spectralDensityOf_eq [IsProbabilityMeasure μ] {σ2 : ℝ}
 
 /-! ### Coefficient bookkeeping for the lag polynomials
 
-These mirror the (file-private) computations of `Models/Linear.lean`: `arPoly` and
-`maPoly` have constant coefficient `1`, coefficient `∓bᵢ`/`aⱼ` in degree `i+1`/`j+1`, and
+These mirror the (file-private) computations of `StatLean/TimeSeries/Models/Linear.lean`: `arPoly`
+and `maPoly` have constant coefficient `1`, coefficient `∓bᵢ`/`aⱼ` in degree `i+1`/`j+1`, and
 degree at most `p`/`q`. -/
 
 /-- The coefficients of the AR polynomial `b(z) = 1 - b₁z - ⋯ - b_pz^p`. -/
@@ -244,7 +244,7 @@ theorem IsARMA.spectralDensityOf_eq [IsProbabilityMeasure μ] {p q : ℕ}
     -- USER-INPUT: the ARMA process is stationary; FY Prop 2.4
     (hstat : IsStationary X μ)
     -- USER-INPUT: causal MA(∞) representation with the ARMA ψ-weights; FY §2.1.3
-    -- standing causality convention (the iff with `NoRootClosedDisc` is the named debt
+    -- standing causality convention (for the iff with `NoRootClosedDisc` see
     -- `arma_causal_of_stationary_debt`)
     (hcausal : IsLinearProcessOf (armaPsi b a) X ε μ)
     -- USER-INPUT: b(z) ≠ 0 for |z| ≤ 1; FY Prop 2.4

@@ -1,0 +1,23 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.marking",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.marking","label":"marking","full":"StatLean.TimeSeries.PointProcess.marking","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.Poisson.Marking"},
+    {"id":"MeasurableSpace","label":"MeasurableSpace","full":"MeasurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"ENat","label":"ENat","full":"ENat","kind":"mathlib","decl":"def","module":"Mathlib.Data.ENat.Defs"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"},
+    {"id":"StatLean.TimeSeries.PointProcess.sumDirac","label":"sumDirac","full":"StatLean.TimeSeries.PointProcess.sumDirac","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"MeasureTheory.Measure.sum","label":"sum","full":"MeasureTheory.Measure.sum","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.Sum"},
+    {"id":"MeasureTheory.Measure.dirac","label":"dirac","full":"MeasureTheory.Measure.dirac","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.Dirac.Def"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.marking","target":"MeasurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.marking","target":"ENat"},
+    {"source":"StatLean.TimeSeries.PointProcess.marking","target":"MeasureTheory.Measure"},
+    {"source":"StatLean.TimeSeries.PointProcess.marking","target":"StatLean.TimeSeries.PointProcess.sumDirac"},
+    {"source":"StatLean.TimeSeries.PointProcess.sumDirac","target":"MeasurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.sumDirac","target":"ENat"},
+    {"source":"StatLean.TimeSeries.PointProcess.sumDirac","target":"MeasureTheory.Measure"},
+    {"source":"StatLean.TimeSeries.PointProcess.sumDirac","target":"MeasureTheory.Measure.sum"},
+    {"source":"StatLean.TimeSeries.PointProcess.sumDirac","target":"MeasureTheory.Measure.dirac"}
+  ]
+}

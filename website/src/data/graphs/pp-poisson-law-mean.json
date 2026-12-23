@@ -1,0 +1,24 @@
+{
+  "root": "ProbabilityTheory.integral_natCast_poissonMeasure",
+  "nodes": [
+    {"id":"ProbabilityTheory.integral_natCast_poissonMeasure","label":"integral_natCast_poissonMeasure","full":"ProbabilityTheory.integral_natCast_poissonMeasure","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.ForMathlib.PoissonDistribution"},
+    {"id":"ProbabilityTheory.integral_poissonMeasure","label":"integral_poissonMeasure","full":"ProbabilityTheory.integral_poissonMeasure","kind":"mathlib","decl":"thm","module":"Mathlib.Probability.Distributions.Poisson.Basic"},
+    {"id":"FiniteDimensional.rclike_to_real","label":"rclike_to_real","full":"FiniteDimensional.rclike_to_real","kind":"mathlib","decl":"thm","module":"Mathlib.Analysis.RCLike.Lemmas"},
+    {"id":"tsub_zero","label":"tsub_zero","full":"tsub_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Sub.Defs"},
+    {"id":"mul_one","label":"mul_one","full":"mul_one","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"},
+    {"id":"pow_one","label":"pow_one","full":"pow_one","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"},
+    {"id":"HasSum.tsum_eq","label":"tsum_eq","full":"HasSum.tsum_eq","kind":"mathlib","decl":"thm","module":"Mathlib.Topology.Algebra.InfiniteSum.Defs"},
+    {"id":"TopologicalSpace.t2Space_of_metrizableSpace","label":"t2Space_of_metrizableSpace","full":"TopologicalSpace.t2Space_of_metrizableSpace","kind":"mathlib","decl":"thm","module":"Mathlib.Topology.Metrizable.Basic"},
+    {"id":"EMetricSpace.metrizableSpace","label":"metrizableSpace","full":"EMetricSpace.metrizableSpace","kind":"mathlib","decl":"thm","module":"Mathlib.Topology.Metrizable.Uniformity"}
+  ],
+  "edges": [
+    {"source":"ProbabilityTheory.integral_natCast_poissonMeasure","target":"ProbabilityTheory.integral_poissonMeasure"},
+    {"source":"ProbabilityTheory.integral_natCast_poissonMeasure","target":"FiniteDimensional.rclike_to_real"},
+    {"source":"ProbabilityTheory.integral_natCast_poissonMeasure","target":"tsub_zero"},
+    {"source":"ProbabilityTheory.integral_natCast_poissonMeasure","target":"mul_one"},
+    {"source":"ProbabilityTheory.integral_natCast_poissonMeasure","target":"pow_one"},
+    {"source":"ProbabilityTheory.integral_natCast_poissonMeasure","target":"HasSum.tsum_eq"},
+    {"source":"ProbabilityTheory.integral_natCast_poissonMeasure","target":"TopologicalSpace.t2Space_of_metrizableSpace"},
+    {"source":"ProbabilityTheory.integral_natCast_poissonMeasure","target":"EMetricSpace.metrizableSpace"}
+  ]
+}

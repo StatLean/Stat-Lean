@@ -1,5 +1,6 @@
 import StatLean.AsymptoticStatistics.Examples.MARMean.Tangent
 import StatLean.AsymptoticStatistics.Core.BoundedLinearFunctional
+import StatLean.ForMathlib.UniformPMF
 
 /-!
 # Efficient influence function for the MAR-mean parameter (vdV Example 25.43)
@@ -32,7 +33,7 @@ hence certifies it as the efficient influence function.
 The theorem `marMean_isEIF` uses the induced law `marObsMeasure Q r`
 and the constructed closed tangent `marObservedTangent Q r`. The bridge from the
 latent full-data/kernel representation to abstract Theorem 25.40 is derived in
-`MARMean/Tangent.lean`.
+`StatLean/AsymptoticStatistics/Examples/MARMean/Tangent.lean`.
 
 * **orthogonality / efficiency membership**: the relation
   `marMean_eif_orthogonal_coarsening` is proved from the MAR moment identities, and
@@ -668,7 +669,7 @@ theorem fairMAR_bounded_headline_inputs :
         (F (obs false) + F (obs true)) / 2 := by
     rw [hP, integral_map_of_stronglyMeasurable hobs hF, fairBoolMeasure,
       integral_fintype Integrable.of_finite]
-    simp [measureReal_def, PMF.uniformOfFintype_apply]
+    simp [measureReal_def, PMF.uniform_apply]
     ring
   have hraw_zero :
       (fun o : MARObs Unit ↦ ind o.r * o.ry / (fun _ : Unit ↦ (1 / 2 : ℝ)) o.x)
