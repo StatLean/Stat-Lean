@@ -10,16 +10,17 @@ import StatLean.AsymptoticStatistics.DependencyGraphCLT.Lemma4
 /-!
 # Janson's central limit theorems: Theorems 1 and 2
 
-This file proves the two limit theorems of Janson (1988).
+This file proves versions of the two limit theorems of Janson (1988).
 
-* **Theorem 1.** Let $X_n$ be real random variables with finite moments of all orders. If
+* **Theorem 1.** Let each $X_n$ be a real random variable with finite moments of all orders. If
   $\kappa_1(X_n) \to \mu$ (1.1), $\kappa_2(X_n) \to \sigma^2$ (1.2) and $\kappa_j(X_n) \to 0$
-  for every $j \ge m$, for some integer $m$ (1.3), then $X_n \to N(\mu, \sigma^2)$ in
+  for every fixed $j \ge m$, for some $m \in \mathbb{N}$ (1.3), then $X_n \to N(\mu, \sigma^2)$ in
   distribution (1.4), and every moment of $X_n$ converges to the corresponding moment of
   $N(\mu, \sigma^2)$. The degenerate case $\sigma^2 = 0$ is included.
 * **Theorem 2.** For each $n$ let $S_n = \sum_{i=1}^{N_n} X_{n,i}$, where $|X_{n,i}| \le A_n$
-  almost surely and the family $(X_{n,i})_i$ admits a dependency graph of maximal degree $M_n$,
-  and let $\sigma_n^2 = \operatorname{Var} S_n > 0$. If for some integer $m \ge 3$
+  almost surely and the family $(X_{n,i})_i$ admits a dependency graph of degree at most $M_n$,
+  with $1 \le M_n \le N_n$. Let $\sigma_n > 0$ satisfy $\sigma_n^2 = \operatorname{Var} S_n$.
+  If for some integer $m \ge 3$
   $$ \Bigl(\frac{N_n}{M_n}\Bigr)^{1/m} \frac{M_n A_n}{\sigma_n} \longrightarrow 0
      \qquad (1.5), $$
   then $(S_n - \mathbf{E} S_n)/\sigma_n \to N(0, 1)$ in distribution.
@@ -61,10 +62,14 @@ Theorem 2 combines Theorem 1 with Lemma 4 applied to the standardized sum
 rate enters through $M_n + 1$; `Janson.tendsto_rate_of_janson15` derives that form of the rate
 from (1.5), using the side conditions $1 \le M_n \le N_n$.
 
-The hypotheses of both versions of Theorem 2 are required for every $n$, not only eventually;
-a sequence satisfying them only for large $n$ is handled by shifting the index. Theorem 1
-likewise assumes all moments finite for every $n$, slightly more than the Note on p. 306 of
-the paper.
+Both versions of Theorem 2 impose their row conditions for every $n$. If they hold from a
+common index onward, one can shift the sequence. Theorem 1 and its moment conclusion require
+every moment to be finite for every $n$. The paragraph after Theorem 1 on p. 306 allows
+the $p$-th moment to be finite only for $n \ge n_p$. These thresholds can be unbounded, so
+a single shift need not give the hypothesis used here.
+
+In Theorem 1, $m = 0$ is impossible because $\kappa_0 = 1$ by convention. For $m = 1$ both
+limits $\mu$ and $\sigma^2$ must vanish. For $m = 2$ only $\sigma^2$ must vanish.
 
 ## Correspondence with Janson (1988)
 
