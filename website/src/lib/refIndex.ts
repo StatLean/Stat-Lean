@@ -25,6 +25,8 @@ const KIND_SHORT: [RegExp, string][] = [
   [/^propositions?$|^props?$/i, "Prop"],
   [/^definitions?$|^defs?$/i, "Def"],
   [/^examples?$/i, "Ex"],
+  [/^exercises?$/i, "Exercise"],
+  [/^remarks?$|^rems?$/i, "Rem"],
   [/^equations?$|^eqs?$/i, "Eq"],
 ];
 
@@ -32,6 +34,20 @@ function shortKind(word: string): string {
   for (const [re, short] of KIND_SHORT) if (re.test(word)) return short;
   return "";
 }
+
+/**
+ * Books whose two-part result numbers are `chapter.item` throughout and whose
+ * pointers nevertheless carry a "§C.S" locator for unnumbered material
+ * ("§2.3, proof of Proposition 2.10"). There the locator never scopes the
+ * number, so it must not be printed in front of it — which the section-scoped
+ * test below would do whenever the section number happens to equal the chapter
+ * number — and, when the items are numbered `chapter.item`, the item number
+ * alone orders the chapter.
+ */
+const BOOK_NUMBERING: Record<string, "chapter.item" | "chapter.section.item"> = {
+  "last-penrose2018": "chapter.item",
+  "bremaud2020": "chapter.section.item",
+};
 
 /**
  * Parse a `reference.pointer` string into { chapter, order, itemLabel }.
@@ -47,12 +63,16 @@ function shortKind(word: string): string {
  * "§C.S" locator rather than from the result number, and print the section
  * alongside any number that does not already begin with the chapter.
  */
-export function parsePointer(pointer: string): {
+export function parsePointer(
+  pointer: string,
+  primaryKey?: string,
+): {
   chapter: number | null;
   order: number;
   itemLabel: string;
 } {
   const p = pointer || "";
+  const numbering = primaryKey ? BOOK_NUMBERING[primaryKey] : undefined;
   // A pointer may append a cross-reference to another book ("…; Lehmann–Romano
   // (2022), Theorem 2.6.2"); only the leading segment locates it in *this* book.
   const head = p.split(/;\s/)[0]!;
@@ -84,14 +104,16 @@ export function parsePointer(pointer: string): {
 
   // Sort key within the chapter: by section, then by result number.
   const order = num
-    ? (section ?? +num[1]!) * 1e3 + +num[2]! + +(num[3] ?? 0) / 1e3
+    ? numbering === "chapter.item" && num[3] === undefined
+      ? +num[1]! * 1e3 + +num[2]!
+      : (section ?? +num[1]!) * 1e3 + +num[2]! + +(num[3] ?? 0) / 1e3
     : (section ?? chapter ?? 0) * 1e3;
 
   // Read the *first* "<kind> <number>" pair, so a pointer naming several items
   // ("Definition 1.24 and Theorem 1.27") labels itself with the one it leads on
   // rather than with whichever kind word happens to come first in TYPE_MAP.
   const cited = body.match(
-    /(Theorems?|Thms?|Lemmas?|Corollar(?:y|ies)|Cors?|Propositions?|Props?|Definitions?|Defs?|Examples?|Equations?|Eqs?)\.?\s*\(?(\d+\.\d+(?:\.\d+)?)\)?(?:\s*[–-]\s*\(?(\d+\.\d+)\)?)?/i,
+    /(Theorems?|Thms?|Lemmas?|Corollar(?:y|ies)|Cors?|Propositions?|Props?|Definitions?|Defs?|Examples?|Exercises?|Remarks?|Rems?|Equations?|Eqs?)\.?\s*\(?(\d+\.\d+(?:\.\d+)?)\)?(?:\s*[–-]\s*\(?(\d+\.\d+)\)?)?/i,
   );
   const typeShort = cited ? shortKind(cited[1]!) : "";
 
@@ -115,6 +137,7 @@ export function parsePointer(pointer: string): {
   // A three-part number ("3.2.1") already names its chapter and section, and a
   // number with no "§C.S" locator is chapter-scoped; neither gets a prefix.
   const sectionScoped =
+    numbering === undefined &&
     cited != null &&
     sectionMatch != null &&
     cited[2]!.split(".").length === 2 &&
@@ -128,7 +151,10 @@ export const REF_INDEX: Map<string, Citing[]> = (() => {
   const idx = new Map<string, Citing[]>();
   for (const r of RESULTS) {
     const keys = r.reference?.keys ?? [];
-    const { chapter, order, itemLabel } = parsePointer(r.reference?.pointer ?? "");
+    const { chapter, order, itemLabel } = parsePointer(
+      r.reference?.pointer ?? "",
+      keys[0],
+    );
     keys.forEach((key, i) => {
       const list = idx.get(key) ?? [];
       list.push({

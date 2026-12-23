@@ -19,20 +19,20 @@ Interconversion between this area's measure-level dominated models
 The iid agreement `iid (M.toMeasure μ) n = AsymptoticStatistics.productMeasure M μ · n` holds
 definitionally (both sides are `Measure.pi` of `toMeasure`) but is deliberately **not** stated
 here: naming `productMeasure` would import the heavy LAN assembly module
-(`LocalAsymptoticNormality.AsymptoticRepresentation`); the one-line agreement lemma is a
-documented laptop follow-up in that file, not an import here.
+(`LocalAsymptoticNormality.AsymptoticRepresentation`).
 
 **Reference.** Dominated families and their density representations: P. R. Halmos and
 L. J. Savage, "Application of the Radon–Nikodym theorem to the theory of sufficient
 statistics," *Ann. Math. Statist.* **20** (1949), 225–241; TPE2 §1.4 (verify §).
 
 **Proof formalization notes.** `isProbabilityMeasure_toMeasure` hoists the inline computation
-already performed at `LocalAsymptoticNormality/AsymptoticRepresentation.lean` (~line 100)
-(`withDensity`-mass via `ENNReal.ofReal` of the normalization integral) into a named reusable
-lemma — hoisted, not duplicated: that file can later rewrite through this one. `ofDominated`
-takes real-valued densities `(∂P θ/∂μ).toReal`; the round trip needs σ-finiteness of the
-members (LEAN-ONLY, satisfied by probability models) so that
-`withDensity_rnDeriv_eq`-style reconstruction applies.
+already performed at
+`StatLean/AsymptoticStatistics/LocalAsymptoticNormality/AsymptoticRepresentation.lean` (~line 100)
+(`withDensity`-mass via `ENNReal.ofReal` of the normalization integral) into a named reusable lemma
+— hoisted, not duplicated: that file can later rewrite through this one. `ofDominated` takes
+real-valued densities `(∂P θ/∂μ).toReal`; the round trip needs σ-finiteness of the members
+(LEAN-ONLY, satisfied by probability models) so that `withDensity_rnDeriv_eq`-style reconstruction
+applies.
 
 **Bibliographic comments.** Radon–Nikodym reconstruction of dominated families is the
 Halmos–Savage device; the `toReal`/`ofReal` round trip is Lean-side bookkeeping with no book

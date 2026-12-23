@@ -21,7 +21,7 @@ which is why the null limit law is nonstandard — and why FY never states it.
 **Non-targets (documented).** FY eq. (4.10) is Chan's (1991) Poisson-clump *heuristic*
 tail approximation, and Tables 4.1–4.2 are simulated percentage points; neither is a
 theorem and neither is stated here. **The null limit law of `S_T` is never stated in
-the book**, so there is nothing to formalize — not even as a debt.
+the book**, so there is nothing to formalize.
 
 **Reference.** J. Fan and Q. Yao, *Nonlinear Time Series*, Springer, 2003, §4.1.3,
 eqs. (4.9)–(4.10) (pp. 134–136). (`FY §4.1.3`.)
@@ -44,7 +44,7 @@ noncomputable def arLSResidualSS {T P : ℕ} (x : Fin T → ℝ) (β0 : ℝ) (β
       x ⟨(t : ℕ) - 1 - (j : ℕ), Nat.lt_of_le_of_lt (by omega) t.isLt⟩) ^ 2
 
 /-- The `H₁` (two-regime SETAR at threshold `r`) residual sum of squares: the sum of the
-two regime residual sums of squares of `Threshold/Estimation.lean`. -/
+two regime residual sums of squares of `StatLean/TimeSeries/Threshold/Estimation.lean`. -/
 noncomputable def setarResidualSS {T P : ℕ} (x : Fin T → ℝ) (d : ℕ) (r : ℝ)
     (β0 : Fin 2 → ℝ) (β : Fin 2 → Fin P → ℝ) : ℝ :=
   tarLSResidualSS x {y : ℝ | y ≤ r} d (β0 0) (β 0)

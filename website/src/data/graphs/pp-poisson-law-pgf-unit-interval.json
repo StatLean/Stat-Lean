@@ -1,0 +1,10 @@
+{
+  "root": "ProbabilityTheory.lintegral_pow_poissonMeasure",
+  "nodes": [
+    {"id":"ProbabilityTheory.lintegral_pow_poissonMeasure","label":"lintegral_pow_poissonMeasure","full":"ProbabilityTheory.lintegral_pow_poissonMeasure","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExtendedPoisson"},
+    {"id":"ENNReal.expNeg","label":"expNeg","full":"ENNReal.expNeg","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExpNeg"}
+  ],
+  "edges": [
+    {"source":"ProbabilityTheory.lintegral_pow_poissonMeasure","target":"ENNReal.expNeg"}
+  ]
+}

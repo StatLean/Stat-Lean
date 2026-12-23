@@ -1,0 +1,19 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_eq",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_eq","label":"laplaceFunctional_eq","full":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_eq","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.Cox"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsCoxProcess","label":"IsCoxProcess","full":"StatLean.TimeSeries.PointProcess.IsCoxProcess","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Cox"},
+    {"id":"StatLean.TimeSeries.PointProcess.laplaceFunctional","label":"laplaceFunctional","full":"StatLean.TimeSeries.PointProcess.laplaceFunctional","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"ENNReal.expNeg","label":"expNeg","full":"ENNReal.expNeg","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExpNeg"},
+    {"id":"measurable_const","label":"measurable_const","full":"measurable_const","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"one_mul","label":"one_mul","full":"one_mul","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_eq","target":"StatLean.TimeSeries.PointProcess.IsCoxProcess"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_eq","target":"StatLean.TimeSeries.PointProcess.laplaceFunctional"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_eq","target":"ENNReal.expNeg"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_eq","target":"measurable_const"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_eq","target":"one_mul"},
+    {"source":"StatLean.TimeSeries.PointProcess.laplaceFunctional","target":"ENNReal.expNeg"}
+  ]
+}

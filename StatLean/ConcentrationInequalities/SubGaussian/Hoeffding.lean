@@ -14,8 +14,8 @@ Equivalently, the centered sum $\sum_{i=1}^{n}(X_i - \mathbb{E}X_i)$ exceeds
 $nt$ with the same bound; this is the form we state and prove directly, since
 it matches Mathlib's sum-tail lemma applied at threshold $\varepsilon := nt$ to
 the centered variables $X_i - \mathbb{E}X_i$. Sub-Gaussianity here is the
-`IsSubGaussian` predicate of `…/SubGaussian/Defs.lean`, whose engine is exactly
-the centered sub-Gaussian moment-generating-function bound that Mathlib's lemma
+`IsSubGaussian` predicate of `StatLean/ConcentrationInequalities/SubGaussian/Defs.lean`, whose
+engine is exactly the centered sub-Gaussian moment-generating-function bound that Mathlib's lemma
 consumes.
 
 **Deviation from the book statement.** We state the tail with the
@@ -158,8 +158,8 @@ theorem hoeffding {n : ℕ} {X : ℕ → Ω → ℝ} {σ2 : ℝ≥0} {μ : Measu
   · -- σ² = 0: both sides collapse to `0` via `x / 0 = 0`.
     rw [hs]
     simp
-  · -- σ² > 0: clear denominators (field_simp closes the resulting goal; see
-    -- CLAUDE.md §7.10 — a trailing `ring` would raise "no goals").
+  · -- σ² > 0: clear denominators (field_simp closes the resulting goal; a
+    -- trailing `ring` would raise "no goals").
     have heq : -((n : ℝ) * t) ^ 2 / (2 * (n : ℝ) * (σ2 : ℝ))
                 = -(n : ℝ) * t ^ 2 / (2 * (σ2 : ℝ)) := by
       field_simp

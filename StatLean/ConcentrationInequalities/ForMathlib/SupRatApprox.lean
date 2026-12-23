@@ -12,7 +12,7 @@ In particular this holds when `h` is right-continuous at every point
 (density of ℚ). This is the deterministic device of the project's fixed sup
 policy: it recovers an *uncountable* supremum from a countable one with no
 measure theory involved, and is consumed by the Glivenko–Cantelli theorem
-(`VC/GlivenkoCantelli.lean`).
+(`StatLean/ConcentrationInequalities/VC/GlivenkoCantelli.lean`).
 
 **Reference.** Roman Vershynin, *High-Dimensional Probability*, 2nd ed.,
 Cambridge University Press — no numbered statement; this is the unspoken
@@ -27,7 +27,6 @@ restriction. `right_approx_of_rightContinuous` derives the approximability
 hypothesis from right-continuity (`ContinuousWithinAt h (Set.Ici x) x`) via
 `exists_rat_btwn`. Edge behavior: ℝ and ℚ are both nonempty, so the `ciSup`s
 are honest suprema under `hbd`. Pure order/topology; candidate upstream.
-Named-sorry fallback of this work item: `iSup_eq_iSup_rat_of_right_approx`.
 
 **Bibliographic comments.** The reduction of the Kolmogorov–Smirnov /
 Glivenko–Cantelli supremum to a countable dense set is classical (V. Glivenko

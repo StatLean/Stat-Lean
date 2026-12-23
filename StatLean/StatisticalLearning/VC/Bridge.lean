@@ -17,14 +17,14 @@ an XOR-mask of the trace vectors, so their number is bounded by the growth
 function).
 
 **Reference.** SSBD Definitions 6.2/6.3/6.5/6.9, Lemma 6.10, and §28.1
-step 1. Transcriptions: `notes/statistical_learning/book_statements/ch6-28.md`.
+step 1.
 
 **Formalization notes.** VC hypotheses downstream are phrased as
 `vcDim (setClassOf 𝓗) ≤ d` — no new Boolean `vcDim` is introduced. The trace
 bound deliberately avoids `growthFunction` (whose `ℕ∞` sup is junk `0` when
 `X` has fewer than `n` points) and goes through `traceFamily` on the sample's
 instance `Finset` directly, then Sauer–Shelah
-(`ConcentrationInequalities/VC/SauerShelah.lean`).
+(`StatLean/ConcentrationInequalities/VC/SauerShelah.lean`).
 -/
 
 open MeasureTheory StatLean.ConcentrationInequalities

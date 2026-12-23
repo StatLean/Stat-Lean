@@ -1,0 +1,15 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.IndepFun.laplaceFunctional_add",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.IndepFun.laplaceFunctional_add","label":"laplaceFunctional_add","full":"StatLean.TimeSeries.PointProcess.IndepFun.laplaceFunctional_add","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.LaplaceFunctional"},
+    {"id":"StatLean.TimeSeries.PointProcess.laplaceFunctional","label":"laplaceFunctional","full":"StatLean.TimeSeries.PointProcess.laplaceFunctional","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"ENNReal.expNeg","label":"expNeg","full":"ENNReal.expNeg","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExpNeg"},
+    {"id":"MeasureTheory.lintegral_add_measure","label":"lintegral_add_measure","full":"MeasureTheory.lintegral_add_measure","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Integral.Lebesgue.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.IndepFun.laplaceFunctional_add","target":"StatLean.TimeSeries.PointProcess.laplaceFunctional"},
+    {"source":"StatLean.TimeSeries.PointProcess.IndepFun.laplaceFunctional_add","target":"ENNReal.expNeg"},
+    {"source":"StatLean.TimeSeries.PointProcess.IndepFun.laplaceFunctional_add","target":"MeasureTheory.lintegral_add_measure"},
+    {"source":"StatLean.TimeSeries.PointProcess.laplaceFunctional","target":"ENNReal.expNeg"}
+  ]
+}

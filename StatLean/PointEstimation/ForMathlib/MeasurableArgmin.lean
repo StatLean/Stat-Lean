@@ -60,15 +60,16 @@ minimizers of a parametrized convex scan. (`TPE2 §3.1 Thm 1.10, Cor 1.11`.)
   same density argument relativized to `Set.Iic q`, which is the special case of
   `⨅ x ∈ closure s, g x = ⨅ x ∈ s, g x` for continuous `g`.
 * **Convexity is `ConvexOn ℝ≥0 Set.univ`.** For an `ℝ≥0∞`-valued function this is the only
-  convexity predicate that typechecks at this pin: `ConvexOn 𝕜` needs `SMul 𝕜 ℝ≥0∞`, and
+  convexity predicate that typechecks: `ConvexOn 𝕜` needs `SMul 𝕜 ℝ≥0∞`, and
   `ℝ≥0∞` is a module over `ℝ≥0` but not over `ℝ`. On `[0, ∞]`-valued functions of a real
   variable the `ℝ≥0`-coefficient definition is the usual midpoint-convexity condition, so
   nothing is lost.
 * **Coercivity is `Tendsto (f ω) (cocompact ℝ) (𝓝 ⊤)`, not `… atTop`.** In `ℝ≥0∞`,
   `Filter.atTop = pure ⊤` (`OrderTop.atTop_eq`), so the `atTop` phrasing would read "`f ω`
   equals `⊤` off a compact set" — true but useless. The `𝓝 ⊤` form is the intended "`f ω`
-  blows up at infinity"; for `ℝ`-valued scans (see `ForMathlib/ConvexMinimizers.lean`) the
-  two coincide and `atTop` is used there.
+  blows up at infinity"; for `ℝ`-valued scans (see
+  `StatLean/PointEstimation/ForMathlib/ConvexMinimizers.lean`) the two coincide and `atTop` is used
+  there.
 * **Attainment is derived, never hypothesized.** The conclusion asserts
   `f ω (u ω) = ⨅ v, f ω v`, i.e. that the infimum *is attained at the selected point*; it is
   forced by continuity plus coercivity and so must not appear as a hypothesis.

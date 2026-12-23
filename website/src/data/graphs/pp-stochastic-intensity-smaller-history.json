@@ -1,0 +1,13 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.HasStochasticIntensity.of_le",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.of_le","label":"of_le","full":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.of_le","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.StochasticIntensity"},
+    {"id":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity","label":"HasStochasticIntensity","full":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.StochasticIntensity"},
+    {"id":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.mk","label":"mk","full":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.mk","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.StochasticIntensity"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.of_le","target":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity"},
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.of_le","target":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.mk"},
+    {"source":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity.mk","target":"StatLean.TimeSeries.PointProcess.HasStochasticIntensity"}
+  ]
+}

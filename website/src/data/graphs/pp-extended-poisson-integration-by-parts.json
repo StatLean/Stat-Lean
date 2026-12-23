@@ -1,0 +1,10 @@
+{
+  "root": "ProbabilityTheory.lintegral_mul_ePoissonMeasure",
+  "nodes": [
+    {"id":"ProbabilityTheory.lintegral_mul_ePoissonMeasure","label":"lintegral_mul_ePoissonMeasure","full":"ProbabilityTheory.lintegral_mul_ePoissonMeasure","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExtendedPoisson"},
+    {"id":"ProbabilityTheory.ePoissonMeasure","label":"ePoissonMeasure","full":"ProbabilityTheory.ePoissonMeasure","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExtendedPoisson"}
+  ],
+  "edges": [
+    {"source":"ProbabilityTheory.lintegral_mul_ePoissonMeasure","target":"ProbabilityTheory.ePoissonMeasure"}
+  ]
+}

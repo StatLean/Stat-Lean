@@ -1,0 +1,22 @@
+{
+  "root": "MeasureTheory.renewalSol",
+  "nodes": [
+    {"id":"MeasureTheory.renewalSol","label":"renewalSol","full":"MeasureTheory.renewalSol","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.RenewalEquation"},
+    {"id":"Real","label":"Real","full":"Real","kind":"mathlib","decl":"def","module":"Mathlib.Basic.Real.Basic"},
+    {"id":"ENNReal","label":"ENNReal","full":"ENNReal","kind":"mathlib","decl":"def","module":"Mathlib.Basic.ENNReal.Basic"},
+    {"id":"iSup","label":"iSup","full":"iSup","kind":"mathlib","decl":"def","module":"Mathlib.Order.SetNotation"},
+    {"id":"ConditionallyCompleteLattice.toConditionallyCompletePartialOrder","label":"toConditionallyCompletePartialOrder","full":"ConditionallyCompleteLattice.toConditionallyCompletePartialOrder","kind":"mathlib","decl":"def","module":"Mathlib.Order.ConditionallyCompleteLattice.Basic"},
+    {"id":"CompleteLinearOrder.toConditionallyCompleteLinearOrderBot","label":"toConditionallyCompleteLinearOrderBot","full":"CompleteLinearOrder.toConditionallyCompleteLinearOrderBot","kind":"mathlib","decl":"def","module":"Mathlib.Order.ConditionallyCompleteLattice.Basic"},
+    {"id":"MeasureTheory.renewalIter","label":"renewalIter","full":"MeasureTheory.renewalIter","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.RenewalEquation"}
+  ],
+  "edges": [
+    {"source":"MeasureTheory.renewalSol","target":"Real"},
+    {"source":"MeasureTheory.renewalSol","target":"ENNReal"},
+    {"source":"MeasureTheory.renewalSol","target":"iSup"},
+    {"source":"MeasureTheory.renewalSol","target":"ConditionallyCompleteLattice.toConditionallyCompletePartialOrder"},
+    {"source":"MeasureTheory.renewalSol","target":"CompleteLinearOrder.toConditionallyCompleteLinearOrderBot"},
+    {"source":"MeasureTheory.renewalSol","target":"MeasureTheory.renewalIter"},
+    {"source":"MeasureTheory.renewalIter","target":"Real"},
+    {"source":"MeasureTheory.renewalIter","target":"ENNReal"}
+  ]
+}

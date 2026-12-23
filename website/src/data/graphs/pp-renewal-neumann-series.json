@@ -1,0 +1,20 @@
+{
+  "root": "MeasureTheory.renewalIter_eq_sum",
+  "nodes": [
+    {"id":"MeasureTheory.renewalIter_eq_sum","label":"renewalIter_eq_sum","full":"MeasureTheory.renewalIter_eq_sum","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.ForMathlib.RenewalEquation"},
+    {"id":"MeasureTheory.renewalIter","label":"renewalIter","full":"MeasureTheory.renewalIter","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.RenewalEquation"},
+    {"id":"MeasureTheory.halfConv","label":"halfConv","full":"MeasureTheory.halfConv","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.RenewalEquation"},
+    {"id":"Finset.sum_range_succ'","label":"sum_range_succ'","full":"Finset.sum_range_succ'","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Basic"},
+    {"id":"add_comm","label":"add_comm","full":"add_comm","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Semigroup"},
+    {"id":"Finset.sum_congr","label":"sum_congr","full":"Finset.sum_congr","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Basic"},
+    {"id":"Function.iterate_succ_apply'","label":"iterate_succ_apply'","full":"Function.iterate_succ_apply'","kind":"mathlib","decl":"thm","module":"Mathlib.Logic.Function.Iterate"}
+  ],
+  "edges": [
+    {"source":"MeasureTheory.renewalIter_eq_sum","target":"MeasureTheory.renewalIter"},
+    {"source":"MeasureTheory.renewalIter_eq_sum","target":"MeasureTheory.halfConv"},
+    {"source":"MeasureTheory.renewalIter_eq_sum","target":"Finset.sum_range_succ'"},
+    {"source":"MeasureTheory.renewalIter_eq_sum","target":"add_comm"},
+    {"source":"MeasureTheory.renewalIter_eq_sum","target":"Finset.sum_congr"},
+    {"source":"MeasureTheory.renewalIter_eq_sum","target":"Function.iterate_succ_apply'"}
+  ]
+}

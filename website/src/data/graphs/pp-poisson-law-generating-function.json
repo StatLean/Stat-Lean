@@ -1,0 +1,32 @@
+{
+  "root": "ProbabilityTheory.integral_pow_poissonMeasure",
+  "nodes": [
+    {"id":"ProbabilityTheory.integral_pow_poissonMeasure","label":"integral_pow_poissonMeasure","full":"ProbabilityTheory.integral_pow_poissonMeasure","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.ForMathlib.PoissonDistribution"},
+    {"id":"ProbabilityTheory.integral_poissonMeasure","label":"integral_poissonMeasure","full":"ProbabilityTheory.integral_poissonMeasure","kind":"mathlib","decl":"thm","module":"Mathlib.Probability.Distributions.Poisson.Basic"},
+    {"id":"FiniteDimensional.rclike_to_real","label":"rclike_to_real","full":"FiniteDimensional.rclike_to_real","kind":"mathlib","decl":"thm","module":"Mathlib.Analysis.RCLike.Lemmas"},
+    {"id":"NormedDivisionRing.to_isTopologicalDivisionRing","label":"to_isTopologicalDivisionRing","full":"NormedDivisionRing.to_isTopologicalDivisionRing","kind":"mathlib","decl":"thm","module":"Mathlib.Analysis.Normed.Field.Lemmas"},
+    {"id":"HasSum.mul_left","label":"mul_left","full":"HasSum.mul_left","kind":"mathlib","decl":"thm","module":"Mathlib.Topology.Algebra.InfiniteSum.Ring"},
+    {"id":"NormedSpace.expSeries_div_hasSum_exp","label":"expSeries_div_hasSum_exp","full":"NormedSpace.expSeries_div_hasSum_exp","kind":"mathlib","decl":"thm","module":"Mathlib.Analysis.Normed.Algebra.Exponential"},
+    {"id":"Real.exp_add","label":"exp_add","full":"Real.exp_add","kind":"mathlib","decl":"thm","module":"Mathlib.Analysis.Complex.Exponential"},
+    {"id":"Nat.cast_one","label":"cast_one","full":"Nat.cast_one","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"HasSum.tsum_eq","label":"tsum_eq","full":"HasSum.tsum_eq","kind":"mathlib","decl":"thm","module":"Mathlib.Topology.Algebra.InfiniteSum.Defs"},
+    {"id":"TopologicalSpace.t2Space_of_metrizableSpace","label":"t2Space_of_metrizableSpace","full":"TopologicalSpace.t2Space_of_metrizableSpace","kind":"mathlib","decl":"thm","module":"Mathlib.Topology.Metrizable.Basic"},
+    {"id":"EMetricSpace.metrizableSpace","label":"metrizableSpace","full":"EMetricSpace.metrizableSpace","kind":"mathlib","decl":"thm","module":"Mathlib.Topology.Metrizable.Uniformity"},
+    {"id":"tsum_congr","label":"tsum_congr","full":"tsum_congr","kind":"mathlib","decl":"thm","module":"Mathlib.Topology.Algebra.InfiniteSum.Basic"},
+    {"id":"mul_pow","label":"mul_pow","full":"mul_pow","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Basic"}
+  ],
+  "edges": [
+    {"source":"ProbabilityTheory.integral_pow_poissonMeasure","target":"ProbabilityTheory.integral_poissonMeasure"},
+    {"source":"ProbabilityTheory.integral_pow_poissonMeasure","target":"FiniteDimensional.rclike_to_real"},
+    {"source":"ProbabilityTheory.integral_pow_poissonMeasure","target":"NormedDivisionRing.to_isTopologicalDivisionRing"},
+    {"source":"ProbabilityTheory.integral_pow_poissonMeasure","target":"HasSum.mul_left"},
+    {"source":"ProbabilityTheory.integral_pow_poissonMeasure","target":"NormedSpace.expSeries_div_hasSum_exp"},
+    {"source":"ProbabilityTheory.integral_pow_poissonMeasure","target":"Real.exp_add"},
+    {"source":"ProbabilityTheory.integral_pow_poissonMeasure","target":"Nat.cast_one"},
+    {"source":"ProbabilityTheory.integral_pow_poissonMeasure","target":"HasSum.tsum_eq"},
+    {"source":"ProbabilityTheory.integral_pow_poissonMeasure","target":"TopologicalSpace.t2Space_of_metrizableSpace"},
+    {"source":"ProbabilityTheory.integral_pow_poissonMeasure","target":"EMetricSpace.metrizableSpace"},
+    {"source":"ProbabilityTheory.integral_pow_poissonMeasure","target":"tsum_congr"},
+    {"source":"ProbabilityTheory.integral_pow_poissonMeasure","target":"mul_pow"}
+  ]
+}

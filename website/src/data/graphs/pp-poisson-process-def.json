@@ -1,0 +1,12 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.IsPoissonProcess",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.IsPoissonProcess","label":"IsPoissonProcess","full":"StatLean.TimeSeries.PointProcess.IsPoissonProcess","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"MeasurableSpace","label":"MeasurableSpace","full":"MeasurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.IsPoissonProcess","target":"MeasurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPoissonProcess","target":"MeasureTheory.Measure"}
+  ]
+}

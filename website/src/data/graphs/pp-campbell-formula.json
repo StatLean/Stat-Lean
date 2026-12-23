@@ -1,0 +1,14 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.lintegral_lintegral_eq_lintegral_intensity",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.lintegral_lintegral_eq_lintegral_intensity","label":"lintegral_lintegral_eq_lintegral_intensity","full":"StatLean.TimeSeries.PointProcess.lintegral_lintegral_eq_lintegral_intensity","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.Campbell"},
+    {"id":"StatLean.TimeSeries.PointProcess.intensity","label":"intensity","full":"StatLean.TimeSeries.PointProcess.intensity","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"MeasureTheory.Measure.lintegral_bind","label":"lintegral_bind","full":"MeasureTheory.Measure.lintegral_bind","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.GiryMonad"},
+    {"id":"Measurable.aemeasurable","label":"aemeasurable","full":"Measurable.aemeasurable","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.lintegral_lintegral_eq_lintegral_intensity","target":"StatLean.TimeSeries.PointProcess.intensity"},
+    {"source":"StatLean.TimeSeries.PointProcess.lintegral_lintegral_eq_lintegral_intensity","target":"MeasureTheory.Measure.lintegral_bind"},
+    {"source":"StatLean.TimeSeries.PointProcess.lintegral_lintegral_eq_lintegral_intensity","target":"Measurable.aemeasurable"}
+  ]
+}

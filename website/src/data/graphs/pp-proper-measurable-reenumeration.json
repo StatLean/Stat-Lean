@@ -1,0 +1,31 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.isProper_of_mask",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.isProper_of_mask","label":"isProper_of_mask","full":"StatLean.TimeSeries.PointProcess.isProper_of_mask","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.CountingMeasure"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsProper","label":"IsProper","full":"StatLean.TimeSeries.PointProcess.IsProper","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"measurable_set_iff","label":"measurable_set_iff","full":"measurable_set_iff","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.Constructions"},
+    {"id":"measurableSet_setOfPred","label":"measurableSet_setOfPred","full":"measurableSet_setOfPred","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.Constructions"},
+    {"id":"StatLean.TimeSeries.PointProcess.sumDirac","label":"sumDirac","full":"StatLean.TimeSeries.PointProcess.sumDirac","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"Measurable.comp","label":"comp","full":"Measurable.comp","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"measurable_encard","label":"measurable_encard","full":"measurable_encard","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.NCard"},
+    {"id":"measurable_from_prod_countable_left","label":"measurable_from_prod_countable_left","full":"measurable_from_prod_countable_left","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.Constructions"},
+    {"id":"Measurable.prodMk","label":"prodMk","full":"Measurable.prodMk","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.Constructions"},
+    {"id":"measurable_id","label":"measurable_id","full":"measurable_id","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"Filter.mp_mem","label":"mp_mem","full":"Filter.mp_mem","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Filter.Defs"},
+    {"id":"Filter.univ_mem'","label":"univ_mem'","full":"Filter.univ_mem'","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Filter.Defs"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.isProper_of_mask","target":"StatLean.TimeSeries.PointProcess.IsProper"},
+    {"source":"StatLean.TimeSeries.PointProcess.isProper_of_mask","target":"measurable_set_iff"},
+    {"source":"StatLean.TimeSeries.PointProcess.isProper_of_mask","target":"measurableSet_setOfPred"},
+    {"source":"StatLean.TimeSeries.PointProcess.isProper_of_mask","target":"StatLean.TimeSeries.PointProcess.sumDirac"},
+    {"source":"StatLean.TimeSeries.PointProcess.isProper_of_mask","target":"Measurable.comp"},
+    {"source":"StatLean.TimeSeries.PointProcess.isProper_of_mask","target":"measurable_encard"},
+    {"source":"StatLean.TimeSeries.PointProcess.isProper_of_mask","target":"measurable_from_prod_countable_left"},
+    {"source":"StatLean.TimeSeries.PointProcess.isProper_of_mask","target":"Measurable.prodMk"},
+    {"source":"StatLean.TimeSeries.PointProcess.isProper_of_mask","target":"measurable_id"},
+    {"source":"StatLean.TimeSeries.PointProcess.isProper_of_mask","target":"Filter.mp_mem"},
+    {"source":"StatLean.TimeSeries.PointProcess.isProper_of_mask","target":"Filter.univ_mem'"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsProper","target":"StatLean.TimeSeries.PointProcess.sumDirac"}
+  ]
+}

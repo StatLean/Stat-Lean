@@ -851,7 +851,8 @@ theorem cumulant_of_complexMGF_eq_exp [IsProbabilityMeasure μ]
   rw [Finset.sum_congr rfl hterm, ← Complex.ofReal_sum] at hL
   exact_mod_cast hL
 
-/-- The coefficients of the Gaussian Laplace-transform polynomial. -/
+/-- Coefficients at indices 1 and 2 for the Gaussian Laplace-transform polynomial.
+Only those two indices enter the sum defining `gaussMGFPoly`. -/
 noncomputable def gaussCoeff (m : ℝ) (v : ℝ≥0) : ℕ → ℂ :=
   fun j => if j = 1 then (m : ℂ) else (v : ℂ) / 2
 
@@ -859,7 +860,8 @@ noncomputable def gaussCoeff (m : ℝ) (v : ℝ≥0) : ℕ → ℂ :=
 noncomputable def gaussMGFPoly (m : ℝ) (v : ℝ≥0) : Polynomial ℂ :=
   ∑ j ∈ ({1, 2} : Finset ℕ), Polynomial.C (gaussCoeff m v j) * Polynomial.X ^ j
 
-/-- The cumulant sequence of `N (m, v)`: `κ_1 = m`, `κ_2 = v`, and `κ_j = 0` for `j ≥ 3`. -/
+/-- The positive-order cumulants of `N (m, v)` are `m` at order 1, `v` at order 2 and zero
+thereafter. This helper returns zero at index 0, whereas `cumulant id 0` equals 1. -/
 noncomputable def gaussCumulants (m : ℝ) (v : ℝ≥0) : ℕ → ℝ :=
   fun j => if j = 1 then m else if j = 2 then (v : ℝ) else 0
 

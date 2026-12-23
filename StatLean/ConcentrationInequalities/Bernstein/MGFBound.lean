@@ -40,7 +40,8 @@ variables and Bernstein's condition), Eq. (2.16)–(2.17).
 The proof route avoids `hasFPowerSeriesAt_mgf`. `bernstein_key` below covers both the
 integrability of $e^{\lambda X}$ and the MGF bound. Rather than fight the
 `FormalMultilinearSeries.radius` bookkeeping of `hasFPowerSeriesAt_mgf`, we use the elementary
-monotone-convergence route enabled by the `∫⁻` form of the moment bound (`Bernstein/Defs.lean`):
+monotone-convergence route enabled by the `∫⁻` form of the moment bound
+(`StatLean/ConcentrationInequalities/Bernstein/Defs.lean`):
 
 * Expand `exp(|l|·|X|) - 1 - |l|·|X| = ∑_{k≥0} (|l|·|X|)^{k+2}/(k+2)!` pointwise, push through
   `MeasureTheory.lintegral_tsum` (Tonelli), pull constants out with `lintegral_const_mul`, and
@@ -344,7 +345,7 @@ with parameter `α = 2 · (√σ2 ⊔ b)`.
 - `mgf_le`: since `E[X] = 0`, the centered MGF equals the uncentered one; apply `bernstein_key`.
 - `integrable_exp_mul`: same centering, integrability from `bernstein_key`.
 
-**Constant deviation from the task statement** — the task asks for `α = 2*(σ2⊔b)`.
+**Constant deviation**: a naive transcription asks for `α = 2*(σ2⊔b)`.
 See the module header for why this is incorrect and `α = 2*(NNReal.sqrt σ2 ⊔ b)` is the
 provable form.
 

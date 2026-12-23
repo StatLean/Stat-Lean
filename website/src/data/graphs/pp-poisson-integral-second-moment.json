@@ -1,0 +1,18 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.IsPoissonProcess.lintegral_lintegral_mul_lintegral",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.lintegral_lintegral_mul_lintegral","label":"lintegral_lintegral_mul_lintegral","full":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.lintegral_lintegral_mul_lintegral","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.Poisson.Moments"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsPoissonProcess","label":"IsPoissonProcess","full":"StatLean.TimeSeries.PointProcess.IsPoissonProcess","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsPointProcess","label":"IsPointProcess","full":"StatLean.TimeSeries.PointProcess.IsPointProcess","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"Measurable.indicator","label":"indicator","full":"Measurable.indicator","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.Basic"},
+    {"id":"measurable_const","label":"measurable_const","full":"measurable_const","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"Measurable.ennreal_induction","label":"ennreal_induction","full":"Measurable.ennreal_induction","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Function.SimpleFunc"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.lintegral_lintegral_mul_lintegral","target":"StatLean.TimeSeries.PointProcess.IsPoissonProcess"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.lintegral_lintegral_mul_lintegral","target":"StatLean.TimeSeries.PointProcess.IsPointProcess"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.lintegral_lintegral_mul_lintegral","target":"Measurable.indicator"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.lintegral_lintegral_mul_lintegral","target":"measurable_const"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPoissonProcess.lintegral_lintegral_mul_lintegral","target":"Measurable.ennreal_induction"}
+  ]
+}

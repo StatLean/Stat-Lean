@@ -1,0 +1,34 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.IsPointProcess.sum",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.IsPointProcess.sum","label":"sum","full":"StatLean.TimeSeries.PointProcess.IsPointProcess.sum","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.CountingMeasure"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsPointProcess","label":"IsPointProcess","full":"StatLean.TimeSeries.PointProcess.IsPointProcess","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsPointProcess.mk","label":"mk","full":"StatLean.TimeSeries.PointProcess.IsPointProcess.mk","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"MeasureTheory.Measure.measurable_of_measurable_coe","label":"measurable_of_measurable_coe","full":"MeasureTheory.Measure.measurable_of_measurable_coe","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.GiryMonad"},
+    {"id":"MeasureTheory.Measure.sum_apply","label":"sum_apply","full":"MeasureTheory.Measure.sum_apply","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.Sum"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsPointProcess.measurable_apply","label":"measurable_apply","full":"StatLean.TimeSeries.PointProcess.IsPointProcess.measurable_apply","kind":"repo","decl":"thm","module":"StatLean.TimeSeries.PointProcess.CountingMeasure"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsCountingMeasure.sum","label":"sum","full":"StatLean.TimeSeries.PointProcess.IsCountingMeasure.sum","kind":"repo","decl":"thm","module":"StatLean.TimeSeries.PointProcess.CountingMeasure"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsCountingMeasure","label":"IsCountingMeasure","full":"StatLean.TimeSeries.PointProcess.IsCountingMeasure","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"Measurable.comp","label":"comp","full":"Measurable.comp","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"MeasureTheory.Measure.measurable_coe","label":"measurable_coe","full":"MeasureTheory.Measure.measurable_coe","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.GiryMonad"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsFiniteCountingMeasure","label":"IsFiniteCountingMeasure","full":"StatLean.TimeSeries.PointProcess.IsFiniteCountingMeasure","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"MeasureTheory.Measure.sum_sum","label":"sum_sum","full":"MeasureTheory.Measure.sum_sum","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.Sum"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.IsPointProcess.sum","target":"StatLean.TimeSeries.PointProcess.IsPointProcess"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPointProcess.sum","target":"StatLean.TimeSeries.PointProcess.IsPointProcess.mk"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPointProcess.sum","target":"MeasureTheory.Measure.measurable_of_measurable_coe"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPointProcess.sum","target":"MeasureTheory.Measure.sum_apply"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPointProcess.sum","target":"StatLean.TimeSeries.PointProcess.IsPointProcess.measurable_apply"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPointProcess.sum","target":"StatLean.TimeSeries.PointProcess.IsCountingMeasure.sum"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPointProcess.mk","target":"StatLean.TimeSeries.PointProcess.IsCountingMeasure"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPointProcess.mk","target":"StatLean.TimeSeries.PointProcess.IsPointProcess"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPointProcess.measurable_apply","target":"StatLean.TimeSeries.PointProcess.IsPointProcess"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPointProcess.measurable_apply","target":"Measurable.comp"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsPointProcess.measurable_apply","target":"MeasureTheory.Measure.measurable_coe"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCountingMeasure.sum","target":"StatLean.TimeSeries.PointProcess.IsCountingMeasure"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCountingMeasure.sum","target":"StatLean.TimeSeries.PointProcess.IsFiniteCountingMeasure"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCountingMeasure.sum","target":"MeasureTheory.Measure.sum_sum"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCountingMeasure","target":"StatLean.TimeSeries.PointProcess.IsFiniteCountingMeasure"}
+  ]
+}

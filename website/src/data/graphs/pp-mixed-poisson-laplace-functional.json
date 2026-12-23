@@ -1,0 +1,28 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_smul",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_smul","label":"laplaceFunctional_smul","full":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_smul","kind":"root","decl":"thm","module":"StatLean.TimeSeries.PointProcess.Cox"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsCoxProcess","label":"IsCoxProcess","full":"StatLean.TimeSeries.PointProcess.IsCoxProcess","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Cox"},
+    {"id":"IsScalarTower.right","label":"right","full":"IsScalarTower.right","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Algebra.Defs"},
+    {"id":"StatLean.TimeSeries.PointProcess.laplaceFunctional","label":"laplaceFunctional","full":"StatLean.TimeSeries.PointProcess.laplaceFunctional","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"ENNReal.expNeg","label":"expNeg","full":"ENNReal.expNeg","kind":"repo","decl":"def","module":"StatLean.TimeSeries.PointProcess.ForMathlib.ExpNeg"},
+    {"id":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_eq","label":"laplaceFunctional_eq","full":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_eq","kind":"repo","decl":"thm","module":"StatLean.TimeSeries.PointProcess.Cox"},
+    {"id":"MeasureTheory.lintegral_smul_measure","label":"lintegral_smul_measure","full":"MeasureTheory.lintegral_smul_measure","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Integral.Lebesgue.Basic"},
+    {"id":"measurable_const","label":"measurable_const","full":"measurable_const","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"one_mul","label":"one_mul","full":"one_mul","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_smul","target":"StatLean.TimeSeries.PointProcess.IsCoxProcess"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_smul","target":"IsScalarTower.right"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_smul","target":"StatLean.TimeSeries.PointProcess.laplaceFunctional"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_smul","target":"ENNReal.expNeg"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_smul","target":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_eq"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_smul","target":"MeasureTheory.lintegral_smul_measure"},
+    {"source":"StatLean.TimeSeries.PointProcess.laplaceFunctional","target":"ENNReal.expNeg"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_eq","target":"StatLean.TimeSeries.PointProcess.IsCoxProcess"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_eq","target":"StatLean.TimeSeries.PointProcess.laplaceFunctional"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_eq","target":"ENNReal.expNeg"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_eq","target":"measurable_const"},
+    {"source":"StatLean.TimeSeries.PointProcess.IsCoxProcess.laplaceFunctional_eq","target":"one_mul"}
+  ]
+}

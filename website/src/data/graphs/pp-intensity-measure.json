@@ -1,0 +1,14 @@
+{
+  "root": "StatLean.TimeSeries.PointProcess.intensity",
+  "nodes": [
+    {"id":"StatLean.TimeSeries.PointProcess.intensity","label":"intensity","full":"StatLean.TimeSeries.PointProcess.intensity","kind":"root","decl":"def","module":"StatLean.TimeSeries.PointProcess.Defs"},
+    {"id":"MeasurableSpace","label":"MeasurableSpace","full":"MeasurableSpace","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.MeasurableSpace.Defs"},
+    {"id":"MeasureTheory.Measure","label":"Measure","full":"MeasureTheory.Measure","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"},
+    {"id":"MeasureTheory.Measure.bind","label":"bind","full":"MeasureTheory.Measure.bind","kind":"mathlib","decl":"def","module":"Mathlib.MeasureTheory.Measure.GiryMonad"}
+  ],
+  "edges": [
+    {"source":"StatLean.TimeSeries.PointProcess.intensity","target":"MeasurableSpace"},
+    {"source":"StatLean.TimeSeries.PointProcess.intensity","target":"MeasureTheory.Measure"},
+    {"source":"StatLean.TimeSeries.PointProcess.intensity","target":"MeasureTheory.Measure.bind"}
+  ]
+}
