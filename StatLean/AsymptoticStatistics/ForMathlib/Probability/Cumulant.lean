@@ -20,11 +20,11 @@ formula for a joint cumulant, which the original writes for two variables at bid
         (-1) ^ (π.parts.card - 1) * (π.parts.card - 1)! * ∏ B ∈ π.parts, ∫ …
 
 The definition has been modified: here it is stated, through `mobius`, for a finite family
-`X : ι → Ω → ℝ` indexed by a `Finset ι`, as Janson's definition of the mixed semiinvariants
-(1988, p. 306) requires. No declaration name, statement or proof of the original is reproduced,
-and none of its lemmas is used. The rest of the file, namely the partition lemmas, the
-moment-cumulant inversion, the vanishing under independent splitting, additivity, scaling, the
-bound of Janson (4.4) for bounded variables and the examples, is original.
+`X : ι → Ω → ℝ` indexed by a `Finset ι`, as in Janson's discussion of mixed semiinvariants
+(1988, §4, pp. 309–310, equation (4.1)). No declaration name, statement or proof of the
+original is reproduced, and none of its lemmas is used. The rest of the file, namely the
+partition lemmas, the moment-cumulant inversion, the vanishing under independent splitting,
+additivity, scaling, the bound of Janson (4.4) for bounded variables and the examples, is original.
 -/
 import Mathlib.Data.Finset.Interval
 import Mathlib.Order.Partition.Finpartition

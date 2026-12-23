@@ -20,17 +20,17 @@ import Mathlib.Tactic.ComputeDegree
 
 If a probability measure on `ℝ` has characteristic function `exp ∘ p` for a polynomial `p`,
 then `deg p ≤ 2` (J. Marcinkiewicz, "Sur une propriété de la loi de Gauß", *Math. Z.* 44
-(1939), 612–618). Combined with `Cumulant.eq_gaussianReal_of_cumulant_eq_zero` in
-`CumulantCharFun.lean`, such a law is Gaussian (possibly degenerate). It is used in the proof of
-Janson (1988, Theorem 2). It is unrelated to the Marcinkiewicz interpolation
-theorem.
+(1939), Théorème 2bis, p. 616). The companion result in `CumulantCharFun.lean` identifies
+a law with all moments and eventually vanishing cumulants as Gaussian, allowing point masses.
+Janson (1988) uses this cumulant formulation to prove Theorem 1, which leads to Theorem 2.
+The Marcinkiewicz interpolation theorem is unrelated.
 
-The proof is the classical one. The characteristic function extends to the entire function
-`z ↦ exp (p (-i z))` once all exponential moments are finite (the analytic characteristic
-function theorem, Lukacs 1970, Theorem 7.1.1); its modulus is maximized on the imaginary axis
-along each horizontal line, which gives `Re p w ≤ Re p (i · Im w)`; and this polynomial
-inequality forces `deg p ≤ 2`. Finiteness of all exponential moments is stated as
-`integrableExpSet id μ = Set.univ`.
+The analytic characteristic function theorem (Lukacs 1970, Theorem 7.1.1) gives finiteness of
+all exponential moments, written `integrableExpSet id μ = Set.univ`. The complex Laplace
+transform `L(z) = exp (p (-i z))` is then entire and satisfies `|L(z)| ≤ L(Re z)`.
+The characteristic function extends to `φ(w) = L(i w) = exp (p w)`. On each horizontal line
+the bound becomes `|φ(w)| ≤ |φ(i · Im w)|`, giving `Re p w ≤ Re p (i · Im w)`.
+This polynomial inequality forces `deg p ≤ 2`.
 
 ## Main results
 
