@@ -3058,5 +3058,15 @@
     "key": "casella-berger2002",
     "sortKey": "Casella",
     "html": "G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed., Duxbury, Pacific Grove, CA, 2002."
+  },
+  {
+    "key": "hogg-mckean-craig2013",
+    "sortKey": "Hogg",
+    "html": "R. V. Hogg, J. W. McKean and A. T. Craig, *Introduction to Mathematical Statistics*, 7th ed., Pearson, Boston, 2013."
+  },
+  {
+    "key": "lo2018",
+    "sortKey": "Lo",
+    "html": "G. S. Lo, *Mathematical Foundations of Probability Theory*, Statistics and Probability African Society (SPAS) Books Series, Saint-Louis and Calgary, 2018 (arXiv:1808.01713)."
   }
 ]

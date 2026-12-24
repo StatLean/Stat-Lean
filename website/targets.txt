@@ -198,6 +198,9 @@ gaussian-fourth-moment	StatLean.MultipleTesting.integral_pow_four_stdGaussian
 gaussian-variance-of-square	StatLean.MultipleTesting.variance_sq_stdGaussian
 chi-squared-one-mgf	StatLean.MultipleTesting.mgf_exp_sq_stdGaussian
 gamma-mgf	StatLean.MultipleTesting.mgf_gammaMeasure
+chi-squared-charfun	StatLean.MultipleTesting.charFun_chiSquared
+chi-squared-additivity	ProbabilityTheory.IndepFun.hasLaw_add_chiSquared
+chi-squared-cancellation	ProbabilityTheory.IndepFun.hasLaw_chiSquared_of_hasLaw_add
 first-order-convexity	StatLean.Optimization.inner_gradient_le_sub_of_convexOn
 gram-posdef	StatLean.HighDimensionalStatistics.gram_posDef_of_coercive
 holder-l1-linf	StatLean.HighDimensionalStatistics.abs_inner_le_l1Norm_mul_linfNorm
