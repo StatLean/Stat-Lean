@@ -27410,6 +27410,96 @@
     ]
   },
   {
+    "id": "sm-gaussian-sample-mean-law",
+    "category": "statisticalmodels",
+    "kind": "theorem",
+    "leanName": "gaussianSample_hasLaw_mean_of_const",
+    "fullName": "StatLean.StatisticalModels.gaussianSample_hasLaw_mean_of_const",
+    "title": "Law of the Sample Mean of a Normal Sample",
+    "citation": "Casella and Berger (2002), Thm 5.3.1(b)",
+    "shortRef": "Casella and Berger (2002), Thm 5.3.1",
+    "file": "StatLean/StatisticalModels/Gaussian/SampleMeanVariance.lean",
+    "docGenUrl": "../docs/StatLean/StatisticalModels/Gaussian/SampleMeanVariance.html#StatLean.StatisticalModels.gaussianSample_hasLaw_mean_of_const",
+    "informal": "<p>Let $X_1,\\dots,X_n$ be <span data-link=\"h1\">independent random variables</span>, <span data-link=\"h2\">each with the normal law $N(\\mu,\\sigma^2)$</span>, and let <span data-link=\"h3\">$n\\ge 1$</span>. Then the sample mean $\\bar X=\\frac1n\\sum_{i=1}^n X_i$ is normal with the same mean and with variance $\\sigma^2/n$: $$\\bar X\\sim N\\!\\left(\\mu,\\ \\frac{\\sigma^2}{n}\\right).$$</p>",
+    "summary": "The mean of n independent observations with law N(μ, σ²) has law N(μ, σ²/n).",
+    "leanSignature": "theorem gaussianSample_hasLaw_mean_of_const {m : ℝ}\n    (hindep : iIndepFun X P)\n    (hlaw : ∀ i, HasLaw (X i) (gaussianReal m v) P)\n    (hn : n ≠ 0) :\n    HasLaw (fun ω => (∑ i, X i ω) / (n : ℝ)) (gaussianReal m (v / (n : ℝ≥0))) P",
+    "formalizationNotes": "This is part (b) of Theorem 5.3.1. The variance parameter is a nonnegative real, so $\\sigma^2=0$ (a point mass) is allowed. The file also proves the statement for independent normal observations with different means $\\mu_i$ and a common variance, where $\\bar X\\sim N(\\frac1n\\sum_i\\mu_i,\\sigma^2/n)$ (`gaussianSample_hasLaw_mean`); that version needs no condition on $n$. The proof shows that the sample mean is a linear image of a jointly Gaussian vector and computes its mean and variance. The mean is written out as a sum divided by $n$, which is the body of `StatLean.Bayesian.sampleMean`.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "hindep",
+        "label": "independent observations",
+        "note": "The observations $X_1,\\dots,X_n$ are mutually independent."
+      },
+      {
+        "id": "h2",
+        "leanToken": "hlaw",
+        "label": "common normal law",
+        "note": "Every observation has the law $N(\\mu,\\sigma^2)$."
+      },
+      {
+        "id": "h3",
+        "leanToken": "hn",
+        "label": "nonempty sample",
+        "note": "The sample size satisfies $n\\ge 1$."
+      }
+    ],
+    "reference": {
+      "formal": "G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed., Duxbury, Pacific Grove, CA, 2002.",
+      "pointer": "Theorem 5.3.1(b)",
+      "keys": [
+        "casella-berger2002"
+      ]
+    },
+    "hasGraph": true,
+    "keywords": [
+      "sample mean",
+      "Gaussian distribution"
+    ]
+  },
+  {
+    "id": "sm-gaussian-sample-mean-variance-indep",
+    "category": "statisticalmodels",
+    "kind": "theorem",
+    "leanName": "gaussianSample_indepFun_mean_unbiasedVar",
+    "fullName": "StatLean.StatisticalModels.gaussianSample_indepFun_mean_unbiasedVar",
+    "title": "Independence of the Sample Mean and the Sample Variance of a Normal Sample",
+    "citation": "Casella and Berger (2002), Thm 5.3.1(a)",
+    "shortRef": "Casella and Berger (2002), Thm 5.3.1",
+    "file": "StatLean/StatisticalModels/Gaussian/SampleMeanVariance.lean",
+    "docGenUrl": "../docs/StatLean/StatisticalModels/Gaussian/SampleMeanVariance.html#StatLean.StatisticalModels.gaussianSample_indepFun_mean_unbiasedVar",
+    "informal": "<p>Let $n\\ge 2$ and let $X_1,\\dots,X_n$ be <span data-link=\"h1\">independent random variables</span> such that <span data-link=\"h2\">$X_i$ has the normal law $N(\\mu_i,\\sigma^2)$, with a variance common to all observations</span> (the classical case is $\\mu_i=\\mu$ for every $i$). Then the sample mean $\\bar X=\\frac1n\\sum_{i=1}^n X_i$ and the sample variance $$S^2=\\frac{1}{n-1}\\sum_{j=1}^n\\bigl(X_j-\\bar X\\bigr)^2$$ are independent.</p>",
+    "summary": "For independent normal observations with a common variance, the sample mean and the sample variance are independent.",
+    "leanSignature": "theorem gaussianSample_indepFun_mean_unbiasedVar\n    (hindep : iIndepFun X P)\n    (hlaw : ∀ i, HasLaw (X i) (gaussianReal (μ i) v) P) :\n    IndepFun (fun ω => (∑ i, X i ω) / (n : ℝ))\n      (fun ω => (∑ j, (X j ω - (∑ i, X i ω) / (n : ℝ)) ^ 2) / ((n : ℝ) - 1)) P",
+    "formalizationNotes": "This is part (a) of Theorem 5.3.1, stated there for a random sample ($\\mu_i=\\mu$); the means are allowed to differ here because the argument never uses their equality; it does need the common variance. The file proves more: $\\bar X$ is independent of the whole vector of residuals $(X_1-\\bar X,\\dots,X_n-\\bar X)$ (`gaussianSample_indepFun_mean_resid`), hence of every measurable function of the residuals, and of $\\sum_j(X_j-\\bar X)^2/c$ for every constant $c$ (`gaussianSample_indepFun_mean_sumSq_div`), which covers the divide-by-$n$ variance. The proof is the covariance argument: the mean and the residuals are jointly Gaussian and uncorrelated. For $n\\le 1$ the sample variance is the constant $0$ (with the convention $x/0=0$ when $n=1$) and the statement is degenerate; $\\sigma^2=0$ is allowed. Part (c) of the theorem, the chi-squared law of $(n-1)S^2/\\sigma^2$, is not formalized here and holds only for equal means.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "hindep",
+        "label": "independent observations",
+        "note": "The observations $X_1,\\dots,X_n$ are mutually independent."
+      },
+      {
+        "id": "h2",
+        "leanToken": "hlaw",
+        "label": "normal, common variance",
+        "note": "Observation $X_i$ has the law $N(\\mu_i,\\sigma^2)$; the variance $\\sigma^2$ does not depend on $i$."
+      }
+    ],
+    "reference": {
+      "formal": "G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed., Duxbury, Pacific Grove, CA, 2002.",
+      "pointer": "Theorem 5.3.1(a)",
+      "keys": [
+        "casella-berger2002"
+      ]
+    },
+    "hasGraph": true,
+    "keywords": [
+      "sample variance",
+      "Gaussian distribution"
+    ]
+  },
+  {
     "id": "sm-lmm-def",
     "category": "statisticalmodels",
     "kind": "definition",

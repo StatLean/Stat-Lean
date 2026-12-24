@@ -521,6 +521,8 @@ sm-sufficiency-identifiability	StatLean.StatisticalModels.identifiable_pushforwa
 sm-covariance-affine	StatLean.StatisticalModels.covMatrix_map_affine
 sm-gaussian-conditioning	StatLean.StatisticalModels.compProd_gaussianCondKernel
 sm-gaussian-cond-uniqueness	StatLean.StatisticalModels.condKernel_ae_eq_gaussianCondKernel
+sm-gaussian-sample-mean-law	StatLean.StatisticalModels.gaussianSample_hasLaw_mean_of_const
+sm-gaussian-sample-mean-variance-indep	StatLean.StatisticalModels.gaussianSample_indepFun_mean_unbiasedVar
 sm-lmm-def	StatLean.StatisticalModels.MixedEffects.lmmLaw
 sm-lmm-marginal	StatLean.StatisticalModels.MixedEffects.covMatrix_lmmLaw
 sm-blup-conditioning	StatLean.StatisticalModels.MixedEffects.compProd_lmmJointLaw
