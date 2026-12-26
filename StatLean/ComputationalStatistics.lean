@@ -8,6 +8,7 @@ import StatLean.ComputationalStatistics.MonteCarlo.RejectionSampling
 import StatLean.ComputationalStatistics.Resampling.CategoricalCounts
 import StatLean.ComputationalStatistics.Resampling.MultinomialMoments
 import StatLean.ComputationalStatistics.Resampling.ParticleResampling
+import StatLean.ComputationalStatistics.Resampling.CollisionVariance
 import StatLean.ComputationalStatistics.Resampling.BootstrapMoments
 import StatLean.ComputationalStatistics.Resampling.Jackknife
 import StatLean.ComputationalStatistics.Resampling.JackknifeBias
