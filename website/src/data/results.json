@@ -33513,6 +33513,670 @@
     ]
   },
   {
+    "id": "expdesign-bounded-risk-unbiased",
+    "category": "expdesign",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "isUnbiasedSurveyTotal_centeredHT",
+    "fullName": "StatLean.ExperimentalDesign.isUnbiasedSurveyTotal_centeredHT",
+    "title": "Estimating a total from deviations around known centers",
+    "citation": "Aronow and Lopatto (2026), §2, pp. 2–3, for the midpoint-differenced estimator. The sample agreement condition is explicit here.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.html#StatLean.ExperimentalDesign.isUnbiasedSurveyTotal_centeredHT",
+    "informal": "A design $D$ draws a subset $s$ from a finite population. Assume <span data-link=\"hp\">every unit has inclusion probability $\\pi_i>0$</span>. The centered <a href=\"#/result/expdesign-horvitz-thompson\">Horvitz–Thompson rule</a> adds the known center total to the weighted residuals,\n$$M(y,s)=\\sum_i c_i+\\sum_{i\\in s}\\frac{y_i-c_i}{\\pi_i}.$$\nFor any fixed center vector $c$, this rule uses only sampled responses. On any prescribed box $|y_i-c_i|\\le r_i$, its design expectation satisfies\n$$E_D M(y,s)=\\sum_i y_i.$$",
+    "summary": "Adding a known center total to the weighted residuals preserves design unbiasedness.",
+    "leanSignature": "theorem isUnbiasedSurveyTotal_centeredHT\n    (D : SamplingDesign U) (c r : U → ℝ)\n    -- USER-INPUT: Every unit can be observed.\n    (hp : ∀ i, 0 < inclusionProb D i) :\n    IsUnbiasedSurveyTotal D c r (centeredHT D c)",
+    "formalizationNotes": "Apply <a href=\"#/result/expdesign-horvitz-thompson-unbiased\">unbiasedness of the weighted total</a> to $y-c$. Agreement of the sampled responses suffices for agreement of the two sample sums. The expectation calculation holds for every $y$, so it requires no restrictions on the radii.",
+    "hypotheses": [
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive inclusion",
+        "note": "Every unit can be observed, so $\\pi_i>0$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "§2, pp. 2–3, for the midpoint-differenced estimator. The sample agreement condition is explicit here.",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "survey risk",
+      "inverse inclusion weighting",
+      "finite population"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-risk-average",
+    "category": "expdesign",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "surveyRisk_centeredHT_vertices",
+    "fullName": "StatLean.ExperimentalDesign.surveyRisk_centeredHT_vertices",
+    "title": "Average risk over the corners of a response box",
+    "citation": "Aronow and Lopatto (2026), Theorems 1–2, proofs on pp. 5–8. This isolates the vertex average of the centered rule.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.html#StatLean.ExperimentalDesign.surveyRisk_centeredHT_vertices",
+    "informal": "A design $D$ draws a subset $s$ from a finite population. Assume <span data-link=\"hp\">every unit has inclusion probability $\\pi_i>0$</span>. The centered <a href=\"#/result/expdesign-horvitz-thompson\">Horvitz–Thompson rule</a> adds the known center total to the weighted residuals,\n$$M(y,s)=\\sum_i c_i+\\sum_{i\\in s}\\frac{y_i-c_i}{\\pi_i}.$$\nFor any rule $F$, write $R_F(y)=E_D[(F(y,s)-\\sum_i y_i)^2]$. Choose arbitrary offsets $r_i$. Write $Y_\\varepsilon=(c_i+r_i\\varepsilon_i)_i$ and average uniformly over all sign choices $\\varepsilon_i\\in\\{-1,1\\}$. Then\n$$E_\\varepsilon R_M(Y_\\varepsilon)=\\sum_i r_i^2\\frac{1-\\pi_i}{\\pi_i}.$$",
+    "summary": "At equally weighted corners only the individual inclusion probabilities enter the average risk.",
+    "leanSignature": "theorem surveyRisk_centeredHT_vertices\n    (D : SamplingDesign U) (c r : U → ℝ)\n    -- USER-INPUT: Every unit can be observed.\n    (hp : ∀ i, 0 < inclusionProb D i) :\n    pmfExpect (PMF.uniform (U → Bool)) (fun x =>\n      surveyRisk D (centeredHT D c) (surveyVertex c r x)) =\n      surveyRiskFloor D r",
+    "formalizationNotes": "Start with the <a href=\"#/result/expdesign-horvitz-thompson-variance\">design variance of a weighted total</a>. Flipping a single sign cancels every off-diagonal product involving that sign. Only $r_i^2$ remains, so signed offsets also work. The inclusion indicators can be dependent.",
+    "hypotheses": [
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive inclusion",
+        "note": "Every unit can be observed, so $\\pi_i>0$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorems 1–2, proofs on pp. 5–8. This isolates the vertex average of the centered rule.",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "survey risk",
+      "vertex average",
+      "inclusion probability"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-risk-decomposition",
+    "category": "expdesign",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "surveyRisk_vertex_decomposition",
+    "fullName": "StatLean.ExperimentalDesign.surveyRisk_vertex_decomposition",
+    "title": "Exact excess risk at the vertices",
+    "citation": "Aronow and Lopatto (2026), Proofs of Theorems 1–2 for the vertex method. The displayed discrepancy identity is derived here.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.html#StatLean.ExperimentalDesign.surveyRisk_vertex_decomposition",
+    "informal": "A design $D$ draws a subset $s$ from a finite population. Assume <span data-link=\"hp\">every unit has inclusion probability $\\pi_i>0$</span>. For known centers $c_i$ and <span data-link=\"hr\">radii $r_i\\ge0$</span>, consider responses satisfying $|y_i-c_i|\\le r_i$. Let <span data-link=\"hT\">$T$ use only sampled labels and their responses on possible samples and have expectation $\\sum_i y_i$ throughout the box</span>. The centered <a href=\"#/result/expdesign-horvitz-thompson\">Horvitz–Thompson rule</a> adds the known center total to the weighted residuals,\n$$M(y,s)=\\sum_i c_i+\\sum_{i\\in s}\\frac{y_i-c_i}{\\pi_i}.$$\nFor any rule $F$, write $R_F(y)=E_D[(F(y,s)-\\sum_i y_i)^2]$. Write $Y_\\varepsilon=(c_i+r_i\\varepsilon_i)_i$ and average uniformly over all sign choices $\\varepsilon_i\\in\\{-1,1\\}$. Define the marginal bound $L=\\sum_i r_i^2(1-\\pi_i)/\\pi_i$. The average risk has the exact decomposition\n$$E_\\varepsilon R_T(Y_\\varepsilon)=L+\nE_\\varepsilon E_D[(T(Y_\\varepsilon,s)-M(Y_\\varepsilon,s))^2].$$",
+    "summary": "Average excess risk is the average squared difference between the two estimates.",
+    "leanSignature": "theorem surveyRisk_vertex_decomposition\n    (D : SamplingDesign U) (c r : U → ℝ)\n    (T : (U → ℝ) → Finset U → ℝ)\n    -- USER-INPUT: Every unit can be observed.\n    (hp : ∀ i, 0 < inclusionProb D i)\n    -- USER-INPUT: Nonnegative radii allow fixed responses.\n    (hr : ∀ i, 0 ≤ r i)\n    -- USER-INPUT: Observable and unbiased on the box.\n    (hT : IsUnbiasedSurveyTotal D c r T) :\n    pmfExpect (PMF.uniform (U → Bool)) (fun x =>\n      surveyRisk D T (surveyVertex c r x)) =\n        surveyRiskFloor D r +\n          pmfExpect (PMF.uniform (U → Bool)) (fun x =>\n            pmfExpect D fun s =>\n              (T (surveyVertex c r x) s -\n                centeredHT D c (surveyVertex c r x) s) ^ 2)",
+    "formalizationNotes": "Use the <a href=\"#/result/expdesign-bounded-risk-average\">average risk of the centered rule</a>. In the cross term, the discrepancy has design mean zero. For samples missing a given unit, reversing its sign preserves the observations and cancels the remaining contribution from that unit.",
+    "hypotheses": [
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive inclusion",
+        "note": "Every unit can be observed, so $\\pi_i>0$."
+      },
+      {
+        "id": "hr",
+        "leanToken": "(hr :",
+        "label": "Nonnegative radii",
+        "note": "Every $r_i\\ge0$, with zero allowed for a fixed response."
+      },
+      {
+        "id": "hT",
+        "leanToken": "(hT :",
+        "label": "Observable unbiased rule",
+        "note": "The rule sees only the sampled responses and its design expectation equals the total throughout the box."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Proofs of Theorems 1–2 for the vertex method. The displayed discrepancy identity is derived here.",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "survey risk",
+      "unbiased estimation",
+      "orthogonality"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-risk-witness",
+    "category": "expdesign",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "exists_vertex_surveyRisk_ge",
+    "fullName": "StatLean.ExperimentalDesign.exists_vertex_surveyRisk_ge",
+    "title": "A vertex witnessing the lower bound for unbiased estimation",
+    "citation": "Aronow and Lopatto (2026), Theorem 1, p. 3, and its proof. The conclusion gives an explicit finite set of possible witnesses.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.html#StatLean.ExperimentalDesign.exists_vertex_surveyRisk_ge",
+    "informal": "A design $D$ draws a subset $s$ from a finite population. Assume <span data-link=\"hp\">every unit has inclusion probability $\\pi_i>0$</span>. For known centers $c_i$ and <span data-link=\"hr\">radii $r_i\\ge0$</span>, consider responses satisfying $|y_i-c_i|\\le r_i$. Let <span data-link=\"hT\">$T$ use only sampled labels and their responses on possible samples and have expectation $\\sum_i y_i$ throughout the box</span>. For any rule $F$, write $R_F(y)=E_D[(F(y,s)-\\sum_i y_i)^2]$. Some choice of signs $\\varepsilon_i\\in\\{-1,1\\}$ gives a vertex $Y=(c_i+r_i\\varepsilon_i)_i$ at which\n$$R_T(Y)\\ge\\sum_i r_i^2\\frac{1-\\pi_i}{\\pi_i}.$$",
+    "summary": "Every observable unbiased estimator has at least one endpoint configuration with large risk.",
+    "leanSignature": "theorem exists_vertex_surveyRisk_ge\n    (D : SamplingDesign U) (c r : U → ℝ)\n    (T : (U → ℝ) → Finset U → ℝ)\n    -- USER-INPUT: Every unit can be observed.\n    (hp : ∀ i, 0 < inclusionProb D i)\n    -- USER-INPUT: Nonnegative radii allow fixed responses.\n    (hr : ∀ i, 0 ≤ r i)\n    -- USER-INPUT: Observable and unbiased on the box.\n    (hT : IsUnbiasedSurveyTotal D c r T) :\n    ∃ x, surveyRiskFloor D r ≤\n      surveyRisk D T (surveyVertex c r x)",
+    "formalizationNotes": "The <a href=\"#/result/expdesign-bounded-risk-decomposition\">vertex decomposition</a> bounds the finite average from below. A maximizer among the finitely many sign vectors is a witness. This avoids any boundedness or continuity assumption on the risk over the full box.",
+    "hypotheses": [
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive inclusion",
+        "note": "Every unit can be observed, so $\\pi_i>0$."
+      },
+      {
+        "id": "hr",
+        "leanToken": "(hr :",
+        "label": "Nonnegative radii",
+        "note": "Every $r_i\\ge0$, with zero allowed for a fixed response."
+      },
+      {
+        "id": "hT",
+        "leanToken": "(hT :",
+        "label": "Observable unbiased rule",
+        "note": "The rule sees only the sampled responses and its design expectation equals the total throughout the box."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorem 1, p. 3, and its proof. The conclusion gives an explicit finite set of possible witnesses.",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "survey risk",
+      "unbiased estimation",
+      "risk lower bound"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-risk-unique",
+    "category": "expdesign",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "eq_centeredHT_at_vertices",
+    "fullName": "StatLean.ExperimentalDesign.eq_centeredHT_at_vertices",
+    "title": "Equality at the average risk bound determines all vertex estimates",
+    "citation": "Aronow and Lopatto (2026), Theorem 2, equality argument on pp. 7–8. Here an average bound suffices.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.html#StatLean.ExperimentalDesign.eq_centeredHT_at_vertices",
+    "informal": "A design $D$ draws a subset $s$ from a finite population. Assume <span data-link=\"hp\">every unit has inclusion probability $\\pi_i>0$</span>. For known centers $c_i$ and <span data-link=\"hr\">radii $r_i\\ge0$</span>, consider responses satisfying $|y_i-c_i|\\le r_i$. Let <span data-link=\"hT\">$T$ use only sampled labels and their responses on possible samples and have expectation $\\sum_i y_i$ throughout the box</span>. The centered <a href=\"#/result/expdesign-horvitz-thompson\">Horvitz–Thompson rule</a> adds the known center total to the weighted residuals,\n$$M(y,s)=\\sum_i c_i+\\sum_{i\\in s}\\frac{y_i-c_i}{\\pi_i}.$$\nFor any rule $F$, write $R_F(y)=E_D[(F(y,s)-\\sum_i y_i)^2]$. Write $Y_\\varepsilon=(c_i+r_i\\varepsilon_i)_i$ and average uniformly over all sign choices $\\varepsilon_i\\in\\{-1,1\\}$. Define the marginal bound $L=\\sum_i r_i^2(1-\\pi_i)/\\pi_i$. If <span data-link=\"mean\">$E_\\varepsilon R_T(Y_\\varepsilon)\\le L$</span>, then for every sign choice and <span data-link=\"hs\">any sample $s$ of positive probability</span>,\n$$T(Y_\\varepsilon,s)=M(Y_\\varepsilon,s).$$",
+    "summary": "At the lower bound on average risk, all possible sample estimates agree at every vertex.",
+    "leanSignature": "theorem eq_centeredHT_at_vertices\n    (D : SamplingDesign U) (c r : U → ℝ)\n    (T : (U → ℝ) → Finset U → ℝ)\n    -- USER-INPUT: Every unit can be observed.\n    (hp : ∀ i, 0 < inclusionProb D i)\n    -- USER-INPUT: Nonnegative radii allow fixed responses.\n    (hr : ∀ i, 0 ≤ r i)\n    -- USER-INPUT: Observable and unbiased on the box.\n    (hT : IsUnbiasedSurveyTotal D c r T)\n    -- USER-INPUT: Mean vertex risk is at most the floor.\n    (h : pmfExpect (PMF.uniform (U → Bool)) (fun x =>\n      surveyRisk D T (surveyVertex c r x)) ≤\n        surveyRiskFloor D r)\n    (x : U → Bool) (s : Finset U)\n    -- USER-INPUT: The sample has positive probability.\n    (hs : s ∈ D.support) :\n    T (surveyVertex c r x) s =\n      centeredHT D c (surveyVertex c r x) s",
+    "formalizationNotes": "By the <a href=\"#/result/expdesign-bounded-risk-decomposition\">risk decomposition</a>, a sum of nonnegative squared differences vanishes. Each vertex has positive weight even when several labels describe the same response. Samples outside the support need no restrictions.",
+    "hypotheses": [
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive inclusion",
+        "note": "Every unit can be observed, so $\\pi_i>0$."
+      },
+      {
+        "id": "hr",
+        "leanToken": "(hr :",
+        "label": "Nonnegative radii",
+        "note": "Every $r_i\\ge0$, with zero allowed for a fixed response."
+      },
+      {
+        "id": "hT",
+        "leanToken": "(hT :",
+        "label": "Observable unbiased rule",
+        "note": "The rule sees only the sampled responses and its design expectation equals the total throughout the box."
+      },
+      {
+        "id": "mean",
+        "leanToken": "(h :",
+        "label": "Average risk bound",
+        "note": "The average risk of $T$ over all endpoint choices is at most the marginal bound $L$."
+      },
+      {
+        "id": "hs",
+        "leanToken": "(hs :",
+        "label": "Possible sample",
+        "note": "The design assigns positive mass to $s$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorem 2, equality argument on pp. 7–8. Here an average bound suffices.",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "survey risk",
+      "equality case",
+      "unbiased estimation"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-risk-admissible",
+    "category": "expdesign",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "centeredHT_admissible",
+    "fullName": "StatLean.ExperimentalDesign.centeredHT_admissible",
+    "title": "Admissibility of the centered total estimator",
+    "citation": "Aronow and Lopatto (2026), Proposition 4, p. 4, and its proof. The conclusion records samplewise equality under weak risk domination.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.html#StatLean.ExperimentalDesign.centeredHT_admissible",
+    "informal": "A design $D$ draws a subset $s$ from a finite population. Assume <span data-link=\"hp\">every unit has inclusion probability $\\pi_i>0$</span>. Consider the box $|y_i-c_i|\\le r_i$. Let <span data-link=\"hT\">$T$ use only sampled labels and their responses on possible samples and have expectation $\\sum_i y_i$ throughout the box</span>. The centered <a href=\"#/result/expdesign-horvitz-thompson\">Horvitz–Thompson rule</a> adds the known center total to the weighted residuals,\n$$M(y,s)=\\sum_i c_i+\\sum_{i\\in s}\\frac{y_i-c_i}{\\pi_i}.$$\nFor any rule $F$, write $R_F(y)=E_D[(F(y,s)-\\sum_i y_i)^2]$. Suppose <span data-link=\"dominance\">$R_T(z)\\le R_M(z)$ throughout the box</span>. Then for <span data-link=\"hy\">every $y$ in the box</span> and <span data-link=\"hs\">any sample $s$ of positive probability</span>,\n$$T(y,s)=M(y,s).$$",
+    "summary": "A competitor that is no worse at every response must give the very same estimate on each possible sample.",
+    "leanSignature": "theorem centeredHT_admissible\n    (D : SamplingDesign U) (c r : U → ℝ)\n    (T : (U → ℝ) → Finset U → ℝ)\n    -- USER-INPUT: Every unit can be observed.\n    (hp : ∀ i, 0 < inclusionProb D i)\n    -- USER-INPUT: Observable and unbiased on the box.\n    (hT : IsUnbiasedSurveyTotal D c r T)\n    -- USER-INPUT: No higher risk anywhere in the box.\n    (h : ∀ y : U → ℝ, (∀ i, |y i - c i| ≤ r i) →\n      surveyRisk D T y ≤ surveyRisk D (centeredHT D c) y)\n    (y : U → ℝ)\n    -- USER-INPUT: The given response lies in the box.\n    (hy : ∀ i, |y i - c i| ≤ r i)\n    (s : Finset U)\n    -- USER-INPUT: The sample has positive probability.\n    (hs : s ∈ D.support) :\n    T y s = centeredHT D c y s",
+    "formalizationNotes": "Put a smaller box around $c$ with radii $|y_i-c_i|$. The chosen response is now a vertex. Compare the two finite averages and use <a href=\"#/result/expdesign-bounded-risk-unique\">equality at the vertex bound</a>. The given response already guarantees nonnegative original radii.",
+    "hypotheses": [
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive inclusion",
+        "note": "Every unit can be observed, so $\\pi_i>0$."
+      },
+      {
+        "id": "hT",
+        "leanToken": "(hT :",
+        "label": "Observable unbiased rule",
+        "note": "The rule sees only the sampled responses and its design expectation equals the total throughout the box."
+      },
+      {
+        "id": "dominance",
+        "leanToken": "(h :",
+        "label": "Risk comparison",
+        "note": "For every response in the box, the risk of $T$ is at most the risk of $M$."
+      },
+      {
+        "id": "hy",
+        "leanToken": "(hy :",
+        "label": "Response bounds",
+        "note": "The given vector satisfies $|y_i-c_i|\\le r_i$ for every unit."
+      },
+      {
+        "id": "hs",
+        "leanToken": "(hs :",
+        "label": "Possible sample",
+        "note": "The design assigns positive mass to $s$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Proposition 4, p. 4, and its proof. The conclusion records samplewise equality under weak risk domination.",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "survey risk",
+      "admissibility",
+      "unbiased estimation"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-risk-root",
+    "category": "expdesign",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "surveyRiskFloor_le_sqrt_mul_surveyRootMean",
+    "fullName": "StatLean.ExperimentalDesign.surveyRiskFloor_le_sqrt_mul_surveyRootMean",
+    "title": "A risk bound from averaging standard errors",
+    "citation": "Aronow and Lopatto (2026), Theorems 1–2, pp. 3 and 5–8, for the marginal bound and the vertex method. The root-mean refinement is derived here.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.html#StatLean.ExperimentalDesign.surveyRiskFloor_le_sqrt_mul_surveyRootMean",
+    "informal": "A design $D$ draws a subset $s$ from a finite population. Assume <span data-link=\"hp\">every unit has inclusion probability $\\pi_i>0$</span>. For known centers $c_i$ and <span data-link=\"hr\">radii $r_i\\ge0$</span>, consider responses satisfying $|y_i-c_i|\\le r_i$. Let <span data-link=\"hT\">$T$ use only sampled labels and their responses on possible samples and have expectation $\\sum_i y_i$ throughout the box</span>. The centered <a href=\"#/result/expdesign-horvitz-thompson\">Horvitz–Thompson rule</a> adds the known center total to the weighted residuals,\n$$M(y,s)=\\sum_i c_i+\\sum_{i\\in s}\\frac{y_i-c_i}{\\pi_i}.$$\nFor any rule $F$, write $R_F(y)=E_D[(F(y,s)-\\sum_i y_i)^2]$. Write $Y_\\varepsilon=(c_i+r_i\\varepsilon_i)_i$ and average uniformly over all sign choices $\\varepsilon_i\\in\\{-1,1\\}$. Use the two scales\n$$L=\\sum_i\\frac{r_i^2(1-\\pi_i)}{\\pi_i},\\qquad A=E_\\varepsilon\\sqrt{R_M(Y_\\varepsilon)}.$$\nIf <span data-link=\"hB\">$R_T(Y_\\varepsilon)\\le B$ for every sign choice</span>, then\n$$L\\le \\sqrt B\\,A.$$",
+    "summary": "A common risk ceiling must also control the marginal bound through the average standard error of the centered rule.",
+    "leanSignature": "theorem surveyRiskFloor_le_sqrt_mul_surveyRootMean\n    (D : SamplingDesign U) (c r : U → ℝ)\n    (T : (U → ℝ) → Finset U → ℝ)\n    -- USER-INPUT: Every unit can be observed.\n    (hp : ∀ i, 0 < inclusionProb D i)\n    -- USER-INPUT: Nonnegative radii allow fixed responses.\n    (hr : ∀ i, 0 ≤ r i)\n    -- USER-INPUT: Observable and unbiased on the box.\n    (hT : IsUnbiasedSurveyTotal D c r T)\n    (B : ℝ)\n    -- USER-INPUT: B bounds the risk at every vertex.\n    (hB : ∀ x, surveyRisk D T (surveyVertex c r x) ≤ B) :\n    surveyRiskFloor D r ≤ Real.sqrt B * surveyRootMean D c r",
+    "formalizationNotes": "Average the product of the two estimation errors over the design and the vertices. The result is $L$ by the same orthogonality that gives the <a href=\"#/result/expdesign-bounded-risk-decomposition\">squared discrepancy formula</a>. Cauchy–Schwarz at each vertex gives the result. The product form still applies when $A=0$.",
+    "hypotheses": [
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive inclusion",
+        "note": "Every unit can be observed, so $\\pi_i>0$."
+      },
+      {
+        "id": "hr",
+        "leanToken": "(hr :",
+        "label": "Nonnegative radii",
+        "note": "Every $r_i\\ge0$, with zero allowed for a fixed response."
+      },
+      {
+        "id": "hT",
+        "leanToken": "(hT :",
+        "label": "Observable unbiased rule",
+        "note": "The rule sees only the sampled responses and its design expectation equals the total throughout the box."
+      },
+      {
+        "id": "hB",
+        "leanToken": "(hB :",
+        "label": "Vertex risk bound",
+        "note": "The risk of $T$ is at most $B$ for each choice of endpoints."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorems 1–2, pp. 3 and 5–8, for the marginal bound and the vertex method. The root-mean refinement is derived here.",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "survey risk",
+      "standard error",
+      "risk lower bound"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-risk-product",
+    "category": "expdesign",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "exists_vertex_surveyRisk_mul_ge",
+    "fullName": "StatLean.ExperimentalDesign.exists_vertex_surveyRisk_mul_ge",
+    "title": "A squared lower bound witnessed at one vertex",
+    "citation": "Aronow and Lopatto (2026), Theorems 1–2, pp. 3 and 5–8, for the marginal bound and the vertex method. The root-mean refinement is derived here.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.html#StatLean.ExperimentalDesign.exists_vertex_surveyRisk_mul_ge",
+    "informal": "A design $D$ draws a subset $s$ from a finite population. Assume <span data-link=\"hp\">every unit has inclusion probability $\\pi_i>0$</span>. For known centers $c_i$ and <span data-link=\"hr\">radii $r_i\\ge0$</span>, consider responses satisfying $|y_i-c_i|\\le r_i$. Let <span data-link=\"hT\">$T$ use only sampled labels and their responses on possible samples and have expectation $\\sum_i y_i$ throughout the box</span>. The centered <a href=\"#/result/expdesign-horvitz-thompson\">Horvitz–Thompson rule</a> adds the known center total to the weighted residuals,\n$$M(y,s)=\\sum_i c_i+\\sum_{i\\in s}\\frac{y_i-c_i}{\\pi_i}.$$\nFor any rule $F$, write $R_F(y)=E_D[(F(y,s)-\\sum_i y_i)^2]$. Write $Y_\\varepsilon=(c_i+r_i\\varepsilon_i)_i$ and average uniformly over all sign choices $\\varepsilon_i\\in\\{-1,1\\}$. Use the two scales\n$$L=\\sum_i\\frac{r_i^2(1-\\pi_i)}{\\pi_i},\\qquad A=E_\\varepsilon\\sqrt{R_M(Y_\\varepsilon)}.$$\nThere exists a sign vector $\\varepsilon$ such that\n$$L^2\\le R_T(Y_\\varepsilon) A^2.$$",
+    "summary": "Taking a vertex of maximum competing risk gives a bound that uses only finite sums and square roots.",
+    "leanSignature": "theorem exists_vertex_surveyRisk_mul_ge\n    (D : SamplingDesign U) (c r : U → ℝ)\n    (T : (U → ℝ) → Finset U → ℝ)\n    -- USER-INPUT: Every unit can be observed.\n    (hp : ∀ i, 0 < inclusionProb D i)\n    -- USER-INPUT: Nonnegative radii allow fixed responses.\n    (hr : ∀ i, 0 ≤ r i)\n    -- USER-INPUT: Observable and unbiased on the box.\n    (hT : IsUnbiasedSurveyTotal D c r T) :\n    ∃ x, surveyRiskFloor D r ^ 2 ≤\n      surveyRisk D T (surveyVertex c r x) *\n        surveyRootMean D c r ^ 2",
+    "formalizationNotes": "Use the maximum of $R_T$ over the finite family of endpoint choices as a common bound in the <a href=\"#/result/expdesign-bounded-risk-root\">standard error inequality</a>. Both sides are nonnegative before squaring. When $A>0$, division gives the lower bound $L^2/A^2$.",
+    "hypotheses": [
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive inclusion",
+        "note": "Every unit can be observed, so $\\pi_i>0$."
+      },
+      {
+        "id": "hr",
+        "leanToken": "(hr :",
+        "label": "Nonnegative radii",
+        "note": "Every $r_i\\ge0$, with zero allowed for a fixed response."
+      },
+      {
+        "id": "hT",
+        "leanToken": "(hT :",
+        "label": "Observable unbiased rule",
+        "note": "The rule sees only the sampled responses and its design expectation equals the total throughout the box."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorems 1–2, pp. 3 and 5–8, for the marginal bound and the vertex method. The root-mean refinement is derived here.",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "survey risk",
+      "risk lower bound",
+      "vertex average"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-risk-scale",
+    "category": "expdesign",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "surveyRootMean_sq_le",
+    "fullName": "StatLean.ExperimentalDesign.surveyRootMean_sq_le",
+    "title": "How averaging standard errors affects the bound",
+    "citation": "Aronow and Lopatto (2026), Theorems 1–2, pp. 3 and 5–8, for the marginal bound and the vertex method. The root-mean refinement is derived here.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.html#StatLean.ExperimentalDesign.surveyRootMean_sq_le",
+    "informal": "A design $D$ draws a subset $s$ from a finite population. Assume <span data-link=\"hp\">every unit has inclusion probability $\\pi_i>0$</span>. The centered <a href=\"#/result/expdesign-horvitz-thompson\">Horvitz–Thompson rule</a> adds the known center total to the weighted residuals,\n$$M(y,s)=\\sum_i c_i+\\sum_{i\\in s}\\frac{y_i-c_i}{\\pi_i}.$$\nFor any rule $F$, write $R_F(y)=E_D[(F(y,s)-\\sum_i y_i)^2]$. Choose arbitrary offsets $r_i$. Write $Y_\\varepsilon=(c_i+r_i\\varepsilon_i)_i$ and average uniformly over all sign choices $\\varepsilon_i\\in\\{-1,1\\}$. Use the two scales\n$$L=\\sum_i\\frac{r_i^2(1-\\pi_i)}{\\pi_i},\\qquad A=E_\\varepsilon\\sqrt{R_M(Y_\\varepsilon)}.$$\nThen $A^2\\le L$.",
+    "summary": "The square of the average standard error cannot exceed the average variance.",
+    "leanSignature": "theorem surveyRootMean_sq_le\n    (D : SamplingDesign U) (c r : U → ℝ)\n    -- USER-INPUT: Every unit can be observed.\n    (hp : ∀ i, 0 < inclusionProb D i) :\n    surveyRootMean D c r ^ 2 ≤ surveyRiskFloor D r",
+    "formalizationNotes": "The difference $L-A^2$ is the variance over sign choices of $\\sqrt{R_M(Y_\\varepsilon)}$. The <a href=\"#/result/expdesign-bounded-risk-average\">vertex average identity</a> supplies its second moment. The offsets may have either sign.",
+    "hypotheses": [
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive inclusion",
+        "note": "Every unit can be observed, so $\\pi_i>0$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorems 1–2, pp. 3 and 5–8, for the marginal bound and the vertex method. The root-mean refinement is derived here.",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "survey risk",
+      "standard error",
+      "inclusion probability"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-risk-upper",
+    "category": "expdesign",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "surveyRisk_centeredHT_le",
+    "fullName": "StatLean.ExperimentalDesign.surveyRisk_centeredHT_le",
+    "title": "A risk ceiling under pairwise independent inclusion",
+    "citation": "Aronow and Lopatto (2026), Proposition 6, pp. 6–7. The condition here omits pairs involving a fixed coordinate.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.html#StatLean.ExperimentalDesign.surveyRisk_centeredHT_le",
+    "informal": "A design $D$ draws a subset $s$ from a finite population. Assume <span data-link=\"hp\">every unit has inclusion probability $\\pi_i>0$</span>. Fix centers $c_i$ and radii $r_i$. Suppose <span data-link=\"pair\">the inclusion indicators of any two distinct units with positive radii are independent</span>. The centered <a href=\"#/result/expdesign-horvitz-thompson\">Horvitz–Thompson rule</a> adds the known center total to the weighted residuals,\n$$M(y,s)=\\sum_i c_i+\\sum_{i\\in s}\\frac{y_i-c_i}{\\pi_i}.$$\nFor <span data-link=\"hy\">every response with $|y_i-c_i|\\le r_i$</span>, the design mean squared error is bounded by\n$$E_D[(M(y,s)-\\sum_i y_i)^2]\\le \\sum_i r_i^2\\frac{1-\\pi_i}{\\pi_i}.$$",
+    "summary": "The centered rule meets the marginal risk bound whenever the varying units have pairwise independent inclusion.",
+    "leanSignature": "theorem surveyRisk_centeredHT_le\n    (D : SamplingDesign U) (c r : U → ℝ)\n    -- USER-INPUT: Every unit can be observed.\n    (hp : ∀ i, 0 < inclusionProb D i)\n    -- USER-INPUT: Varying units are pairwise independent.\n    (hi : VaryingPairsIndependent D r)\n    (y : U → ℝ)\n    -- USER-INPUT: Every response is in its interval.\n    (hy : ∀ i, |y i - c i| ≤ r i) :\n    surveyRisk D (centeredHT D c) y ≤ surveyRiskFloor D r",
+    "formalizationNotes": "Use the <a href=\"#/result/expdesign-horvitz-thompson-variance\">variance formula</a>. A cross term vanishes by pairwise independence or because a residual is zero. The diagonal coefficients are nonnegative and each squared residual is at most $r_i^2$. The response bounds imply that every radius is nonnegative.",
+    "hypotheses": [
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive inclusion",
+        "note": "Every unit can be observed, so $\\pi_i>0$."
+      },
+      {
+        "id": "pair",
+        "leanToken": "(hi :",
+        "label": "Pairwise independence",
+        "note": "For distinct positive-radius units, the probability of joint inclusion is the product of the two marginals."
+      },
+      {
+        "id": "hy",
+        "leanToken": "(hy :",
+        "label": "Response bounds",
+        "note": "The given vector satisfies $|y_i-c_i|\\le r_i$ for every unit."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Proposition 6, pp. 6–7. The condition here omits pairs involving a fixed coordinate.",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "survey risk",
+      "pairwise independence",
+      "inclusion probability"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-risk-equality",
+    "category": "expdesign",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "surveyRootMean_sq_eq_iff",
+    "fullName": "StatLean.ExperimentalDesign.surveyRootMean_sq_eq_iff",
+    "title": "When the average standard error reaches its upper limit",
+    "citation": "Aronow and Lopatto (2026), Theorems 1–2, pp. 3 and 5–8, for the marginal bound and the vertex method. The root-mean refinement is derived here.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.html#StatLean.ExperimentalDesign.surveyRootMean_sq_eq_iff",
+    "informal": "A design $D$ draws a subset $s$ from a finite population. Assume <span data-link=\"hp\">every unit has inclusion probability $\\pi_i>0$</span>. For known centers $c_i$ and <span data-link=\"hr\">radii $r_i\\ge0$</span>, consider responses satisfying $|y_i-c_i|\\le r_i$. The centered <a href=\"#/result/expdesign-horvitz-thompson\">Horvitz–Thompson rule</a> adds the known center total to the weighted residuals,\n$$M(y,s)=\\sum_i c_i+\\sum_{i\\in s}\\frac{y_i-c_i}{\\pi_i}.$$\nFor any rule $F$, write $R_F(y)=E_D[(F(y,s)-\\sum_i y_i)^2]$. Write $Y_\\varepsilon=(c_i+r_i\\varepsilon_i)_i$ and average uniformly over all sign choices $\\varepsilon_i\\in\\{-1,1\\}$. Use the two scales\n$$L=\\sum_i\\frac{r_i^2(1-\\pi_i)}{\\pi_i},\\qquad A=E_\\varepsilon\\sqrt{R_M(Y_\\varepsilon)}.$$\nFor distinct units with $r_i,r_j>0$, write $\\pi_{ij}=P_D(i,j\\in s)$. Then $A^2=L$ holds exactly when $\\pi_{ij}=\\pi_i\\pi_j$ for all such pairs.",
+    "summary": "The marginal probabilities determine the average variance, but equality for the average standard error also tests pairwise independence.",
+    "leanSignature": "theorem surveyRootMean_sq_eq_iff\n    (D : SamplingDesign U) (c r : U → ℝ)\n    -- USER-INPUT: Every unit can be observed.\n    (hp : ∀ i, 0 < inclusionProb D i)\n    -- USER-INPUT: Nonnegative radii allow fixed responses.\n    (hr : ∀ i, 0 ≤ r i) :\n    surveyRootMean D c r ^ 2 = surveyRiskFloor D r ↔\n      VaryingPairsIndependent D r",
+    "formalizationNotes": "The <a href=\"#/result/expdesign-bounded-risk-scale\">variance over signs</a> vanishes precisely when all vertex risks are equal. Switch two endpoints and take the mixed difference of the four risks to isolate their joint inclusion coefficient. Conversely the off-diagonal terms all vanish under the stated condition.",
+    "hypotheses": [
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive inclusion",
+        "note": "Every unit can be observed, so $\\pi_i>0$."
+      },
+      {
+        "id": "hr",
+        "leanToken": "(hr :",
+        "label": "Nonnegative radii",
+        "note": "Every $r_i\\ge0$, with zero allowed for a fixed response."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorems 1–2, pp. 3 and 5–8, for the marginal bound and the vertex method. The root-mean refinement is derived here.",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "survey risk",
+      "standard error",
+      "pairwise independence"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-risk-gap",
+    "category": "expdesign",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "surveyRisk_gap_of_not_independent",
+    "fullName": "StatLean.ExperimentalDesign.surveyRisk_gap_of_not_independent",
+    "title": "A strict risk penalty for dependent inclusion",
+    "citation": "Aronow and Lopatto (2026), Theorems 1–2, pp. 3 and 5–8, for the marginal bound and the vertex method. The root-mean refinement is derived here.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.html#StatLean.ExperimentalDesign.surveyRisk_gap_of_not_independent",
+    "informal": "A design $D$ draws a subset $s$ from a finite population. Assume <span data-link=\"hp\">every unit has inclusion probability $\\pi_i>0$</span>. For known centers $c_i$ and <span data-link=\"hr\">radii $r_i\\ge0$</span>, consider responses satisfying $|y_i-c_i|\\le r_i$. Let <span data-link=\"hT\">$T$ use only sampled labels and their responses on possible samples and have expectation $\\sum_i y_i$ throughout the box</span>. The centered <a href=\"#/result/expdesign-horvitz-thompson\">Horvitz–Thompson rule</a> adds the known center total to the weighted residuals,\n$$M(y,s)=\\sum_i c_i+\\sum_{i\\in s}\\frac{y_i-c_i}{\\pi_i}.$$\nFor any rule $F$, write $R_F(y)=E_D[(F(y,s)-\\sum_i y_i)^2]$. Write $Y_\\varepsilon=(c_i+r_i\\varepsilon_i)_i$ and average uniformly over all sign choices $\\varepsilon_i\\in\\{-1,1\\}$. Use the two scales\n$$L=\\sum_i\\frac{r_i^2(1-\\pi_i)}{\\pi_i},\\qquad A=E_\\varepsilon\\sqrt{R_M(Y_\\varepsilon)}.$$\nSuppose <span data-link=\"depend\">two distinct positive-radius units have dependent inclusion indicators</span>. Some vertex then satisfies\n$$L < \\frac{L^2}{A^2}\\le R_T(Y_\\varepsilon).$$",
+    "summary": "Dependence between two units whose responses can vary forces a computable excess above the marginal lower bound.",
+    "leanSignature": "theorem surveyRisk_gap_of_not_independent\n    (D : SamplingDesign U) (c r : U → ℝ)\n    (T : (U → ℝ) → Finset U → ℝ)\n    -- USER-INPUT: Every unit can be observed.\n    (hp : ∀ i, 0 < inclusionProb D i)\n    -- USER-INPUT: Nonnegative radii allow fixed responses.\n    (hr : ∀ i, 0 ≤ r i)\n    -- USER-INPUT: Observable and unbiased on the box.\n    (hT : IsUnbiasedSurveyTotal D c r T)\n    -- USER-INPUT: Some varying pair fails independence.\n    (hi : ¬VaryingPairsIndependent D r) :\n    surveyRiskFloor D r <\n      surveyRiskFloor D r ^ 2 / surveyRootMean D c r ^ 2 ∧\n      ∃ x, surveyRiskFloor D r ^ 2 / surveyRootMean D c r ^ 2 ≤\n        surveyRisk D T (surveyVertex c r x)",
+    "formalizationNotes": "The <a href=\"#/result/expdesign-bounded-risk-equality\">equality condition</a> gives $A^2<L$. The <a href=\"#/result/expdesign-bounded-risk-product\">squared inequality</a> then forces $A>0$ before division. The bound can still fall short of the optimal risk, so the conclusion is a strict improvement without a general sharpness claim.",
+    "hypotheses": [
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive inclusion",
+        "note": "Every unit can be observed, so $\\pi_i>0$."
+      },
+      {
+        "id": "hr",
+        "leanToken": "(hr :",
+        "label": "Nonnegative radii",
+        "note": "Every $r_i\\ge0$, with zero allowed for a fixed response."
+      },
+      {
+        "id": "hT",
+        "leanToken": "(hT :",
+        "label": "Observable unbiased rule",
+        "note": "The rule sees only the sampled responses and its design expectation equals the total throughout the box."
+      },
+      {
+        "id": "depend",
+        "leanToken": "(hi :",
+        "label": "Dependent pair",
+        "note": "Two distinct positive-radius units have joint inclusion probability different from the product of their marginals."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorems 1–2, pp. 3 and 5–8, for the marginal bound and the vertex method. The root-mean refinement is derived here.",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "survey risk",
+      "risk lower bound",
+      "pairwise independence"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-risk-attain",
+    "category": "expdesign",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "exists_unbiased_surveyRisk_le_iff",
+    "fullName": "StatLean.ExperimentalDesign.exists_unbiased_surveyRisk_le_iff",
+    "title": "Which sampling designs attain the marginal risk bound?",
+    "citation": "Aronow and Lopatto (2026), Theorem 2, p. 3, for positive radii. This version treats fixed coordinates and quantifies over observable rules directly.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BoundedRisk.html#StatLean.ExperimentalDesign.exists_unbiased_surveyRisk_le_iff",
+    "informal": "A design $D$ draws a subset $s$ from a finite population. Assume <span data-link=\"hp\">every unit has inclusion probability $\\pi_i>0$</span>. For known centers $c_i$ and <span data-link=\"hr\">radii $r_i\\ge0$</span>, consider responses satisfying $|y_i-c_i|\\le r_i$. Define the marginal bound $L=\\sum_i r_i^2(1-\\pi_i)/\\pi_i$. For distinct units with $r_i,r_j>0$, write $\\pi_{ij}=P_D(i,j\\in s)$. There exists a rule $T$ using only sampled labels and their responses on each possible sample, with\n$$E_D T(y,s)=\\sum_i y_i,\\qquad E_D[(T(y,s)-\\sum_i y_i)^2]\\le L$$\nthroughout the box if and only if $\\pi_{ij}=\\pi_i\\pi_j$ for all such pairs.",
+    "summary": "A guarantee at the marginal lower bound is possible exactly under pairwise independent inclusion for the varying units.",
+    "leanSignature": "theorem exists_unbiased_surveyRisk_le_iff\n    (D : SamplingDesign U) (c r : U → ℝ)\n    -- USER-INPUT: Every unit can be observed.\n    (hp : ∀ i, 0 < inclusionProb D i)\n    -- USER-INPUT: Nonnegative radii allow fixed responses.\n    (hr : ∀ i, 0 ≤ r i) :\n    (∃ T, IsUnbiasedSurveyTotal D c r T ∧\n      ∀ y : U → ℝ, (∀ i, |y i - c i| ≤ r i) →\n        surveyRisk D T y ≤ surveyRiskFloor D r) ↔\n      VaryingPairsIndependent D r",
+    "formalizationNotes": "For necessity use the <a href=\"#/result/expdesign-bounded-risk-gap\">strict penalty</a>. For sufficiency, weight sampled deviations from the interval centers by inverse inclusion probabilities and add the known center total. This <a href=\"#/result/expdesign-bounded-risk-upper\">centered rule meets the ceiling</a>. Each competing rule here is evaluated by finite sums at fixed responses, without a measurability condition across the box.",
+    "hypotheses": [
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive inclusion",
+        "note": "Every unit can be observed, so $\\pi_i>0$."
+      },
+      {
+        "id": "hr",
+        "leanToken": "(hr :",
+        "label": "Nonnegative radii",
+        "note": "Every $r_i\\ge0$, with zero allowed for a fixed response."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorem 2, p. 3, for positive radii. This version treats fixed coordinates and quantifies over observable rules directly.",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "survey risk",
+      "pairwise independence",
+      "unbiased estimation"
+    ]
+  },
+  {
     "id": "expdesign-srs-inclusion-probability",
     "category": "expdesign",
     "kind": "theorem",

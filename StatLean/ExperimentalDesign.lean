@@ -8,6 +8,7 @@ import StatLean.ExperimentalDesign.Randomization.SamplingEquivalence
 import StatLean.ExperimentalDesign.Randomization.Blocked
 import StatLean.ExperimentalDesign.SurveySampling.InclusionProbability
 import StatLean.ExperimentalDesign.SurveySampling.HorvitzThompson
+import StatLean.ExperimentalDesign.SurveySampling.BoundedRisk
 import StatLean.ExperimentalDesign.SurveySampling.SimpleRandomSampling
 import StatLean.ExperimentalDesign.Factorial.TwoLevel
 import StatLean.ExperimentalDesign.Analysis.OneWayANOVA
