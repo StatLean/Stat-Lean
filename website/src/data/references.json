@@ -60,6 +60,11 @@
     "html": "J. D. Angrist, G. W. Imbens and D. B. Rubin, “Identification of causal effects using instrumental variables,” *Journal of the American Statistical Association* **91** (1996), 444–455."
   },
   {
+    "key": "aronow-samii2013",
+    "sortKey": "Aronow",
+    "html": "P. M. Aronow and C. Samii, “Conservative variance estimation for sampling designs with zero pairwise inclusion probabilities,” Survey Methodology 39(1) (2013), 231–241."
+  },
+  {
     "key": "aronszajn1950",
     "sortKey": "Aronszajn",
     "html": "N. Aronszajn, \"Theory of reproducing kernels,\" *Transactions of the American Mathematical Society* **68**(3), 1950, pp. 337–404."
@@ -1163,6 +1168,11 @@
     "key": "harris1956",
     "sortKey": "Harris",
     "html": "T. E. Harris, \"The existence of stationary measures for certain Markov processes,\" in *Proceedings of the Third Berkeley Symposium on Mathematical Statistics and Probability* **2**, University of California Press, Berkeley, 1956, pp. 113–124."
+  },
+  {
+    "key": "harshaw-middleton-savje2026",
+    "sortKey": "Harshaw",
+    "html": "C. Harshaw, J. Middleton and F. Sävje, “Optimized variance estimation under interference and complex experimental designs,” arXiv:2112.01709v3 (2026)."
   },
   {
     "key": "harvey-ruiz-shephard1994",

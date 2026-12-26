@@ -1,0 +1,38 @@
+{
+  "root": "StatLean.ExperimentalDesign.isSampleObservable_htVarianceEstimate",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.isSampleObservable_htVarianceEstimate","label":"isSampleObservable_htVarianceEstimate","full":"StatLean.ExperimentalDesign.isSampleObservable_htVarianceEstimate","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.SurveySampling.VarianceBias"},
+    {"id":"StatLean.ExperimentalDesign.SamplingDesign","label":"SamplingDesign","full":"StatLean.ExperimentalDesign.SamplingDesign","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Core.Design"},
+    {"id":"StatLean.ExperimentalDesign.IsSampleObservable","label":"IsSampleObservable","full":"StatLean.ExperimentalDesign.IsSampleObservable","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.VarianceBias"},
+    {"id":"StatLean.ExperimentalDesign.htVarianceEstimate","label":"htVarianceEstimate","full":"StatLean.ExperimentalDesign.htVarianceEstimate","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.VarianceBias"},
+    {"id":"StatLean.ExperimentalDesign.horvitzThompson","label":"horvitzThompson","full":"StatLean.ExperimentalDesign.horvitzThompson","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.HorvitzThompson"},
+    {"id":"StatLean.ExperimentalDesign.populationTotal","label":"populationTotal","full":"StatLean.ExperimentalDesign.populationTotal","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Core.FinitePopulation"},
+    {"id":"StatLean.ExperimentalDesign.pairInclusionProb","label":"pairInclusionProb","full":"StatLean.ExperimentalDesign.pairInclusionProb","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.InclusionProbability"},
+    {"id":"Finset.sum_congr","label":"sum_congr","full":"Finset.sum_congr","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Basic"},
+    {"id":"StatLean.ExperimentalDesign.inclusionProb","label":"inclusionProb","full":"StatLean.ExperimentalDesign.inclusionProb","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.InclusionProbability"},
+    {"id":"StatLean.ExperimentalDesign.pmfExpect","label":"pmfExpect","full":"StatLean.ExperimentalDesign.pmfExpect","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.ForMathlib.PMFExpectation"},
+    {"id":"StatLean.ExperimentalDesign.inclusionIndicator","label":"inclusionIndicator","full":"StatLean.ExperimentalDesign.inclusionIndicator","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Core.Design"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.isSampleObservable_htVarianceEstimate","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.isSampleObservable_htVarianceEstimate","target":"StatLean.ExperimentalDesign.IsSampleObservable"},
+    {"source":"StatLean.ExperimentalDesign.isSampleObservable_htVarianceEstimate","target":"StatLean.ExperimentalDesign.htVarianceEstimate"},
+    {"source":"StatLean.ExperimentalDesign.isSampleObservable_htVarianceEstimate","target":"StatLean.ExperimentalDesign.horvitzThompson"},
+    {"source":"StatLean.ExperimentalDesign.isSampleObservable_htVarianceEstimate","target":"StatLean.ExperimentalDesign.populationTotal"},
+    {"source":"StatLean.ExperimentalDesign.isSampleObservable_htVarianceEstimate","target":"StatLean.ExperimentalDesign.pairInclusionProb"},
+    {"source":"StatLean.ExperimentalDesign.isSampleObservable_htVarianceEstimate","target":"Finset.sum_congr"},
+    {"source":"StatLean.ExperimentalDesign.IsSampleObservable","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.htVarianceEstimate","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.htVarianceEstimate","target":"StatLean.ExperimentalDesign.horvitzThompson"},
+    {"source":"StatLean.ExperimentalDesign.htVarianceEstimate","target":"StatLean.ExperimentalDesign.populationTotal"},
+    {"source":"StatLean.ExperimentalDesign.htVarianceEstimate","target":"StatLean.ExperimentalDesign.pairInclusionProb"},
+    {"source":"StatLean.ExperimentalDesign.horvitzThompson","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.horvitzThompson","target":"StatLean.ExperimentalDesign.inclusionProb"},
+    {"source":"StatLean.ExperimentalDesign.pairInclusionProb","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.pairInclusionProb","target":"StatLean.ExperimentalDesign.pmfExpect"},
+    {"source":"StatLean.ExperimentalDesign.pairInclusionProb","target":"StatLean.ExperimentalDesign.inclusionIndicator"},
+    {"source":"StatLean.ExperimentalDesign.inclusionProb","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.inclusionProb","target":"StatLean.ExperimentalDesign.pmfExpect"},
+    {"source":"StatLean.ExperimentalDesign.inclusionProb","target":"StatLean.ExperimentalDesign.inclusionIndicator"}
+  ]
+}
