@@ -1,0 +1,24 @@
+{
+  "root": "StatLean.ComputationalStatistics.collisionVarianceEstimate_eq_disjoint",
+  "nodes": [
+    {"id":"StatLean.ComputationalStatistics.collisionVarianceEstimate_eq_disjoint","label":"collisionVarianceEstimate_eq_disjoint","full":"StatLean.ComputationalStatistics.collisionVarianceEstimate_eq_disjoint","kind":"root","decl":"thm","module":"StatLean.ComputationalStatistics.Resampling.CollisionVarianceEstimator"},
+    {"id":"StatLean.ComputationalStatistics.collisionVarianceEstimate","label":"collisionVarianceEstimate","full":"StatLean.ComputationalStatistics.collisionVarianceEstimate","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.CollisionVarianceEstimator"},
+    {"id":"StatLean.ComputationalStatistics.simpsonEstimate","label":"simpsonEstimate","full":"StatLean.ComputationalStatistics.simpsonEstimate","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.CollisionVarianceEstimator"},
+    {"id":"StatLean.ComputationalStatistics.disjointMatchFraction","label":"disjointMatchFraction","full":"StatLean.ComputationalStatistics.disjointMatchFraction","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.CollisionVarianceEstimator"},
+    {"id":"StatLean.ComputationalStatistics.tripleMatchFraction","label":"tripleMatchFraction","full":"StatLean.ComputationalStatistics.tripleMatchFraction","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.CollisionVarianceEstimator"},
+    {"id":"StatLean.ComputationalStatistics.categoricalCounts","label":"categoricalCounts","full":"StatLean.ComputationalStatistics.categoricalCounts","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.CategoricalCounts"},
+    {"id":"IsOrderedAddMonoid.toAddLeftMono","label":"toAddLeftMono","full":"IsOrderedAddMonoid.toAddLeftMono","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Defs"}
+  ],
+  "edges": [
+    {"source":"StatLean.ComputationalStatistics.collisionVarianceEstimate_eq_disjoint","target":"StatLean.ComputationalStatistics.collisionVarianceEstimate"},
+    {"source":"StatLean.ComputationalStatistics.collisionVarianceEstimate_eq_disjoint","target":"StatLean.ComputationalStatistics.simpsonEstimate"},
+    {"source":"StatLean.ComputationalStatistics.collisionVarianceEstimate_eq_disjoint","target":"StatLean.ComputationalStatistics.disjointMatchFraction"},
+    {"source":"StatLean.ComputationalStatistics.collisionVarianceEstimate_eq_disjoint","target":"StatLean.ComputationalStatistics.tripleMatchFraction"},
+    {"source":"StatLean.ComputationalStatistics.collisionVarianceEstimate_eq_disjoint","target":"StatLean.ComputationalStatistics.categoricalCounts"},
+    {"source":"StatLean.ComputationalStatistics.collisionVarianceEstimate_eq_disjoint","target":"IsOrderedAddMonoid.toAddLeftMono"},
+    {"source":"StatLean.ComputationalStatistics.collisionVarianceEstimate","target":"StatLean.ComputationalStatistics.tripleMatchFraction"},
+    {"source":"StatLean.ComputationalStatistics.collisionVarianceEstimate","target":"StatLean.ComputationalStatistics.simpsonEstimate"},
+    {"source":"StatLean.ComputationalStatistics.simpsonEstimate","target":"StatLean.ComputationalStatistics.categoricalCounts"},
+    {"source":"StatLean.ComputationalStatistics.tripleMatchFraction","target":"StatLean.ComputationalStatistics.categoricalCounts"}
+  ]
+}
