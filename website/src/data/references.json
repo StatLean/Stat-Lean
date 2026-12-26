@@ -500,6 +500,11 @@
     "html": "H. Kahn and A. W. Marshall, \"Methods of reducing sample size in Monte Carlo computations,\" *Journal of the Operations Research Society of America* **1**(5), 1953, pp. 263–278."
   },
   {
+    "key": "kairouz-bonawitz-ramage2016",
+    "sortKey": "Kairouz",
+    "html": "P. Kairouz, K. Bonawitz and D. Ramage, \"Discrete Distribution Estimation under Local Privacy,\" *Proceedings of the 33rd International Conference on Machine Learning*, PMLR **48** (2016), pp. 2436–2444, supplementary material, Appendix E."
+  },
+  {
     "key": "metropolis-ulam1949",
     "sortKey": "Metropolis",
     "html": "N. Metropolis and S. Ulam, \"The Monte Carlo method,\" *Journal of the American Statistical Association* **44**(247), 1949, pp. 335–341."
