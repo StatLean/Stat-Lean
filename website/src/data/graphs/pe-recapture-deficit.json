@@ -1,0 +1,31 @@
+{
+  "root": "StatLean.PointEstimation.chapmanDeficit_spec",
+  "nodes": [
+    {"id":"StatLean.PointEstimation.chapmanDeficit_spec","label":"chapmanDeficit_spec","full":"StatLean.PointEstimation.chapmanDeficit_spec","kind":"root","decl":"thm","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"StatLean.PointEstimation.chapmanDeficit","label":"chapmanDeficit","full":"StatLean.PointEstimation.chapmanDeficit","kind":"repo","decl":"def","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"StatLean.PointEstimation.recaptureLaw","label":"recaptureLaw","full":"StatLean.PointEstimation.recaptureLaw","kind":"repo","decl":"def","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"StatLean.PointEstimation.recaptureMass","label":"recaptureMass","full":"StatLean.PointEstimation.recaptureMass","kind":"repo","decl":"def","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"MeasureTheory.measureReal_def","label":"measureReal_def","full":"MeasureTheory.measureReal_def","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.MeasureSpaceDef"},
+    {"id":"MeasureTheory.Measure.finsetSum_apply","label":"finsetSum_apply","full":"MeasureTheory.Measure.finsetSum_apply","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.Module"},
+    {"id":"Finset.sum_congr","label":"sum_congr","full":"Finset.sum_congr","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Basic"},
+    {"id":"MeasureTheory.Measure.dirac_apply'","label":"dirac_apply'","full":"MeasureTheory.Measure.dirac_apply'","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.Dirac.Def"},
+    {"id":"mul_ite","label":"mul_ite","full":"mul_ite","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Notation.Defs"},
+    {"id":"mul_one","label":"mul_one","full":"mul_one","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"},
+    {"id":"Finset.sum_ite_eq'","label":"sum_ite_eq'","full":"Finset.sum_ite_eq'","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Piecewise"},
+    {"id":"ENNReal.toReal_ofReal","label":"toReal_ofReal","full":"ENNReal.toReal_ofReal","kind":"mathlib","decl":"thm","module":"Mathlib.Basic.ENNReal.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.PointEstimation.chapmanDeficit_spec","target":"StatLean.PointEstimation.chapmanDeficit"},
+    {"source":"StatLean.PointEstimation.chapmanDeficit_spec","target":"StatLean.PointEstimation.recaptureLaw"},
+    {"source":"StatLean.PointEstimation.chapmanDeficit_spec","target":"StatLean.PointEstimation.recaptureMass"},
+    {"source":"StatLean.PointEstimation.chapmanDeficit_spec","target":"MeasureTheory.measureReal_def"},
+    {"source":"StatLean.PointEstimation.chapmanDeficit_spec","target":"MeasureTheory.Measure.finsetSum_apply"},
+    {"source":"StatLean.PointEstimation.chapmanDeficit_spec","target":"Finset.sum_congr"},
+    {"source":"StatLean.PointEstimation.chapmanDeficit_spec","target":"MeasureTheory.Measure.dirac_apply'"},
+    {"source":"StatLean.PointEstimation.chapmanDeficit_spec","target":"mul_ite"},
+    {"source":"StatLean.PointEstimation.chapmanDeficit_spec","target":"mul_one"},
+    {"source":"StatLean.PointEstimation.chapmanDeficit_spec","target":"Finset.sum_ite_eq'"},
+    {"source":"StatLean.PointEstimation.chapmanDeficit_spec","target":"ENNReal.toReal_ofReal"},
+    {"source":"StatLean.PointEstimation.recaptureLaw","target":"StatLean.PointEstimation.recaptureMass"}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "root": "StatLean.PointEstimation.isProbabilityMeasure_recaptureLaw",
+  "nodes": [
+    {"id":"StatLean.PointEstimation.isProbabilityMeasure_recaptureLaw","label":"isProbabilityMeasure_recaptureLaw","full":"StatLean.PointEstimation.isProbabilityMeasure_recaptureLaw","kind":"root","decl":"thm","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"StatLean.PointEstimation.recaptureLaw","label":"recaptureLaw","full":"StatLean.PointEstimation.recaptureLaw","kind":"repo","decl":"def","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"MeasureTheory.isProbabilityMeasure_iff","label":"isProbabilityMeasure_iff","full":"MeasureTheory.isProbabilityMeasure_iff","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.Typeclasses.Probability"},
+    {"id":"StatLean.PointEstimation.recaptureMass","label":"recaptureMass","full":"StatLean.PointEstimation.recaptureMass","kind":"repo","decl":"def","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"MeasureTheory.Measure.finsetSum_apply","label":"finsetSum_apply","full":"MeasureTheory.Measure.finsetSum_apply","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.Module"},
+    {"id":"Finset.sum_congr","label":"sum_congr","full":"Finset.sum_congr","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Basic"},
+    {"id":"MeasureTheory.Measure.dirac.isProbabilityMeasure","label":"isProbabilityMeasure","full":"MeasureTheory.Measure.dirac.isProbabilityMeasure","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.Dirac.Basic"},
+    {"id":"mul_one","label":"mul_one","full":"mul_one","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"},
+    {"id":"ENNReal.ofReal_sum_of_nonneg","label":"ofReal_sum_of_nonneg","full":"ENNReal.ofReal_sum_of_nonneg","kind":"mathlib","decl":"thm","module":"Mathlib.Basic.ENNReal.BigOperators"},
+    {"id":"ENNReal.ofReal_one","label":"ofReal_one","full":"ENNReal.ofReal_one","kind":"mathlib","decl":"thm","module":"Mathlib.Basic.ENNReal.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.PointEstimation.isProbabilityMeasure_recaptureLaw","target":"StatLean.PointEstimation.recaptureLaw"},
+    {"source":"StatLean.PointEstimation.isProbabilityMeasure_recaptureLaw","target":"MeasureTheory.isProbabilityMeasure_iff"},
+    {"source":"StatLean.PointEstimation.isProbabilityMeasure_recaptureLaw","target":"StatLean.PointEstimation.recaptureMass"},
+    {"source":"StatLean.PointEstimation.isProbabilityMeasure_recaptureLaw","target":"MeasureTheory.Measure.finsetSum_apply"},
+    {"source":"StatLean.PointEstimation.isProbabilityMeasure_recaptureLaw","target":"Finset.sum_congr"},
+    {"source":"StatLean.PointEstimation.isProbabilityMeasure_recaptureLaw","target":"MeasureTheory.Measure.dirac.isProbabilityMeasure"},
+    {"source":"StatLean.PointEstimation.isProbabilityMeasure_recaptureLaw","target":"mul_one"},
+    {"source":"StatLean.PointEstimation.isProbabilityMeasure_recaptureLaw","target":"ENNReal.ofReal_sum_of_nonneg"},
+    {"source":"StatLean.PointEstimation.isProbabilityMeasure_recaptureLaw","target":"ENNReal.ofReal_one"},
+    {"source":"StatLean.PointEstimation.recaptureLaw","target":"StatLean.PointEstimation.recaptureMass"}
+  ]
+}

@@ -32,6 +32,7 @@ import StatLean.PointEstimation.UMVU.Basic
 import StatLean.PointEstimation.UMVU.CovarianceCriterion
 import StatLean.PointEstimation.UMVU.LehmannScheffe
 import StatLean.PointEstimation.UMVU.RaoBlackwell
+import StatLean.PointEstimation.UMVU.Chapman
 import StatLean.PointEstimation.InformationInequality.Defs
 import StatLean.PointEstimation.InformationInequality.Additivity
 import StatLean.PointEstimation.InformationInequality.Attainment

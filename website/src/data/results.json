@@ -24332,6 +24332,742 @@
     ]
   },
   {
+    "id": "pe-recapture-sum",
+    "category": "pointestimation",
+    "crossListed": [
+      "expdesign"
+    ],
+    "kind": "theorem",
+    "leanName": "integral_recaptureLaw",
+    "fullName": "StatLean.PointEstimation.integral_recaptureLaw",
+    "title": "A Finite Sum for the Recapture Law",
+    "citation": "Dupuis et al. (2012), §3.1, p. 486 for the two-sample design. The result is derived here.",
+    "shortRef": "Dupuis et al. (2012), §3.1",
+    "file": "StatLean/PointEstimation/UMVU/Chapman.lean",
+    "docGenUrl": "../docs/StatLean/PointEstimation/UMVU/Chapman.html#StatLean.PointEstimation.integral_recaptureLaw",
+    "informal": "For nonnegative integers $M,n,N$ put $K=\\min(M,n)$. If $M,n\\le N$, assign each integer $0\\le x\\le K$ mass $$p_x=\\frac{\\binom Mx\\binom{N-M}{n-x}}{\\binom Nn}.$$ Take $p_x=0$ for infeasible sample sizes or counts. For the measure $\\nu$ placing mass $p_x$ at $x$ and any real function $g$ on $\\{0,\\ldots,K\\}$, $$\\int g\\,d\\nu=\\sum_{x=0}^{K}p_x g(x).$$",
+    "summary": "Compute integrals over the overlap count by an explicit hypergeometric sum.",
+    "leanSignature": "theorem integral_recaptureLaw\n    (g : Fin (min M n + 1) → ℝ) :\n    ∫ i, g i ∂recaptureLaw M n N =\n      ∑ i : Fin (min M n + 1),\n        recaptureMass M n N i.val * g i",
+    "formalizationNotes": "Invalid sizes give the zero measure. For feasible sizes the <a href=\"#/result/pe-recapture-design\">sampling identity</a> identifies this measure with the law of the overlap in a uniform sample.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Dupuis, B. Kaynar, A. Ridder, R. Rubinstein and R. Vaisman, \"Counting with Combined Splitting and Capture-Recapture Methods,\" *Stochastic Models* **28**(3), 2012, pp. 478–502. DOI 10.1080/15326349.2012.699761.",
+      "pointer": "§3.1, p. 486 for the two-sample design. The result is derived here.",
+      "keys": [
+        "dupuis-et-al2012"
+      ]
+    },
+    "keywords": [
+      "capture–recapture",
+      "hypergeometric distribution",
+      "finite population"
+    ]
+  },
+  {
+    "id": "pe-recapture-design",
+    "category": "pointestimation",
+    "crossListed": [
+      "expdesign"
+    ],
+    "kind": "theorem",
+    "leanName": "pmfExpect_recapture",
+    "fullName": "StatLean.PointEstimation.pmfExpect_recapture",
+    "title": "Counting Recaptures in a Uniform Sample",
+    "citation": "Dupuis et al. (2012), §3.1, p. 486 for the two-sample design. The result is derived here.",
+    "shortRef": "Dupuis et al. (2012), §3.1",
+    "file": "StatLean/PointEstimation/UMVU/Chapman.lean",
+    "docGenUrl": "../docs/StatLean/PointEstimation/UMVU/Chapman.html#StatLean.PointEstimation.pmfExpect_recapture",
+    "informal": "Let $A$ be a fixed subset of $M$ marked individuals in a finite population $U$ of size $N$. Choose $S$ uniformly among all subsets of <span data-link=\"hU\">size $n\\le N$</span>. For any real function $f$ on the nonnegative integers, $$\\mathbb E f(|S\\cap A|)=\\sum_{x=0}^{\\min(M,n)}\\frac{\\binom Mx\\binom{N-M}{n-x}}{\\binom Nn}f(x).$$ A binomial coefficient is zero if too many individuals are requested.",
+    "summary": "Counting marked and unmarked subsets gives the law of the observed overlap.",
+    "leanSignature": "theorem pmfExpect_recapture\n    {U : Type*} [Fintype U] [DecidableEq U]\n    (A : Finset U) (f : ℕ → ℝ)\n    -- USER-INPUT: the second sample fits in the population.\n    (hn : n ≤ Fintype.card U) :\n    pmfExpect (simpleRandomSampling n hn)\n        (fun s => f #(s ∩ A)) =\n      ∫ i, f i.val ∂recaptureLaw A.card n (Fintype.card U)",
+    "formalizationNotes": "Partition the samples by their overlap. The inverse to splitting a sample into its marked and unmarked parts is their union. The equality holds conditional on any fixed marked set.",
+    "hypotheses": [
+      {
+        "id": "hU",
+        "leanToken": "hn : n ≤ Fintype.card U",
+        "label": "feasible sample",
+        "note": "The sample size $n$ does not exceed the number of elements of $U$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Dupuis, B. Kaynar, A. Ridder, R. Rubinstein and R. Vaisman, \"Counting with Combined Splitting and Capture-Recapture Methods,\" *Stochastic Models* **28**(3), 2012, pp. 478–502. DOI 10.1080/15326349.2012.699761.",
+      "pointer": "§3.1, p. 486 for the two-sample design. The result is derived here.",
+      "keys": [
+        "dupuis-et-al2012"
+      ]
+    },
+    "keywords": [
+      "capture–recapture",
+      "simple random sampling",
+      "hypergeometric distribution"
+    ]
+  },
+  {
+    "id": "pe-recapture-probability",
+    "category": "pointestimation",
+    "crossListed": [
+      "expdesign"
+    ],
+    "kind": "theorem",
+    "leanName": "isProbabilityMeasure_recaptureLaw",
+    "fullName": "StatLean.PointEstimation.isProbabilityMeasure_recaptureLaw",
+    "title": "Normalization of the Recapture Law",
+    "citation": "Dupuis et al. (2012), §3.1, p. 486 for the two-sample design. The result is derived here.",
+    "shortRef": "Dupuis et al. (2012), §3.1",
+    "file": "StatLean/PointEstimation/UMVU/Chapman.lean",
+    "docGenUrl": "../docs/StatLean/PointEstimation/UMVU/Chapman.html#StatLean.PointEstimation.isProbabilityMeasure_recaptureLaw",
+    "informal": "In a population of $N$ individuals, mark <span data-link=\"hM\">$M\\le N$</span> of them. Draw a uniform subset of <span data-link=\"hn\">size $n\\le N$</span> without replacement. Let $X$ count the marked individuals in this sample. The weights $$p_x=\\binom Mx\\binom{N-M}{n-x}\\big/\\binom Nn,\\qquad 0\\le x\\le\\min(M,n),$$ are nonnegative and sum to one. They therefore define a probability distribution for $X$.",
+    "summary": "The overlap probabilities sum to one even when either sample is empty.",
+    "leanSignature": "theorem isProbabilityMeasure_recaptureLaw\n    -- USER-INPUT: the marked subset fits in the population.\n    (hM : M ≤ N)\n    -- USER-INPUT: the second sample fits in the population.\n    (hn : n ≤ N) :\n    IsProbabilityMeasure (recaptureLaw M n N)",
+    "formalizationNotes": "Apply the <a href=\"#/result/pe-recapture-design\">sampling identity</a> to the constant function equal to one. Counting a draw of size zero gives the single empty subset.",
+    "hypotheses": [
+      {
+        "id": "hM",
+        "leanToken": "hM : M ≤ N",
+        "label": "marked subset",
+        "note": "The number $M$ of marked individuals is at most the population size $N$."
+      },
+      {
+        "id": "hn",
+        "leanToken": "hn : n ≤ N",
+        "label": "feasible sample",
+        "note": "The second sample has size $n\\le N$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Dupuis, B. Kaynar, A. Ridder, R. Rubinstein and R. Vaisman, \"Counting with Combined Splitting and Capture-Recapture Methods,\" *Stochastic Models* **28**(3), 2012, pp. 478–502. DOI 10.1080/15326349.2012.699761.",
+      "pointer": "§3.1, p. 486 for the two-sample design. The result is derived here.",
+      "keys": [
+        "dupuis-et-al2012"
+      ]
+    },
+    "keywords": [
+      "capture–recapture",
+      "hypergeometric distribution",
+      "finite population"
+    ]
+  },
+  {
+    "id": "pe-recapture-shift",
+    "category": "pointestimation",
+    "crossListed": [
+      "expdesign"
+    ],
+    "kind": "theorem",
+    "leanName": "chapman_shift",
+    "fullName": "StatLean.PointEstimation.chapman_shift",
+    "title": "A Finite Difference Identity for Recaptures",
+    "citation": "Dupuis et al. (2012), §3.1, p. 486, (12) for the point estimator. The result is derived here.",
+    "shortRef": "Dupuis et al. (2012), §3.1",
+    "file": "StatLean/PointEstimation/UMVU/Chapman.lean",
+    "docGenUrl": "../docs/StatLean/PointEstimation/UMVU/Chapman.html#StatLean.PointEstimation.chapman_shift",
+    "informal": "In a population of $N$ individuals, mark <span data-link=\"hM\">$M\\le N$</span> of them. Draw a uniform subset of <span data-link=\"hn\">size $n\\le N$</span> without replacement. Let $X$ count the marked individuals in this sample. Write $B=(M+1)(n+1)$ and $C(x)=B/(x+1)-1$. Let $D=(n+1)\\binom{N-M}{n+1}/\\binom Nn$, taking a binomial coefficient to be zero when its lower index exceeds its upper index. Set $r(x)=(M-x)(n-x)/(x+1)$. For any real function $f$ on the nonnegative integers, $$\\begin{aligned}&\\mathbb E[(C(X)-N)f(X)]\\\\&\\quad=\\mathbb E[r(X)(f(X)-f(X+1))]-Df(0).\\end{aligned}$$",
+    "summary": "A correction for zero recaptures remains after shifting the finite sum by one.",
+    "leanSignature": "theorem chapman_shift (f : ℕ → ℝ)\n    -- USER-INPUT: the marked subset fits in the population.\n    (hM : M ≤ N)\n    -- USER-INPUT: the second sample fits in the population.\n    (hn : n ≤ N) :\n    (∫ i, (chapman M n i.val - N) * f i.val\n        ∂recaptureLaw M n N) =\n      (∫ i, (M - (i.val : ℝ)) * (n - (i.val : ℝ)) /\n          ((i.val : ℝ) + 1) * (f i.val - f (i.val + 1))\n        ∂recaptureLaw M n N) - chapmanDeficit M n N * f 0",
+    "formalizationNotes": "Neighboring hypergeometric masses satisfy a multiplicative recurrence, including when one of them is zero. The multiplier vanishes at the upper endpoint, so the value of $f$ beyond that endpoint is immaterial.",
+    "hypotheses": [
+      {
+        "id": "hM",
+        "leanToken": "hM : M ≤ N",
+        "label": "marked subset",
+        "note": "The number $M$ of marked individuals is at most the population size $N$."
+      },
+      {
+        "id": "hn",
+        "leanToken": "hn : n ≤ N",
+        "label": "feasible sample",
+        "note": "The second sample has size $n\\le N$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Dupuis, B. Kaynar, A. Ridder, R. Rubinstein and R. Vaisman, \"Counting with Combined Splitting and Capture-Recapture Methods,\" *Stochastic Models* **28**(3), 2012, pp. 478–502. DOI 10.1080/15326349.2012.699761.",
+      "pointer": "§3.1, p. 486, (12) for the point estimator. The result is derived here.",
+      "keys": [
+        "dupuis-et-al2012"
+      ]
+    },
+    "keywords": [
+      "capture–recapture",
+      "Chapman estimator",
+      "hypergeometric distribution"
+    ]
+  },
+  {
+    "id": "pe-recapture-deficit",
+    "category": "pointestimation",
+    "crossListed": [
+      "expdesign"
+    ],
+    "kind": "theorem",
+    "leanName": "chapmanDeficit_spec",
+    "fullName": "StatLean.PointEstimation.chapmanDeficit_spec",
+    "title": "The Zero-Recapture Correction",
+    "citation": "Dupuis et al. (2012), §3.1, p. 486, (12) for the point estimator. The result is derived here.",
+    "shortRef": "Dupuis et al. (2012), §3.1",
+    "file": "StatLean/PointEstimation/UMVU/Chapman.lean",
+    "docGenUrl": "../docs/StatLean/PointEstimation/UMVU/Chapman.html#StatLean.PointEstimation.chapmanDeficit_spec",
+    "informal": "In a population of $N$ individuals, mark <span data-link=\"hM\">$M\\le N$</span> of them. Draw a uniform subset of <span data-link=\"hn\">size $n\\le N$</span> without replacement. Let $X$ count the marked individuals in this sample. Let $D=(n+1)\\binom{N-M}{n+1}/\\binom Nn$, taking a binomial coefficient to be zero when its lower index exceeds its upper index. Then $$D=(N-M-n)\\Pr(X=0)\\ge 0,\\qquad D=0\\ \\Longleftrightarrow\\ N\\le M+n.$$ At $N=M+n$ the probability of zero recaptures is positive, but the multiplying factor is zero.",
+    "summary": "The signed difference between population size and total sample size determines when zero recaptures cause bias.",
+    "leanSignature": "theorem chapmanDeficit_spec\n    -- USER-INPUT: the marked subset fits in the population.\n    (hM : M ≤ N)\n    -- USER-INPUT: the second sample fits in the population.\n    (hn : n ≤ N) :\n    chapmanDeficit M n N =\n      (recaptureLaw M n N).real {0} * ((N : ℝ) - M - n) ∧\n    0 ≤ chapmanDeficit M n N ∧\n    (chapmanDeficit M n N = 0 ↔ N ≤ M + n)",
+    "formalizationNotes": "The binomial form gives the sign without dividing by the probability of no recaptures. The signed factor uses real subtraction.",
+    "hypotheses": [
+      {
+        "id": "hM",
+        "leanToken": "hM : M ≤ N",
+        "label": "marked subset",
+        "note": "The number $M$ of marked individuals is at most the population size $N$."
+      },
+      {
+        "id": "hn",
+        "leanToken": "hn : n ≤ N",
+        "label": "feasible sample",
+        "note": "The second sample has size $n\\le N$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Dupuis, B. Kaynar, A. Ridder, R. Rubinstein and R. Vaisman, \"Counting with Combined Splitting and Capture-Recapture Methods,\" *Stochastic Models* **28**(3), 2012, pp. 478–502. DOI 10.1080/15326349.2012.699761.",
+      "pointer": "§3.1, p. 486, (12) for the point estimator. The result is derived here.",
+      "keys": [
+        "dupuis-et-al2012"
+      ]
+    },
+    "keywords": [
+      "capture–recapture",
+      "Chapman estimator",
+      "bias"
+    ]
+  },
+  {
+    "id": "pe-recapture-mean",
+    "category": "pointestimation",
+    "crossListed": [
+      "expdesign"
+    ],
+    "kind": "theorem",
+    "leanName": "integral_chapman",
+    "fullName": "StatLean.PointEstimation.integral_chapman",
+    "title": "Exact Mean of the Chapman Estimator",
+    "citation": "Dupuis et al. (2012), §3.1, p. 486, (12) for the point estimator. The result is derived here.",
+    "shortRef": "Dupuis et al. (2012), §3.1",
+    "file": "StatLean/PointEstimation/UMVU/Chapman.lean",
+    "docGenUrl": "../docs/StatLean/PointEstimation/UMVU/Chapman.html#StatLean.PointEstimation.integral_chapman",
+    "informal": "In a population of $N$ individuals, mark <span data-link=\"hM\">$M\\le N$</span> of them. Draw a uniform subset of <span data-link=\"hn\">size $n\\le N$</span> without replacement. Let $X$ count the marked individuals in this sample. Write $B=(M+1)(n+1)$ and $C(x)=B/(x+1)-1$. The population-size estimate $C(X)$ has mean $$\\mathbb E C(X)=N-(n+1)\\frac{\\binom{N-M}{n+1}}{\\binom Nn}.$$ The <a href=\"#/result/pe-recapture-deficit\">subtracted term</a> vanishes for $N\\le M+n$ and is positive for $N>M+n$.",
+    "summary": "The Chapman estimate is unbiased exactly when the two sample sizes sum to at least the population size.",
+    "leanSignature": "theorem integral_chapman\n    -- USER-INPUT: the marked subset fits in the population.\n    (hM : M ≤ N)\n    -- USER-INPUT: the second sample fits in the population.\n    (hn : n ≤ N) :\n    (∫ i, chapman M n i.val ∂recaptureLaw M n N) =\n      N - chapmanDeficit M n N",
+    "formalizationNotes": "Taking the constant test function in the <a href=\"#/result/pe-recapture-shift\">finite difference identity</a> leaves only the endpoint correction. The expectation includes the outcome $X=0$.",
+    "hypotheses": [
+      {
+        "id": "hM",
+        "leanToken": "hM : M ≤ N",
+        "label": "marked subset",
+        "note": "The number $M$ of marked individuals is at most the population size $N$."
+      },
+      {
+        "id": "hn",
+        "leanToken": "hn : n ≤ N",
+        "label": "feasible sample",
+        "note": "The second sample has size $n\\le N$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Dupuis, B. Kaynar, A. Ridder, R. Rubinstein and R. Vaisman, \"Counting with Combined Splitting and Capture-Recapture Methods,\" *Stochastic Models* **28**(3), 2012, pp. 478–502. DOI 10.1080/15326349.2012.699761.",
+      "pointer": "§3.1, p. 486, (12) for the point estimator. The result is derived here.",
+      "keys": [
+        "dupuis-et-al2012"
+      ]
+    },
+    "keywords": [
+      "capture–recapture",
+      "Chapman estimator",
+      "unbiasedness"
+    ]
+  },
+  {
+    "id": "pe-recapture-mse",
+    "category": "pointestimation",
+    "crossListed": [
+      "expdesign"
+    ],
+    "kind": "theorem",
+    "leanName": "chapmanVariance_sub_mse",
+    "fullName": "StatLean.PointEstimation.chapmanVariance_sub_mse",
+    "title": "Comparing the Variance Estimate with Squared Error",
+    "citation": "Dupuis et al. (2012), §3.1, p. 486, (12) and the next display for the statistics. The exact result is derived here.",
+    "shortRef": "Dupuis et al. (2012), §3.1",
+    "file": "StatLean/PointEstimation/UMVU/Chapman.lean",
+    "docGenUrl": "../docs/StatLean/PointEstimation/UMVU/Chapman.html#StatLean.PointEstimation.chapmanVariance_sub_mse",
+    "informal": "In a population of $N$ individuals, mark <span data-link=\"hM\">$M\\le N$</span> of them. Draw a uniform subset of <span data-link=\"hn\">size $n\\le N$</span> without replacement. Let $X$ count the marked individuals in this sample. For $B=(M+1)(n+1)$ define the point estimate and its variance estimate by $$C(x)=\\frac{B}{x+1}-1,\\qquad V(x)=\\frac{B(M-x)(n-x)}{(x+1)^2(x+2)}.$$ Let $D=(n+1)\\binom{N-M}{n+1}/\\binom Nn$, taking a binomial coefficient to be zero when its lower index exceeds its upper index. The gap relative to mean squared error is $$\\mathbb E V(X)-\\mathbb E[(C(X)-N)^2]=D\\,(B-1-N).$$ In particular, when $N>M+n$ its sign is that of $B-1-N$.",
+    "summary": "The mean of the usual variance estimate can be above or below the mean squared error.",
+    "leanSignature": "theorem chapmanVariance_sub_mse\n    -- USER-INPUT: the marked subset fits in the population.\n    (hM : M ≤ N)\n    -- USER-INPUT: the second sample fits in the population.\n    (hn : n ≤ N) :\n    (∫ i, chapmanVariance M n i.val ∂recaptureLaw M n N) -\n        (∫ i, (chapman M n i.val - N) ^ 2\n          ∂recaptureLaw M n N) =\n      chapmanDeficit M n N * (chapman M n 0 - N)",
+    "formalizationNotes": "Use $C(x)-N$ in the <a href=\"#/result/pe-recapture-shift\">finite difference identity</a>. The comparison here centers the squared error at population size.",
+    "hypotheses": [
+      {
+        "id": "hM",
+        "leanToken": "hM : M ≤ N",
+        "label": "marked subset",
+        "note": "The number $M$ of marked individuals is at most the population size $N$."
+      },
+      {
+        "id": "hn",
+        "leanToken": "hn : n ≤ N",
+        "label": "feasible sample",
+        "note": "The second sample has size $n\\le N$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Dupuis, B. Kaynar, A. Ridder, R. Rubinstein and R. Vaisman, \"Counting with Combined Splitting and Capture-Recapture Methods,\" *Stochastic Models* **28**(3), 2012, pp. 478–502. DOI 10.1080/15326349.2012.699761.",
+      "pointer": "§3.1, p. 486, (12) and the next display for the statistics. The exact result is derived here.",
+      "keys": [
+        "dupuis-et-al2012"
+      ]
+    },
+    "keywords": [
+      "capture–recapture",
+      "mean squared error",
+      "variance estimation"
+    ]
+  },
+  {
+    "id": "pe-recapture-variance",
+    "category": "pointestimation",
+    "crossListed": [
+      "expdesign"
+    ],
+    "kind": "theorem",
+    "leanName": "chapmanVariance_sub_variance",
+    "fullName": "StatLean.PointEstimation.chapmanVariance_sub_variance",
+    "title": "Exact Bias of the Chapman Variance Estimate",
+    "citation": "Dupuis et al. (2012), §3.1, p. 486, (12) and the next display for the statistics. The exact result is derived here.",
+    "shortRef": "Dupuis et al. (2012), §3.1",
+    "file": "StatLean/PointEstimation/UMVU/Chapman.lean",
+    "docGenUrl": "../docs/StatLean/PointEstimation/UMVU/Chapman.html#StatLean.PointEstimation.chapmanVariance_sub_variance",
+    "informal": "In a population of $N$ individuals, mark <span data-link=\"hM\">$M\\le N$</span> of them. Draw a uniform subset of <span data-link=\"hn\">size $n\\le N$</span> without replacement. Let $X$ count the marked individuals in this sample. For $B=(M+1)(n+1)$ define the point estimate and its variance estimate by $$C(x)=\\frac{B}{x+1}-1,\\qquad V(x)=\\frac{B(M-x)(n-x)}{(x+1)^2(x+2)}.$$ Let $D=(n+1)\\binom{N-M}{n+1}/\\binom Nn$, taking a binomial coefficient to be zero when its lower index exceeds its upper index. The bias in estimating the sampling variance is $$\\mathbb E V(X)-\\operatorname{Var}(C(X))=D\\big(B-1-\\mathbb E C(X)\\big).$$",
+    "summary": "The upward error in the expected variance estimate factors into the point bias magnitude and a mean gap.",
+    "leanSignature": "theorem chapmanVariance_sub_variance\n    -- USER-INPUT: the marked subset fits in the population.\n    (hM : M ≤ N)\n    -- USER-INPUT: the second sample fits in the population.\n    (hn : n ≤ N) :\n    (∫ i, chapmanVariance M n i.val ∂recaptureLaw M n N) -\n        variance (fun i => chapman M n i.val)\n          (recaptureLaw M n N) =\n      chapmanDeficit M n N *\n        (chapman M n 0 -\n          ∫ i, chapman M n i.val ∂recaptureLaw M n N)",
+    "formalizationNotes": "The centered function $C(x)-\\mathbb E C(X)$ has mean zero. Substituting it in the <a href=\"#/result/pe-recapture-shift\">finite difference identity</a> keeps the formula valid under point bias.",
+    "hypotheses": [
+      {
+        "id": "hM",
+        "leanToken": "hM : M ≤ N",
+        "label": "marked subset",
+        "note": "The number $M$ of marked individuals is at most the population size $N$."
+      },
+      {
+        "id": "hn",
+        "leanToken": "hn : n ≤ N",
+        "label": "feasible sample",
+        "note": "The second sample has size $n\\le N$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Dupuis, B. Kaynar, A. Ridder, R. Rubinstein and R. Vaisman, \"Counting with Combined Splitting and Capture-Recapture Methods,\" *Stochastic Models* **28**(3), 2012, pp. 478–502. DOI 10.1080/15326349.2012.699761.",
+      "pointer": "§3.1, p. 486, (12) and the next display for the statistics. The exact result is derived here.",
+      "keys": [
+        "dupuis-et-al2012"
+      ]
+    },
+    "keywords": [
+      "capture–recapture",
+      "variance estimation",
+      "bias"
+    ]
+  },
+  {
+    "id": "pe-recapture-variance-equality",
+    "category": "pointestimation",
+    "crossListed": [
+      "expdesign"
+    ],
+    "kind": "theorem",
+    "leanName": "chapmanVariance_bounds",
+    "fullName": "StatLean.PointEstimation.chapmanVariance_bounds",
+    "title": "When Is the Chapman Variance Estimate Unbiased?",
+    "citation": "Dupuis et al. (2012), §3.1, p. 486, (12) and the next display for the statistics. The exact result is derived here.",
+    "shortRef": "Dupuis et al. (2012), §3.1",
+    "file": "StatLean/PointEstimation/UMVU/Chapman.lean",
+    "docGenUrl": "../docs/StatLean/PointEstimation/UMVU/Chapman.html#StatLean.PointEstimation.chapmanVariance_bounds",
+    "informal": "In a population of $N$ individuals, mark <span data-link=\"hM\">$M\\le N$</span> of them. Draw a uniform subset of <span data-link=\"hn\">size $n\\le N$</span> without replacement. Let $X$ count the marked individuals in this sample. For $B=(M+1)(n+1)$ define the point estimate and its variance estimate by $$C(x)=\\frac{B}{x+1}-1,\\qquad V(x)=\\frac{B(M-x)(n-x)}{(x+1)^2(x+2)}.$$ Then $$\\operatorname{Var}(C(X))\\le\\mathbb E V(X).$$ Equality holds exactly when $N\\le M+n$, $M=0$ or $n=0$. With either sample empty the point estimate is constant, so both sides are zero.",
+    "summary": "For two positive sample sizes, the variance estimate has strictly positive bias precisely outside the coverage range.",
+    "leanSignature": "theorem chapmanVariance_bounds\n    -- USER-INPUT: the marked subset fits in the population.\n    (hM : M ≤ N)\n    -- USER-INPUT: the second sample fits in the population.\n    (hn : n ≤ N) :\n    variance (fun i => chapman M n i.val)\n          (recaptureLaw M n N) ≤\n      (∫ i, chapmanVariance M n i.val ∂recaptureLaw M n N) ∧\n    ((∫ i, chapmanVariance M n i.val ∂recaptureLaw M n N) =\n      variance (fun i => chapman M n i.val)\n          (recaptureLaw M n N) ↔\n        N ≤ M + n ∨ M = 0 ∨ n = 0)",
+    "formalizationNotes": "In the <a href=\"#/result/pe-recapture-variance\">bias factorization</a>, $C(0)-C(X)$ is nonnegative. Its expectation is positive if both sample sizes are positive because the largest possible count then has positive mass.",
+    "hypotheses": [
+      {
+        "id": "hM",
+        "leanToken": "hM : M ≤ N",
+        "label": "marked subset",
+        "note": "The number $M$ of marked individuals is at most the population size $N$."
+      },
+      {
+        "id": "hn",
+        "leanToken": "hn : n ≤ N",
+        "label": "feasible sample",
+        "note": "The second sample has size $n\\le N$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Dupuis, B. Kaynar, A. Ridder, R. Rubinstein and R. Vaisman, \"Counting with Combined Splitting and Capture-Recapture Methods,\" *Stochastic Models* **28**(3), 2012, pp. 478–502. DOI 10.1080/15326349.2012.699761.",
+      "pointer": "§3.1, p. 486, (12) and the next display for the statistics. The exact result is derived here.",
+      "keys": [
+        "dupuis-et-al2012"
+      ]
+    },
+    "keywords": [
+      "capture–recapture",
+      "variance estimation",
+      "unbiasedness"
+    ]
+  },
+  {
+    "id": "pe-recapture-complete",
+    "category": "pointestimation",
+    "crossListed": [
+      "expdesign"
+    ],
+    "kind": "theorem",
+    "leanName": "isCompleteFamily_recapture",
+    "fullName": "StatLean.PointEstimation.isCompleteFamily_recapture",
+    "title": "Completeness of the Overlap Count",
+    "citation": "Dupuis et al. (2012), §3.1, p. 486 for the two-sample design. The result is derived here.",
+    "shortRef": "Dupuis et al. (2012), §3.1",
+    "file": "StatLean/PointEstimation/UMVU/Chapman.lean",
+    "docGenUrl": "../docs/StatLean/PointEstimation/UMVU/Chapman.html#StatLean.PointEstimation.isCompleteFamily_recapture",
+    "informal": "Fix nonnegative integers $M,n$. In a population of size $t$, mark $M$ individuals and draw $n$ uniformly without replacement. Observe only the number $X$ of marked individuals drawn. Consider all population sizes $\\max(M,n)\\le t\\le M+n$. This family of overlap distributions is <a href=\"#/result/pe_IsCompleteFamily\">complete</a>. For every real function $a$ of the overlap, if its mean vanishes throughout this range, then $$\\Pr_t\\{a(X)=0\\}=1\\qquad(\\max(M,n)\\le t\\le M+n).$$",
+    "summary": "The lower endpoint of the overlap distribution identifies the value of a zero-mean function at each count.",
+    "leanSignature": "theorem isCompleteFamily_recapture (M n : ℕ) :\n    IsCompleteFamily (recaptureFamily M n)",
+    "formalizationNotes": "The proof gives pointwise vanishing. At $t=M+n-i$ the smallest possible count is $i$, and its probability is positive. Starting at the largest count with nonzero value would contradict zero expectation.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Dupuis, B. Kaynar, A. Ridder, R. Rubinstein and R. Vaisman, \"Counting with Combined Splitting and Capture-Recapture Methods,\" *Stochastic Models* **28**(3), 2012, pp. 478–502. DOI 10.1080/15326349.2012.699761.",
+      "pointer": "§3.1, p. 486 for the two-sample design. The result is derived here.",
+      "keys": [
+        "dupuis-et-al2012",
+        "lehmann-scheffe1950"
+      ],
+      "biblio": "Lehmann and Scheffé (1950) develop the connection between completeness and unbiased estimation."
+    },
+    "keywords": [
+      "capture–recapture",
+      "completeness",
+      "hypergeometric distribution"
+    ]
+  },
+  {
+    "id": "pe-recapture-point-umvu",
+    "category": "pointestimation",
+    "crossListed": [
+      "expdesign"
+    ],
+    "kind": "theorem",
+    "leanName": "chapman_isUMVU_unique",
+    "fullName": "StatLean.PointEstimation.chapman_isUMVU_unique",
+    "title": "Uniqueness of the Unbiased Chapman Estimate",
+    "citation": "Dupuis et al. (2012), §3.1, p. 486, (12) for the point estimator. The result is derived here.",
+    "shortRef": "Dupuis et al. (2012), §3.1",
+    "file": "StatLean/PointEstimation/UMVU/Chapman.lean",
+    "docGenUrl": "../docs/StatLean/PointEstimation/UMVU/Chapman.html#StatLean.PointEstimation.chapman_isUMVU_unique",
+    "informal": "Fix nonnegative integers $M,n$. In a population of size $t$, mark $M$ individuals and draw $n$ uniformly without replacement. Observe only the number $X$ of marked individuals drawn. Consider all population sizes $\\max(M,n)\\le t\\le M+n$. Write $B=(M+1)(n+1)$ and $C(x)=B/(x+1)-1$. The rule $C(X)$ is the unique real function $u(X)$ satisfying $$\\mathbb E_t u(X)=t\\qquad(\\max(M,n)\\le t\\le M+n).$$ It therefore has <a href=\"#/result/pe_isUMVU\">uniformly minimum variance among unbiased rules</a> based on the count.",
+    "summary": "In the coverage range the Chapman estimator is the only unbiased function of the number of recaptures.",
+    "leanSignature": "theorem chapman_isUMVU_unique (M n : ℕ) :\n    IsUMVU (recaptureFamily M n) (fun N => (N.val : ℝ))\n      (fun i => chapman M n i.val) ∧\n    ∀ u, IsUnbiased (recaptureFamily M n)\n        (fun N => (N.val : ℝ)) u →\n        u = fun i => chapman M n i.val",
+    "formalizationNotes": "The <a href=\"#/result/pe-recapture-mean\">exact mean</a> gives unbiasedness throughout the interval. Completeness yields pointwise uniqueness on the finite observation space, where every real rule has finite variance.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Dupuis, B. Kaynar, A. Ridder, R. Rubinstein and R. Vaisman, \"Counting with Combined Splitting and Capture-Recapture Methods,\" *Stochastic Models* **28**(3), 2012, pp. 478–502. DOI 10.1080/15326349.2012.699761.",
+      "pointer": "§3.1, p. 486, (12) for the point estimator. The result is derived here.",
+      "keys": [
+        "dupuis-et-al2012",
+        "lehmann-scheffe1950"
+      ],
+      "biblio": "Lehmann and Scheffé (1950) develop the connection between completeness and unbiased estimation."
+    },
+    "keywords": [
+      "capture–recapture",
+      "UMVU estimator",
+      "unbiasedness"
+    ]
+  },
+  {
+    "id": "pe-recapture-variance-umvu",
+    "category": "pointestimation",
+    "crossListed": [
+      "expdesign"
+    ],
+    "kind": "theorem",
+    "leanName": "chapmanVariance_isUMVU_unique",
+    "fullName": "StatLean.PointEstimation.chapmanVariance_isUMVU_unique",
+    "title": "Uniqueness of the Unbiased Variance Estimate",
+    "citation": "Dupuis et al. (2012), §3.1, p. 486, (12) and the next display for the statistics. The exact result is derived here.",
+    "shortRef": "Dupuis et al. (2012), §3.1",
+    "file": "StatLean/PointEstimation/UMVU/Chapman.lean",
+    "docGenUrl": "../docs/StatLean/PointEstimation/UMVU/Chapman.html#StatLean.PointEstimation.chapmanVariance_isUMVU_unique",
+    "informal": "Fix nonnegative integers $M,n$. In a population of size $t$, mark $M$ individuals and draw $n$ uniformly without replacement. Observe only the number $X$ of marked individuals drawn. Consider all population sizes $\\max(M,n)\\le t\\le M+n$. For $B=(M+1)(n+1)$ define the point estimate and its variance estimate by $$C(x)=\\frac{B}{x+1}-1,\\qquad V(x)=\\frac{B(M-x)(n-x)}{(x+1)^2(x+2)}.$$ The rule $V(X)$ is the unique real function of $X$ with expectation $\\operatorname{Var}_t(C(X))$ for every such $t$. It therefore has <a href=\"#/result/pe_isUMVU\">uniformly minimum variance among unbiased rules</a> based on the count.",
+    "summary": "The usual variance estimate is itself a uniformly minimum variance unbiased estimator in the coverage range.",
+    "leanSignature": "theorem chapmanVariance_isUMVU_unique (M n : ℕ) :\n    let g := fun N =>\n      variance (fun i => chapman M n i.val)\n        (recaptureFamily M n N)\n    IsUMVU (recaptureFamily M n) g\n      (fun i => chapmanVariance M n i.val) ∧\n    ∀ u, IsUnbiased (recaptureFamily M n) g u →\n        u = fun i => chapmanVariance M n i.val",
+    "formalizationNotes": "The target is the sampling variance of the point estimate. Uniform minimum variance concerns the variability of the estimator of that target. Both comparisons are within the overlap experiment.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Dupuis, B. Kaynar, A. Ridder, R. Rubinstein and R. Vaisman, \"Counting with Combined Splitting and Capture-Recapture Methods,\" *Stochastic Models* **28**(3), 2012, pp. 478–502. DOI 10.1080/15326349.2012.699761.",
+      "pointer": "§3.1, p. 486, (12) and the next display for the statistics. The exact result is derived here.",
+      "keys": [
+        "dupuis-et-al2012",
+        "lehmann-scheffe1950"
+      ],
+      "biblio": "Lehmann and Scheffé (1950) develop the connection between completeness and unbiased estimation."
+    },
+    "keywords": [
+      "capture–recapture",
+      "variance estimation",
+      "UMVU estimator"
+    ]
+  },
+  {
+    "id": "pe-recapture-point-extension",
+    "category": "pointestimation",
+    "crossListed": [
+      "expdesign"
+    ],
+    "kind": "theorem",
+    "leanName": "no_unbiased_recapture_extension",
+    "fullName": "StatLean.PointEstimation.no_unbiased_recapture_extension",
+    "title": "Adding One Larger Population Size",
+    "citation": "Dupuis et al. (2012), §3.1, p. 486 for the two-sample design. The result is derived here.",
+    "shortRef": "Dupuis et al. (2012), §3.1",
+    "file": "StatLean/PointEstimation/UMVU/Chapman.lean",
+    "docGenUrl": "../docs/StatLean/PointEstimation/UMVU/Chapman.html#StatLean.PointEstimation.no_unbiased_recapture_extension",
+    "informal": "Fix nonnegative integers $M,n$. In a population of size $t$, mark $M$ individuals and draw $n$ uniformly without replacement. Observe only the number $X$ of marked individuals drawn. Let $S$ contain all integer sizes from $\\max(M,n)$ through $M+n$ and one more size <span data-link=\"hN\">$N>M+n$</span>. No single real function $u$ on $\\{0,\\ldots,\\min(M,n)\\}$ can satisfy $$\\mathbb E_t u(X)=t\\qquad\\text{for every }t\\in S.$$",
+    "summary": "One size above the full coverage range defeats every unbiased estimator of population size based on the overlap.",
+    "leanSignature": "theorem no_unbiased_recapture_extension\n    -- USER-INPUT: one further size above the coverage range.\n    (hN : M + n < N) :\n    ¬ ∃ u, IsUnbiased (recaptureFamily M n)\n        (fun k => (k.val : ℝ)) u ∧\n      (∫ i, u i ∂recaptureLaw M n N) = N",
+    "formalizationNotes": "The values of $u$ on every count are already determined by <a href=\"#/result/pe-recapture-point-umvu\">uniqueness on the original range</a>. The resulting Chapman estimate has strictly negative bias at the additional size.",
+    "hypotheses": [
+      {
+        "id": "hN",
+        "leanToken": "hN : M + n < N",
+        "label": "additional size",
+        "note": "The additional population size $N$ exceeds $M+n$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Dupuis, B. Kaynar, A. Ridder, R. Rubinstein and R. Vaisman, \"Counting with Combined Splitting and Capture-Recapture Methods,\" *Stochastic Models* **28**(3), 2012, pp. 478–502. DOI 10.1080/15326349.2012.699761.",
+      "pointer": "§3.1, p. 486 for the two-sample design. The result is derived here.",
+      "keys": [
+        "dupuis-et-al2012"
+      ]
+    },
+    "keywords": [
+      "capture–recapture",
+      "unbiased estimator",
+      "finite population"
+    ]
+  },
+  {
+    "id": "pe-recapture-variance-extension",
+    "category": "pointestimation",
+    "crossListed": [
+      "expdesign"
+    ],
+    "kind": "theorem",
+    "leanName": "no_unbiased_chapmanVariance_extension",
+    "fullName": "StatLean.PointEstimation.no_unbiased_chapmanVariance_extension",
+    "title": "Impossibility of Extending Unbiased Variance Estimation",
+    "citation": "Dupuis et al. (2012), §3.1, p. 486, (12) and the next display for the statistics. The exact result is derived here.",
+    "shortRef": "Dupuis et al. (2012), §3.1",
+    "file": "StatLean/PointEstimation/UMVU/Chapman.lean",
+    "docGenUrl": "../docs/StatLean/PointEstimation/UMVU/Chapman.html#StatLean.PointEstimation.no_unbiased_chapmanVariance_extension",
+    "informal": "In a population of size $t$ mark <span data-link=\"hm\">$M>0$ individuals</span> and draw a uniform subset of <span data-link=\"hk\">size $n>0$</span> without replacement. Observe only the overlap $X$. Write $B=(M+1)(n+1)$ and $C(x)=B/(x+1)-1$. Include all sizes $\\max(M,n)\\le t\\le M+n$ and one further size <span data-link=\"hN\">$N>M+n$</span>. No single real function $u(X)$ satisfies $$\\mathbb E_t u(X)=\\operatorname{Var}_t(C(X))$$ at all these sizes.",
+    "summary": "For positive sample sizes no unbiased rule for the sampling variance survives one additional size above the coverage range.",
+    "leanSignature": "theorem no_unbiased_chapmanVariance_extension\n    -- USER-INPUT: at least one marked item.\n    (hm : 0 < M)\n    -- USER-INPUT: at least one item in the second sample.\n    (hk : 0 < n)\n    -- USER-INPUT: one further size above the coverage range.\n    (hN : M + n < N) :\n    ¬ ∃ u, IsUnbiased (recaptureFamily M n)\n        (fun k => variance (fun i => chapman M n i.val)\n          (recaptureFamily M n k)) u ∧\n      (∫ i, u i ∂recaptureLaw M n N) =\n        variance (fun i => chapman M n i.val)\n          (recaptureLaw M n N)",
+    "formalizationNotes": "The <a href=\"#/result/pe-recapture-variance-umvu\">unique unbiased rule on the interval</a> overestimates the variance in expectation at the additional size. An empty sample would make the point estimator constant and the target zero.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "hm : 0 < M",
+        "label": "positive marked count",
+        "note": "At least one individual is marked, so $M>0$."
+      },
+      {
+        "id": "hk",
+        "leanToken": "hk : 0 < n",
+        "label": "nonempty sample",
+        "note": "The second sample size satisfies $n>0$."
+      },
+      {
+        "id": "hN",
+        "leanToken": "hN : M + n < N",
+        "label": "additional size",
+        "note": "The additional population size $N$ exceeds $M+n$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Dupuis, B. Kaynar, A. Ridder, R. Rubinstein and R. Vaisman, \"Counting with Combined Splitting and Capture-Recapture Methods,\" *Stochastic Models* **28**(3), 2012, pp. 478–502. DOI 10.1080/15326349.2012.699761.",
+      "pointer": "§3.1, p. 486, (12) and the next display for the statistics. The exact result is derived here.",
+      "keys": [
+        "dupuis-et-al2012"
+      ]
+    },
+    "keywords": [
+      "capture–recapture",
+      "variance estimation",
+      "unbiased estimator"
+    ]
+  },
+  {
+    "id": "pe-recapture-interpolation",
+    "category": "pointestimation",
+    "crossListed": [
+      "expdesign"
+    ],
+    "kind": "theorem",
+    "leanName": "existsUnique_unbiased_recapture",
+    "fullName": "StatLean.PointEstimation.existsUnique_unbiased_recapture",
+    "title": "Unbiased Estimation on a Prescribed Set of Sizes",
+    "citation": "Dupuis et al. (2012), §3.1, p. 486 for the two-sample design. The result is derived here.",
+    "shortRef": "Dupuis et al. (2012), §3.1",
+    "file": "StatLean/PointEstimation/UMVU/Chapman.lean",
+    "docGenUrl": "../docs/StatLean/PointEstimation/UMVU/Chapman.html#StatLean.PointEstimation.existsUnique_unbiased_recapture",
+    "informal": "Fix nonnegative integers $M,n$. In a population of size $t$, mark $M$ individuals and draw $n$ uniformly without replacement. Observe only the number $X$ of marked individuals drawn. Write $K=\\min(M,n)$, so $X$ ranges from $0$ to $K$. Fix a finite set $S$ of <span data-link=\"h\">population sizes $t\\ge\\max(M,n)$</span>. Suppose <span data-link=\"hs\">$|S|=K+1$</span>. For every real function $g$ on $S$, there is a unique real function $u$ on $\\{0,\\ldots,K\\}$ with $$\\mathbb E_t u(X)=g(t)\\quad\\text{for each }t\\in S.$$ The sizes need not be consecutive.",
+    "summary": "A full set of candidate sizes determines a unique unbiased rule for any real target on that set.",
+    "leanSignature": "theorem existsUnique_unbiased_recapture\n    {s : Finset ℕ} (g : s → ℝ)\n    -- USER-INPUT: every candidate size admits both samples.\n    (h : ∀ t ∈ s, max M n ≤ t)\n    -- USER-INPUT: one candidate size per possible count.\n    (hs : s.card = min M n + 1) :\n    ∃! u, IsUnbiased (fun t : s => recaptureLaw M n t.val) g u",
+    "formalizationNotes": "After multiplication by the falling factorial of order $K$, the mean of any rule is a polynomial of degree at most $K$. A rule with zero means at $K+1$ distinct sizes therefore has zero means throughout the coverage range. Pointwise completeness and equal dimensions give bijectivity.",
+    "hypotheses": [
+      {
+        "id": "h",
+        "leanToken": "h : ∀ t ∈ s",
+        "label": "feasible sizes",
+        "note": "Every size $t$ in the prescribed set $S$ satisfies $t\\ge\\max(M,n)$."
+      },
+      {
+        "id": "hs",
+        "leanToken": "hs : s.card",
+        "label": "set size",
+        "note": "There are exactly $\\min(M,n)+1$ candidate sizes in $S$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Dupuis, B. Kaynar, A. Ridder, R. Rubinstein and R. Vaisman, \"Counting with Combined Splitting and Capture-Recapture Methods,\" *Stochastic Models* **28**(3), 2012, pp. 478–502. DOI 10.1080/15326349.2012.699761.",
+      "pointer": "§3.1, p. 486 for the two-sample design. The result is derived here.",
+      "keys": [
+        "dupuis-et-al2012"
+      ]
+    },
+    "keywords": [
+      "capture–recapture",
+      "unbiased estimator",
+      "completeness"
+    ]
+  },
+  {
+    "id": "pe-recapture-extrapolation",
+    "category": "pointestimation",
+    "crossListed": [
+      "expdesign"
+    ],
+    "kind": "theorem",
+    "leanName": "recapture_extrapolation",
+    "fullName": "StatLean.PointEstimation.recapture_extrapolation",
+    "title": "Exact Error Outside the Calibration Set",
+    "citation": "Dupuis et al. (2012), §3.1, p. 486 for the two-sample design. The result is derived here.",
+    "shortRef": "Dupuis et al. (2012), §3.1",
+    "file": "StatLean/PointEstimation/UMVU/Chapman.lean",
+    "docGenUrl": "../docs/StatLean/PointEstimation/UMVU/Chapman.html#StatLean.PointEstimation.recapture_extrapolation",
+    "informal": "Fix nonnegative integers $M,n$. In a population of size $t$, mark $M$ individuals and draw $n$ uniformly without replacement. Observe only the number $X$ of marked individuals drawn. Write $K=\\min(M,n)$, so $X$ ranges from $0$ to $K$. Fix a finite set $S$ of <span data-link=\"h\">population sizes $t\\ge\\max(M,n)$</span>. Suppose <span data-link=\"hs\">$|S|=K+1$</span> and $u$ is a real function of the overlap satisfying <span data-link=\"hu\">$\\mathbb E_t u(X)=t$ for all $t\\in S$</span>. At <span data-link=\"htest\">any $N\\ge\\max(M,n)$</span>, $$\\big(N-\\mathbb E_N u(X)\\big)\\prod_{j=0}^{K-1}(N-j)=\\prod_{t\\in S}(N-t).$$ An empty product equals one.",
+    "summary": "The exact signed error at every population size follows from the roots at the sizes used for calibration.",
+    "leanSignature": "theorem recapture_extrapolation\n    {s : Finset ℕ} {u : Fin (min M n + 1) → ℝ}\n    -- USER-INPUT: every calibration size admits both samples.\n    (h : ∀ t ∈ s, max M n ≤ t)\n    -- USER-INPUT: one calibration size per possible count.\n    (hs : s.card = min M n + 1)\n    -- USER-INPUT: unbiasedness at the calibration sizes.\n    (hu : IsUnbiased (fun t : s => recaptureLaw M n t.val)\n      (fun t => (t.val : ℝ)) u)\n    -- USER-INPUT: both samples fit at the evaluation size.\n    (hN : max M n ≤ N) :\n    ((N : ℝ) - ∫ i, u i ∂recaptureLaw M n N) *\n        N.descFactorial (min M n) =\n      ∏ t ∈ s, ((N : ℝ) - t)",
+    "formalizationNotes": "Multiplying by the falling factorial turns the error into a monic polynomial of degree $K+1$. Its $K+1$ known roots fix the polynomial. The displayed error is the negative of the usual bias.",
+    "hypotheses": [
+      {
+        "id": "h",
+        "leanToken": "h : ∀ t ∈ s",
+        "label": "feasible sizes",
+        "note": "Every size $t$ in the prescribed set $S$ satisfies $t\\ge\\max(M,n)$."
+      },
+      {
+        "id": "hs",
+        "leanToken": "hs : s.card",
+        "label": "set size",
+        "note": "There are exactly $\\min(M,n)+1$ candidate sizes in $S$."
+      },
+      {
+        "id": "hu",
+        "leanToken": "hu : IsUnbiased",
+        "label": "unbiasedness",
+        "note": "For each $t\\in S$ the mean of $u(X)$ under population size $t$ equals $t$."
+      },
+      {
+        "id": "htest",
+        "leanToken": "hN : max M n ≤ N",
+        "label": "evaluation size",
+        "note": "The population size $N$ at which the mean is evaluated satisfies $N\\ge\\max(M,n)$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Dupuis, B. Kaynar, A. Ridder, R. Rubinstein and R. Vaisman, \"Counting with Combined Splitting and Capture-Recapture Methods,\" *Stochastic Models* **28**(3), 2012, pp. 478–502. DOI 10.1080/15326349.2012.699761.",
+      "pointer": "§3.1, p. 486 for the two-sample design. The result is derived here.",
+      "keys": [
+        "dupuis-et-al2012"
+      ]
+    },
+    "keywords": [
+      "capture–recapture",
+      "bias",
+      "unbiased estimator"
+    ]
+  },
+  {
+    "id": "pe-recapture-existence",
+    "category": "pointestimation",
+    "crossListed": [
+      "expdesign"
+    ],
+    "kind": "theorem",
+    "leanName": "exists_unbiased_recapture_iff",
+    "fullName": "StatLean.PointEstimation.exists_unbiased_recapture_iff",
+    "title": "How Many Candidate Sizes Admit Unbiased Estimation?",
+    "citation": "Dupuis et al. (2012), §3.1, p. 486 for the two-sample design. The result is derived here.",
+    "shortRef": "Dupuis et al. (2012), §3.1",
+    "file": "StatLean/PointEstimation/UMVU/Chapman.lean",
+    "docGenUrl": "../docs/StatLean/PointEstimation/UMVU/Chapman.html#StatLean.PointEstimation.exists_unbiased_recapture_iff",
+    "informal": "Fix nonnegative integers $M,n$. In a population of size $t$, mark $M$ individuals and draw $n$ uniformly without replacement. Observe only the number $X$ of marked individuals drawn. Write $K=\\min(M,n)$, so $X$ ranges from $0$ to $K$. Fix a finite set $S$ of <span data-link=\"h\">population sizes $t\\ge\\max(M,n)$</span>. There exists a single real function $u$ of $X$ with $\\mathbb E_t u(X)=t$ for every $t\\in S$ if and only if $$|S|\\le K+1.$$ The rule may depend on $S$, $M$ and $n$ and may take values outside $S$.",
+    "summary": "The number of possible overlap counts is the sharp limit on how many population sizes can share an unbiased rule.",
+    "leanSignature": "theorem exists_unbiased_recapture_iff {s : Finset ℕ}\n    -- USER-INPUT: both samples fit at each candidate size.\n    (h : ∀ t ∈ s, max M n ≤ t) :\n    (∃ u, IsUnbiased (fun t : s => recaptureLaw M n t.val)\n      (fun t => (t.val : ℝ)) u) ↔\n      s.card ≤ min M n + 1",
+    "formalizationNotes": "A smaller set can be enlarged to $K+1$ sizes and handled by <a href=\"#/result/pe-recapture-interpolation\">interpolation</a>. For a larger set, the <a href=\"#/result/pe-recapture-extrapolation\">exact error formula</a> precludes unbiasedness at an extra size. The argument uses the finite set of overlap counts. It makes no claim about rules using individual identities or further observations.",
+    "hypotheses": [
+      {
+        "id": "h",
+        "leanToken": "h : ∀ t ∈ s",
+        "label": "feasible sizes",
+        "note": "Every size $t$ in the prescribed set $S$ satisfies $t\\ge\\max(M,n)$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Dupuis, B. Kaynar, A. Ridder, R. Rubinstein and R. Vaisman, \"Counting with Combined Splitting and Capture-Recapture Methods,\" *Stochastic Models* **28**(3), 2012, pp. 478–502. DOI 10.1080/15326349.2012.699761.",
+      "pointer": "§3.1, p. 486 for the two-sample design. The result is derived here.",
+      "keys": [
+        "dupuis-et-al2012"
+      ]
+    },
+    "keywords": [
+      "capture–recapture",
+      "finite population",
+      "unbiased estimator"
+    ]
+  },
+  {
     "id": "pe_fisherInfo",
     "category": "pointestimation",
     "kind": "definition",

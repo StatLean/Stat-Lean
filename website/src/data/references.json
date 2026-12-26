@@ -790,6 +790,11 @@
     "html": "O. J. Dunn, \"Multiple comparisons among means,\" *Journal of the American Statistical Association* **56**(293), 1961, pp. 52–64."
   },
   {
+    "key": "dupuis-et-al2012",
+    "sortKey": "Dupuis",
+    "html": "P. Dupuis, B. Kaynar, A. Ridder, R. Rubinstein and R. Vaisman, \"Counting with Combined Splitting and Capture-Recapture Methods,\" *Stochastic Models* **28**(3), 2012, pp. 478–502. DOI 10.1080/15326349.2012.699761."
+  },
+  {
     "key": "dkw1956",
     "sortKey": "Dvoretzky",
     "html": "A. Dvoretzky, J. Kiefer, and J. Wolfowitz, \"Asymptotic minimax character of the sample distribution function and of the classical multinomial estimator,\" *Annals of Mathematical Statistics* **27**(3), 1956, pp. 642–669."

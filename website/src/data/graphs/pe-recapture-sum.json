@@ -1,0 +1,35 @@
+{
+  "root": "StatLean.PointEstimation.integral_recaptureLaw",
+  "nodes": [
+    {"id":"StatLean.PointEstimation.integral_recaptureLaw","label":"integral_recaptureLaw","full":"StatLean.PointEstimation.integral_recaptureLaw","kind":"root","decl":"thm","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"StatLean.PointEstimation.recaptureLaw","label":"recaptureLaw","full":"StatLean.PointEstimation.recaptureLaw","kind":"repo","decl":"def","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"StatLean.PointEstimation.recaptureMass","label":"recaptureMass","full":"StatLean.PointEstimation.recaptureMass","kind":"repo","decl":"def","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"MeasureTheory.integral_finsetSum_measure","label":"integral_finsetSum_measure","full":"MeasureTheory.integral_finsetSum_measure","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Integral.Bochner.Basic"},
+    {"id":"MeasureTheory.Integrable.smul_measure","label":"smul_measure","full":"MeasureTheory.Integrable.smul_measure","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Function.L1Space.Integrable"},
+    {"id":"MeasureTheory.Integrable.of_finite","label":"of_finite","full":"MeasureTheory.Integrable.of_finite","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Function.L1Space.Integrable"},
+    {"id":"Finite.of_fintype","label":"of_fintype","full":"Finite.of_fintype","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Fintype.EquivFin"},
+    {"id":"ENNReal.ofReal_ne_top","label":"ofReal_ne_top","full":"ENNReal.ofReal_ne_top","kind":"mathlib","decl":"thm","module":"Mathlib.Basic.ENNReal.Basic"},
+    {"id":"Finset.sum_congr","label":"sum_congr","full":"Finset.sum_congr","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Basic"},
+    {"id":"IsScalarTower.right","label":"right","full":"IsScalarTower.right","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Algebra.Defs"},
+    {"id":"MeasureTheory.integral_smul_measure","label":"integral_smul_measure","full":"MeasureTheory.integral_smul_measure","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Integral.Bochner.Basic"},
+    {"id":"MeasureTheory.integral_dirac","label":"integral_dirac","full":"MeasureTheory.integral_dirac","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Integral.Bochner.Basic"},
+    {"id":"ENNReal.toReal_ofReal","label":"toReal_ofReal","full":"ENNReal.toReal_ofReal","kind":"mathlib","decl":"thm","module":"Mathlib.Basic.ENNReal.Basic"},
+    {"id":"smul_eq_mul","label":"smul_eq_mul","full":"smul_eq_mul","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Action.Defs"}
+  ],
+  "edges": [
+    {"source":"StatLean.PointEstimation.integral_recaptureLaw","target":"StatLean.PointEstimation.recaptureLaw"},
+    {"source":"StatLean.PointEstimation.integral_recaptureLaw","target":"StatLean.PointEstimation.recaptureMass"},
+    {"source":"StatLean.PointEstimation.integral_recaptureLaw","target":"MeasureTheory.integral_finsetSum_measure"},
+    {"source":"StatLean.PointEstimation.integral_recaptureLaw","target":"MeasureTheory.Integrable.smul_measure"},
+    {"source":"StatLean.PointEstimation.integral_recaptureLaw","target":"MeasureTheory.Integrable.of_finite"},
+    {"source":"StatLean.PointEstimation.integral_recaptureLaw","target":"Finite.of_fintype"},
+    {"source":"StatLean.PointEstimation.integral_recaptureLaw","target":"ENNReal.ofReal_ne_top"},
+    {"source":"StatLean.PointEstimation.integral_recaptureLaw","target":"Finset.sum_congr"},
+    {"source":"StatLean.PointEstimation.integral_recaptureLaw","target":"IsScalarTower.right"},
+    {"source":"StatLean.PointEstimation.integral_recaptureLaw","target":"MeasureTheory.integral_smul_measure"},
+    {"source":"StatLean.PointEstimation.integral_recaptureLaw","target":"MeasureTheory.integral_dirac"},
+    {"source":"StatLean.PointEstimation.integral_recaptureLaw","target":"ENNReal.toReal_ofReal"},
+    {"source":"StatLean.PointEstimation.integral_recaptureLaw","target":"smul_eq_mul"},
+    {"source":"StatLean.PointEstimation.recaptureLaw","target":"StatLean.PointEstimation.recaptureMass"}
+  ]
+}

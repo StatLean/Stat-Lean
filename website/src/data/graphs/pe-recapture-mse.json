@@ -1,0 +1,22 @@
+{
+  "root": "StatLean.PointEstimation.chapmanVariance_sub_mse",
+  "nodes": [
+    {"id":"StatLean.PointEstimation.chapmanVariance_sub_mse","label":"chapmanVariance_sub_mse","full":"StatLean.PointEstimation.chapmanVariance_sub_mse","kind":"root","decl":"thm","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"StatLean.PointEstimation.recaptureLaw","label":"recaptureLaw","full":"StatLean.PointEstimation.recaptureLaw","kind":"repo","decl":"def","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"StatLean.PointEstimation.chapmanVariance","label":"chapmanVariance","full":"StatLean.PointEstimation.chapmanVariance","kind":"repo","decl":"def","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"StatLean.PointEstimation.chapman","label":"chapman","full":"StatLean.PointEstimation.chapman","kind":"repo","decl":"def","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"StatLean.PointEstimation.chapmanDeficit","label":"chapmanDeficit","full":"StatLean.PointEstimation.chapmanDeficit","kind":"repo","decl":"def","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"sq","label":"sq","full":"sq","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"},
+    {"id":"sub_sub_cancel","label":"sub_sub_cancel","full":"sub_sub_cancel","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Basic"},
+    {"id":"StatLean.PointEstimation.recaptureMass","label":"recaptureMass","full":"StatLean.PointEstimation.recaptureMass","kind":"repo","decl":"def","module":"StatLean.PointEstimation.UMVU.Chapman"}
+  ],
+  "edges": [
+    {"source":"StatLean.PointEstimation.chapmanVariance_sub_mse","target":"StatLean.PointEstimation.recaptureLaw"},
+    {"source":"StatLean.PointEstimation.chapmanVariance_sub_mse","target":"StatLean.PointEstimation.chapmanVariance"},
+    {"source":"StatLean.PointEstimation.chapmanVariance_sub_mse","target":"StatLean.PointEstimation.chapman"},
+    {"source":"StatLean.PointEstimation.chapmanVariance_sub_mse","target":"StatLean.PointEstimation.chapmanDeficit"},
+    {"source":"StatLean.PointEstimation.chapmanVariance_sub_mse","target":"sq"},
+    {"source":"StatLean.PointEstimation.chapmanVariance_sub_mse","target":"sub_sub_cancel"},
+    {"source":"StatLean.PointEstimation.recaptureLaw","target":"StatLean.PointEstimation.recaptureMass"}
+  ]
+}

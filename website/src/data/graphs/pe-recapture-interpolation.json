@@ -1,0 +1,30 @@
+{
+  "root": "StatLean.PointEstimation.existsUnique_unbiased_recapture",
+  "nodes": [
+    {"id":"StatLean.PointEstimation.existsUnique_unbiased_recapture","label":"existsUnique_unbiased_recapture","full":"StatLean.PointEstimation.existsUnique_unbiased_recapture","kind":"root","decl":"thm","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"StatLean.PointEstimation.IsUnbiased","label":"IsUnbiased","full":"StatLean.PointEstimation.IsUnbiased","kind":"repo","decl":"def","module":"StatLean.PointEstimation.UMVU.Defs"},
+    {"id":"StatLean.PointEstimation.recaptureLaw","label":"recaptureLaw","full":"StatLean.PointEstimation.recaptureLaw","kind":"repo","decl":"def","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"Module.finrank_fintype_fun_eq_card","label":"finrank_fintype_fun_eq_card","full":"Module.finrank_fintype_fun_eq_card","kind":"mathlib","decl":"thm","module":"Mathlib.LinearAlgebra.Dimension.Constructions"},
+    {"id":"commRing_strongRankCondition","label":"commRing_strongRankCondition","full":"commRing_strongRankCondition","kind":"mathlib","decl":"thm","module":"Mathlib.LinearAlgebra.FreeModule.StrongRankCondition"},
+    {"id":"Fintype.card_fin","label":"card_fin","full":"Fintype.card_fin","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Fintype.Card"},
+    {"id":"Fintype.card_coe","label":"card_coe","full":"Fintype.card_coe","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Fintype.Card"},
+    {"id":"LinearMap.injective_iff_surjective_of_finrank_eq_finrank","label":"injective_iff_surjective_of_finrank_eq_finrank","full":"LinearMap.injective_iff_surjective_of_finrank_eq_finrank","kind":"mathlib","decl":"thm","module":"Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"},
+    {"id":"FiniteDimensional.finiteDimensional_pi'","label":"finiteDimensional_pi'","full":"FiniteDimensional.finiteDimensional_pi'","kind":"mathlib","decl":"thm","module":"Mathlib.LinearAlgebra.FiniteDimensional.Defs"},
+    {"id":"Finite.of_fintype","label":"of_fintype","full":"Finite.of_fintype","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Fintype.EquivFin"},
+    {"id":"FiniteDimensional.rclike_to_real","label":"rclike_to_real","full":"FiniteDimensional.rclike_to_real","kind":"mathlib","decl":"thm","module":"Mathlib.Analysis.RCLike.Lemmas"},
+    {"id":"StatLean.PointEstimation.recaptureMass","label":"recaptureMass","full":"StatLean.PointEstimation.recaptureMass","kind":"repo","decl":"def","module":"StatLean.PointEstimation.UMVU.Chapman"}
+  ],
+  "edges": [
+    {"source":"StatLean.PointEstimation.existsUnique_unbiased_recapture","target":"StatLean.PointEstimation.IsUnbiased"},
+    {"source":"StatLean.PointEstimation.existsUnique_unbiased_recapture","target":"StatLean.PointEstimation.recaptureLaw"},
+    {"source":"StatLean.PointEstimation.existsUnique_unbiased_recapture","target":"Module.finrank_fintype_fun_eq_card"},
+    {"source":"StatLean.PointEstimation.existsUnique_unbiased_recapture","target":"commRing_strongRankCondition"},
+    {"source":"StatLean.PointEstimation.existsUnique_unbiased_recapture","target":"Fintype.card_fin"},
+    {"source":"StatLean.PointEstimation.existsUnique_unbiased_recapture","target":"Fintype.card_coe"},
+    {"source":"StatLean.PointEstimation.existsUnique_unbiased_recapture","target":"LinearMap.injective_iff_surjective_of_finrank_eq_finrank"},
+    {"source":"StatLean.PointEstimation.existsUnique_unbiased_recapture","target":"FiniteDimensional.finiteDimensional_pi'"},
+    {"source":"StatLean.PointEstimation.existsUnique_unbiased_recapture","target":"Finite.of_fintype"},
+    {"source":"StatLean.PointEstimation.existsUnique_unbiased_recapture","target":"FiniteDimensional.rclike_to_real"},
+    {"source":"StatLean.PointEstimation.recaptureLaw","target":"StatLean.PointEstimation.recaptureMass"}
+  ]
+}

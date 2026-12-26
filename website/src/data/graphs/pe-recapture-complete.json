@@ -1,0 +1,18 @@
+{
+  "root": "StatLean.PointEstimation.isCompleteFamily_recapture",
+  "nodes": [
+    {"id":"StatLean.PointEstimation.isCompleteFamily_recapture","label":"isCompleteFamily_recapture","full":"StatLean.PointEstimation.isCompleteFamily_recapture","kind":"root","decl":"thm","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"StatLean.PointEstimation.IsCompleteFamily","label":"IsCompleteFamily","full":"StatLean.PointEstimation.IsCompleteFamily","kind":"repo","decl":"def","module":"StatLean.PointEstimation.Completeness.Defs"},
+    {"id":"StatLean.PointEstimation.recaptureFamily","label":"recaptureFamily","full":"StatLean.PointEstimation.recaptureFamily","kind":"repo","decl":"def","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"Filter.EventuallyEq.refl","label":"refl","full":"Filter.EventuallyEq.refl","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Filter.Basic"},
+    {"id":"StatLean.PointEstimation.recaptureLaw","label":"recaptureLaw","full":"StatLean.PointEstimation.recaptureLaw","kind":"repo","decl":"def","module":"StatLean.PointEstimation.UMVU.Chapman"},
+    {"id":"StatLean.PointEstimation.recaptureMass","label":"recaptureMass","full":"StatLean.PointEstimation.recaptureMass","kind":"repo","decl":"def","module":"StatLean.PointEstimation.UMVU.Chapman"}
+  ],
+  "edges": [
+    {"source":"StatLean.PointEstimation.isCompleteFamily_recapture","target":"StatLean.PointEstimation.IsCompleteFamily"},
+    {"source":"StatLean.PointEstimation.isCompleteFamily_recapture","target":"StatLean.PointEstimation.recaptureFamily"},
+    {"source":"StatLean.PointEstimation.isCompleteFamily_recapture","target":"Filter.EventuallyEq.refl"},
+    {"source":"StatLean.PointEstimation.recaptureFamily","target":"StatLean.PointEstimation.recaptureLaw"},
+    {"source":"StatLean.PointEstimation.recaptureLaw","target":"StatLean.PointEstimation.recaptureMass"}
+  ]
+}
