@@ -30,6 +30,7 @@ noncomputable def collisionFrequency (x : Fin n → Fin m) : ℝ :=
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {X : Fin n → Ω → Fin m} {q : Fin m → ℝ} {i j k l : Fin n}
 
+/-- Indicator that observations at positions `i` and `j` have the same label. -/
 private noncomputable def hit (X : Fin n → Ω → Fin m) (i j : Fin n) (ω : Ω) : ℝ :=
   if X i ω = X j ω then 1 else 0
 
@@ -115,6 +116,7 @@ private lemma integral_hit_mul (hX : ∀ i, Measurable (X i))
   change q a ^ 2 * P.real {ω | X k ω = a} = _
   rw [hq, pow_succ _ 2]
 
+/-- Number of other observations with the same label as observation `i`. -/
 private noncomputable def collisionRow (X : Fin n → Ω → Fin m) (i : Fin n) (ω : Ω) : ℝ :=
   ∑ j ∈ Finset.univ.erase i, hit X i j ω
 
