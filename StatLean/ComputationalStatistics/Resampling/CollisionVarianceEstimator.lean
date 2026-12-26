@@ -34,12 +34,15 @@ noncomputable def collisionVarianceEstimate (x : Fin n → Fin m) : ℝ :=
   (4 * (n - 2) * tripleMatchFraction x - (4 * n - 6) * simpsonEstimate x ^ 2 +
     2 * simpsonEstimate x) / ((n - 2) * (n - 3))
 
+/-- Indicator that `i` and `j` are distinct positions with the same label. -/
 private noncomputable def matchAt (x : Fin n → Fin m) (i j : Fin n) : ℝ :=
   if i = j then 0 else if x i = x j then 1 else 0
 
+/-- Number of positions other than `i` whose label agrees with `x i`. -/
 private noncomputable def degree (x : Fin n → Fin m) (i : Fin n) : ℝ :=
   ∑ j, matchAt x i j
 
+/-- Number of ordered pairs of distinct positions in `s` with matching labels. -/
 private noncomputable def pairTotal (x : Fin n → Fin m) (s : Finset (Fin n)) : ℝ :=
   ∑ i ∈ s, ∑ j ∈ s, matchAt x i j
 
@@ -176,6 +179,7 @@ private lemma sum_off_diag (s : Finset (Fin n)) (f : Fin n → Fin n → ℝ) (c
 
 variable {P : Measure (Fin n → Fin m)} [IsProbabilityMeasure P] {μ : Measure (Fin m)}
 
+/-- Probability of a match for two independent draws when `μ` is a probability measure. -/
 private noncomputable def pairChance (μ : Measure (Fin m)) : ℝ :=
   ∫ z : Fin m × Fin m, if z.1 = z.2 then (1 : ℝ) else 0 ∂μ.prod μ
 
