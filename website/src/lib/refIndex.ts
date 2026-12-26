@@ -47,6 +47,7 @@ function shortKind(word: string): string {
 const BOOK_NUMBERING: Record<string, "chapter.item" | "chapter.section.item"> = {
   "last-penrose2018": "chapter.item",
   "bremaud2020": "chapter.section.item",
+  "lohr2010": "chapter.item",
 };
 
 /**

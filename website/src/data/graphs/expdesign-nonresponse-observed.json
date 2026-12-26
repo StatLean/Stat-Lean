@@ -1,0 +1,35 @@
+{
+  "root": "StatLean.ExperimentalDesign.followUp_observed",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.followUp_observed","label":"followUp_observed","full":"StatLean.ExperimentalDesign.followUp_observed","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.SurveySampling.Nonresponse"},
+    {"id":"StatLean.ExperimentalDesign.FollowUpSample","label":"FollowUpSample","full":"StatLean.ExperimentalDesign.FollowUpSample","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.Nonresponse"},
+    {"id":"StatLean.ExperimentalDesign.followUpMean","label":"followUpMean","full":"StatLean.ExperimentalDesign.followUpMean","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.Nonresponse"},
+    {"id":"StatLean.ExperimentalDesign.followUpData","label":"followUpData","full":"StatLean.ExperimentalDesign.followUpData","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.Nonresponse"},
+    {"id":"StatLean.ExperimentalDesign.followUpVarianceEstimate","label":"followUpVarianceEstimate","full":"StatLean.ExperimentalDesign.followUpVarianceEstimate","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.Nonresponse"},
+    {"id":"StatLean.ExperimentalDesign.followUpUnits","label":"followUpUnits","full":"StatLean.ExperimentalDesign.followUpUnits","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.Nonresponse"},
+    {"id":"Finset.mem_union_right","label":"mem_union_right","full":"Finset.mem_union_right","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Finset.Lattice.Basic"},
+    {"id":"StatLean.ExperimentalDesign.followUpFactor","label":"followUpFactor","full":"StatLean.ExperimentalDesign.followUpFactor","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.Nonresponse"},
+    {"id":"StatLean.ExperimentalDesign.withinVariance","label":"withinVariance","full":"StatLean.ExperimentalDesign.withinVariance","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.Nonresponse"},
+    {"id":"StatLean.ExperimentalDesign.sampleMean","label":"sampleMean","full":"StatLean.ExperimentalDesign.sampleMean","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Core.Design"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.followUp_observed","target":"StatLean.ExperimentalDesign.FollowUpSample"},
+    {"source":"StatLean.ExperimentalDesign.followUp_observed","target":"StatLean.ExperimentalDesign.followUpMean"},
+    {"source":"StatLean.ExperimentalDesign.followUp_observed","target":"StatLean.ExperimentalDesign.followUpData"},
+    {"source":"StatLean.ExperimentalDesign.followUp_observed","target":"StatLean.ExperimentalDesign.followUpVarianceEstimate"},
+    {"source":"StatLean.ExperimentalDesign.followUp_observed","target":"StatLean.ExperimentalDesign.followUpUnits"},
+    {"source":"StatLean.ExperimentalDesign.followUp_observed","target":"Finset.mem_union_right"},
+    {"source":"StatLean.ExperimentalDesign.followUp_observed","target":"StatLean.ExperimentalDesign.followUpFactor"},
+    {"source":"StatLean.ExperimentalDesign.followUp_observed","target":"StatLean.ExperimentalDesign.withinVariance"},
+    {"source":"StatLean.ExperimentalDesign.followUpMean","target":"StatLean.ExperimentalDesign.FollowUpSample"},
+    {"source":"StatLean.ExperimentalDesign.followUpMean","target":"StatLean.ExperimentalDesign.sampleMean"},
+    {"source":"StatLean.ExperimentalDesign.followUpData","target":"StatLean.ExperimentalDesign.FollowUpSample"},
+    {"source":"StatLean.ExperimentalDesign.followUpData","target":"StatLean.ExperimentalDesign.followUpUnits"},
+    {"source":"StatLean.ExperimentalDesign.followUpVarianceEstimate","target":"StatLean.ExperimentalDesign.FollowUpSample"},
+    {"source":"StatLean.ExperimentalDesign.followUpVarianceEstimate","target":"StatLean.ExperimentalDesign.followUpFactor"},
+    {"source":"StatLean.ExperimentalDesign.followUpVarianceEstimate","target":"StatLean.ExperimentalDesign.withinVariance"},
+    {"source":"StatLean.ExperimentalDesign.followUpVarianceEstimate","target":"StatLean.ExperimentalDesign.followUpMean"},
+    {"source":"StatLean.ExperimentalDesign.followUpUnits","target":"StatLean.ExperimentalDesign.FollowUpSample"},
+    {"source":"StatLean.ExperimentalDesign.withinVariance","target":"StatLean.ExperimentalDesign.sampleMean"}
+  ]
+}

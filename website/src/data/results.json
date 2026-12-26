@@ -33513,6 +33513,589 @@
     ]
   },
   {
+    "id": "expdesign-nonresponse-conditional",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "followUpMean_conditional",
+    "fullName": "StatLean.ExperimentalDesign.followUpMean_conditional",
+    "title": "Mean after follow-up given the first sample",
+    "citation": "Lohr (2010), Chapter 8, §8.3, p. 337, Eq. (8.1), conditional calculation",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/Nonresponse.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/Nonresponse.html#StatLean.ExperimentalDesign.followUpMean_conditional",
+    "informal": "Fix a first sample $s$ of size $n$ from a finite population with fixed real values $y_i$. Let $M$ be the set of initial nonrespondents, $B=s\\cap M$ and $b=|B|$. Use <span data-link=\"hk\">an integer rule $k$ with $k(0)=0$ and $1\\le k(j)\\le j$ for $j>0$</span>. Select a uniform subset $t$ of $r=k(b)$ units from $B$ and observe all their values. The values on $s\\setminus B$ are observed on the first attempt. Define the weighted mean\n$$T(y)=\\frac{1}{n}\\left(\\sum_{i\\in s\\setminus B} y_i+b\\bar y_t\\right),$$\nwhere $\\bar y_t$ averages the follow-up responses and is zero for $t=\\varnothing$. For $n=0$ put both the sample mean and $T$ equal to zero.\nAveraging solely over follow-up gives\n$$E_t[T(y)]=\\bar y_s.$$",
+    "summary": "Expanding the responses from a random subsample of initial nonrespondents recovers the first sample mean in expectation.",
+    "leanSignature": "theorem followUpMean_conditional\n    (k : ℕ → ℕ)\n    -- USER-INPUT: Valid integer follow-up sizes.\n    (hk : ValidFollowUp k)\n    (s M : Finset U) (y : U → ℝ) :\n    pmfExpect (followUpDraw (s ∩ M) _ (hk.1 _))\n      (fun t => followUpMean y (s, s ∩ M, t)) = sampleMean y s",
+    "formalizationNotes": "This derives the conditional step behind the mean formula. An empty group contributes zero. Otherwise the subsample mean is unbiased within the group, including when all its members are reached.",
+    "hypotheses": [
+      {
+        "id": "hk",
+        "leanToken": "(hk :",
+        "label": "Follow-up counts",
+        "note": "The integer rule has $k(0)=0$ and $1\\le k(b)\\le b$ for every $b>0$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 8, §8.3, p. 337, Eq. (8.1), conditional calculation",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "nonresponse",
+      "unbiasedness"
+    ]
+  },
+  {
+    "id": "expdesign-nonresponse-conditional-variance",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "followUpMean_conditional_variance",
+    "fullName": "StatLean.ExperimentalDesign.followUpMean_conditional_variance",
+    "title": "Variance due to follow-up given the first sample",
+    "citation": "Lohr (2010), Chapter 12, §12.2, p. 475, Eq. (12.6), second-phase term",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/Nonresponse.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/Nonresponse.html#StatLean.ExperimentalDesign.followUpMean_conditional_variance",
+    "informal": "Fix a first sample $s$ of size $n$ from a finite population with fixed real values $y_i$. Let $M$ be the set of initial nonrespondents, $B=s\\cap M$ and $b=|B|$. Use <span data-link=\"hk\">an integer rule $k$ with $k(0)=0$ and $1\\le k(j)\\le j$ for $j>0$</span>. Select a uniform subset $t$ of $r=k(b)$ units from $B$ and observe all their values. The values on $s\\setminus B$ are observed on the first attempt. Define the weighted mean\n$$T(y)=\\frac{1}{n}\\left(\\sum_{i\\in s\\setminus B} y_i+b\\bar y_t\\right),$$\nwhere $\\bar y_t$ averages the follow-up responses and is zero for $t=\\varnothing$. For $n=0$ put both the sample mean and $T$ equal to zero. Write $S_A^2$ for the variance of $y$ on $A$ with divisor $|A|-1$, using zero for fewer than two units. Put $a_b=(b/n)^2(1/r-1/b)$ for $b>0$ and $a_0=0$. The variance over the second draw alone is\n$$\\operatorname{Var}_t T(y)=a_b S_B^2.$$",
+    "summary": "A complete follow-up adds no second-stage variance. Partial follow-up contributes a finite population correction.",
+    "leanSignature": "theorem followUpMean_conditional_variance\n    (k : ℕ → ℕ)\n    -- USER-INPUT: Valid integer follow-up sizes.\n    (hk : ValidFollowUp k)\n    (s M : Finset U) (y : U → ℝ) :\n    pmfVar (followUpDraw (s ∩ M) _ (hk.1 _))\n      (fun t => followUpMean y (s, s ∩ M, t)) =\n        followUpFactor s.card (s ∩ M).card (k (s ∩ M).card) *\n          withinVariance y (s ∩ M)",
+    "formalizationNotes": "This evaluates the second-phase term in the total variance formula on the scale of a mean. The finite population correction uses the actual number reached. A fully traced group adds zero variance.",
+    "hypotheses": [
+      {
+        "id": "hk",
+        "leanToken": "(hk :",
+        "label": "Follow-up counts",
+        "note": "The integer rule has $k(0)=0$ and $1\\le k(b)\\le b$ for every $b>0$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 12, §12.2, p. 475, Eq. (12.6), second-phase term",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "nonresponse",
+      "sampling without replacement"
+    ]
+  },
+  {
+    "id": "expdesign-nonresponse-mean",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "followUpMean_unbiased",
+    "fullName": "StatLean.ExperimentalDesign.followUpMean_unbiased",
+    "title": "Unbiasedness of the Hansen–Hurwitz follow-up mean",
+    "citation": "Lohr (2010), Chapter 8, §8.3, p. 337, Eq. (8.1), mean and its design expectation",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/Nonresponse.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/Nonresponse.html#StatLean.ExperimentalDesign.followUpMean_unbiased",
+    "informal": "A population of $N$ units labeled $1,\\ldots,N$ has fixed real values $y_i$ and a fixed set $M$ of initial nonrespondents. Take a simple random sample $s$ without replacement of size $n$, where <span data-link=\"hn0\">$n\\ge 1$</span> and <span data-link=\"hn\">$n\\le N$</span>. Let $B=s\\cap M$ and $b=|B|$. Use <span data-link=\"hk\">an integer rule $k$ with $k(0)=0$ and $1\\le k(j)\\le j$ for $j>0$</span>. Select a uniform subset $t$ of $r=k(b)$ units from $B$ and observe all their values. The values on $s\\setminus B$ are observed on the first attempt. Define the weighted mean\n$$T(y)=\\frac{1}{n}\\left(\\sum_{i\\in s\\setminus B} y_i+b\\bar y_t\\right),$$\nwhere $\\bar y_t$ averages the follow-up responses and is zero for $t=\\varnothing$. Averaging over both draws gives the population mean,\n$$E[T(y)]=\\frac1N\\sum_{i=1}^N y_i.$$",
+    "summary": "Random follow-up gives an unbiased mean even when initial nonresponse is related to the survey value.",
+    "leanSignature": "theorem followUpMean_unbiased\n    (n : ℕ)\n    -- USER-INPUT: The sample fits the population.\n    (hn : n ≤ Fintype.card U)\n    -- USER-INPUT: The first sample is nonempty.\n    (hn0 : n ≠ 0)\n    (k : ℕ → ℕ)\n    -- USER-INPUT: Valid integer follow-up sizes.\n    (hk : ValidFollowUp k)\n    (M : Finset U) (y : U → ℝ) :\n    pmfExpect (followUpDesign n hn k hk M) (followUpMean y) =\n        populationMean y",
+    "formalizationNotes": "Condition first on the sample and then use simple random sampling of the population. A fixed nonresponse type may be associated with any value. The second phase must recover every value selected for follow-up.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Feasible first sample",
+        "note": "The first sample size $n$ does not exceed the population size $N$."
+      },
+      {
+        "id": "hn0",
+        "leanToken": "(hn0 :",
+        "label": "Positive sample size",
+        "note": "The first sample contains at least one unit."
+      },
+      {
+        "id": "hk",
+        "leanToken": "(hk :",
+        "label": "Follow-up counts",
+        "note": "The integer rule has $k(0)=0$ and $1\\le k(b)\\le b$ for every $b>0$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 8, §8.3, p. 337, Eq. (8.1), mean and its design expectation",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "nonresponse",
+      "unbiasedness"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-nonresponse-variance",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "followUpMean_variance",
+    "fullName": "StatLean.ExperimentalDesign.followUpMean_variance",
+    "title": "Variance decomposition for the follow-up mean",
+    "citation": "Lohr (2010), Chapter 12, §12.2, p. 475, Eq. (12.6), specialization to the population mean",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/Nonresponse.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/Nonresponse.html#StatLean.ExperimentalDesign.followUpMean_variance",
+    "informal": "A population of $N$ labeled units has fixed real values $y_i$ and a fixed set $M$ of initial nonrespondents. Take a simple random sample $s$ without replacement of size $n$, where <span data-link=\"hn0\">$n\\ge 1$</span> and <span data-link=\"hn\">$n\\le N$</span>. Let $B=s\\cap M$ and $b=|B|$. Use <span data-link=\"hk\">an integer rule $k$ with $k(0)=0$ and $1\\le k(j)\\le j$ for $j>0$</span>. Select a uniform subset $t$ of $r=k(b)$ units from $B$ and observe all their values. The values on $s\\setminus B$ are observed on the first attempt. Define the weighted mean\n$$T(y)=\\frac{1}{n}\\left(\\sum_{i\\in s\\setminus B} y_i+b\\bar y_t\\right),$$\nwhere $\\bar y_t$ averages the follow-up responses and is zero for $t=\\varnothing$. Write $S_A^2$ for the variance of $y$ on $A$ with divisor $|A|-1$, using zero for fewer than two units. Put $a_b=(b/n)^2(1/r-1/b)$ for $b>0$ and $a_0=0$. Let $S^2$ be the population variance with divisor $N-1$ (zero for $N=1$) and $V_0=(1-n/N)S^2/n$. With $E_s$ taken over the first sample, the exact design variance is\n$$\\operatorname{Var} T(y)=V_0+E_s[a_b S_B^2].$$",
+    "summary": "The cost in precision of following up only some nonrespondents is an average of conditional variances.",
+    "leanSignature": "theorem followUpMean_variance\n    (n : ℕ)\n    -- USER-INPUT: The sample fits the population.\n    (hn : n ≤ Fintype.card U)\n    -- USER-INPUT: The first sample is nonempty.\n    (hn0 : n ≠ 0)\n    (k : ℕ → ℕ)\n    -- USER-INPUT: Valid integer follow-up sizes.\n    (hk : ValidFollowUp k)\n    (M : Finset U) (y : U → ℝ) :\n    pmfVar (followUpDesign n hn k hk M) (followUpMean y) =\n      (1 - (n : ℝ) / Fintype.card U) *\n        populationVariance y / n +\n        pmfExpect (simpleRandomSampling n hn) (fun s =>\n        followUpFactor n (s ∩ M).card (k (s ∩ M).card) *\n          withinVariance y (s ∩ M))",
+    "formalizationNotes": "Divide the two-phase variance of a total by $N^2$. The first term is the complete-response variance. The second uses variance among the initial nonrespondents in each realized sample.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Feasible first sample",
+        "note": "The first sample size $n$ does not exceed the population size $N$."
+      },
+      {
+        "id": "hn0",
+        "leanToken": "(hn0 :",
+        "label": "Positive sample size",
+        "note": "The first sample contains at least one unit."
+      },
+      {
+        "id": "hk",
+        "leanToken": "(hk :",
+        "label": "Follow-up counts",
+        "note": "The integer rule has $k(0)=0$ and $1\\le k(b)\\le b$ for every $b>0$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 12, §12.2, p. 475, Eq. (12.6), specialization to the population mean",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "nonresponse",
+      "sampling without replacement"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-nonresponse-count",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "followUpMean_variance_by_count",
+    "fullName": "StatLean.ExperimentalDesign.followUpMean_variance_by_count",
+    "title": "Reducing follow-up variance to the nonresponse count",
+    "citation": "Lohr (2010), Chapter 12, §12.2, p. 475, Eq. (12.6), derived count reduction",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/Nonresponse.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/Nonresponse.html#StatLean.ExperimentalDesign.followUpMean_variance_by_count",
+    "informal": "A population of $N$ labeled units has fixed real values $y_i$ and a fixed set $M$ of initial nonrespondents. Take a simple random sample $s$ without replacement of size $n$, where <span data-link=\"hn0\">$n\\ge 1$</span> and <span data-link=\"hn\">$n\\le N$</span>. Let $B=s\\cap M$ and $b=|B|$. Use <span data-link=\"hk\">an integer rule $k$ with $k(0)=0$ and $1\\le k(j)\\le j$ for $j>0$</span>. Select a uniform subset $t$ of $r=k(b)$ units from $B$ and observe all their values. The values on $s\\setminus B$ are observed on the first attempt. Define the weighted mean\n$$T(y)=\\frac{1}{n}\\left(\\sum_{i\\in s\\setminus B} y_i+b\\bar y_t\\right),$$\nwhere $\\bar y_t$ averages the follow-up responses and is zero for $t=\\varnothing$. Write $S_A^2$ for the variance of $y$ on $A$ with divisor $|A|-1$, using zero for fewer than two units. Let $V_0=(1-n/N)S_U^2/n$ for the full population $U$. Put $a_b=(b/n)^2(1/r-1/b)$ for $b>0$ and $a_0=0$. The variance over both draws satisfies\n$$\\operatorname{Var} T(y)=V_0+S_M^2 E_s[a_b],$$\nwhere $E_s$ averages over the first sample alone.",
+    "summary": "Dispersion among all initial nonrespondents separates from the effect of the integer follow-up plan.",
+    "leanSignature": "theorem followUpMean_variance_by_count\n    (n : ℕ)\n    -- USER-INPUT: The sample fits the population.\n    (hn : n ≤ Fintype.card U)\n    -- USER-INPUT: The first sample is nonempty.\n    (hn0 : n ≠ 0)\n    (k : ℕ → ℕ)\n    -- USER-INPUT: Valid integer follow-up sizes.\n    (hk : ValidFollowUp k)\n    (M : Finset U) (y : U → ℝ) :\n    pmfVar (followUpDesign n hn k hk M) (followUpMean y) =\n      (1 - (n : ℝ) / Fintype.card U) *\n        populationVariance y / n +\n      withinVariance y M *\n        pmfExpect (simpleRandomSampling n hn) (fun s =>\n          followUpFactor n (s ∩ M).card (k (s ∩ M).card))",
+    "formalizationNotes": "Starting with the two-phase decomposition on the mean scale, group first samples by the count in $M$. At a given count each possible subset of $M$ has equally many completions. Counts below two have zero multiplier. This count reduction is derived here.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Feasible first sample",
+        "note": "The first sample size $n$ does not exceed the population size $N$."
+      },
+      {
+        "id": "hn0",
+        "leanToken": "(hn0 :",
+        "label": "Positive sample size",
+        "note": "The first sample contains at least one unit."
+      },
+      {
+        "id": "hk",
+        "leanToken": "(hk :",
+        "label": "Follow-up counts",
+        "note": "The integer rule has $k(0)=0$ and $1\\le k(b)\\le b$ for every $b>0$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 12, §12.2, p. 475, Eq. (12.6), derived count reduction",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "nonresponse",
+      "sampling without replacement"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-nonresponse-rounding",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "followUpMean_rounding",
+    "fullName": "StatLean.ExperimentalDesign.followUpMean_rounding",
+    "title": "Exact correction for an integer follow-up plan",
+    "citation": "Lohr (2010), Chapter 12, §12.2, p. 475, Eq. (12.6), derived integer correction",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/Nonresponse.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/Nonresponse.html#StatLean.ExperimentalDesign.followUpMean_rounding",
+    "informal": "A population of $N$ labeled units has fixed real values $y_i$ and a fixed set $M$ of initial nonrespondents. Take a simple random sample $s$ without replacement of size $n$, where <span data-link=\"hn0\">$n\\ge 1$</span> and <span data-link=\"hn\">$n\\le N$</span>. Let $B=s\\cap M$ and $b=|B|$. Use <span data-link=\"hk\">an integer rule $k$ with $k(0)=0$ and $1\\le k(j)\\le j$ for $j>0$</span>. Select a uniform subset $t$ of $r=k(b)$ units from $B$ and observe all their values. The values on $s\\setminus B$ are observed on the first attempt. Define the weighted mean\n$$T(y)=\\frac{1}{n}\\left(\\sum_{i\\in s\\setminus B} y_i+b\\bar y_t\\right),$$\nwhere $\\bar y_t$ averages the follow-up responses and is zero for $t=\\varnothing$. Write $S_A^2$ for the variance of $y$ on $A$ with divisor $|A|-1$, using zero for fewer than two units. Let $V_0=(1-n/N)S_U^2/n$ for the full population $U$. For any real benchmark $h$ let $L_b=b(h-b/r)$ when $b>0$ and $L_0=0$. With $E_s$ over the first sample, define\n$$C=\\frac{(h-1)|M|}{N n}-\\frac{E_s[L_b]}{n^2}.$$\nThe variance over both draws is\n$$\\operatorname{Var} T(y)=V_0+S_M^2 C.$$",
+    "summary": "The realized integer count gives an exact adjustment to a constant inverse follow-up fraction.",
+    "leanSignature": "theorem followUpMean_rounding\n    (n : ℕ)\n    -- USER-INPUT: The sample fits the population.\n    (hn : n ≤ Fintype.card U)\n    -- USER-INPUT: The first sample is nonempty.\n    (hn0 : n ≠ 0)\n    (k : ℕ → ℕ)\n    -- USER-INPUT: Valid integer follow-up sizes.\n    (hk : ValidFollowUp k)\n    (M : Finset U) (y : U → ℝ) (h : ℝ) :\n    pmfVar (followUpDesign n hn k hk M) (followUpMean y) =\n      (1 - (n : ℝ) / Fintype.card U) *\n        populationVariance y / n +\n      withinVariance y M *\n        ((h - 1) * M.card / ((Fintype.card U : ℝ) * n) -\n          pmfExpect (simpleRandomSampling n hn) (fun s =>\n            ((s ∩ M).card : ℝ) *\n              (h - (s ∩ M).card / (k (s ∩ M).card : ℝ))) /\n            (n : ℝ) ^ 2)",
+    "formalizationNotes": "This is a derivation from the mean-scale two-phase variance, using $E_s[b]=n|M|/N$. It retains the difference between the benchmark and the actual inverse rate at each positive count. The difference can have either sign.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Feasible first sample",
+        "note": "The first sample size $n$ does not exceed the population size $N$."
+      },
+      {
+        "id": "hn0",
+        "leanToken": "(hn0 :",
+        "label": "Positive sample size",
+        "note": "The first sample contains at least one unit."
+      },
+      {
+        "id": "hk",
+        "leanToken": "(hk :",
+        "label": "Follow-up counts",
+        "note": "The integer rule has $k(0)=0$ and $1\\le k(b)\\le b$ for every $b>0$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 12, §12.2, p. 475, Eq. (12.6), derived integer correction",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "nonresponse",
+      "sampling without replacement"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-nonresponse-bound",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "followUpMean_variance_le",
+    "fullName": "StatLean.ExperimentalDesign.followUpMean_variance_le",
+    "title": "Variance bound from a minimum follow-up rate",
+    "citation": "Lohr (2010), Chapter 12, §12.2, p. 475, Eq. (12.6), derived upper bound",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/Nonresponse.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/Nonresponse.html#StatLean.ExperimentalDesign.followUpMean_variance_le",
+    "informal": "A population of $N$ labeled units has fixed real values $y_i$ and a fixed set $M$ of initial nonrespondents. Take a simple random sample $s$ without replacement of size $n$, where <span data-link=\"hn0\">$n\\ge 1$</span> and <span data-link=\"hn\">$n\\le N$</span>. Let $B=s\\cap M$ and $b=|B|$. Use <span data-link=\"hk\">an integer rule $k$ with $k(0)=0$ and $1\\le k(j)\\le j$ for $j>0$</span>. Select a uniform subset $t$ of $r=k(b)$ units from $B$ and observe all their values. The values on $s\\setminus B$ are observed on the first attempt. Define the weighted mean\n$$T(y)=\\frac{1}{n}\\left(\\sum_{i\\in s\\setminus B} y_i+b\\bar y_t\\right),$$\nwhere $\\bar y_t$ averages the follow-up responses and is zero for $t=\\varnothing$. Write $S_A^2$ for the variance of $y$ on $A$ with divisor $|A|-1$, using zero for fewer than two units. Let $V_0=(1-n/N)S_U^2/n$ for the full population $U$. Suppose a real $h$ satisfies <span data-link=\"hr\">$j\\le h\\,k(j)$ for all $1\\le j\\le n$</span>. Then\n$$\\operatorname{Var} T(y)\\le V_0+S_M^2\\frac{(h-1)|M|}{N n}.$$",
+    "summary": "Rounding up the number of follow-ups makes the proportional variance formula an upper bound.",
+    "leanSignature": "theorem followUpMean_variance_le\n    (n : ℕ)\n    -- USER-INPUT: The sample fits the population.\n    (hn : n ≤ Fintype.card U)\n    -- USER-INPUT: The first sample is nonempty.\n    (hn0 : n ≠ 0)\n    (k : ℕ → ℕ)\n    -- USER-INPUT: Valid integer follow-up sizes.\n    (hk : ValidFollowUp k)\n    (M : Finset U) (y : U → ℝ) (h : ℝ)\n    -- USER-INPUT: The follow-up rate is at least one in h.\n    (hr : ∀ b : ℕ, b ≠ 0 → b ≤ n → (b : ℝ) ≤ h * k b) :\n    pmfVar (followUpDesign n hn k hk M) (followUpMean y) ≤\n      (1 - (n : ℝ) / Fintype.card U) *\n        populationVariance y / n +\n      withinVariance y M *\n        ((h - 1) * M.card / ((Fintype.card U : ℝ) * n))",
+    "formalizationNotes": "This bound is derived by retaining the integer correction in the two-phase variance and checking its sign. For $h\\ge1$, the choice $k(j)=\\lceil j/h\\rceil$ satisfies the condition. Equality need not hold.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Feasible first sample",
+        "note": "The first sample size $n$ does not exceed the population size $N$."
+      },
+      {
+        "id": "hn0",
+        "leanToken": "(hn0 :",
+        "label": "Positive sample size",
+        "note": "The first sample contains at least one unit."
+      },
+      {
+        "id": "hk",
+        "leanToken": "(hk :",
+        "label": "Follow-up counts",
+        "note": "The integer rule has $k(0)=0$ and $1\\le k(b)\\le b$ for every $b>0$."
+      },
+      {
+        "id": "hr",
+        "leanToken": "(hr :",
+        "label": "Minimum tracing rate",
+        "note": "For each $1\\le b\\le n$, the number followed up satisfies $b\\le h\\,k(b)$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 12, §12.2, p. 475, Eq. (12.6), derived upper bound",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "nonresponse",
+      "sampling without replacement"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-nonresponse-observed",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "followUp_observed",
+    "fullName": "StatLean.ExperimentalDesign.followUp_observed",
+    "title": "Observed data suffice for both follow-up statistics",
+    "citation": "Lohr (2010), Chapter 12, §12.2, p. 475, Eq. (12.7), observed data property",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/Nonresponse.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/Nonresponse.html#StatLean.ExperimentalDesign.followUp_observed",
+    "informal": "In a finite population of $N$ units with fixed real values $y_i$, let $(s,B,t)$ record the sample, initial nonrespondents and follow-up labels. Write $n=|s|$, $b=|B|$, $r=|t|$ and $O=(s\\setminus B)\\cup t$. Set $z_i=y_i$ on $O$ and $z_i=0$ elsewhere. Use zero for division by zero throughout. Define the weighted mean\n$$T(y)=\\frac{1}{n}\\left(\\sum_{i\\in s\\setminus B} y_i+b\\bar y_t\\right),$$\nwhere $\\bar y_t$ averages the follow-up responses and is zero for $t=\\varnothing$. Write $S_A^2$ for the variance of $y$ on $A$ with divisor $|A|-1$, using zero for fewer than two units. Put $a_b=(b/n)^2(1/r-1/b)$ for $b>0$ and $a_0=0$. Set $d=(1-n/N)/(n-1)$ and $v=a_b S_t^2$. With $y^2$ denoting pointwise squares, put\n$$V=d\\left[T(y^2)-T(y)^2+v\\right]+v.$$\nFor every record, even without design restrictions,\n$$T(z)=T(y),\\qquad V(z)=V(y).$$",
+    "summary": "Neither the expanded mean nor its variance estimate requires filling in an unknown response.",
+    "leanSignature": "theorem followUp_observed\n    (y : U → ℝ) (w : FollowUpSample U) :\n    followUpMean (followUpData y w) w = followUpMean y w ∧\n      followUpVarianceEstimate (followUpData y w) w =\n        followUpVarianceEstimate y w",
+    "formalizationNotes": "This checks the information used by the survey statistics. The set of observed labels remains in the record, so zero padding does not obscure whether a zero is observed. The variance statistic specializes the total estimator to a mean by dividing by $N^2$.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 12, §12.2, p. 475, Eq. (12.7), observed data property",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "nonresponse",
+      "variance estimation"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-nonresponse-nonnegative",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "followUpVarianceEstimate_nonneg",
+    "fullName": "StatLean.ExperimentalDesign.followUpVarianceEstimate_nonneg",
+    "title": "Nonnegativity of the estimated follow-up variance",
+    "citation": "Lohr (2010), Chapter 12, §12.2, p. 475, Eq. (12.7), derived sign property",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/Nonresponse.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/Nonresponse.html#StatLean.ExperimentalDesign.followUpVarianceEstimate_nonneg",
+    "informal": "A population of $N$ labeled units has fixed real values $y_i$ and a fixed set $M$ of initial nonrespondents. Take a simple random sample $s$ without replacement of size $n$, where <span data-link=\"hn2\">$n\\ge 2$</span> and <span data-link=\"hn\">$n\\le N$</span>. Let $B=s\\cap M$ and $b=|B|$. Use <span data-link=\"hk\">an integer rule $k$ with $k(0)=0$ and $1\\le k(j)\\le j$ for $j>0$</span>. Select a uniform subset $t$ of $r=k(b)$ units from $B$ and observe all their values. The values on $s\\setminus B$ are observed on the first attempt. Define the weighted mean\n$$T(y)=\\frac{1}{n}\\left(\\sum_{i\\in s\\setminus B} y_i+b\\bar y_t\\right),$$\nwhere $\\bar y_t$ averages the follow-up responses and is zero for $t=\\varnothing$. Write $S_A^2$ for the variance of $y$ on $A$ with divisor $|A|-1$, using zero for fewer than two units. Put $a_b=(b/n)^2(1/r-1/b)$ for $b>0$ and $a_0=0$. Set $d=(1-n/N)/(n-1)$ and $v=a_b S_t^2$. With $y^2$ denoting pointwise squares, put\n$$V=d\\left[T(y^2)-T(y)^2+v\\right]+v.$$\nFor every <span data-link=\"hw\">record $(s,B,t)$ with positive probability</span>,\n$$V\\ge0.$$",
+    "summary": "The variance estimate is nonnegative on every attainable outcome, even if only one unit is traced.",
+    "leanSignature": "theorem followUpVarianceEstimate_nonneg\n    (n : ℕ)\n    -- USER-INPUT: The sample fits the population.\n    (hn : n ≤ Fintype.card U)\n    -- USER-INPUT: At least two units are sampled.\n    (hn2 : 2 ≤ n)\n    (k : ℕ → ℕ)\n    -- USER-INPUT: Valid integer follow-up sizes.\n    (hk : ValidFollowUp k)\n    (M : Finset U) (y : U → ℝ) (w : FollowUpSample U)\n    -- USER-INPUT: The design can produce this record.\n    (hw : w ∈ (followUpDesign n hn k hk M).support) :\n    0 ≤ followUpVarianceEstimate y w",
+    "formalizationNotes": "This sign check for the mean-scale version of the total estimator uses the weighted mean of squared deviations on a valid record. Nonnegativity alone gives no guarantee of unbiasedness when a group of several units has one follow-up.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Feasible first sample",
+        "note": "The first sample size $n$ does not exceed the population size $N$."
+      },
+      {
+        "id": "hn2",
+        "leanToken": "(hn2 :",
+        "label": "Two or more units",
+        "note": "The sample size satisfies $n\\ge 2$."
+      },
+      {
+        "id": "hk",
+        "leanToken": "(hk :",
+        "label": "Follow-up counts",
+        "note": "The integer rule has $k(0)=0$ and $1\\le k(b)\\le b$ for every $b>0$."
+      },
+      {
+        "id": "hw",
+        "leanToken": "(hw :",
+        "label": "Possible record",
+        "note": "The sampling design gives $(s,B,t)$ positive probability."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 12, §12.2, p. 475, Eq. (12.7), derived sign property",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "nonresponse",
+      "variance estimation"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-nonresponse-shortfall",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "followUpVarianceEstimate_shortfall",
+    "fullName": "StatLean.ExperimentalDesign.followUpVarianceEstimate_shortfall",
+    "title": "Exact shortfall from tracing only one nonrespondent",
+    "citation": "Lohr (2010), Chapter 12, §12.2, p. 475, Eq. (12.7), derived bias identity",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/Nonresponse.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/Nonresponse.html#StatLean.ExperimentalDesign.followUpVarianceEstimate_shortfall",
+    "informal": "A population of $N$ labeled units has fixed real values $y_i$ and a fixed set $M$ of initial nonrespondents. Take a simple random sample $s$ without replacement of size $n$, where <span data-link=\"hn2\">$n\\ge 2$</span> and <span data-link=\"hn\">$n\\le N$</span>. Let $B=s\\cap M$ and $b=|B|$. Use <span data-link=\"hk\">an integer rule $k$ with $k(0)=0$ and $1\\le k(j)\\le j$ for $j>0$</span>. Select a uniform subset $t$ of $r=k(b)$ units from $B$ and observe all their values. The values on $s\\setminus B$ are observed on the first attempt. Define the weighted mean\n$$T(y)=\\frac{1}{n}\\left(\\sum_{i\\in s\\setminus B} y_i+b\\bar y_t\\right),$$\nwhere $\\bar y_t$ averages the follow-up responses and is zero for $t=\\varnothing$. Write $S_A^2$ for the variance of $y$ on $A$ with divisor $|A|-1$, using zero for fewer than two units. Put $a_b=(b/n)^2(1/r-1/b)$ for $b>0$ and $a_0=0$. Set $d=(1-n/N)/(n-1)$ and $v=a_b S_t^2$. With $y^2$ denoting pointwise squares, put\n$$V=d\\left[T(y^2)-T(y)^2+v\\right]+v.$$\nLet $A=E_s[a_b\\mathbf{1}_{\\{r=1\\}}]$ over the first sample. With both stages random,\n$$\\operatorname{Var} T(y)-E[V]=(1+d)S_M^2 A.$$",
+    "summary": "The entire downward bias of the zero-on-singletons convention comes from groups with only one follow-up.",
+    "leanSignature": "theorem followUpVarianceEstimate_shortfall\n    (n : ℕ)\n    -- USER-INPUT: The sample fits the population.\n    (hn : n ≤ Fintype.card U)\n    -- USER-INPUT: At least two units are sampled.\n    (hn2 : 2 ≤ n)\n    (k : ℕ → ℕ)\n    -- USER-INPUT: Valid integer follow-up sizes.\n    (hk : ValidFollowUp k)\n    (M : Finset U) (y : U → ℝ) :\n    pmfVar (followUpDesign n hn k hk M) (followUpMean y) -\n      pmfExpect (followUpDesign n hn k hk M)\n        (followUpVarianceEstimate y) =\n    (1 + (1 - (n : ℝ) / Fintype.card U) / (n - 1 : ℝ)) *\n      (withinVariance y M *\n        pmfExpect (simpleRandomSampling n hn) (fun s =>\n          if k (s ∩ M).card = 1 then\n            followUpFactor n (s ∩ M).card 1 else 0))",
+    "formalizationNotes": "This extends the mean-scale variance estimator by taking a singleton variance as zero. Its exact shortfall is derived by grouping first samples by count. A singleton group traced in full has $a_1=0$. The shortfall can vanish for particular populations.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Feasible first sample",
+        "note": "The first sample size $n$ does not exceed the population size $N$."
+      },
+      {
+        "id": "hn2",
+        "leanToken": "(hn2 :",
+        "label": "Two or more units",
+        "note": "The sample size satisfies $n\\ge 2$."
+      },
+      {
+        "id": "hk",
+        "leanToken": "(hk :",
+        "label": "Follow-up counts",
+        "note": "The integer rule has $k(0)=0$ and $1\\le k(b)\\le b$ for every $b>0$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 12, §12.2, p. 475, Eq. (12.7), derived bias identity",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "nonresponse",
+      "variance estimation"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-nonresponse-unbiased",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "followUpVarianceEstimate_unbiased",
+    "fullName": "StatLean.ExperimentalDesign.followUpVarianceEstimate_unbiased",
+    "title": "An unbiased variance estimate under sufficient follow-up",
+    "citation": "Lohr (2010), Chapter 12, §12.2, p. 475, Eq. (12.7), specialization to the population mean",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/Nonresponse.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/Nonresponse.html#StatLean.ExperimentalDesign.followUpVarianceEstimate_unbiased",
+    "informal": "A population of $N$ labeled units has fixed real values $y_i$ and a fixed set $M$ of initial nonrespondents. Take a simple random sample $s$ without replacement of size $n$, where <span data-link=\"hn2\">$n\\ge 2$</span> and <span data-link=\"hn\">$n\\le N$</span>. Let $B=s\\cap M$ and $b=|B|$. Use <span data-link=\"hk\">an integer rule $k$ with $k(0)=0$ and $1\\le k(j)\\le j$ for $j>0$</span>. Select a uniform subset $t$ of $r=k(b)$ units from $B$ and observe all their values. The values on $s\\setminus B$ are observed on the first attempt. Define the weighted mean\n$$T(y)=\\frac{1}{n}\\left(\\sum_{i\\in s\\setminus B} y_i+b\\bar y_t\\right),$$\nwhere $\\bar y_t$ averages the follow-up responses and is zero for $t=\\varnothing$. Write $S_A^2$ for the variance of $y$ on $A$ with divisor $|A|-1$, using zero for fewer than two units. Put $a_b=(b/n)^2(1/r-1/b)$ for $b>0$ and $a_0=0$. Set $d=(1-n/N)/(n-1)$ and $v=a_b S_t^2$. With $y^2$ denoting pointwise squares, put\n$$V=d\\left[T(y^2)-T(y)^2+v\\right]+v.$$\nIf <span data-link=\"h2\">$k(j)\\ge2$ whenever $2\\le j\\le n$</span>, then\n$$E[V]=\\operatorname{Var} T(y).$$",
+    "summary": "Following up at least two members of each nonsingleton group permits unbiased estimation of design variance.",
+    "leanSignature": "theorem followUpVarianceEstimate_unbiased\n    (n : ℕ)\n    -- USER-INPUT: The sample fits the population.\n    (hn : n ≤ Fintype.card U)\n    -- USER-INPUT: At least two units are sampled.\n    (hn2 : 2 ≤ n)\n    (k : ℕ → ℕ)\n    -- USER-INPUT: Valid integer follow-up sizes.\n    (hk : ValidFollowUp k)\n    -- USER-INPUT: Trace ≥ 2 when ≥ 2 are missing.\n    (h2 : ∀ b, 2 ≤ b → b ≤ n → 2 ≤ k b)\n    (M : Finset U) (y : U → ℝ) :\n    pmfExpect (followUpDesign n hn k hk M)\n        (followUpVarianceEstimate y) =\n      pmfVar (followUpDesign n hn k hk M) (followUpMean y)",
+    "formalizationNotes": "Specialize the two-phase estimator for a total and divide by $N^2$. When at least two units are traced, their variance is unbiased within the group. Empty groups and singleton groups have no residual follow-up variance.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Feasible first sample",
+        "note": "The first sample size $n$ does not exceed the population size $N$."
+      },
+      {
+        "id": "hn2",
+        "leanToken": "(hn2 :",
+        "label": "Two or more units",
+        "note": "The sample size satisfies $n\\ge 2$."
+      },
+      {
+        "id": "hk",
+        "leanToken": "(hk :",
+        "label": "Follow-up counts",
+        "note": "The integer rule has $k(0)=0$ and $1\\le k(b)\\le b$ for every $b>0$."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(h2 :",
+        "label": "Two follow-ups",
+        "note": "Every group size $2\\le b\\le n$ satisfies $k(b)\\ge 2$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 12, §12.2, p. 475, Eq. (12.7), specialization to the population mean",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "nonresponse",
+      "variance estimation",
+      "unbiasedness"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-nonresponse-estimable",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "followUp_variance_estimable_iff",
+    "fullName": "StatLean.ExperimentalDesign.followUp_variance_estimable_iff",
+    "title": "When is follow-up variance unbiasedly estimable?",
+    "citation": "Lohr (2010), Chapter 12, §12.2, p. 475, Eq. (12.7), sufficient construction and derived converse",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/Nonresponse.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/Nonresponse.html#StatLean.ExperimentalDesign.followUp_variance_estimable_iff",
+    "informal": "A population of $N$ labeled units has fixed real values $y_i$ and a fixed set $M$ of initial nonrespondents. Take a simple random sample $s$ without replacement of size $n$, where <span data-link=\"hn2\">$n\\ge 2$</span> and <span data-link=\"hn\">$n\\le N$</span>. Let $B=s\\cap M$ and $b=|B|$. Use <span data-link=\"hk\">an integer rule $k$ with $k(0)=0$ and $1\\le k(j)\\le j$ for $j>0$</span>. Select a uniform subset $t$ of $r=k(b)$ units from $B$ and observe all their values. The values on $s\\setminus B$ are observed on the first attempt. Define the weighted mean\n$$T(y)=\\frac{1}{n}\\left(\\sum_{i\\in s\\setminus B} y_i+b\\bar y_t\\right),$$\nwhere $\\bar y_t$ averages the follow-up responses and is zero for $t=\\varnothing$. Let $w=(s,B,t)$ and let $z$ equal $y$ on $(s\\setminus B)\\cup t$ and zero elsewhere. There exists a single real-valued function $g$ of the record and these data satisfying\n$$E[g(w,z)]=\\operatorname{Var} T(y)$$\nfor every initial nonresponse set $M$ and every response vector $y$ if and only if\n$$k(j)\\ge 2\\quad(2\\le j\\le n).$$",
+    "summary": "The minimum of two follow-ups is necessary as well as sufficient when the population response types are unknown.",
+    "leanSignature": "theorem followUp_variance_estimable_iff\n    (n : ℕ)\n    -- USER-INPUT: The sample fits the population.\n    (hn : n ≤ Fintype.card U)\n    -- USER-INPUT: At least two units are sampled.\n    (hn2 : 2 ≤ n)\n    (k : ℕ → ℕ)\n    -- USER-INPUT: Valid integer follow-up sizes.\n    (hk : ValidFollowUp k) :\n    (∃ g : FollowUpSample U → (U → ℝ) → ℝ, ∀ M y,\n      pmfExpect (followUpDesign n hn k hk M) (fun w =>\n        g w (followUpData y w)) =\n        pmfVar (followUpDesign n hn k hk M) (followUpMean y)) ↔\n    ∀ b, 2 ≤ b → b ≤ n → 2 ≤ k b",
+    "formalizationNotes": "The mean-scale two-phase estimator gives sufficiency. For the converse, subtract a proposed rule from the squared mean estimate. A mixed difference in two responses must reproduce that of the squared population mean. Summing over possible nonresponse sets forces a contribution at every group size. This necessity argument is derived here and allows arbitrary signed rules.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Feasible first sample",
+        "note": "The first sample size $n$ does not exceed the population size $N$."
+      },
+      {
+        "id": "hn2",
+        "leanToken": "(hn2 :",
+        "label": "Two or more units",
+        "note": "The sample size satisfies $n\\ge 2$."
+      },
+      {
+        "id": "hk",
+        "leanToken": "(hk :",
+        "label": "Follow-up counts",
+        "note": "The integer rule has $k(0)=0$ and $1\\le k(b)\\le b$ for every $b>0$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 12, §12.2, p. 475, Eq. (12.7), sufficient construction and derived converse",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "nonresponse",
+      "variance estimation",
+      "unbiasedness"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
     "id": "expdesign-srs-inclusion-probability",
     "category": "expdesign",
     "kind": "theorem",
