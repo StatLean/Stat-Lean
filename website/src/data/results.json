@@ -38925,6 +38925,156 @@
     ]
   },
   {
+    "id": "compstat-var-bias-lower",
+    "category": "compstat",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "exists_large_collisionVarianceBias",
+    "fullName": "StatLean.ComputationalStatistics.exists_large_collisionVarianceBias",
+    "title": "A Lower Bound on Bias in Estimating the Variance of Simpson’s Index",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(3), bias bound derived here",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/CollisionVarianceBias.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/CollisionVarianceBias.html#StatLean.ComputationalStatistics.exists_large_collisionVarianceBias",
+    "informal": "<p>Draw <span data-link=\"hn\">$n\\ge 2$</span> independent observations from a common distribution $q$ on <span data-link=\"hm\">$m\\ge 2$ labels</span>. Suppose <span data-link=\"hu\">$n\\le 3$</span>. Allow zero probabilities.</p><p>Write $N_a$ for the number of observations with label $a$. The fraction of matching pairs\n$$U=\\frac{\\sum_a N_a(N_a-1)}{n(n-1)}$$\nestimates the collision probability $\\sum_a q_a^2$. For a real statistic $T$ of the ordered sample, its bias for the sampling variance of $U$ is\n$$B_q(T)=\\mathbb E_q[T]-\\operatorname{Var}_q(U).$$</p><p>For every such $T$ there is a probability vector $q$ with\n$$|B_q(T)|\\ge \\frac{1}{32}.$$</p>",
+    "summary": "With two or three draws, every variance estimator has absolute bias at least 1/32 for some distribution.",
+    "leanSignature": "theorem exists_large_collisionVarianceBias\n    -- USER-INPUT: two distinct labels are available\n    (hm : 2 ≤ m)\n    -- USER-INPUT: the sample contains a pair\n    (hn : 2 ≤ n)\n    -- USER-INPUT: fewer than four observations\n    (hn' : n ≤ 3) (T : (Fin n → Fin m) → ℝ) :\n    ∃ q : Fin m → ℝ, (∀ a, 0 ≤ q a) ∧ (∑ a, q a) = 1 ∧\n      1 / 32 ≤ |collisionVarianceBias q T|",
+    "formalizationNotes": "Put mass $(1+t)/2$ and $(1-t)/2$ on two labels. Write the bias as the expectation of $T-U^2$ plus $(1+t^2)^2/4$. Weight the five points $-1,-1/\\sqrt{2},0,1/\\sqrt{2},1$ by $1,-2,2,-2,1$. Every ordered sample likelihood cancels. The quartic term contributes $1/4$ and the absolute weights sum to eight. The bound is derived here.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "hm : 2 ≤ m",
+        "label": "alphabet size",
+        "note": "The alphabet contains at least two labels."
+      },
+      {
+        "id": "hn",
+        "leanToken": "hn : 2 ≤ n",
+        "label": "at least two",
+        "note": "There are at least two observations."
+      },
+      {
+        "id": "hu",
+        "leanToken": "hn' : n ≤ 3",
+        "label": "at most three",
+        "note": "There are at most three observations."
+      }
+    ],
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(3), bias bound derived here",
+      "keys": [
+        "tiffeau-mayer2024",
+        "hoeffding1984"
+      ],
+      "biblio": "Hoeffding (1984), abstract, recalls the polynomial degree criterion for unbiased estimation in a multinomial model. The five-point argument and quantitative bounds here are separate derivations."
+    },
+    "hasGraph": true,
+    "keywords": [
+      "collision probability",
+      "bias",
+      "variance estimation"
+    ]
+  },
+  {
+    "id": "compstat-var-bias-impossible",
+    "category": "compstat",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "not_exists_unbiased_collisionVariance",
+    "fullName": "StatLean.ComputationalStatistics.not_exists_unbiased_collisionVariance",
+    "title": "When the Sampling Variance of Simpson’s Index Has No Unbiased Estimator",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(6), small-sample obstruction derived here",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/CollisionVarianceBias.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/CollisionVarianceBias.html#StatLean.ComputationalStatistics.not_exists_unbiased_collisionVariance",
+    "informal": "<p>Draw <span data-link=\"hn\">$n\\ge 2$</span> independent observations from a common distribution $q$ on <span data-link=\"hm\">$m\\ge 2$ labels</span>. Suppose <span data-link=\"hu\">$n\\le 3$</span>. Allow zero probabilities.</p><p>Write $N_a$ for the number of observations with label $a$. The fraction of matching pairs\n$$U=\\frac{\\sum_a N_a(N_a-1)}{n(n-1)}$$\nestimates the collision probability $\\sum_a q_a^2$. For a real statistic $T$ of the ordered sample, its bias for the sampling variance of $U$ is\n$$B_q(T)=\\mathbb E_q[T]-\\operatorname{Var}_q(U).$$</p><p>There is no single statistic $T$ with $B_q(T)=0$ for every probability vector $q$. This includes statistics that depend on the order of the observations.</p>",
+    "summary": "No statistic based on two or three draws estimates this sampling variance without bias across the whole simplex.",
+    "leanSignature": "theorem not_exists_unbiased_collisionVariance\n    -- USER-INPUT: two distinct labels are available\n    (hm : 2 ≤ m)\n    -- USER-INPUT: the sample contains a pair\n    (hn : 2 ≤ n)\n    -- USER-INPUT: fewer than four observations\n    (hn' : n ≤ 3) :\n    ¬ ∃ T : (Fin n → Fin m) → ℝ, ∀ q : Fin m → ℝ, (∀ a, 0 ≤ q a) →\n      (∑ a, q a) = 1 → collisionVarianceBias q T = 0",
+    "formalizationNotes": "The positive lower bound for absolute bias rules out unbiasedness on the full model. This uses a binary submodel, so it also applies to larger alphabets. The conclusion concerns the variance of $U$. The statistic $U$ itself is unbiased for the collision probability.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "hm : 2 ≤ m",
+        "label": "alphabet size",
+        "note": "The alphabet contains at least two labels."
+      },
+      {
+        "id": "hn",
+        "leanToken": "hn : 2 ≤ n",
+        "label": "at least two",
+        "note": "There are at least two observations."
+      },
+      {
+        "id": "hu",
+        "leanToken": "hn' : n ≤ 3",
+        "label": "at most three",
+        "note": "There are at most three observations."
+      }
+    ],
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(6), small-sample obstruction derived here",
+      "keys": [
+        "tiffeau-mayer2024",
+        "hoeffding1984"
+      ],
+      "biblio": "Hoeffding (1984), abstract, recalls the polynomial degree criterion for unbiased estimation in a multinomial model. The five-point argument and quantitative bounds here are separate derivations."
+    },
+    "hasGraph": true,
+    "keywords": [
+      "collision probability",
+      "unbiased estimator",
+      "variance estimation"
+    ]
+  },
+  {
+    "id": "compstat-var-bias-binary",
+    "category": "compstat",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "exists_binary_collisionVarianceBias_le",
+    "fullName": "StatLean.ComputationalStatistics.exists_binary_collisionVarianceBias_le",
+    "title": "A Uniform Bias Bound for Binary Sampling Variance Estimation",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(3), binary construction derived here",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/CollisionVarianceBias.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/CollisionVarianceBias.html#StatLean.ComputationalStatistics.exists_binary_collisionVarianceBias_le",
+    "informal": "<p>Draw <span data-link=\"hn\">$n\\ge 2$</span> independent observations from a common binary distribution $q$, allowing either probability to vanish.</p><p>Write $N_a$ for the number of observations with label $a$. The fraction of matching pairs\n$$U=\\frac{\\sum_a N_a(N_a-1)}{n(n-1)}$$\nestimates the collision probability $\\sum_a q_a^2$. For a real statistic $T$ of the ordered sample, its bias for the sampling variance of $U$ is\n$$B_q(T)=\\mathbb E_q[T]-\\operatorname{Var}_q(U).$$</p><p>There exists a statistic $T$ satisfying\n$$|B_q(T)|\\le \\frac{1}{32}$$\nfor every binary distribution $q$.</p>",
+    "summary": "For a binary law, a quadratic function of the matching-pair fraction has absolute bias at most 1/32.",
+    "leanSignature": "theorem exists_binary_collisionVarianceBias_le\n    -- USER-INPUT: the sample contains a pair\n    (hn : 2 ≤ n) :\n    ∃ T : (Fin n → Fin 2) → ℝ, ∀ q : Fin 2 → ℝ, (∀ a, 0 ≤ q a) →\n      (∑ a, q a) = 1 → |collisionVarianceBias q T| ≤ 1 / 32",
+    "formalizationNotes": "The proof uses $T=U^2-3U/2+17/32$. With $Q=\\sum_a q_a^2$ the bias is $(Q-3/4)^2-1/32$, and $1/2\\le Q\\le 1$ on the binary simplex. The matching lower bound applies when $n=2$ or $3$. The bound controls absolute bias and allows signed estimates.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "hn : 2 ≤ n",
+        "label": "at least two",
+        "note": "There are at least two observations."
+      }
+    ],
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(3), binary construction derived here",
+      "keys": [
+        "tiffeau-mayer2024",
+        "hoeffding1984"
+      ],
+      "biblio": "Hoeffding (1984), abstract, recalls the polynomial degree criterion for unbiased estimation in a multinomial model. The five-point argument and quantitative bounds here are separate derivations."
+    },
+    "hasGraph": true,
+    "keywords": [
+      "collision probability",
+      "bias",
+      "variance estimation"
+    ]
+  },
+  {
     "id": "compstat-bootstrap-mean",
     "category": "compstat",
     "kind": "theorem",
