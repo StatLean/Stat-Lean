@@ -33513,6 +33513,713 @@
     ]
   },
   {
+    "id": "expdesign-minimax-mean-observable",
+    "category": "expdesign",
+    "crossListed": [
+      "minimaxity"
+    ],
+    "kind": "theorem",
+    "leanName": "usesSampleResponses_shrunkenSampleMean",
+    "fullName": "StatLean.ExperimentalDesign.usesSampleResponses_shrunkenSampleMean",
+    "title": "Computing a shrunken mean from the observed responses",
+    "citation": "Aggarwal (1959), p. 210, Eqs. (2.7)–(2.10), observation property derived here",
+    "shortRef": "Aggarwal (1959)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.html#StatLean.ExperimentalDesign.usesSampleResponses_shrunkenSampleMean",
+    "informal": "Let $D$ be any distribution on subsets $s$ of a population with $N$ labels. For a nonnegative integer $n$, set $d=\\sqrt{n(N-n)/(N-1)}$ and $a=n+d$. Consider\n$$M(y,s)=\\frac{\\sum_{i\\in s} y_i+d/2}{a}.$$\nWhenever two response vectors coincide on a possible sample $s$, they give exactly the same value of $M$ on $s$. This holds even if the design assigns zero probability to some samples.",
+    "summary": "The affine rule uses only the observed labels and their responses.",
+    "leanSignature": "theorem usesSampleResponses_shrunkenSampleMean\n    (D : SamplingDesign U) (n : ℕ) :\n    UsesSampleResponses D (shrunkenSampleMean n)",
+    "formalizationNotes": "This is an information constraint. The algebraic definition uses real division and square root with their total Lean conventions. Its <a href=\"#/result/expdesign-minimax-mean-value\">risk guarantee</a> uses $0 < n < N$.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "p. 210, Eqs. (2.7)–(2.10), observation property derived here",
+      "keys": [
+        "aggarwal1959"
+      ]
+    },
+    "keywords": [
+      "minimax risk",
+      "shrinkage estimator"
+    ]
+  },
+  {
+    "id": "expdesign-minimax-mean-size",
+    "category": "expdesign",
+    "crossListed": [
+      "minimaxity"
+    ],
+    "kind": "theorem",
+    "leanName": "exists_binary_surveyMeanRisk_ge_sizeBound",
+    "fullName": "StatLean.ExperimentalDesign.exists_binary_surveyMeanRisk_ge_sizeBound",
+    "title": "A lower risk bound that tracks the realized sample size",
+    "citation": "Aggarwal (1959), pp. 209–211, fixed-size background, size bound derived here",
+    "shortRef": "Aggarwal (1959)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.html#StatLean.ExperimentalDesign.exists_binary_surveyMeanRisk_ge_sizeBound",
+    "informal": "For a population of $N$ fixed responses $y_i$ with mean $\\mu$, a design $D$ draws a subset $s$ without seeing the responses. Write $R_D(T,y)=E_D[(T(y,s)-\\mu)^2]$. Fix an integer $n$ with <span data-link=\"hn\">$0 < n$</span> and <span data-link=\"h\">$n < N$</span>. Let $d=\\sqrt{n(N-n)/(N-1)}$, $a=n+d$, $v=N-a$ and $b(m)=Nd+vm$. For each possible size $m$, set\n$$g(m)=\\frac{d^2(N-m)}{4a\\, b(m)}.$$\nIf $T$ <span data-link=\"ht\">uses only the labels and responses in each possible sample</span>, some $x\\in\\{0,1\\}^N$ satisfies\n$$R_D(T,x)\\ge E_D[g(|s|)].$$\nThe sample size can be random and its expectation is unrestricted.",
+    "summary": "A binary population witnesses a risk lower bound that depends on the entire distribution of sample sizes.",
+    "leanSignature": "theorem exists_binary_surveyMeanRisk_ge_sizeBound\n    (D : SamplingDesign U) (n : ℕ)\n    -- USER-INPUT: The budget is positive.\n    (hn : 0 < n)\n    -- USER-INPUT: The budget is below the population size.\n    (h : n < Fintype.card U)\n    (T : (U → ℝ) → Finset U → ℝ)\n    -- USER-INPUT: The rule uses only sampled responses.\n    (ht : UsesSampleResponses D T) :\n    ∃ x : Finset U,\n      pmfExpect D (fun s =>\n        meanSizeBound (Fintype.card U) n s.card) ≤\n      surveyMeanRisk D T (binaryPopulation x)",
+    "formalizationNotes": "The bound follows from a finite prior with positive mass on every binary vector. A coordinate flip gives its conditional mean. The average squared error splits into the mean squared deviation from this predictor and the displayed term. The size-dependent bound is derived here.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "The integer budget satisfies $n>0$."
+      },
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Below census",
+        "note": "The budget $n$ is smaller than the number $N$ of units."
+      },
+      {
+        "id": "ht",
+        "leanToken": "(ht :",
+        "label": "Sample information",
+        "note": "If two response vectors agree on a sample of positive probability, the rule gives the same estimate on that sample."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211, fixed-size background, size bound derived here",
+      "keys": [
+        "aggarwal1959"
+      ]
+    },
+    "keywords": [
+      "minimax risk",
+      "minimax lower bound"
+    ]
+  },
+  {
+    "id": "expdesign-minimax-mean-tangent",
+    "category": "expdesign",
+    "crossListed": [
+      "minimaxity"
+    ],
+    "kind": "theorem",
+    "leanName": "meanSizeBound_decomposition",
+    "fullName": "StatLean.ExperimentalDesign.meanSizeBound_decomposition",
+    "title": "Exact remainder for the sample size lower bound",
+    "citation": "Aggarwal (1959), pp. 209–211, fixed-size background, tangent formula derived here",
+    "shortRef": "Aggarwal (1959)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.html#StatLean.ExperimentalDesign.meanSizeBound_decomposition",
+    "informal": "For integers $N,n$ with <span data-link=\"hn\">$0 < n$</span> and <span data-link=\"h\">$n < N$</span>, take any integer $m\\ge 0$. Let $d=\\sqrt{n(N-n)/(N-1)}$, $a=n+d$, $v=N-a$ and $b(m)=Nd+vm$. Put $V=d^2/(4a^2)$ and $c=Nd^2/[4(N-n)a^3]$. The lower bound function\n$$g(m)=\\frac{d^2(N-m)}{4a\\, b(m)}$$\nhas the decomposition\n$$g(m)=V+c(n-m)+\\frac{c\\,v(m-n)^2}{b(m)}.$$",
+    "summary": "The excess above the tangent is a nonnegative multiple of the squared deviation in sample size.",
+    "leanSignature": "theorem meanSizeBound_decomposition\n    (N n m : ℕ)\n    -- USER-INPUT: The budget is positive.\n    (hn : 0 < n)\n    -- USER-INPUT: The budget is below the population size.\n    (h : n < N) :\n    meanSizeBound N n m = minimaxMeanValue N n +\n      meanBudgetSlope N n * (n - m : ℝ) +\n      meanSizeExcess N n m",
+    "formalizationNotes": "The identity holds algebraically even when $m>N$. For a real sample, $m$ is its cardinality. The remainder vanishes for every size at $n=N-1$, a boundary case in the <a href=\"#/result/expdesign-minimax-mean-rigidity\">equality argument</a>.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "The integer budget satisfies $n>0$."
+      },
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Below census",
+        "note": "The budget $n$ is smaller than the number $N$ of units."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211, fixed-size background, tangent formula derived here",
+      "keys": [
+        "aggarwal1959"
+      ]
+    },
+    "keywords": [
+      "minimax risk"
+    ]
+  },
+  {
+    "id": "expdesign-minimax-mean-budget",
+    "category": "expdesign",
+    "crossListed": [
+      "minimaxity"
+    ],
+    "kind": "theorem",
+    "leanName": "minimaxMeanValue_le_expected_sizeBound",
+    "fullName": "StatLean.ExperimentalDesign.minimaxMeanValue_le_expected_sizeBound",
+    "title": "Averaging the size bound under a mean budget",
+    "citation": "Aggarwal (1959), pp. 209–211, fixed-size background, budget comparison derived here",
+    "shortRef": "Aggarwal (1959)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.html#StatLean.ExperimentalDesign.minimaxMeanValue_le_expected_sizeBound",
+    "informal": "A design $D$ draws a subset $s$ from $N$ labels. Fix an integer budget with <span data-link=\"hn\">$0 < n$</span> and <span data-link=\"h\">$n < N$</span> and assume <span data-link=\"hb\">$E_D|s|\\le n$</span>. Let $d=\\sqrt{n(N-n)/(N-1)}$, $a=n+d$, $v=N-a$ and $b(m)=Nd+vm$. Then\n$$E_D\\left[\\frac{d^2(N-|s|)}{4a\\, b(|s|)}\\right]\\ge\\frac{d^2}{4a^2}.$$\nBoth empty samples and samples larger than the budget are allowed.",
+    "summary": "An upper limit on mean sample size already controls the expected lower bound.",
+    "leanSignature": "theorem minimaxMeanValue_le_expected_sizeBound\n    (D : SamplingDesign U) (n : ℕ)\n    -- USER-INPUT: The budget is positive.\n    (hn : 0 < n)\n    -- USER-INPUT: The budget is below the population size.\n    (h : n < Fintype.card U)\n    -- USER-INPUT: Expected sample size respects the budget.\n    (hb : pmfExpect D (fun s => (s.card : ℝ)) ≤ n) :\n    minimaxMeanValue (Fintype.card U) n ≤\n      pmfExpect D (fun s =>\n        meanSizeBound (Fintype.card U) n s.card)",
+    "formalizationNotes": "Average the <a href=\"#/result/expdesign-minimax-mean-tangent\">tangent identity</a>. The slope coefficient is positive, and $v\\ge 0$ makes the remainder nonnegative at every possible size.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "The integer budget satisfies $n>0$."
+      },
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Below census",
+        "note": "The budget $n$ is smaller than the number $N$ of units."
+      },
+      {
+        "id": "hb",
+        "leanToken": "(hb :",
+        "label": "Expected size",
+        "note": "The size of the sampled set satisfies $E_D|s|\\le n$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211, fixed-size background, budget comparison derived here",
+      "keys": [
+        "aggarwal1959"
+      ]
+    },
+    "keywords": [
+      "minimax risk",
+      "minimax lower bound"
+    ]
+  },
+  {
+    "id": "expdesign-minimax-mean-lower",
+    "category": "expdesign",
+    "crossListed": [
+      "minimaxity"
+    ],
+    "kind": "theorem",
+    "leanName": "exists_binary_surveyMeanRisk_ge_minimax",
+    "fullName": "StatLean.ExperimentalDesign.exists_binary_surveyMeanRisk_ge_minimax",
+    "title": "A binary witness against any sampling strategy within budget",
+    "citation": "Aggarwal (1959), pp. 209–211, fixed-size background, expected-budget bound derived here",
+    "shortRef": "Aggarwal (1959)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.html#StatLean.ExperimentalDesign.exists_binary_surveyMeanRisk_ge_minimax",
+    "informal": "For a population of $N$ fixed responses $y_i$ with mean $\\mu$, a design $D$ draws a subset $s$ without seeing the responses. Write $R_D(T,y)=E_D[(T(y,s)-\\mu)^2]$. Fix an integer $n$ with <span data-link=\"hn\">$0 < n$</span> and <span data-link=\"h\">$n < N$</span> and assume <span data-link=\"hb\">$E_D|s|\\le n$</span>. Write $d=\\sqrt{n(N-n)/(N-1)}$, $a=n+d$ and $V=d^2/(4a^2)$. For every deterministic rule $T$ that <span data-link=\"ht\">uses only the labels and responses in each possible sample</span>, there exists $x\\in\\{0,1\\}^N$ with\n$$R_D(T,x)\\ge V.$$\nThe estimate may be biased and may depend on the unit labels.",
+    "summary": "An adversarial binary response vector suffices for the lower bound over all designs within budget.",
+    "leanSignature": "theorem exists_binary_surveyMeanRisk_ge_minimax\n    (D : SamplingDesign U) (n : ℕ)\n    -- USER-INPUT: The budget is positive.\n    (hn : 0 < n)\n    -- USER-INPUT: The budget is below the population size.\n    (h : n < Fintype.card U)\n    -- USER-INPUT: Expected sample size respects the budget.\n    (hb : pmfExpect D (fun s => (s.card : ℝ)) ≤ n)\n    (T : (U → ℝ) → Finset U → ℝ)\n    -- USER-INPUT: The rule uses only sampled responses.\n    (ht : UsesSampleResponses D T) :\n    ∃ x : Finset U, minimaxMeanValue (Fintype.card U) n ≤\n      surveyMeanRisk D T (binaryPopulation x)",
+    "formalizationNotes": "Combine the <a href=\"#/result/expdesign-minimax-mean-size\">finite prior bound</a> with the <a href=\"#/result/expdesign-minimax-mean-budget\">budget comparison</a>. The binary vector is chosen after fixing the design and rule. It need not work for every rule.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "The integer budget satisfies $n>0$."
+      },
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Below census",
+        "note": "The budget $n$ is smaller than the number $N$ of units."
+      },
+      {
+        "id": "hb",
+        "leanToken": "(hb :",
+        "label": "Expected size",
+        "note": "The size of the sampled set satisfies $E_D|s|\\le n$."
+      },
+      {
+        "id": "ht",
+        "leanToken": "(ht :",
+        "label": "Sample information",
+        "note": "If two response vectors agree on a sample of positive probability, the rule gives the same estimate on that sample."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211, fixed-size background, expected-budget bound derived here",
+      "keys": [
+        "aggarwal1959"
+      ]
+    },
+    "keywords": [
+      "minimax risk",
+      "minimax lower bound"
+    ]
+  },
+  {
+    "id": "expdesign-minimax-mean-rigidity",
+    "category": "expdesign",
+    "crossListed": [
+      "minimaxity"
+    ],
+    "kind": "theorem",
+    "leanName": "binary_surveyMeanRisk_equality",
+    "fullName": "StatLean.ExperimentalDesign.binary_surveyMeanRisk_equality",
+    "title": "What equality forces at binary populations",
+    "citation": "Aggarwal (1959), pp. 209–211, fixed-size background, equality conditions derived here",
+    "shortRef": "Aggarwal (1959)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.html#StatLean.ExperimentalDesign.binary_surveyMeanRisk_equality",
+    "informal": "For a population of $N$ fixed responses $y_i$ with mean $\\mu$, a design $D$ draws a subset $s$ without seeing the responses. Write $R_D(T,y)=E_D[(T(y,s)-\\mu)^2]$. Fix an integer $n$ with <span data-link=\"hn\">$0 < n$</span> and <span data-link=\"h\">$n < N$</span> and suppose <span data-link=\"hb\">$E_D|s|\\le n$</span>. Write $d=\\sqrt{n(N-n)/(N-1)}$, $a=n+d$ and $V=d^2/(4a^2)$. Suppose $T$ <span data-link=\"ht\">uses only the labels and responses in each possible sample</span> and <span data-link=\"hr\">has risk at most $V$ on every binary population</span>. Every sample of positive probability then has size $n$. On each such sample and for every $x\\in\\{0,1\\}^N$,\n$$T(x,s)=\\frac{\\sum_{i\\in s}x_i+d/2}{a}.$$\nMoreover $R_D(T,x)=V$ for every such $x$.",
+    "summary": "Attaining the bound forces fixed size and determines the rule at every binary population.",
+    "leanSignature": "theorem binary_surveyMeanRisk_equality\n    (D : SamplingDesign U) (n : ℕ)\n    -- USER-INPUT: The budget is positive.\n    (hn : 0 < n)\n    -- USER-INPUT: The budget is below the population size.\n    (h : n < Fintype.card U)\n    -- USER-INPUT: Expected sample size respects the budget.\n    (hb : pmfExpect D (fun s => (s.card : ℝ)) ≤ n)\n    (T : (U → ℝ) → Finset U → ℝ)\n    -- USER-INPUT: The rule uses only sampled responses.\n    (ht : UsesSampleResponses D T)\n    -- USER-INPUT: All binary risks meet the sharp bound.\n    (hr : ∀ x, surveyMeanRisk D T (binaryPopulation x) ≤\n      minimaxMeanValue (Fintype.card U) n) :\n    (∀ s ∈ D.support, s.card = n) ∧\n      (∀ s ∈ D.support, ∀ x, T (binaryPopulation x) s =\n        shrunkenSampleMean n (binaryPopulation x) s) ∧\n      ∀ x, surveyMeanRisk D T (binaryPopulation x) =\n        minimaxMeanValue (Fintype.card U) n",
+    "formalizationNotes": "Strictly positive prior weights turn equality in the average into equality at each binary vector. When $n=N-1$ the size bound is affine. Applying the forced predictor to the all-zero population then rules out size variation. The argument leaves the values of the rule at interior responses open.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "The integer budget satisfies $n>0$."
+      },
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Below census",
+        "note": "The budget $n$ is smaller than the number $N$ of units."
+      },
+      {
+        "id": "hb",
+        "leanToken": "(hb :",
+        "label": "Expected size",
+        "note": "The size of the sampled set satisfies $E_D|s|\\le n$."
+      },
+      {
+        "id": "ht",
+        "leanToken": "(ht :",
+        "label": "Sample information",
+        "note": "If two response vectors agree on a sample of positive probability, the rule gives the same estimate on that sample."
+      },
+      {
+        "id": "hr",
+        "leanToken": "(hr :",
+        "label": "Binary risk bound",
+        "note": "The design risk is at most $V$ for every response vector in $\\{0,1\\}^N$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211, fixed-size background, equality conditions derived here",
+      "keys": [
+        "aggarwal1959"
+      ]
+    },
+    "keywords": [
+      "minimax risk",
+      "shrinkage estimator"
+    ]
+  },
+  {
+    "id": "expdesign-minimax-mean-identity",
+    "category": "expdesign",
+    "crossListed": [
+      "minimaxity"
+    ],
+    "kind": "theorem",
+    "leanName": "surveyMeanRisk_shrunkenSampleMean_srs",
+    "fullName": "StatLean.ExperimentalDesign.surveyMeanRisk_shrunkenSampleMean_srs",
+    "title": "Exact squared risk of the shrunken sample mean",
+    "citation": "Aggarwal (1959), pp. 210–211, bounded responses, exact moment form derived here",
+    "shortRef": "Aggarwal (1959)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.html#StatLean.ExperimentalDesign.surveyMeanRisk_shrunkenSampleMean_srs",
+    "informal": "For $N$ fixed responses $y_i$ with mean $\\mu$, draw a simple random sample $s$ of size $n$ without replacement. Assume <span data-link=\"hn\">$0 < n$</span> and <span data-link=\"h\">$n < N$</span>. Set $d=\\sqrt{n(N-n)/(N-1)}$, $a=n+d$ and\n$$M(y,s)=\\frac{\\sum_{i\\in s} y_i+d/2}{a}.$$\nFor arbitrary real responses,\n$$E[(M-\\mu)^2]=\\frac{d^2}{a^2}\\frac1N\\sum_i(y_i-1/2)^2.$$",
+    "summary": "The risk equals a fixed multiple of the population mean squared distance from the midpoint.",
+    "leanSignature": "theorem surveyMeanRisk_shrunkenSampleMean_srs\n    (n : ℕ)\n    -- USER-INPUT: The budget is positive.\n    (hn : 0 < n)\n    -- USER-INPUT: The budget is below the population size.\n    (h : n < Fintype.card U)\n    (y : U → ℝ) :\n    surveyMeanRisk (simpleRandomSampling n h.le)\n      (shrunkenSampleMean n) y =\n        meanShrinkage (Fintype.card U) n ^ 2 /\n          (n + meanShrinkage (Fintype.card U) n) ^ 2 *\n          populationMean (fun i => (y i - 1 / 2) ^ 2)",
+    "formalizationNotes": "Apply <a href=\"#/result/expdesign-srs-sample-mean-unbiased\">unbiasedness</a> and the <a href=\"#/result/expdesign-srs-sample-mean-variance\">finite-population variance</a> of the sample mean. The chosen weight combines squared bias and variance into the moment about $1/2$.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "The integer budget satisfies $n>0$."
+      },
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Below census",
+        "note": "The budget $n$ is smaller than the number $N$ of units."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 210–211, bounded responses, exact moment form derived here",
+      "keys": [
+        "aggarwal1959"
+      ]
+    },
+    "keywords": [
+      "minimax risk",
+      "shrinkage estimator",
+      "sampling without replacement"
+    ]
+  },
+  {
+    "id": "expdesign-minimax-mean-binary",
+    "category": "expdesign",
+    "crossListed": [
+      "minimaxity"
+    ],
+    "kind": "theorem",
+    "leanName": "surveyMeanRisk_shrunkenSampleMean_binary",
+    "fullName": "StatLean.ExperimentalDesign.surveyMeanRisk_shrunkenSampleMean_binary",
+    "title": "The shrunken mean has constant risk on binary populations",
+    "citation": "Aggarwal (1959), p. 210, Eqs. (2.7)–(2.10), squared error without sampling cost",
+    "shortRef": "Aggarwal (1959)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.html#StatLean.ExperimentalDesign.surveyMeanRisk_shrunkenSampleMean_binary",
+    "informal": "Consider $N$ values $x_i\\in\\{0,1\\}$ with mean $\\mu$. Take a simple random sample $s$ of size $n$ without replacement, with <span data-link=\"hn\">$0 < n$</span> and <span data-link=\"h\">$n < N$</span>. Put $d=\\sqrt{n(N-n)/(N-1)}$ and $a=n+d$. For every such population, including the constant ones,\n$$E\\left[\\left(\\frac{\\sum_{i\\in s}x_i+d/2}{a}-\\mu\\right)^2\\right]=\\frac{d^2}{4a^2}.$$",
+    "summary": "For binary responses the design risk is independent of the population proportion.",
+    "leanSignature": "theorem surveyMeanRisk_shrunkenSampleMean_binary\n    (n : ℕ)\n    -- USER-INPUT: The budget is positive.\n    (hn : 0 < n)\n    -- USER-INPUT: The budget is below the population size.\n    (h : n < Fintype.card U)\n    (x : Finset U) :\n    surveyMeanRisk (simpleRandomSampling n h.le)\n      (shrunkenSampleMean n) (binaryPopulation x) =\n        minimaxMeanValue (Fintype.card U) n",
+    "formalizationNotes": "Every term in the <a href=\"#/result/expdesign-minimax-mean-identity\">midpoint risk identity</a> equals $1/4$ before scaling. The <a href=\"#/result/expdesign-minimax-mean-lower\">lower bound for arbitrary rules</a> is a separate argument.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "The integer budget satisfies $n>0$."
+      },
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Below census",
+        "note": "The budget $n$ is smaller than the number $N$ of units."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "p. 210, Eqs. (2.7)–(2.10), squared error without sampling cost",
+      "keys": [
+        "aggarwal1959"
+      ]
+    },
+    "keywords": [
+      "minimax risk",
+      "shrinkage estimator"
+    ]
+  },
+  {
+    "id": "expdesign-minimax-mean-upper",
+    "category": "expdesign",
+    "crossListed": [
+      "minimaxity"
+    ],
+    "kind": "theorem",
+    "leanName": "surveyMeanRisk_shrunkenSampleMean_le",
+    "fullName": "StatLean.ExperimentalDesign.surveyMeanRisk_shrunkenSampleMean_le",
+    "title": "A uniform design risk bound for responses in the unit interval",
+    "citation": "Aggarwal (1959), pp. 210–211, bounded responses, unit interval and squared error without sampling cost",
+    "shortRef": "Aggarwal (1959)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.html#StatLean.ExperimentalDesign.surveyMeanRisk_shrunkenSampleMean_le",
+    "informal": "For $N$ fixed responses $y_i$ with mean $\\mu$, draw a simple random sample $s$ of size $n$ without replacement. Suppose <span data-link=\"hn\">$0 < n$</span> and <span data-link=\"h\">$n < N$</span>. Write $d=\\sqrt{n(N-n)/(N-1)}$ and $a=n+d$. If <span data-link=\"hy\">$0\\le y_i\\le 1$ for all $i$</span>, the rule\n$$M(y,s)=\\frac{\\sum_{i\\in s} y_i+d/2}{a}$$\nsatisfies\n$$E[(M-\\mu)^2]\\le\\frac{d^2}{4a^2}.$$",
+    "summary": "Shrinking the sample mean toward one half bounds its squared risk throughout the unit cube.",
+    "leanSignature": "theorem surveyMeanRisk_shrunkenSampleMean_le\n    (n : ℕ)\n    -- USER-INPUT: The budget is positive.\n    (hn : 0 < n)\n    -- USER-INPUT: The budget is below the population size.\n    (h : n < Fintype.card U)\n    (y : U → ℝ)\n    -- USER-INPUT: Responses lie in the unit interval.\n    (hy : ∀ i, y i ∈ Set.Icc (0 : ℝ) 1) :\n    surveyMeanRisk (simpleRandomSampling n h.le)\n      (shrunkenSampleMean n) y ≤\n        minimaxMeanValue (Fintype.card U) n",
+    "formalizationNotes": "In the <a href=\"#/result/expdesign-minimax-mean-identity\">risk identity</a>, each term $(y_i-1/2)^2$ is at most $1/4$. This bound is attained on <a href=\"#/result/expdesign-minimax-mean-binary\">every binary population</a>.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "The integer budget satisfies $n>0$."
+      },
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Below census",
+        "note": "The budget $n$ is smaller than the number $N$ of units."
+      },
+      {
+        "id": "hy",
+        "leanToken": "(hy :",
+        "label": "Bounded responses",
+        "note": "Each response satisfies $0\\le y_i\\le 1$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 210–211, bounded responses, unit interval and squared error without sampling cost",
+      "keys": [
+        "aggarwal1959"
+      ]
+    },
+    "keywords": [
+      "minimax risk",
+      "shrinkage estimator",
+      "sampling without replacement"
+    ]
+  },
+  {
+    "id": "expdesign-minimax-mean-transfer",
+    "category": "expdesign",
+    "crossListed": [
+      "minimaxity"
+    ],
+    "kind": "theorem",
+    "leanName": "surveyMeanRisk_eq_srs_of_matches",
+    "fullName": "StatLean.ExperimentalDesign.surveyMeanRisk_eq_srs_of_matches",
+    "title": "Transferring the risk by matching inclusion probabilities",
+    "citation": "Aggarwal (1959), pp. 209–211, fixed-size background, moment transfer derived here",
+    "shortRef": "Aggarwal (1959)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.html#StatLean.ExperimentalDesign.surveyMeanRisk_eq_srs_of_matches",
+    "informal": "For a population of $N$ fixed responses $y_i$ with mean $\\mu$, a design $D$ draws a subset $s$ without seeing the responses. Write $R_D(T,y)=E_D[(T(y,s)-\\mu)^2]$. Let $n$ be an integer with <span data-link=\"cap\">$0\\le n\\le N$</span>. Suppose <span data-link=\"hm\">for all units $i$ and distinct pairs $i,j$ the inclusion probabilities agree with simple random sampling</span>,\n$$\\Pr_D(i\\in s)=\\frac nN,\\qquad \\Pr_D(i,j\\in s)=\\frac{n(n-1)}{N(N-1)}.$$\nFor $d=\\sqrt{n(N-n)/(N-1)}$, $a=n+d$ and $M(y,s)=(\\sum_{i\\in s} y_i+d/2)/a$, the risk $R_D(M,y)$ equals the risk of $M$ under simple random sampling of size $n$ without replacement for every real response vector.",
+    "summary": "Only the first two orders of inclusion probabilities enter the squared risk of the affine rule.",
+    "leanSignature": "theorem surveyMeanRisk_eq_srs_of_matches\n    (D : SamplingDesign U) (n : ℕ)\n    -- USER-INPUT: The sample size is feasible.\n    (h : n ≤ Fintype.card U)\n    -- USER-INPUT: Both orders of inclusion match SRS.\n    (hm : MatchesSRSInclusions D n)\n    (y : U → ℝ) :\n    surveyMeanRisk D (shrunkenSampleMean n) y =\n      surveyMeanRisk (simpleRandomSampling n h)\n        (shrunkenSampleMean n) y",
+    "formalizationNotes": "Expanding the squared error in <a href=\"#/result/expdesign-inclusion-probability\">inclusion indicators</a> requires only their first and second moments. The argument uses no independence. Degenerate divisions use Lean's total convention $u/0=0$, including for the mean of an empty population.",
+    "hypotheses": [
+      {
+        "id": "cap",
+        "leanToken": "(h :",
+        "label": "Feasible size",
+        "note": "The size $n$ satisfies $n\\le N$."
+      },
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Matching inclusions",
+        "note": "The design has the same inclusion probabilities as a simple random sample of size $n$ for every unit and every pair of distinct units."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211, fixed-size background, moment transfer derived here",
+      "keys": [
+        "aggarwal1959"
+      ]
+    },
+    "keywords": [
+      "minimax risk",
+      "inclusion probability"
+    ]
+  },
+  {
+    "id": "expdesign-minimax-mean-necessary",
+    "category": "expdesign",
+    "crossListed": [
+      "minimaxity"
+    ],
+    "kind": "theorem",
+    "leanName": "matchesSRSInclusions_of_binary_risk",
+    "fullName": "StatLean.ExperimentalDesign.matchesSRSInclusions_of_binary_risk",
+    "title": "Optimal designs must balance both units and pairs",
+    "citation": "Aggarwal (1959), pp. 209–211, fixed-size background, necessary conditions derived here",
+    "shortRef": "Aggarwal (1959)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.html#StatLean.ExperimentalDesign.matchesSRSInclusions_of_binary_risk",
+    "informal": "For a population of $N$ fixed responses $y_i$ with mean $\\mu$, a design $D$ draws a subset $s$ without seeing the responses. Write $R_D(T,y)=E_D[(T(y,s)-\\mu)^2]$. Let the integer budget satisfy <span data-link=\"hn\">$0 < n$</span> and <span data-link=\"hole\">$n+1 < N$</span>. Assume <span data-link=\"hb\">$E_D|s|\\le n$</span>. Write $d=\\sqrt{n(N-n)/(N-1)}$, $a=n+d$ and $V=d^2/(4a^2)$. Suppose $T$ <span data-link=\"ht\">uses only the labels and responses in each possible sample</span> and <span data-link=\"hr\">$R_D(T,x)\\le V$ for every binary population $x$</span>. For each unit $i$ and distinct pair $i,j$,\n$$\\Pr_D(i\\in s)=\\frac nN,\\qquad \\Pr_D(i,j\\in s)=\\frac{n(n-1)}{N(N-1)}.$$",
+    "summary": "Except at one omission, matching simple random sampling on units and pairs is necessary for optimality.",
+    "leanSignature": "theorem matchesSRSInclusions_of_binary_risk\n    (D : SamplingDesign U) (n : ℕ)\n    -- USER-INPUT: The budget is positive.\n    (hn : 0 < n)\n    -- USER-INPUT: The budget leaves at least two units out.\n    (h : n + 1 < Fintype.card U)\n    -- USER-INPUT: Expected sample size respects the budget.\n    (hb : pmfExpect D (fun s => (s.card : ℝ)) ≤ n)\n    (T : (U → ℝ) → Finset U → ℝ)\n    -- USER-INPUT: The rule uses only sampled responses.\n    (ht : UsesSampleResponses D T)\n    -- USER-INPUT: All binary risks meet the sharp bound.\n    (hr : ∀ x, surveyMeanRisk D T (binaryPopulation x) ≤\n      minimaxMeanValue (Fintype.card U) n) :\n    MatchesSRSInclusions D n",
+    "formalizationNotes": "The <a href=\"#/result/expdesign-minimax-mean-rigidity\">binary equality conditions</a> fix the estimate. Populations with a single one identify each marginal inclusion probability. Populations with two ones then identify the joint probabilities. The first coefficient vanishes at $n=N-1$.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "The integer budget satisfies $n>0$."
+      },
+      {
+        "id": "hole",
+        "leanToken": "(h :",
+        "label": "Two or more omissions",
+        "note": "The budget satisfies $n+1 < N$."
+      },
+      {
+        "id": "hb",
+        "leanToken": "(hb :",
+        "label": "Expected size",
+        "note": "The size of the sampled set satisfies $E_D|s|\\le n$."
+      },
+      {
+        "id": "ht",
+        "leanToken": "(ht :",
+        "label": "Sample information",
+        "note": "If two response vectors agree on a sample of positive probability, the rule gives the same estimate on that sample."
+      },
+      {
+        "id": "hr",
+        "leanToken": "(hr :",
+        "label": "Binary risk bound",
+        "note": "The design risk is at most $V$ for every response vector in $\\{0,1\\}^N$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211, fixed-size background, necessary conditions derived here",
+      "keys": [
+        "aggarwal1959"
+      ]
+    },
+    "keywords": [
+      "minimax risk",
+      "inclusion probability"
+    ]
+  },
+  {
+    "id": "expdesign-minimax-mean-omission",
+    "category": "expdesign",
+    "crossListed": [
+      "minimaxity"
+    ],
+    "kind": "theorem",
+    "leanName": "surveyMeanRisk_le_of_one_omission",
+    "fullName": "StatLean.ExperimentalDesign.surveyMeanRisk_le_of_one_omission",
+    "title": "Omitting one unit may be completely deterministic",
+    "citation": "Aggarwal (1959), pp. 209–211, fixed-size background, one-omission case derived here",
+    "shortRef": "Aggarwal (1959)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.html#StatLean.ExperimentalDesign.surveyMeanRisk_le_of_one_omission",
+    "informal": "A design $D$ draws a subset $s$ from $N$ fixed responses $y_i$ of mean $\\mu$. Suppose <span data-link=\"hn\">$n>0$</span>, <span data-link=\"one\">$n+1=N$</span> and <span data-link=\"hf\">every possible sample has size $n$</span>. For <span data-link=\"hy\">$0\\le y_i\\le 1$ for all $i$</span>,\n$$E_D\\left[\\left(\\frac{\\sum_{i\\in s}y_i+1/2}{N}-\\mu\\right)^2\\right]\\le\\frac{1}{4N^2}.$$\nThe same unit may be omitted every time.",
+    "summary": "Imputing one half for the sole missing response attains the uniform bound under any design omitting one unit.",
+    "leanSignature": "theorem surveyMeanRisk_le_of_one_omission\n    (D : SamplingDesign U) (n : ℕ)\n    -- USER-INPUT: The budget is positive.\n    (hn : 0 < n)\n    -- USER-INPUT: The budget allows all but one unit.\n    (h : n + 1 = Fintype.card U)\n    -- USER-INPUT: Every possible sample has size n.\n    (hf : ∀ s ∈ D.support, s.card = n)\n    (y : U → ℝ)\n    -- USER-INPUT: Responses lie in the unit interval.\n    (hy : ∀ i, y i ∈ Set.Icc (0 : ℝ) 1) :\n    surveyMeanRisk D (shrunkenSampleMean n) y ≤\n      minimaxMeanValue (Fintype.card U) n",
+    "formalizationNotes": "Here the shrinkage weight equals one. On a sample omitting unit $j$ the error is exactly $(1/2-y_j)/N$. The argument is pointwise in the sample and allows a unit to have zero inclusion probability.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "The integer budget satisfies $n>0$."
+      },
+      {
+        "id": "one",
+        "leanToken": "(h :",
+        "label": "One omission",
+        "note": "The population has $n+1$ units."
+      },
+      {
+        "id": "hf",
+        "leanToken": "(hf :",
+        "label": "Fixed size",
+        "note": "Every sample of positive probability contains exactly $n$ units."
+      },
+      {
+        "id": "hy",
+        "leanToken": "(hy :",
+        "label": "Bounded responses",
+        "note": "Each response satisfies $0\\le y_i\\le 1$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211, fixed-size background, one-omission case derived here",
+      "keys": [
+        "aggarwal1959"
+      ]
+    },
+    "keywords": [
+      "minimax risk",
+      "shrinkage estimator"
+    ]
+  },
+  {
+    "id": "expdesign-minimax-mean-optimal",
+    "category": "expdesign",
+    "crossListed": [
+      "minimaxity"
+    ],
+    "kind": "theorem",
+    "leanName": "exists_surveyMeanRisk_le_iff",
+    "fullName": "StatLean.ExperimentalDesign.exists_surveyMeanRisk_le_iff",
+    "title": "Which sampling designs attain the minimax bound?",
+    "citation": "Aggarwal (1959), pp. 209–211, fixed-size background, design characterization derived here",
+    "shortRef": "Aggarwal (1959)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.html#StatLean.ExperimentalDesign.exists_surveyMeanRisk_le_iff",
+    "informal": "For a population of $N$ fixed responses $y_i$ with mean $\\mu$, a design $D$ draws a subset $s$ without seeing the responses. Write $R_D(T,y)=E_D[(T(y,s)-\\mu)^2]$. For an integer $n$ assume <span data-link=\"hn\">$0 < n$</span> and <span data-link=\"h\">$n < N$</span>, with <span data-link=\"hb\">$E_D|s|\\le n$</span>. Write $d=\\sqrt{n(N-n)/(N-1)}$, $a=n+d$ and $V=d^2/(4a^2)$. A deterministic rule using only sampled labels and responses can satisfy\n$$R_D(T,y)\\le V\\qquad (y\\in[0,1]^N)$$\nif and only if every possible sample contains exactly $n$ units and either $n=N-1$ or the following identities hold for all $i$ and all distinct $i,j$,\n$$\\Pr_D(i\\in s)=\\frac nN,\\qquad \\Pr_D(i,j\\in s)=\\frac{n(n-1)}{N(N-1)}.$$",
+    "summary": "A design is optimal exactly when it has fixed size and, except at one omission, matches simple random sampling on units and pairs.",
+    "leanSignature": "theorem exists_surveyMeanRisk_le_iff\n    (D : SamplingDesign U) (n : ℕ)\n    -- USER-INPUT: The budget is positive.\n    (hn : 0 < n)\n    -- USER-INPUT: The budget is below the population size.\n    (h : n < Fintype.card U)\n    -- USER-INPUT: Expected sample size respects the budget.\n    (hb : pmfExpect D (fun s => (s.card : ℝ)) ≤ n) :\n    (∃ T, UsesSampleResponses D T ∧\n      ∀ y : U → ℝ, (∀ i, y i ∈ Set.Icc (0 : ℝ) 1) →\n        surveyMeanRisk D T y ≤\n          minimaxMeanValue (Fintype.card U) n) ↔\n      (∀ s ∈ D.support, s.card = n) ∧\n        (n + 1 = Fintype.card U ∨ MatchesSRSInclusions D n)",
+    "formalizationNotes": "For necessity, restrict to binary populations. For sufficiency, use the shrunken sample mean and either the <a href=\"#/result/expdesign-minimax-mean-transfer\">moment transfer</a> or the <a href=\"#/result/expdesign-minimax-mean-omission\">one-omission bound</a>. Uniform probabilities on all size-$n$ subsets are unnecessary.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "The integer budget satisfies $n>0$."
+      },
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Below census",
+        "note": "The budget $n$ is smaller than the number $N$ of units."
+      },
+      {
+        "id": "hb",
+        "leanToken": "(hb :",
+        "label": "Expected size",
+        "note": "The size of the sampled set satisfies $E_D|s|\\le n$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211, fixed-size background, design characterization derived here",
+      "keys": [
+        "aggarwal1959",
+        "sudijono-dobriban-tchetgen2026"
+      ],
+      "biblio": "Sudijono, Dobriban and Tchetgen Tchetgen (2026), pp. 4–5, review the fixed-size minimax problem before Eq. (3). The argument here allows random sample sizes under an expected size constraint."
+    },
+    "keywords": [
+      "minimax risk",
+      "inclusion probability",
+      "sampling without replacement"
+    ]
+  },
+  {
+    "id": "expdesign-minimax-mean-value",
+    "category": "expdesign",
+    "crossListed": [
+      "minimaxity"
+    ],
+    "kind": "theorem",
+    "leanName": "minimaxMeanValue_le_iff",
+    "fullName": "StatLean.ExperimentalDesign.minimaxMeanValue_le_iff",
+    "title": "Minimax risk for a finite mean under an expected sample size budget",
+    "citation": "Aggarwal (1959), pp. 209–211, fixed-size background, expected-budget equivalence derived here",
+    "shortRef": "Aggarwal (1959)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MinimaxMean.html#StatLean.ExperimentalDesign.minimaxMeanValue_le_iff",
+    "informal": "There are $N$ fixed responses $y_i\\in[0,1]$ of mean $\\mu$. A design draws a subset $s$ before seeing the responses. Fix an integer $n$ with <span data-link=\"hn\">$0 < n$</span> and <span data-link=\"h\">$n < N$</span> and set $d=\\sqrt{n(N-n)/(N-1)}$. For any real bound $B$,\n$$\\frac{d^2}{4(n+d)^2}\\le B$$\nif and only if there exist a design $D$ with $E_D|s|\\le n$ and a deterministic rule $T$ using only the sampled labels and responses such that\n$$E_D[(T(y,s)-\\mu)^2]\\le B\\quad (y\\in[0,1]^N).$$",
+    "summary": "The smallest uniform risk bound over all designs and rules within budget is attained at fixed sample size.",
+    "leanSignature": "theorem minimaxMeanValue_le_iff\n    (n : ℕ)\n    -- USER-INPUT: The budget is positive.\n    (hn : 0 < n)\n    -- USER-INPUT: The budget is below the population size.\n    (h : n < Fintype.card U)\n    (B : ℝ) :\n    minimaxMeanValue (Fintype.card U) n ≤ B ↔\n      ∃ (D : SamplingDesign U) (T : (U → ℝ) → Finset U → ℝ),\n        pmfExpect D (fun s => (s.card : ℝ)) ≤ n ∧\n          UsesSampleResponses D T ∧\n          ∀ y : U → ℝ, (∀ i, y i ∈ Set.Icc (0 : ℝ) 1) →\n            surveyMeanRisk D T y ≤ B",
+    "formalizationNotes": "The <a href=\"#/result/expdesign-minimax-mean-lower\">binary lower bound</a> holds even for random sample sizes and biased rules. The <a href=\"#/result/expdesign-minimax-mean-upper\">shrunken mean under simple random sampling</a> attains it. This formulation quantifies over common bounds, so attainment is part of the equivalence.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "The integer budget satisfies $n>0$."
+      },
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Below census",
+        "note": "The budget $n$ is smaller than the number $N$ of units."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211, fixed-size background, expected-budget equivalence derived here",
+      "keys": [
+        "aggarwal1959",
+        "sudijono-dobriban-tchetgen2026"
+      ],
+      "biblio": "Sudijono, Dobriban and Tchetgen Tchetgen (2026), pp. 4–5, review the fixed-size minimax problem before Eq. (3). The argument here allows random sample sizes under an expected size constraint."
+    },
+    "keywords": [
+      "minimax risk",
+      "shrinkage estimator"
+    ]
+  },
+  {
     "id": "expdesign-srs-inclusion-probability",
     "category": "expdesign",
     "kind": "theorem",

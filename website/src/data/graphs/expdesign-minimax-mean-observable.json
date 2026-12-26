@@ -1,0 +1,20 @@
+{
+  "root": "StatLean.ExperimentalDesign.usesSampleResponses_shrunkenSampleMean",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.usesSampleResponses_shrunkenSampleMean","label":"usesSampleResponses_shrunkenSampleMean","full":"StatLean.ExperimentalDesign.usesSampleResponses_shrunkenSampleMean","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.SurveySampling.MinimaxMean"},
+    {"id":"StatLean.ExperimentalDesign.SamplingDesign","label":"SamplingDesign","full":"StatLean.ExperimentalDesign.SamplingDesign","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Core.Design"},
+    {"id":"StatLean.ExperimentalDesign.UsesSampleResponses","label":"UsesSampleResponses","full":"StatLean.ExperimentalDesign.UsesSampleResponses","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.MinimaxMean"},
+    {"id":"StatLean.ExperimentalDesign.shrunkenSampleMean","label":"shrunkenSampleMean","full":"StatLean.ExperimentalDesign.shrunkenSampleMean","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.MinimaxMean"},
+    {"id":"StatLean.ExperimentalDesign.meanShrinkage","label":"meanShrinkage","full":"StatLean.ExperimentalDesign.meanShrinkage","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.MinimaxMean"},
+    {"id":"Finset.sum_congr","label":"sum_congr","full":"Finset.sum_congr","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.usesSampleResponses_shrunkenSampleMean","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.usesSampleResponses_shrunkenSampleMean","target":"StatLean.ExperimentalDesign.UsesSampleResponses"},
+    {"source":"StatLean.ExperimentalDesign.usesSampleResponses_shrunkenSampleMean","target":"StatLean.ExperimentalDesign.shrunkenSampleMean"},
+    {"source":"StatLean.ExperimentalDesign.usesSampleResponses_shrunkenSampleMean","target":"StatLean.ExperimentalDesign.meanShrinkage"},
+    {"source":"StatLean.ExperimentalDesign.usesSampleResponses_shrunkenSampleMean","target":"Finset.sum_congr"},
+    {"source":"StatLean.ExperimentalDesign.UsesSampleResponses","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.shrunkenSampleMean","target":"StatLean.ExperimentalDesign.meanShrinkage"}
+  ]
+}

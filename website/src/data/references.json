@@ -15,6 +15,11 @@
     "html": "A. Abadie and G. W. Imbens, “Bias-corrected matching estimators for average treatment effects,” *Journal of Business & Economic Statistics* **29** (2011), 1–11."
   },
   {
+    "key": "aggarwal1959",
+    "sortKey": "Aggarwal",
+    "html": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376."
+  },
+  {
     "key": "aizerman-braverman-rozonoer1964",
     "sortKey": "Aizerman",
     "html": "M. A. Aizerman, E. M. Braverman and L. I. Rozonoer, \"Theoretical foundations of the potential function method in pattern recognition learning,\" *Automation and Remote Control* **25**, 1964, pp. 821–837."
@@ -2303,6 +2308,11 @@
     "key": "strassen1965",
     "sortKey": "Strassen",
     "html": "V. Strassen, \"The existence of probability measures with given marginals,\" *Annals of Mathematical Statistics* **36** (1965), 423–439."
+  },
+  {
+    "key": "sudijono-dobriban-tchetgen2026",
+    "sortKey": "Sudijono",
+    "html": "T. Sudijono, E. Dobriban and E. Tchetgen Tchetgen, “Sharp Minimax Theory for Randomized Experiments,” arXiv:2608.13822v2 (2026)."
   },
   {
     "key": "sverdrup1953",

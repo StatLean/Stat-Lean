@@ -1,0 +1,34 @@
+{
+  "root": "StatLean.ExperimentalDesign.binary_surveyMeanRisk_equality",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.binary_surveyMeanRisk_equality","label":"binary_surveyMeanRisk_equality","full":"StatLean.ExperimentalDesign.binary_surveyMeanRisk_equality","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.SurveySampling.MinimaxMean"},
+    {"id":"StatLean.ExperimentalDesign.SamplingDesign","label":"SamplingDesign","full":"StatLean.ExperimentalDesign.SamplingDesign","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Core.Design"},
+    {"id":"StatLean.ExperimentalDesign.pmfExpect","label":"pmfExpect","full":"StatLean.ExperimentalDesign.pmfExpect","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.ForMathlib.PMFExpectation"},
+    {"id":"StatLean.ExperimentalDesign.UsesSampleResponses","label":"UsesSampleResponses","full":"StatLean.ExperimentalDesign.UsesSampleResponses","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.MinimaxMean"},
+    {"id":"StatLean.ExperimentalDesign.surveyMeanRisk","label":"surveyMeanRisk","full":"StatLean.ExperimentalDesign.surveyMeanRisk","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.MinimaxMean"},
+    {"id":"StatLean.ExperimentalDesign.binaryPopulation","label":"binaryPopulation","full":"StatLean.ExperimentalDesign.binaryPopulation","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.MinimaxMean"},
+    {"id":"StatLean.ExperimentalDesign.minimaxMeanValue","label":"minimaxMeanValue","full":"StatLean.ExperimentalDesign.minimaxMeanValue","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.MinimaxMean"},
+    {"id":"StatLean.ExperimentalDesign.shrunkenSampleMean","label":"shrunkenSampleMean","full":"StatLean.ExperimentalDesign.shrunkenSampleMean","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.MinimaxMean"},
+    {"id":"eq_or_lt_of_le","label":"eq_or_lt_of_le","full":"eq_or_lt_of_le","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Basic"},
+    {"id":"StatLean.ExperimentalDesign.populationMean","label":"populationMean","full":"StatLean.ExperimentalDesign.populationMean","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Core.FinitePopulation"},
+    {"id":"StatLean.ExperimentalDesign.inclusionIndicator","label":"inclusionIndicator","full":"StatLean.ExperimentalDesign.inclusionIndicator","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Core.Design"},
+    {"id":"StatLean.ExperimentalDesign.meanShrinkage","label":"meanShrinkage","full":"StatLean.ExperimentalDesign.meanShrinkage","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.MinimaxMean"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.binary_surveyMeanRisk_equality","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.binary_surveyMeanRisk_equality","target":"StatLean.ExperimentalDesign.pmfExpect"},
+    {"source":"StatLean.ExperimentalDesign.binary_surveyMeanRisk_equality","target":"StatLean.ExperimentalDesign.UsesSampleResponses"},
+    {"source":"StatLean.ExperimentalDesign.binary_surveyMeanRisk_equality","target":"StatLean.ExperimentalDesign.surveyMeanRisk"},
+    {"source":"StatLean.ExperimentalDesign.binary_surveyMeanRisk_equality","target":"StatLean.ExperimentalDesign.binaryPopulation"},
+    {"source":"StatLean.ExperimentalDesign.binary_surveyMeanRisk_equality","target":"StatLean.ExperimentalDesign.minimaxMeanValue"},
+    {"source":"StatLean.ExperimentalDesign.binary_surveyMeanRisk_equality","target":"StatLean.ExperimentalDesign.shrunkenSampleMean"},
+    {"source":"StatLean.ExperimentalDesign.binary_surveyMeanRisk_equality","target":"eq_or_lt_of_le"},
+    {"source":"StatLean.ExperimentalDesign.UsesSampleResponses","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.surveyMeanRisk","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.surveyMeanRisk","target":"StatLean.ExperimentalDesign.pmfExpect"},
+    {"source":"StatLean.ExperimentalDesign.surveyMeanRisk","target":"StatLean.ExperimentalDesign.populationMean"},
+    {"source":"StatLean.ExperimentalDesign.binaryPopulation","target":"StatLean.ExperimentalDesign.inclusionIndicator"},
+    {"source":"StatLean.ExperimentalDesign.minimaxMeanValue","target":"StatLean.ExperimentalDesign.meanShrinkage"},
+    {"source":"StatLean.ExperimentalDesign.shrunkenSampleMean","target":"StatLean.ExperimentalDesign.meanShrinkage"}
+  ]
+}
