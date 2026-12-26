@@ -5,6 +5,16 @@
     "html": "O. O. Aalen, \"Nonparametric inference for a family of counting processes,\" *The Annals of Statistics* **6**(4), 1978, pp. 701–726."
   },
   {
+    "key": "tiffeau-mayer2024",
+    "sortKey": "Tiffeau-Mayer",
+    "html": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024)."
+  },
+  {
+    "key": "wang-lindsay2014",
+    "sortKey": "Wang",
+    "html": "Q. Wang and B. Lindsay, \"Variance estimation of a general U-statistic with application to cross-validation,\" Statistica Sinica 24 (2014), 1117–1141, doi:10.5705/ss.2012.215."
+  },
+  {
     "key": "abadie-imbens2006",
     "sortKey": "Abadie",
     "html": "A. Abadie and G. W. Imbens, “Large sample properties of matching estimators for average treatment effects,” *Econometrica* **74** (2006), 235–267."

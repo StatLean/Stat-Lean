@@ -38925,6 +38925,155 @@
     ]
   },
   {
+    "id": "compstat-var-est-disjoint",
+    "category": "compstat",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "collisionVarianceEstimate_eq_disjoint",
+    "fullName": "StatLean.ComputationalStatistics.collisionVarianceEstimate_eq_disjoint",
+    "title": "A Disjoint-Pair Identity for the Collision Variance Estimator",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2) and (4)–(6), sample identity derived here",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/CollisionVarianceEstimator.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/CollisionVarianceEstimator.html#StatLean.ComputationalStatistics.collisionVarianceEstimate_eq_disjoint",
+    "informal": "<p>Consider any sample of <span data-link=\"hn\">$n\\ge 4$</span> labels $x_1,\\ldots,x_n$ from a finite set.</p><p>For the count $N_a$ in category $a$, write $(r)_k=r(r-1)\\cdots(r-k+1)$. The fractions of matching pairs and matching triples are\n$$U=\\frac{\\sum_a(N_a)_2}{(n)_2},\\qquad T=\\frac{\\sum_a(N_a)_3}{(n)_3}.$$\nDefine the statistic\n$$V=\\frac{4(n-2)T-(4n-6)U^2+2U}{(n-2)(n-3)}.$$</p><p>Let $D$ be the fraction of ordered quadruples of distinct positions $(i,j,k,l)$ with $x_i=x_j$ and $x_k=x_l$. The two pairs may have the same label. For every such sample,\n$$V=U^2-D.$$</p>",
+    "summary": "The correction for the squared mean can be computed from category counts without enumerating all quadruples.",
+    "leanSignature": "theorem collisionVarianceEstimate_eq_disjoint (hn : 4 ≤ n) (x : Fin n → Fin m) :\n    collisionVarianceEstimate x = simpsonEstimate x ^ 2 - disjointMatchFraction x",
+    "formalizationNotes": "Removing two positions deletes every ordered pair incident to either one. Correcting for their two common orientations gives $(n)_4D=((n)_2 U)^2-4(n)_3 T-2(n)_2 U$. This identity is a sample-wise derivation from the count formulas and requires no sampling model.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "hn : 4 ≤ n",
+        "label": "sample size",
+        "note": "There are at least four observations."
+      }
+    ],
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2) and (4)–(6), sample identity derived here",
+      "keys": [
+        "tiffeau-mayer2024",
+        "wang-lindsay2014"
+      ],
+      "biblio": "Wang and Lindsay (2014), pp. 1119–1120, (2.2)–(2.3) and Theorem 1, use products over disjoint subsamples to estimate the squared mean of a U-statistic."
+    },
+    "hasGraph": true,
+    "keywords": [
+      "collision probability",
+      "variance estimation"
+    ]
+  },
+  {
+    "id": "compstat-var-est-unbiased",
+    "category": "compstat",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "integral_collisionVarianceEstimate",
+    "fullName": "StatLean.ComputationalStatistics.integral_collisionVarianceEstimate",
+    "title": "Unbiased Variance Estimation under Four-Wise Independence",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2) and (4)–(6), derived here under four-wise independence",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/CollisionVarianceEstimator.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/CollisionVarianceEstimator.html#StatLean.ComputationalStatistics.integral_collisionVarianceEstimate",
+    "informal": "<p>Let a probability law on <span data-link=\"hn\">$n\\ge 4$</span> observations in a finite set give <span data-link=\"hm\">every observation the same distribution $\\mu$</span>. Suppose <span data-link=\"h4\">every subfamily of at most four observations is jointly independent</span>.</p><p>For the count $N_a$ in category $a$, write $(r)_k=r(r-1)\\cdots(r-k+1)$. The fractions of matching pairs and matching triples are\n$$U=\\frac{\\sum_a(N_a)_2}{(n)_2},\\qquad T=\\frac{\\sum_a(N_a)_3}{(n)_3}.$$\nDefine the statistic\n$$V=\\frac{4(n-2)T-(4n-6)U^2+2U}{(n-2)(n-3)}.$$</p><p>Then $V$ estimates the sampling variance of $U$ without bias.\n$$\\mathbb E[V]=\\operatorname{Var}(U).$$</p>",
+    "summary": "A statistic using only observed counts is unbiased for the sampling variance of the fraction of matching pairs.",
+    "leanSignature": "theorem integral_collisionVarianceEstimate\n    (hn : 4 ≤ n) (hm : ∀ i, P.map (fun x => x i) = μ)\n    (h4 : ∀ s : Finset (Fin n), s.card ≤ 4 →\n      iIndepFun (fun i : s => fun x : Fin n → Fin m => x i) P) :\n    (∫ x, collisionVarianceEstimate x ∂P) = variance simpsonEstimate P",
+    "formalizationNotes": "Products of matches on disjoint pairs have expectation $(\\mathbb E U)^2$. Subtracting their sample average from $U^2$ gives the estimator. This proof extends the multinomial result to four-wise independence. The estimate can be negative, for example $-2/9$ for two observations in each of two categories.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "hn : 4 ≤ n",
+        "label": "sample size",
+        "note": "There are at least four observations."
+      },
+      {
+        "id": "hm",
+        "leanToken": "hm : ∀ i, P.map (fun x => x i) = μ",
+        "label": "common law",
+        "note": "Each observation has the same marginal distribution $\\mu$."
+      },
+      {
+        "id": "h4",
+        "leanToken": "h4 : ∀ s : Finset (Fin n), s.card ≤ 4 →",
+        "label": "four-wise independence",
+        "note": "The observations at any set of at most four distinct positions are jointly independent."
+      }
+    ],
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2) and (4)–(6), derived here under four-wise independence",
+      "keys": [
+        "tiffeau-mayer2024",
+        "wang-lindsay2014"
+      ],
+      "biblio": "Wang and Lindsay (2014), pp. 1119–1120, (2.2)–(2.3) and Theorem 1, use products over disjoint subsamples to estimate the squared mean of a U-statistic."
+    },
+    "hasGraph": true,
+    "keywords": [
+      "collision probability",
+      "unbiased estimator",
+      "variance estimation"
+    ]
+  },
+  {
+    "id": "compstat-var-est-multinomial",
+    "category": "compstat",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "integral_collisionVarianceEstimate_pi",
+    "fullName": "StatLean.ComputationalStatistics.integral_collisionVarianceEstimate_pi",
+    "title": "Unbiased Sampling Variance Estimation for Simpson’s Index",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(6)",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/CollisionVarianceEstimator.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/CollisionVarianceEstimator.html#StatLean.ComputationalStatistics.integral_collisionVarianceEstimate_pi",
+    "informal": "<p>Take <span data-link=\"hn\">$n\\ge 4$</span> independent draws from the same finite distribution with <span data-link=\"hq0\">$q_a\\ge 0$</span> and <span data-link=\"hq1\">$\\sum_a q_a=1$</span>.</p><p>For the count $N_a$ in category $a$, write $(r)_k=r(r-1)\\cdots(r-k+1)$. The fractions of matching pairs and matching triples are\n$$U=\\frac{\\sum_a(N_a)_2}{(n)_2},\\qquad T=\\frac{\\sum_a(N_a)_3}{(n)_3}.$$\nDefine the statistic\n$$V=\\frac{4(n-2)T-(4n-6)U^2+2U}{(n-2)(n-3)}.$$</p><p>Then $V$ estimates the sampling variance of $U$ without bias.\n$$\\mathbb E[V]=\\operatorname{Var}(U).$$</p>",
+    "summary": "Under multinomial sampling, pair and triple counts suffice to estimate the variance of Simpson’s unbiased index.",
+    "leanSignature": "theorem integral_collisionVarianceEstimate_pi\n    (hn : 4 ≤ n) {q : Fin m → ℝ} (hq0 : ∀ a, 0 ≤ q a) (hq1 : ∑ a, q a = 1) :\n    (∫ x, collisionVarianceEstimate x ∂(Measure.pi fun _ : Fin n => categorical q)) =\n      variance simpsonEstimate (Measure.pi fun _ : Fin n => categorical q)",
+    "formalizationNotes": "The categorical product law has the common marginal and independence needed for the general result. Here Simpson’s index is the collision probability $\\sum_a q_a^2$. Equation (4) is written after multiplying numerator and denominator by $n(n-1)$. The sample statistic uses no unknown probabilities.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "hn : 4 ≤ n",
+        "label": "sample size",
+        "note": "There are at least four observations."
+      },
+      {
+        "id": "hq0",
+        "leanToken": "hq0 : ∀ a, 0 ≤ q a",
+        "label": "nonnegative probabilities",
+        "note": "Each category probability $q_a$ is nonnegative."
+      },
+      {
+        "id": "hq1",
+        "leanToken": "hq1 : ∑ a, q a = 1",
+        "label": "total probability",
+        "note": "The category probabilities sum to one."
+      }
+    ],
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(6)",
+      "keys": [
+        "tiffeau-mayer2024",
+        "wang-lindsay2014"
+      ],
+      "biblio": "Wang and Lindsay (2014), pp. 1119–1120, (2.2)–(2.3) and Theorem 1, use products over disjoint subsamples to estimate the squared mean of a U-statistic."
+    },
+    "hasGraph": true,
+    "keywords": [
+      "collision probability",
+      "multinomial distribution",
+      "variance estimation"
+    ]
+  },
+  {
     "id": "compstat-bootstrap-mean",
     "category": "compstat",
     "kind": "theorem",
