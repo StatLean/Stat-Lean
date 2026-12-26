@@ -7,6 +7,7 @@ import StatLean.ComputationalStatistics.MonteCarlo.ImportanceSampling
 import StatLean.ComputationalStatistics.MonteCarlo.RejectionSampling
 import StatLean.ComputationalStatistics.Resampling.CategoricalCounts
 import StatLean.ComputationalStatistics.Resampling.MultinomialMoments
+import StatLean.ComputationalStatistics.Resampling.MultinomialRisk
 import StatLean.ComputationalStatistics.Resampling.ParticleResampling
 import StatLean.ComputationalStatistics.Resampling.BootstrapMoments
 import StatLean.ComputationalStatistics.Resampling.Jackknife
@@ -23,7 +24,8 @@ Carlo estimation (unbiasedness, `σ²/n` variance, MSE, strong consistency);
 importance sampling (the change-of-measure identity, estimator moments, the
 optimal importance function); rejection sampling (acceptance probability
 `1/c`, the accepted draw has exactly the target law); multinomial resampling
-of weighted particles (the SMC resampling brick); finite-sample bootstrap
+of weighted particles (the SMC resampling brick), the squared error risk of
+empirical and smoothed categorical frequencies, finite-sample bootstrap
 identities (Efron's multinomial resampling counts, conditional mean/variance
 of the bootstrap mean, ideal-bootstrap bias correction); the jackknife
 (pseudovalues, Tukey's variance estimator, exact first-order bias

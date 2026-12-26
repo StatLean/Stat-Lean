@@ -38830,6 +38830,185 @@
     ]
   },
   {
+    "id": "compstat-multinomial-smoothing-risk",
+    "category": "compstat",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "integral_sq_error_smoothedFrequency",
+    "fullName": "StatLean.ComputationalStatistics.integral_sq_error_smoothedFrequency",
+    "title": "Squared Error Risk of Additive Smoothing",
+    "citation": "Kairouz, Bonawitz and Ramage (2016), supplement, Appendix E.1–E.2, pp. 4–5, contributor derivation for general smoothing from the count moments and (25)",
+    "shortRef": "Kairouz et al. (2016), App. E",
+    "file": "StatLean/ComputationalStatistics/Resampling/MultinomialRisk.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/MultinomialRisk.html#StatLean.ComputationalStatistics.integral_sq_error_smoothedFrequency",
+    "informal": "<p>Draw <span data-link=\"hn\">$n \\ge 1$</span> independent observations from the same distribution on <span data-link=\"hm\">$m \\ge 1$ categories</span>. Write $q_j$ for the probability of category $j$, with <span data-link=\"hq0\">$q_j \\ge 0$ for every $j$</span> and <span data-link=\"hq1\">$\\sum_{j=1}^m q_j=1$</span>. Let $T_j$ count the observations in category $j$.</p><p>Split a <span data-link=\"hc\">total pseudocount $c\\ge 0$</span> equally among the categories and set $\\widehat q_j=(T_j+c/m)/(n+c)$. With $Q=\\sum_{j=1}^m q_j^2$, the expected total squared error is\n$$\\mathbb E\\sum_{j=1}^m (\\widehat q_j-q_j)^2\n=\\frac{n(1-Q)+c^2(Q-1/m)}{(n+c)^2}.$$\nThe two terms in the numerator give the contributions of sampling variation and squared bias.</p>",
+    "summary": "Splitting a fixed pseudocount equally across categories trades lower variance for bias toward the uniform distribution.",
+    "leanSignature": "theorem integral_sq_error_smoothedFrequency [NeZero m] [NeZero n]\n    (hq0 : ∀ i, 0 ≤ q i) (hq1 : ∑ i, q i = 1) {c : ℝ} (hc : 0 ≤ c) :\n    ∫ a, ∑ j, (((categoricalCounts a j : ℝ) + c / m) / (n + c) - q j) ^ 2\n        ∂(Measure.pi fun _ : Fin n => categorical q)\n      = (n * (1 - ∑ j, q j ^ 2) + c ^ 2 * ((∑ j, q j ^ 2) - 1 / m)) / (n + c) ^ 2",
+    "formalizationNotes": "The product measure models independent categorical draws. Each count has mean $n q_j$ and variance $n q_j(1-q_j)$. Summing the coordinate risks needs no independence between counts. The formula extends the two choices of smoothing in the source to every $c\\ge 0$.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "[NeZero m]",
+        "label": "nonempty alphabet",
+        "note": "There are $m\\ge 1$ possible categories."
+      },
+      {
+        "id": "hn",
+        "leanToken": "[NeZero n]",
+        "label": "positive sample size",
+        "note": "The sample contains $n\\ge 1$ observations."
+      },
+      {
+        "id": "hq0",
+        "leanToken": "hq0 : ∀ i, 0 ≤ q i",
+        "label": "nonnegative probabilities",
+        "note": "Each category has probability $q_j\\ge 0$."
+      },
+      {
+        "id": "hq1",
+        "leanToken": "hq1 : ∑ i, q i = 1",
+        "label": "unit total mass",
+        "note": "The probabilities satisfy $\\sum_j q_j=1$."
+      },
+      {
+        "id": "hc",
+        "leanToken": "hc : 0 ≤ c",
+        "label": "nonnegative pseudocount",
+        "note": "The total pseudocount $c$ is nonnegative."
+      }
+    ],
+    "reference": {
+      "formal": "P. Kairouz, K. Bonawitz and D. Ramage, \"Discrete Distribution Estimation under Local Privacy,\" *Proceedings of the 33rd International Conference on Machine Learning*, PMLR **48** (2016), pp. 2436–2444, supplementary material, Appendix E.",
+      "pointer": "Appendix E.1–E.2, pp. 4–5, contributor derivation for general smoothing from the count moments and (25)",
+      "keys": [
+        "kairouz-bonawitz-ramage2016"
+      ]
+    },
+    "hasGraph": true,
+    "keywords": [
+      "multinomial distribution",
+      "mean squared error",
+      "shrinkage estimator"
+    ]
+  },
+  {
+    "id": "compstat-multinomial-empirical-risk",
+    "category": "compstat",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "integral_sq_error_empiricalFrequency",
+    "fullName": "StatLean.ComputationalStatistics.integral_sq_error_empiricalFrequency",
+    "title": "Squared Error Risk of Empirical Frequencies",
+    "citation": "Kairouz, Bonawitz and Ramage (2016), supplement, Appendix E.1, p. 4, display immediately before (22)",
+    "shortRef": "Kairouz et al. (2016), App. E",
+    "file": "StatLean/ComputationalStatistics/Resampling/MultinomialRisk.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/MultinomialRisk.html#StatLean.ComputationalStatistics.integral_sq_error_empiricalFrequency",
+    "informal": "<p>Draw <span data-link=\"hn\">$n \\ge 1$</span> independent observations from the same distribution on <span data-link=\"hm\">$m \\ge 1$ categories</span>. Write $q_j$ for the probability of category $j$, with <span data-link=\"hq0\">$q_j \\ge 0$ for every $j$</span> and <span data-link=\"hq1\">$\\sum_{j=1}^m q_j=1$</span>. Let $T_j$ count the observations in category $j$.</p><p>For the empirical frequencies $\\widehat q_j=T_j/n$, the expected total squared error is\n$$\\mathbb E\\sum_{j=1}^m(\\widehat q_j-q_j)^2=\\frac{1-\\sum_{j=1}^m q_j^2}{n}.$$\nIn particular, the error vanishes when one category has probability one.</p>",
+    "summary": "The risk of the empirical distribution equals the probability that two independent draws differ, divided by the sample size.",
+    "leanSignature": "theorem integral_sq_error_empiricalFrequency [NeZero m] [NeZero n]\n    (hq0 : ∀ i, 0 ≤ q i) (hq1 : ∑ i, q i = 1) :\n    ∫ a, ∑ j, ((categoricalCounts a j : ℝ) / n - q j) ^ 2\n        ∂(Measure.pi fun _ : Fin n => categorical q)\n      = (1 - ∑ j, q j ^ 2) / n",
+    "formalizationNotes": "Taking the total pseudocount to be zero in the additive smoothing formula removes the bias term. The positive sample size allows cancellation of $n$ in the variance term.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "[NeZero m]",
+        "label": "nonempty alphabet",
+        "note": "There are $m\\ge 1$ possible categories."
+      },
+      {
+        "id": "hn",
+        "leanToken": "[NeZero n]",
+        "label": "positive sample size",
+        "note": "The sample contains $n\\ge 1$ observations."
+      },
+      {
+        "id": "hq0",
+        "leanToken": "hq0 : ∀ i, 0 ≤ q i",
+        "label": "nonnegative probabilities",
+        "note": "Each category has probability $q_j\\ge 0$."
+      },
+      {
+        "id": "hq1",
+        "leanToken": "hq1 : ∑ i, q i = 1",
+        "label": "unit total mass",
+        "note": "The probabilities satisfy $\\sum_j q_j=1$."
+      }
+    ],
+    "reference": {
+      "formal": "P. Kairouz, K. Bonawitz and D. Ramage, \"Discrete Distribution Estimation under Local Privacy,\" *Proceedings of the 33rd International Conference on Machine Learning*, PMLR **48** (2016), pp. 2436–2444, supplementary material, Appendix E.",
+      "pointer": "Appendix E.1, p. 4, display immediately before (22)",
+      "keys": [
+        "kairouz-bonawitz-ramage2016"
+      ]
+    },
+    "hasGraph": true,
+    "keywords": [
+      "multinomial distribution",
+      "mean squared error"
+    ]
+  },
+  {
+    "id": "compstat-multinomial-equalizer-risk",
+    "category": "compstat",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "integral_sq_error_sqrt_smoothedFrequency",
+    "fullName": "StatLean.ComputationalStatistics.integral_sq_error_sqrt_smoothedFrequency",
+    "title": "Constant Risk of Multinomial Shrinkage",
+    "citation": "Kairouz, Bonawitz and Ramage (2016), supplement, Appendix E.2, p. 5, estimator (25) and risk value (26)",
+    "shortRef": "Kairouz et al. (2016), App. E",
+    "file": "StatLean/ComputationalStatistics/Resampling/MultinomialRisk.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/MultinomialRisk.html#StatLean.ComputationalStatistics.integral_sq_error_sqrt_smoothedFrequency",
+    "informal": "<p>Draw <span data-link=\"hn\">$n \\ge 1$</span> independent observations from the same distribution on <span data-link=\"hm\">$m \\ge 1$ categories</span>. Write $q_j$ for the probability of category $j$, with <span data-link=\"hq0\">$q_j \\ge 0$ for every $j$</span> and <span data-link=\"hq1\">$\\sum_{j=1}^m q_j=1$</span>. Let $T_j$ count the observations in category $j$.</p><p>Add $\\sqrt n/m$ to each count and normalize, giving $\\widehat q_j=(T_j+\\sqrt n/m)/(n+\\sqrt n)$. For every such probability vector the expected total squared error has the same value\n$$\\mathbb E\\sum_{j=1}^m(\\widehat q_j-q_j)^2=\\frac{1-1/m}{(1+\\sqrt n)^2}.$$</p>",
+    "summary": "A total pseudocount of √n makes the squared error risk constant over all category probabilities.",
+    "leanSignature": "theorem integral_sq_error_sqrt_smoothedFrequency [NeZero m] [NeZero n]\n    (hq0 : ∀ i, 0 ≤ q i) (hq1 : ∑ i, q i = 1) :\n    ∫ a, ∑ j, (((categoricalCounts a j : ℝ) + √n / m) / (n + √n) - q j) ^ 2\n        ∂(Measure.pi fun _ : Fin n => categorical q)\n      = (1 - 1 / (m : ℝ)) / (1 + √n) ^ 2",
+    "formalizationNotes": "At $c=\\sqrt n$, the terms involving $\\sum_j q_j^2$ cancel. This calculation verifies the pointwise risk of the specified estimator. A minimax proof would also need a lower bound over competing estimators.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "[NeZero m]",
+        "label": "nonempty alphabet",
+        "note": "There are $m\\ge 1$ possible categories."
+      },
+      {
+        "id": "hn",
+        "leanToken": "[NeZero n]",
+        "label": "positive sample size",
+        "note": "The sample contains $n\\ge 1$ observations."
+      },
+      {
+        "id": "hq0",
+        "leanToken": "hq0 : ∀ i, 0 ≤ q i",
+        "label": "nonnegative probabilities",
+        "note": "Each category has probability $q_j\\ge 0$."
+      },
+      {
+        "id": "hq1",
+        "leanToken": "hq1 : ∑ i, q i = 1",
+        "label": "unit total mass",
+        "note": "The probabilities satisfy $\\sum_j q_j=1$."
+      }
+    ],
+    "reference": {
+      "formal": "P. Kairouz, K. Bonawitz and D. Ramage, \"Discrete Distribution Estimation under Local Privacy,\" *Proceedings of the 33rd International Conference on Machine Learning*, PMLR **48** (2016), pp. 2436–2444, supplementary material, Appendix E.",
+      "pointer": "Appendix E.2, p. 5, estimator (25) and risk value (26)",
+      "keys": [
+        "kairouz-bonawitz-ramage2016"
+      ]
+    },
+    "hasGraph": true,
+    "keywords": [
+      "shrinkage estimator",
+      "mean squared error",
+      "multinomial distribution"
+    ]
+  },
+  {
     "id": "compstat-particle-resampling",
     "category": "compstat",
     "kind": "theorem",
