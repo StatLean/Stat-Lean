@@ -6,6 +6,7 @@ import StatLean.ComputationalStatistics.MonteCarlo.Estimation
 import StatLean.ComputationalStatistics.MonteCarlo.ImportanceSampling
 import StatLean.ComputationalStatistics.MonteCarlo.RejectionSampling
 import StatLean.ComputationalStatistics.Resampling.CategoricalCounts
+import StatLean.ComputationalStatistics.Resampling.HeterogeneousRisk
 import StatLean.ComputationalStatistics.Resampling.MultinomialMoments
 import StatLean.ComputationalStatistics.Resampling.ParticleResampling
 import StatLean.ComputationalStatistics.Resampling.BootstrapMoments

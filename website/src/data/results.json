@@ -38695,6 +38695,195 @@
     ]
   },
   {
+    "id": "compstat-heterogeneous-frequency-risk",
+    "category": "compstat",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "integral_sq_error_heterogeneousFrequency",
+    "fullName": "StatLean.ComputationalStatistics.integral_sq_error_heterogeneousFrequency",
+    "title": "Risk of Empirical Frequencies under Heterogeneous Sampling",
+    "citation": "Tang and Tang (2019), §2, p. 2, (2.1), contributor derivation of the vector risk from indicator variances",
+    "shortRef": "Tang and Tang (2019), §2",
+    "file": "StatLean/ComputationalStatistics/Resampling/HeterogeneousRisk.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/HeterogeneousRisk.html#StatLean.ComputationalStatistics.integral_sq_error_heterogeneousFrequency",
+    "informal": "<p>On a probability space, let <span data-link=\"hn\">$n\\ge 1$</span> observations $X_1,\\ldots,X_n$ be <span data-link=\"hx\">measurable with values in $m$ categories</span> and <span data-link=\"hind\">pairwise independent</span>. Write <span data-link=\"hq\">$q_{ij}=\\Pr(X_i=j)$</span> and <span data-link=\"hb\">$b_j=n^{-1}\\sum_i q_{ij}$</span>. The probabilities may vary by observation and may be zero.</p><p>Let $T_j$ count observations in category $j$. The squared error risk for estimating the average law $b$ is\n$$R=\\mathbb E\\sum_j(T_j/n-b_j)^2.$$\nIt satisfies\n$$R=\\frac{1}{n^2}\\sum_i\\left(1-\\sum_j q_{ij}^2\\right).$$</p>",
+    "summary": "The risk of estimating the average law is the sum of the individual categorical variances divided by the squared sample size.",
+    "leanSignature": "theorem integral_sq_error_heterogeneousFrequency [NeZero n]\n    (hX : ∀ i, Measurable (X i))\n    (hind : Pairwise fun i k => IndepFun (X i) (X k) P)\n    (hq : ∀ i j, P.real {ω | X i ω = j} = q i j)\n    (hb : ∀ j, (∑ i, q i j) / n = b j) :\n    (∫ ω, ∑ j, ((categoricalCounts (fun i => X i ω) j : ℝ) / n - b j) ^ 2 ∂P) =\n      (∑ i, (1 - ∑ j, q i j ^ 2)) / n ^ 2",
+    "formalizationNotes": "For each category, the count is a sum of pairwise independent indicators with variances $q_{ij}(1-q_{ij})$. Sum the coordinate risks using linearity of expectation. The counts across categories need no independence assumption.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "[NeZero n]",
+        "label": "positive sample size",
+        "note": "There is at least one observation."
+      },
+      {
+        "id": "hx",
+        "leanToken": "hX : ∀ i, Measurable (X i)",
+        "label": "measurable observations",
+        "note": "Each $X_i$ is a measurable map into the finite category set."
+      },
+      {
+        "id": "hind",
+        "leanToken": "hind : Pairwise fun i k => IndepFun (X i) (X k) P",
+        "label": "pairwise independence",
+        "note": "For $i\\ne k$, the observations $X_i$ and $X_k$ are independent."
+      },
+      {
+        "id": "hq",
+        "leanToken": "hq : ∀ i j, P.real {ω | X i ω = j} = q i j",
+        "label": "marginal probabilities",
+        "note": "The probability that $X_i$ takes category $j$ is $q_{ij}$."
+      },
+      {
+        "id": "hb",
+        "leanToken": "hb : ∀ j, (∑ i, q i j) / n = b j",
+        "label": "average marginal law",
+        "note": "The target $b_j$ is the arithmetic mean of the $n$ probabilities $q_{ij}$."
+      }
+    ],
+    "reference": {
+      "formal": "W. Tang and F. Tang, \"The Poisson Binomial Distribution – Old & New,\" arXiv:1908.10024v1 (2019).",
+      "pointer": "§2, p. 2, (2.1), contributor derivation of the vector risk from indicator variances",
+      "keys": [
+        "tang-tang2019"
+      ]
+    },
+    "hasGraph": true,
+    "keywords": [
+      "mean squared error",
+      "empirical measure"
+    ]
+  },
+  {
+    "id": "compstat-heterogeneous-frequency-gap",
+    "category": "compstat",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "integral_sq_error_heterogeneousFrequency_add_deviation",
+    "fullName": "StatLean.ComputationalStatistics.integral_sq_error_heterogeneousFrequency_add_deviation",
+    "title": "Risk Reduction from Heterogeneous Sampling",
+    "citation": "Tang and Tang (2019), §2, p. 2, (2.1), contributor derivation of the risk difference at a fixed average law",
+    "shortRef": "Tang and Tang (2019), §2",
+    "file": "StatLean/ComputationalStatistics/Resampling/HeterogeneousRisk.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/HeterogeneousRisk.html#StatLean.ComputationalStatistics.integral_sq_error_heterogeneousFrequency_add_deviation",
+    "informal": "<p>On a probability space, let <span data-link=\"hn\">$n\\ge 1$</span> observations $X_1,\\ldots,X_n$ be <span data-link=\"hx\">measurable with values in $m$ categories</span> and <span data-link=\"hind\">pairwise independent</span>. Write <span data-link=\"hq\">$q_{ij}=\\Pr(X_i=j)$</span> and <span data-link=\"hb\">$b_j=n^{-1}\\sum_i q_{ij}$</span>. The probabilities may vary by observation and may be zero.</p><p>Let $T_j$ count observations in category $j$. The squared error risk for estimating the average law $b$ is\n$$R=\\mathbb E\\sum_j(T_j/n-b_j)^2.$$\nCompared with independent draws from the common law $b$, the reduction in risk is exact.\n$$R+\\frac{1}{n^2}\\sum_i\\sum_j(q_{ij}-b_j)^2\n=\\frac{1-\\sum_j b_j^2}{n}.$$</p>",
+    "summary": "At a fixed average law, the risk reduction is proportional to the total squared distance of the marginal laws from their average.",
+    "leanSignature": "theorem integral_sq_error_heterogeneousFrequency_add_deviation [NeZero n]\n    (hX : ∀ i, Measurable (X i))\n    (hind : Pairwise fun i k => IndepFun (X i) (X k) P)\n    (hq : ∀ i j, P.real {ω | X i ω = j} = q i j)\n    (hb : ∀ j, (∑ i, q i j) / n = b j) :\n    (∫ ω, ∑ j, ((categoricalCounts (fun i => X i ω) j : ℝ) / n - b j) ^ 2 ∂P) +\n      (∑ i, ∑ j, (q i j - b j) ^ 2) / n ^ 2 = (1 - ∑ j, b j ^ 2) / n",
+    "formalizationNotes": "Apply the scalar variance identity category by category. For each $j$, expanding the squares gives $\\sum_i(q_{ij}-b_j)^2=\\sum_i q_{ij}^2-nb_j^2$. Pairwise independence suffices for variance additivity.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "[NeZero n]",
+        "label": "positive sample size",
+        "note": "There is at least one observation."
+      },
+      {
+        "id": "hx",
+        "leanToken": "hX : ∀ i, Measurable (X i)",
+        "label": "measurable observations",
+        "note": "Each $X_i$ is a measurable map into the finite category set."
+      },
+      {
+        "id": "hind",
+        "leanToken": "hind : Pairwise fun i k => IndepFun (X i) (X k) P",
+        "label": "pairwise independence",
+        "note": "For $i\\ne k$, the observations $X_i$ and $X_k$ are independent."
+      },
+      {
+        "id": "hq",
+        "leanToken": "hq : ∀ i j, P.real {ω | X i ω = j} = q i j",
+        "label": "marginal probabilities",
+        "note": "The probability that $X_i$ takes category $j$ is $q_{ij}$."
+      },
+      {
+        "id": "hb",
+        "leanToken": "hb : ∀ j, (∑ i, q i j) / n = b j",
+        "label": "average marginal law",
+        "note": "The target $b_j$ is the arithmetic mean of the $n$ probabilities $q_{ij}$."
+      }
+    ],
+    "reference": {
+      "formal": "W. Tang and F. Tang, \"The Poisson Binomial Distribution – Old & New,\" arXiv:1908.10024v1 (2019).",
+      "pointer": "§2, p. 2, (2.1), contributor derivation of the risk difference at a fixed average law",
+      "keys": [
+        "tang-tang2019"
+      ]
+    },
+    "hasGraph": true,
+    "keywords": [
+      "mean squared error",
+      "variance reduction"
+    ]
+  },
+  {
+    "id": "compstat-heterogeneous-frequency-bound",
+    "category": "compstat",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "integral_sq_error_heterogeneousFrequency_le_and_eq_iff",
+    "fullName": "StatLean.ComputationalStatistics.integral_sq_error_heterogeneousFrequency_le_and_eq_iff",
+    "title": "When Empirical Frequencies Attain the Common-Law Risk",
+    "citation": "Tang and Tang (2019), §2, p. 2, (2.1), contributor derivation of the upper bound and equality criterion",
+    "shortRef": "Tang and Tang (2019), §2",
+    "file": "StatLean/ComputationalStatistics/Resampling/HeterogeneousRisk.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/HeterogeneousRisk.html#StatLean.ComputationalStatistics.integral_sq_error_heterogeneousFrequency_le_and_eq_iff",
+    "informal": "<p>On a probability space, let <span data-link=\"hn\">$n\\ge 1$</span> observations $X_1,\\ldots,X_n$ be <span data-link=\"hx\">measurable with values in $m$ categories</span> and <span data-link=\"hind\">pairwise independent</span>. Write <span data-link=\"hq\">$q_{ij}=\\Pr(X_i=j)$</span> and <span data-link=\"hb\">$b_j=n^{-1}\\sum_i q_{ij}$</span>. The probabilities may vary by observation and may be zero.</p><p>Let $T_j$ count observations in category $j$. The squared error risk for estimating the average law $b$ is\n$$R=\\mathbb E\\sum_j(T_j/n-b_j)^2.$$\nIt is bounded by the risk for independent draws from the common law $b$.\n$$R\\le \\frac{1-\\sum_j b_j^2}{n}.$$\nEquality holds if and only if $q_{ij}=b_j$ for every observation $i$ and category $j$.</p>",
+    "summary": "The risk reaches the common-law benchmark exactly when the marginal laws agree.",
+    "leanSignature": "theorem integral_sq_error_heterogeneousFrequency_le_and_eq_iff [NeZero n]\n    (hX : ∀ i, Measurable (X i))\n    (hind : Pairwise fun i k => IndepFun (X i) (X k) P)\n    (hq : ∀ i j, P.real {ω | X i ω = j} = q i j)\n    (hb : ∀ j, (∑ i, q i j) / n = b j) :\n    (∫ ω, ∑ j, ((categoricalCounts (fun i => X i ω) j : ℝ) / n - b j) ^ 2 ∂P) ≤\n      (1 - ∑ j, b j ^ 2) / n ∧\n    ((∫ ω, ∑ j, ((categoricalCounts (fun i => X i ω) j : ℝ) / n - b j) ^ 2 ∂P) =\n      (1 - ∑ j, b j ^ 2) / n ↔ ∀ i j, q i j = b j)",
+    "formalizationNotes": "The gap is a sum of nonnegative squared deviations divided by $n^2$. Its vanishing characterizes identical marginal laws. Joint independence does not follow from equality.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "[NeZero n]",
+        "label": "positive sample size",
+        "note": "There is at least one observation."
+      },
+      {
+        "id": "hx",
+        "leanToken": "hX : ∀ i, Measurable (X i)",
+        "label": "measurable observations",
+        "note": "Each $X_i$ is a measurable map into the finite category set."
+      },
+      {
+        "id": "hind",
+        "leanToken": "hind : Pairwise fun i k => IndepFun (X i) (X k) P",
+        "label": "pairwise independence",
+        "note": "For $i\\ne k$, the observations $X_i$ and $X_k$ are independent."
+      },
+      {
+        "id": "hq",
+        "leanToken": "hq : ∀ i j, P.real {ω | X i ω = j} = q i j",
+        "label": "marginal probabilities",
+        "note": "The probability that $X_i$ takes category $j$ is $q_{ij}$."
+      },
+      {
+        "id": "hb",
+        "leanToken": "hb : ∀ j, (∑ i, q i j) / n = b j",
+        "label": "average marginal law",
+        "note": "The target $b_j$ is the arithmetic mean of the $n$ probabilities $q_{ij}$."
+      }
+    ],
+    "reference": {
+      "formal": "W. Tang and F. Tang, \"The Poisson Binomial Distribution – Old & New,\" arXiv:1908.10024v1 (2019).",
+      "pointer": "§2, p. 2, (2.1), contributor derivation of the upper bound and equality criterion",
+      "keys": [
+        "tang-tang2019"
+      ]
+    },
+    "hasGraph": true,
+    "keywords": [
+      "mean squared error",
+      "variance reduction"
+    ]
+  },
+  {
     "id": "compstat-multinomial-mean",
     "category": "compstat",
     "kind": "theorem",

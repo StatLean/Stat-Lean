@@ -530,6 +530,11 @@
     "html": "M. Stone, \"Cross-validatory choice and assessment of statistical predictions,\" *Journal of the Royal Statistical Society, Series B* **36**(2), 1974, pp. 111–147."
   },
   {
+    "key": "tang-tang2019",
+    "sortKey": "Tang",
+    "html": "W. Tang and F. Tang, \"The Poisson Binomial Distribution – Old & New,\" arXiv:1908.10024v1 (2019)."
+  },
+  {
     "key": "tukey1958",
     "sortKey": "Tukey",
     "html": "J. W. Tukey, \"Bias and confidence in not-quite large samples (abstract),\" *The Annals of Mathematical Statistics* **29**(2), 1958, p. 614."
