@@ -1660,6 +1660,11 @@
     "html": "G. M. Ljung and G. E. P. Box, \"On a measure of lack of fit in time series models,\" *Biometrika* **65**(2), 1978, pp. 297–303."
   },
   {
+    "key": "lohr2010",
+    "sortKey": "Lohr",
+    "html": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010)."
+  },
+  {
     "key": "lu-bda",
     "sortKey": "Lu",
     "html": "J. Lu, *Big Data Analysis*, Springer Nature Switzerland, 2025."

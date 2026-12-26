@@ -1,0 +1,38 @@
+{
+  "root": "StatLean.ExperimentalDesign.greedyStrata_peak_min",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.greedyStrata_peak_min","label":"greedyStrata_peak_min","full":"StatLean.ExperimentalDesign.greedyStrata_peak_min","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"StatLean.ExperimentalDesign.FitsStrata","label":"FitsStrata","full":"StatLean.ExperimentalDesign.FitsStrata","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"StatLean.ExperimentalDesign.GreedyStrata","label":"GreedyStrata","full":"StatLean.ExperimentalDesign.GreedyStrata","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"StatLean.ExperimentalDesign.peakSamplingLoss","label":"peakSamplingLoss","full":"StatLean.ExperimentalDesign.peakSamplingLoss","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"le_antisymm","label":"le_antisymm","full":"le_antisymm","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Defs.PartialOrder"},
+    {"id":"Finset.sum_lt_sum","label":"sum_lt_sum","full":"Finset.sum_lt_sum","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.BigOperators.Group.Finset"},
+    {"id":"IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono","label":"addLeftStrictMono_of_addLeftMono","full":"IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Defs"},
+    {"id":"IsOrderedCancelAddMonoid.toAddLeftReflectLE","label":"toAddLeftReflectLE","full":"IsOrderedCancelAddMonoid.toAddLeftReflectLE","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Defs"},
+    {"id":"IsOrderedAddMonoid.toAddLeftMono","label":"toAddLeftMono","full":"IsOrderedAddMonoid.toAddLeftMono","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Defs"},
+    {"id":"Finset.mem_univ","label":"mem_univ","full":"Finset.mem_univ","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Fintype.Defs"},
+    {"id":"LT.lt.false","label":"false","full":"LT.lt.false","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Basic"},
+    {"id":"le_refl","label":"le_refl","full":"le_refl","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Defs.PartialOrder"},
+    {"id":"LE.le.trans","label":"trans","full":"LE.le.trans","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Basic"},
+    {"id":"StatLean.ExperimentalDesign.samplingLoss","label":"samplingLoss","full":"StatLean.ExperimentalDesign.samplingLoss","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"Finset.univ_nonempty","label":"univ_nonempty","full":"Finset.univ_nonempty","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Finset.BooleanAlgebra"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_peak_min","target":"StatLean.ExperimentalDesign.FitsStrata"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_peak_min","target":"StatLean.ExperimentalDesign.GreedyStrata"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_peak_min","target":"StatLean.ExperimentalDesign.peakSamplingLoss"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_peak_min","target":"le_antisymm"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_peak_min","target":"Finset.sum_lt_sum"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_peak_min","target":"IsLeftCancelAdd.addLeftStrictMono_of_addLeftMono"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_peak_min","target":"IsOrderedCancelAddMonoid.toAddLeftReflectLE"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_peak_min","target":"IsOrderedAddMonoid.toAddLeftMono"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_peak_min","target":"Finset.mem_univ"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_peak_min","target":"LT.lt.false"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_peak_min","target":"le_refl"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_peak_min","target":"LE.le.trans"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_peak_min","target":"StatLean.ExperimentalDesign.samplingLoss"},
+    {"source":"StatLean.ExperimentalDesign.GreedyStrata","target":"StatLean.ExperimentalDesign.samplingLoss"},
+    {"source":"StatLean.ExperimentalDesign.peakSamplingLoss","target":"Finset.univ_nonempty"},
+    {"source":"StatLean.ExperimentalDesign.peakSamplingLoss","target":"StatLean.ExperimentalDesign.samplingLoss"}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "root": "StatLean.ExperimentalDesign.greedyStrata_step",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.greedyStrata_step","label":"greedyStrata_step","full":"StatLean.ExperimentalDesign.greedyStrata_step","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"StatLean.ExperimentalDesign.FitsStrata","label":"FitsStrata","full":"StatLean.ExperimentalDesign.FitsStrata","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"StatLean.ExperimentalDesign.GreedyStrata","label":"GreedyStrata","full":"StatLean.ExperimentalDesign.GreedyStrata","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"StatLean.ExperimentalDesign.samplingLoss","label":"samplingLoss","full":"StatLean.ExperimentalDesign.samplingLoss","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"StatLean.ExperimentalDesign.peakSamplingLoss","label":"peakSamplingLoss","full":"StatLean.ExperimentalDesign.peakSamplingLoss","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"StatLean.ExperimentalDesign.addStratumDraw","label":"addStratumDraw","full":"StatLean.ExperimentalDesign.addStratumDraw","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"LE.le.trans","label":"trans","full":"LE.le.trans","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Basic"},
+    {"id":"add_tsub_cancel_right","label":"add_tsub_cancel_right","full":"add_tsub_cancel_right","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Sub.Defs"},
+    {"id":"IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT","label":"addLeftReflectLE_of_addLeftReflectLT","full":"IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Defs"},
+    {"id":"contravariant_lt_of_covariant_le","label":"contravariant_lt_of_covariant_le","full":"contravariant_lt_of_covariant_le","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Defs"},
+    {"id":"IsOrderedAddMonoid.toAddLeftMono","label":"toAddLeftMono","full":"IsOrderedAddMonoid.toAddLeftMono","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Defs"},
+    {"id":"LE.le.trans_eq","label":"trans_eq","full":"LE.le.trans_eq","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Basic"},
+    {"id":"add_zero","label":"add_zero","full":"add_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"},
+    {"id":"Finset.univ_nonempty","label":"univ_nonempty","full":"Finset.univ_nonempty","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Finset.BooleanAlgebra"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_step","target":"StatLean.ExperimentalDesign.FitsStrata"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_step","target":"StatLean.ExperimentalDesign.GreedyStrata"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_step","target":"StatLean.ExperimentalDesign.samplingLoss"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_step","target":"StatLean.ExperimentalDesign.peakSamplingLoss"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_step","target":"StatLean.ExperimentalDesign.addStratumDraw"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_step","target":"LE.le.trans"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_step","target":"add_tsub_cancel_right"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_step","target":"IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_step","target":"contravariant_lt_of_covariant_le"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_step","target":"IsOrderedAddMonoid.toAddLeftMono"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_step","target":"LE.le.trans_eq"},
+    {"source":"StatLean.ExperimentalDesign.greedyStrata_step","target":"add_zero"},
+    {"source":"StatLean.ExperimentalDesign.GreedyStrata","target":"StatLean.ExperimentalDesign.samplingLoss"},
+    {"source":"StatLean.ExperimentalDesign.peakSamplingLoss","target":"Finset.univ_nonempty"},
+    {"source":"StatLean.ExperimentalDesign.peakSamplingLoss","target":"StatLean.ExperimentalDesign.samplingLoss"}
+  ]
+}

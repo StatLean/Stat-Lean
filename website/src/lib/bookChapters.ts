@@ -25,6 +25,7 @@ export const TEXTBOOK_KEYS = new Set([
   "lehmann-casella1998",
   "gentle2002",
   "mmy2019",
+  "lohr2010",
 ]);
 
 export function isTextbook(key: string): boolean {
@@ -276,6 +277,10 @@ const CHAPTER_TITLES: Record<string, Record<number, string>> = {
     7: "Models and Methods for Manifest Variables of Mixed Type",
     8: "Relationships Between Latent Variables",
     9: "Related Techniques for Investigating Dependency",
+  },
+  // Equations use chapter.item numbering in Lohr.
+  "lohr2010": {
+    3: "Stratified Sampling",
   },
   gelman2014: {
     1: "Probability and Inference",

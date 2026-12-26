@@ -33513,6 +33513,823 @@
     ]
   },
   {
+    "id": "expdesign-stratified-precision-squares",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "populationSS_stratified",
+    "fullName": "StatLean.ExperimentalDesign.populationSS_stratified",
+    "title": "Within and between sums of squares",
+    "citation": "Lohr (2010), Chapter 3, §3.4.1, p. 86, Eq. (3.11), Table 3.3, decomposition used in the comparison",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/Stratified/Precision.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Precision.html#StatLean.ExperimentalDesign.populationSS_stratified",
+    "informal": "Partition a finite population with real values $y_u$ using a map to a finite set of strata. Let $\\bar y$ be the population mean and $\\bar y_i$ the mean in stratum $i$ of size $M_i$. Use zero for a mean over no units. Let $A$ be the sum of squared deviations from $\\bar y$, and $A_i$ the sum in stratum $i$ of squared deviations from $\\bar y_i$. Then\n$$A=\\sum_i A_i+D,$$\nwhere $D=\\sum_i M_i(\\bar y_i-\\bar y)^2$.",
+    "summary": "Total variation splits exactly into variation within the strata and variation of their means.",
+    "leanSignature": "theorem populationSS_stratified\n    (st : U → B) (y : U → ℝ) :\n    populationSS y =\n      (∑ b, populationSS (fun i : Stratum st b => y i)) +\n        betweenStrataSS st y",
+    "formalizationNotes": "This is the identity behind Table 3.3 and the proportional comparison. Summing centered deviations within each stratum makes the cross term vanish. Empty strata contribute zero.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 3, §3.4.1, p. 86, Eq. (3.11), Table 3.3, decomposition used in the comparison",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "stratified sampling",
+      "analysis of variance",
+      "finite population"
+    ]
+  },
+  {
+    "id": "expdesign-stratified-precision-simple",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "srs_mean_variance_scaled",
+    "fullName": "StatLean.ExperimentalDesign.srs_mean_variance_scaled",
+    "title": "Simple random sampling on the sum of squares scale",
+    "citation": "Lohr (2010), Chapter 3, §3.2, p. 79, Eq. (3.3), one-stratum specialization",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/Stratified/Precision.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Precision.html#StatLean.ExperimentalDesign.srs_mean_variance_scaled",
+    "informal": "A population of $N$ labeled units has fixed real values $y_u$ with mean $\\bar y$. Draw a simple random sample of size $m$ without replacement, with <span data-link=\"hm\">$m\\le N$</span> and <span data-link=\"hp\">$m>0$</span>. Write $V_0$ for the <a href=\"#/result/expdesign-srs-sample-mean-variance\">variance of the sample mean</a>. For $A=\\sum_u(y_u-\\bar y)^2$,\n$$N^2 V_0=L(N,m)A.$$\nFor a stratum of size $a$ with $k$ draws put\n$$L(a,k)=\\frac{a(a-k)}{k(a-1)},$$\nwith $L(1,1)=0$.",
+    "summary": "Express the variance of an expanded sample mean as one coefficient times the population sum of squares.",
+    "leanSignature": "theorem srs_mean_variance_scaled\n    (m : ℕ)\n    -- USER-INPUT: Sample size fits the population.\n    (hm : m ≤ Fintype.card U)\n    -- USER-INPUT: The sample is nonempty.\n    (hp : 0 < m) (y : U → ℝ) :\n    (Fintype.card U : ℝ) ^ 2 *\n        pmfVar (simpleRandomSampling m hm) (sampleMean y) =\n      samplingLoss (Fintype.card U) m * populationSS y",
+    "formalizationNotes": "This derives the single-stratum benchmark for comparing designs at a common sample size. The singleton case is a census with zero variance.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Feasible budget",
+        "note": "The total sample size $m$ is at most the population size $N$."
+      },
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive budget",
+        "note": "The sample size satisfies $m>0$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 3, §3.2, p. 79, Eq. (3.3), one-stratum specialization",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "stratified sampling",
+      "sampling without replacement",
+      "variance"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-stratified-precision-variance",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "stratifiedSRS_variance_scaled",
+    "fullName": "StatLean.ExperimentalDesign.stratifiedSRS_variance_scaled",
+    "title": "Stratum contributions to sampling variance",
+    "citation": "Lohr (2010), Chapter 3, §3.2, p. 79, Eq. (3.3), sum of squares form",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/Stratified/Precision.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Precision.html#StatLean.ExperimentalDesign.stratifiedSRS_variance_scaled",
+    "informal": "A finite population of $N$ units with fixed real responses is divided into strata of sizes $M_i$. Use <span data-link=\"h\">sample counts $1\\le n_i\\le M_i$ with $\\sum_i n_i=m$</span>. In each stratum take a simple random sample without replacement, independently across strata. Let $V_s$ be the <a href=\"#/result/expdesign-stratified-mean-variance\">variance of the weighted mean</a> with weights $M_i/N$. For each $i$ let $A_i$ sum squared deviations of the stratum values from their own mean. Then\n$$N^2 V_s=\\sum_i L(M_i,n_i)A_i.$$\nFor a stratum of size $a$ with $k$ draws put\n$$L(a,k)=\\frac{a(a-k)}{k(a-1)},$$\nwith $L(1,1)=0$.",
+    "summary": "Each stratum contributes its own centered sum of squares times a coefficient determined by the two counts.",
+    "leanSignature": "theorem stratifiedSRS_variance_scaled\n    (st : U → B) (n : B → ℕ) (m : ℕ)\n    -- USER-INPUT: Feasible positive counts totaling m.\n    (h : FitsStrata (stratumSize st) n m) (y : U → ℝ) :\n    (Fintype.card U : ℝ) ^ 2 *\n        pmfVar (stratifiedSRS st n h.2.1)\n          (stratifiedMeanEstimator st y) =\n      ∑ b, samplingLoss (stratumSize st b) (n b) *\n        populationSS (fun i : Stratum st b => y i)",
+    "formalizationNotes": "This rewrites the usual finite population correction in terms of sums of squares. Multiplication by the squared population size gives the variance of the estimated total. Completely sampled strata contribute zero.",
+    "hypotheses": [
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Feasible counts",
+        "note": "The integer sample counts satisfy $1\\le n_i\\le M_i$ in every stratum and $\\sum_i n_i=m$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 3, §3.2, p. 79, Eq. (3.3), sum of squares form",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "stratified sampling",
+      "sampling without replacement",
+      "variance"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-stratified-precision-factor",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "stratifiedSRS_bound_iff",
+    "fullName": "StatLean.ExperimentalDesign.stratifiedSRS_bound_iff",
+    "title": "A variance guarantee for every response vector",
+    "citation": "Lohr (2010), Chapter 3, §3.2, p. 79, Eq. (3.3), derived uniform comparison",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/Stratified/Precision.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Precision.html#StatLean.ExperimentalDesign.stratifiedSRS_bound_iff",
+    "informal": "A finite population of $N$ units with fixed real responses is divided into strata of sizes $M_i$. Use <span data-link=\"h\">sample counts $1\\le n_i\\le M_i$ with $\\sum_i n_i=m$</span>. Assume <span data-link=\"hm\">$m\\le N$</span>. Take independent simple random samples without replacement within strata. Let $V_s(y)$ denote the variance of the sum of sample means weighted by $M_i/N$, and $V_0(y)$ the variance of the mean of a simple random sample of $m$ units without replacement from the whole population.\nFor a stratum of size $a$ with $k$ draws put\n$$L(a,k)=\\frac{a(a-k)}{k(a-1)},$$\nwith $L(1,1)=0$. Write $R(n)=\\max_i L(M_i,n_i)$. Fix <span data-link=\"hq\">$q\\ge0$</span>. The inequality\n$$V_s(y)\\le q V_0(y)$$\nholds for every real population vector $y$ if and only if\n$$R(n)\\le q L(N,m).$$\nThe criterion covers constant responses and a census.",
+    "summary": "A single maximum computed from the stratum and sample sizes exactly characterizes uniform variance control.",
+    "leanSignature": "theorem stratifiedSRS_bound_iff\n    (st : U → B) (n : B → ℕ) (m : ℕ)\n    -- USER-INPUT: Feasible positive counts totaling m.\n    (h : FitsStrata (stratumSize st) n m)\n    -- USER-INPUT: The sample fits the population.\n    (hm : m ≤ Fintype.card U) (q : ℝ)\n    -- USER-INPUT: Nonnegative comparison factor.\n    (hq : 0 ≤ q) :\n    (∀ y : U → ℝ, pmfVar (stratifiedSRS st n h.2.1)\n        (stratifiedMeanEstimator st y) ≤\n      q * pmfVar (simpleRandomSampling m hm) (sampleMean y)) ↔\n    peakSamplingLoss (stratumSize st) n ≤\n      q * samplingLoss (Fintype.card U) m",
+    "formalizationNotes": "Starting from the two design variances, decompose the total sum of squares. For necessity, a contrast of two units in one stratum isolates its coefficient. The zero maximum requires no contrast.",
+    "hypotheses": [
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Feasible counts",
+        "note": "The integer sample counts satisfy $1\\le n_i\\le M_i$ in every stratum and $\\sum_i n_i=m$."
+      },
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Feasible budget",
+        "note": "The total sample size $m$ is at most the population size $N$."
+      },
+      {
+        "id": "hq",
+        "leanToken": "(hq :",
+        "label": "Nonnegative factor",
+        "note": "The proposed factor $q$ satisfies $q\\ge0$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 3, §3.2, p. 79, Eq. (3.3), derived uniform comparison",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "stratified sampling",
+      "variance",
+      "finite population"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-stratified-precision-attained",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "stratifiedSRS_worst_case",
+    "fullName": "StatLean.ExperimentalDesign.stratifiedSRS_worst_case",
+    "title": "A population attaining the worst variance ratio",
+    "citation": "Lohr (2010), Chapter 3, §3.2, p. 79, Eq. (3.3), derived sharpness result",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/Stratified/Precision.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Precision.html#StatLean.ExperimentalDesign.stratifiedSRS_worst_case",
+    "informal": "A finite population of $N$ units with fixed real responses is divided into strata of sizes $M_i$. Use <span data-link=\"h\">sample counts $1\\le n_i\\le M_i$ with $\\sum_i n_i=m$</span>. Suppose <span data-link=\"hm\">$m<N$</span>. Take independent simple random samples without replacement within strata. Let $V_s(y)$ denote the variance of the sum of sample means weighted by $M_i/N$, and $V_0(y)$ the variance of the mean of a simple random sample of $m$ units without replacement from the whole population.\nFor a stratum of size $a$ with $k$ draws put\n$$L(a,k)=\\frac{a(a-k)}{k(a-1)},$$\nwith $L(1,1)=0$. Write $R(n)=\\max_i L(M_i,n_i)$. Some population vector $y$ satisfies $V_0(y)>0$ and\n$$\\frac{V_s(y)}{V_0(y)}=\\frac{R(n)}{L(N,m)}.$$\nThe <a href=\"#/result/expdesign-stratified-precision-factor\">uniform variance criterion</a> bounds every defined ratio by this same value.",
+    "summary": "With at least one unsampled unit, a two-unit contrast realizes the sharp upper bound on the design variance ratio.",
+    "leanSignature": "theorem stratifiedSRS_worst_case\n    (st : U → B) (n : B → ℕ) (m : ℕ)\n    -- USER-INPUT: Feasible positive counts totaling m.\n    (h : FitsStrata (stratumSize st) n m)\n    -- USER-INPUT: A proper subsample.\n    (hm : m < Fintype.card U) :\n    ∃ y : U → ℝ,\n      0 < pmfVar (simpleRandomSampling m hm.le)\n        (sampleMean y) ∧\n      pmfVar (stratifiedSRS st n h.2.1)\n          (stratifiedMeanEstimator st y) =\n        peakSamplingLoss (stratumSize st) n /\n          samplingLoss (Fintype.card U) m *\n        pmfVar (simpleRandomSampling m hm.le) (sampleMean y)",
+    "formalizationNotes": "This derives an attaining response from a stratum with maximum coefficient. A proper sample leaves that stratum incompletely observed, so it contains two distinct units. The proof assigns them opposite signs.",
+    "hypotheses": [
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Feasible counts",
+        "note": "The integer sample counts satisfy $1\\le n_i\\le M_i$ in every stratum and $\\sum_i n_i=m$."
+      },
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Proper subsample",
+        "note": "The budget $m$ is smaller than the population size $N$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 3, §3.2, p. 79, Eq. (3.3), derived sharpness result",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "stratified sampling",
+      "variance",
+      "worst case"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-stratified-precision-loss",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "stratifiedSRS_can_lose",
+    "fullName": "StatLean.ExperimentalDesign.stratifiedSRS_can_lose",
+    "title": "When stratification can increase variance",
+    "citation": "Lohr (2010), Chapter 3, §3.2, p. 79, Eq. (3.3), derived strict loss for general counts",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/Stratified/Precision.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Precision.html#StatLean.ExperimentalDesign.stratifiedSRS_can_lose",
+    "informal": "A finite population of $N$ units with fixed real responses has <span data-link=\"hB\">at least two strata</span> of sizes $M_i$. Fix <span data-link=\"h\">sample counts $1\\le n_i\\le M_i$ with $\\sum_i n_i=m$</span> and suppose <span data-link=\"hm\">$m<N$</span>. Take independent simple random samples without replacement within strata. Let $V_s(y)$ denote the variance of the sum of sample means weighted by $M_i/N$, and $V_0(y)$ the variance of the mean of a simple random sample of $m$ units without replacement from the whole population.\nThere exists a population vector $y$ for which\n$$V_0(y)<V_s(y).$$\nThis holds for every eligible allocation, including proportional allocation when feasible.",
+    "summary": "No fixed allocation across multiple strata uniformly improves on simple random sampling for arbitrary responses.",
+    "leanSignature": "theorem stratifiedSRS_can_lose\n    (st : U → B) (n : B → ℕ) (m : ℕ)\n    -- USER-INPUT: At least two strata.\n    (hB : 1 < Fintype.card B)\n    -- USER-INPUT: Feasible positive counts totaling m.\n    (h : FitsStrata (stratumSize st) n m)\n    -- USER-INPUT: A proper subsample.\n    (hm : m < Fintype.card U) :\n    ∃ y : U → ℝ,\n      pmfVar (simpleRandomSampling m hm.le) (sampleMean y) <\n      pmfVar (stratifiedSRS st n h.2.1)\n        (stratifiedMeanEstimator st y)",
+    "formalizationNotes": "For the derived converse, choose a stratum with sampling fraction at most the overall fraction. Its size is smaller than the population size, making its coefficient strictly larger than the benchmark. A within-stratum contrast gives the example.",
+    "hypotheses": [
+      {
+        "id": "hB",
+        "leanToken": "(hB :",
+        "label": "Multiple strata",
+        "note": "The population has at least two strata."
+      },
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Feasible counts",
+        "note": "The integer sample counts satisfy $1\\le n_i\\le M_i$ in every stratum and $\\sum_i n_i=m$."
+      },
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Proper subsample",
+        "note": "The budget $m$ is smaller than the population size $N$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 3, §3.2, p. 79, Eq. (3.3), derived strict loss for general counts",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "stratified sampling",
+      "variance",
+      "finite population"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-stratified-precision-gain",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "stratifiedSRS_can_gain",
+    "fullName": "StatLean.ExperimentalDesign.stratifiedSRS_can_gain",
+    "title": "When stratification removes all sampling variance",
+    "citation": "Lohr (2010), Chapter 3, §3.2, p. 79, Eq. (3.3), derived strict improvement for general counts",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/Stratified/Precision.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Precision.html#StatLean.ExperimentalDesign.stratifiedSRS_can_gain",
+    "informal": "A population of $N$ units with fixed real responses has <span data-link=\"hB\">at least two strata</span> of sizes $M_i$. Use <span data-link=\"h\">sample counts $1\\le n_i\\le M_i$ with $\\sum_i n_i=m$</span> and assume <span data-link=\"hm\">$m<N$</span>. Take independent simple random samples without replacement within strata. Let $V_s(y)$ denote the variance of the sum of sample means weighted by $M_i/N$, and $V_0(y)$ the variance of the mean of a simple random sample of $m$ units without replacement from the whole population.\nSome response vector $y$ satisfies both\n$$V_s(y)=0,\\qquad V_0(y)>0.$$\nOne may take the indicator of membership in a single stratum.",
+    "summary": "Sampling each stratum recovers the mean exactly for responses constant within strata, even when the overall responses vary.",
+    "leanSignature": "theorem stratifiedSRS_can_gain\n    (st : U → B) (n : B → ℕ) (m : ℕ)\n    -- USER-INPUT: At least two strata.\n    (hB : 1 < Fintype.card B)\n    -- USER-INPUT: Feasible positive counts totaling m.\n    (h : FitsStrata (stratumSize st) n m)\n    -- USER-INPUT: A proper subsample.\n    (hm : m < Fintype.card U) :\n    ∃ y : U → ℝ, pmfVar (stratifiedSRS st n h.2.1)\n        (stratifiedMeanEstimator st y) = 0 ∧\n      0 < pmfVar (simpleRandomSampling m hm.le)\n        (sampleMean y)",
+    "formalizationNotes": "The variance identity applied to a stratum indicator gives zero within-stratum variation. At least two sampled strata make the total variation positive. The proper sample condition gives positive simple-sampling variance.",
+    "hypotheses": [
+      {
+        "id": "hB",
+        "leanToken": "(hB :",
+        "label": "Multiple strata",
+        "note": "The population has at least two strata."
+      },
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Feasible counts",
+        "note": "The integer sample counts satisfy $1\\le n_i\\le M_i$ in every stratum and $\\sum_i n_i=m$."
+      },
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Proper subsample",
+        "note": "The budget $m$ is smaller than the population size $N$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 3, §3.2, p. 79, Eq. (3.3), derived strict improvement for general counts",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "stratified sampling",
+      "variance",
+      "finite population"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-stratified-precision-budget",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "stratifiedSRS_budget_iff",
+    "fullName": "StatLean.ExperimentalDesign.stratifiedSRS_budget_iff",
+    "title": "Testing a variance target against the survey budget",
+    "citation": "Lohr (2010), Chapter 3, §3.2, p. 79, Eq. (3.3), derived integer feasibility test",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/Stratified/Precision.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Precision.html#StatLean.ExperimentalDesign.stratifiedSRS_budget_iff",
+    "informal": "A population of $N$ units is partitioned into a finite nonempty collection with <span data-link=\"hs\">positive stratum sizes $M_i$</span>. Fix an integer budget with <span data-link=\"hp\">$m>0$</span> and <span data-link=\"hm\">$m\\le N$</span>, and a factor <span data-link=\"hq\">$q\\ge0$</span>. Take independent simple random samples without replacement within strata. Let $V_s(y)$ denote the variance of the sum of sample means weighted by $M_i/N$, and $V_0(y)$ the variance of the mean of a simple random sample of $m$ units without replacement from the whole population.\nFor a stratum of size $a$ with $k$ draws put\n$$L(a,k)=\\frac{a(a-k)}{k(a-1)},$$\nwith $L(1,1)=0$. Set $c=qL(N,m)$ and put\n$$r(a,c)=\\left\\lceil\\frac{a^2}{a+c(a-1)}\\right\\rceil.$$\nSome allocation of $m$ draws with $1\\le n_i\\le M_i$ has $V_s(y)\\le qV_0(y)$ for all real responses $y$ if and only if\n$$\\sum_i r(M_i,c)\\le m.$$",
+    "summary": "To decide whether a proposed variance factor is attainable, sum the minimum required counts across strata.",
+    "leanSignature": "theorem stratifiedSRS_budget_iff\n    (st : U → B) (m : ℕ)\n    -- USER-INPUT: Every stratum contains a unit.\n    (hs : ∀ b, 0 < stratumSize st b)\n    -- USER-INPUT: The budget is positive.\n    (hp : 0 < m)\n    -- USER-INPUT: The budget fits the population.\n    (hm : m ≤ Fintype.card U) (q : ℝ)\n    -- USER-INPUT: Nonnegative comparison factor.\n    (hq : 0 ≤ q) :\n    (∃ n, ∃ h : FitsStrata (stratumSize st) n m,\n      ∀ y : U → ℝ, pmfVar (stratifiedSRS st n h.2.1)\n          (stratifiedMeanEstimator st y) ≤\n        q * pmfVar (simpleRandomSampling m hm)\n          (sampleMean y)) ↔\n    ∑ b, stratumRequirement (stratumSize st b)\n        (q * samplingLoss (Fintype.card U) m) ≤ m",
+    "formalizationNotes": "This inverts the uniform variance criterion one stratum at a time. The ceiling rounds up to the first feasible count. Any remaining units can be placed without increasing a coefficient, up to the fixed budget.",
+    "hypotheses": [
+      {
+        "id": "hs",
+        "leanToken": "(hs :",
+        "label": "Nonempty strata",
+        "note": "The size $M_i$ of each stratum is positive."
+      },
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive budget",
+        "note": "The sample size satisfies $m>0$."
+      },
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Feasible budget",
+        "note": "The total sample size $m$ is at most the population size $N$."
+      },
+      {
+        "id": "hq",
+        "leanToken": "(hq :",
+        "label": "Nonnegative factor",
+        "note": "The proposed factor $q$ satisfies $q\\ge0$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 3, §3.2, p. 79, Eq. (3.3), derived integer feasibility test",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "stratified sampling",
+      "sample allocation",
+      "variance"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-stratified-precision-least",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "greedyStrata_peak_min",
+    "fullName": "StatLean.ExperimentalDesign.greedyStrata_peak_min",
+    "title": "An allocation certificate from the last draw",
+    "citation": "Lohr (2010), Chapter 3, §3.2, p. 79, Eq. (3.3), derived sufficient condition for allocation",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/Stratified/Precision.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Precision.html#StatLean.ExperimentalDesign.greedyStrata_peak_min",
+    "informal": "Consider a nonempty finite set of strata of sizes $M_i$ and integer <span data-link=\"h\">sample counts $1\\le n_i\\le M_i$ with $\\sum_i n_i=m$</span>. For a stratum of size $a$ with $k$ draws put\n$$L(a,k)=\\frac{a(a-k)}{k(a-1)},$$\nwith $L(1,1)=0$. Write $R(n)=\\max_i L(M_i,n_i)$. Suppose <span data-link=\"hg\">each $i$ with $n_i>1$ satisfies $L(M_i,n_i-1)\\ge R(n)$</span>. Then for any allocation $z$ with <span data-link=\"hz\">$1\\le z_i\\le M_i$ and $\\sum_i z_i=m$</span>,\n$$R(n)\\le R(z).$$\nThe certificate compares the current maximum to each loss just before a stratum received its last additional draw.",
+    "summary": "A check on the last draw in each enlarged stratum certifies global optimality for the maximum loss.",
+    "leanSignature": "theorem greedyStrata_peak_min\n    (M n z : B → ℕ) (m : ℕ)\n    -- USER-INPUT: Feasible current counts totaling m.\n    (h : FitsStrata M n m)\n    -- USER-INPUT: Last-draw inequalities.\n    (hg : GreedyStrata M n)\n    -- USER-INPUT: Feasible alternative totaling m.\n    (hz : FitsStrata M z m) :\n    peakSamplingLoss M n ≤ peakSamplingLoss M z",
+    "formalizationNotes": "This sufficient condition follows from monotonicity in each count. A different allocation with the same total must decrease some count, exposing a loss at least as large as the current maximum.",
+    "hypotheses": [
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Feasible counts",
+        "note": "The integer sample counts satisfy $1\\le n_i\\le M_i$ in every stratum and $\\sum_i n_i=m$."
+      },
+      {
+        "id": "hg",
+        "leanToken": "(hg :",
+        "label": "Last draw",
+        "note": "Whenever $n_i>1$, the loss $L(M_i,n_i-1)$ before the last draw in stratum $i$ is at least every current $L(M_j,n_j)$."
+      },
+      {
+        "id": "hz",
+        "leanToken": "(hz :",
+        "label": "Feasible competitor",
+        "note": "The integer counts $z_i$ satisfy $1\\le z_i\\le M_i$ and $\\sum_i z_i=m$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 3, §3.2, p. 79, Eq. (3.3), derived sufficient condition for allocation",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "stratified sampling",
+      "sample allocation",
+      "optimization"
+    ]
+  },
+  {
+    "id": "expdesign-stratified-precision-step",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "greedyStrata_step",
+    "fullName": "StatLean.ExperimentalDesign.greedyStrata_step",
+    "title": "Adding a draw to a stratum of maximum loss",
+    "citation": "Lohr (2010), Chapter 3, §3.2, p. 79, Eq. (3.3), derived allocation update",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/Stratified/Precision.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Precision.html#StatLean.ExperimentalDesign.greedyStrata_step",
+    "informal": "Consider a nonempty finite set of strata of sizes $M_i$ and integer <span data-link=\"h\">sample counts $1\\le n_i\\le M_i$ with $\\sum_i n_i=m$</span>. For a stratum of size $a$ with $k$ draws put\n$$L(a,k)=\\frac{a(a-k)}{k(a-1)},$$\nwith $L(1,1)=0$. Write $R(n)=\\max_i L(M_i,n_i)$. Suppose <span data-link=\"hg\">each $i$ with $n_i>1$ satisfies $L(M_i,n_i-1)\\ge R(n)$</span> and <span data-link=\"hr\">$m<\\sum_j M_j$</span>. Choose any stratum <span data-link=\"hb\">$b$ attaining $R(n)$</span>. Increase its count by one and leave all others unchanged to obtain $n'$. This fits all capacities with total $m+1$. For every $i$ with $n'_i>1$,\n$$L(M_i,n'_i-1)\\ge R(n').$$\nTies for the maximum may be settled arbitrarily.",
+    "summary": "Adding one unit at a current maximum preserves feasibility and the last-draw test for optimality.",
+    "leanSignature": "theorem greedyStrata_step\n    (M n : B → ℕ) (m : ℕ)\n    -- USER-INPUT: Feasible current counts totaling m.\n    (h : FitsStrata M n m)\n    -- USER-INPUT: Last-draw inequalities.\n    (hg : GreedyStrata M n)\n    -- USER-INPUT: At least one unit remains.\n    (hr : m < ∑ i, M i) (b : B)\n    -- USER-INPUT: A stratum with greatest current loss.\n    (hb : samplingLoss (M b) (n b) =\n      peakSamplingLoss M n) :\n    FitsStrata M (addStratumDraw n b) (m + 1) ∧\n      GreedyStrata M (addStratumDraw n b)",
+    "formalizationNotes": "This step derives a sequential allocation rule. While a unit remains, the maximum is positive and any maximizing stratum has a free place. The update can only lower the maximum or leave it unchanged.",
+    "hypotheses": [
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Feasible counts",
+        "note": "The integer sample counts satisfy $1\\le n_i\\le M_i$ in every stratum and $\\sum_i n_i=m$."
+      },
+      {
+        "id": "hg",
+        "leanToken": "(hg :",
+        "label": "Last draw",
+        "note": "Whenever $n_i>1$, the loss $L(M_i,n_i-1)$ before the last draw in stratum $i$ is at least every current $L(M_j,n_j)$."
+      },
+      {
+        "id": "hr",
+        "leanToken": "(hr :",
+        "label": "Remaining capacity",
+        "note": "The current budget satisfies $m<\\sum_j M_j$."
+      },
+      {
+        "id": "hb",
+        "leanToken": "(hb :",
+        "label": "Maximum loss",
+        "note": "Stratum $b$ attains the largest current value of $L(M_i,n_i)$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 3, §3.2, p. 79, Eq. (3.3), derived allocation update",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "stratified sampling",
+      "sample allocation",
+      "optimization"
+    ]
+  },
+  {
+    "id": "expdesign-stratified-precision-existence",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "greedyStrata_exists",
+    "fullName": "StatLean.ExperimentalDesign.greedyStrata_exists",
+    "title": "Successive allocations at every feasible budget",
+    "citation": "Lohr (2010), Chapter 3, §3.2, p. 79, Eq. (3.3), derived existence of certified counts",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/Stratified/Precision.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Precision.html#StatLean.ExperimentalDesign.greedyStrata_exists",
+    "informal": "Consider $H\\ge1$ strata with <span data-link=\"hp\">positive stratum sizes $M_i$</span>. Let the integer budget satisfy <span data-link=\"hl\">$m\\ge H$</span> and <span data-link=\"hu\">$m\\le\\sum_i M_i$</span>. For a stratum of size $a$ with $k$ draws put\n$$L(a,k)=\\frac{a(a-k)}{k(a-1)},$$\nwith $L(1,1)=0$. For counts $n$ let $R(n)=\\max_i L(M_i,n_i)$.\nThere are integers $1\\le n_i\\le M_i$ with $\\sum_i n_i=m$ such that for each stratum with $n_i>1$,\n$$L(M_i,n_i-1)\\ge R(n).$$\nOne construction starts with one draw per stratum and adds each further draw at a stratum of highest current loss.",
+    "summary": "A feasible vector satisfying the last-draw certificate exists for each budget from one draw per stratum through the census.",
+    "leanSignature": "theorem greedyStrata_exists\n    (M : B → ℕ) (m : ℕ)\n    -- USER-INPUT: Every stratum contains a unit.\n    (hp : ∀ i, 0 < M i)\n    -- USER-INPUT: At least one draw per stratum.\n    (hl : Fintype.card B ≤ m)\n    -- USER-INPUT: Budget within the population.\n    (hu : m ≤ ∑ i, M i) :\n    ∃ n, FitsStrata M n m ∧ GreedyStrata M n",
+    "formalizationNotes": "The construction iterates the one-unit update. Existence of a vector with the stated inequalities is proved by induction on the budget. A choice among tied strata is sufficient.",
+    "hypotheses": [
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Nonempty strata",
+        "note": "The size $M_i$ of each stratum is positive."
+      },
+      {
+        "id": "hl",
+        "leanToken": "(hl :",
+        "label": "Enough draws",
+        "note": "The sample budget $m$ covers one draw in each of the $H$ strata."
+      },
+      {
+        "id": "hu",
+        "leanToken": "(hu :",
+        "label": "Capacity limit",
+        "note": "The budget satisfies $m\\le\\sum_i M_i$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 3, §3.2, p. 79, Eq. (3.3), derived existence of certified counts",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "stratified sampling",
+      "sample allocation",
+      "optimization"
+    ]
+  },
+  {
+    "id": "expdesign-stratified-precision-minimax",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "stratifiedSRS_minimax",
+    "fullName": "StatLean.ExperimentalDesign.stratifiedSRS_minimax",
+    "title": "The smallest uniform variance factor at fixed budget",
+    "citation": "Lohr (2010), Chapter 3, §3.2, p. 79, Eq. (3.3), derived minimax comparison of allocations",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/Stratified/Precision.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Precision.html#StatLean.ExperimentalDesign.stratifiedSRS_minimax",
+    "informal": "A finite population of $N$ units with fixed real responses is divided into strata of sizes $M_i$. Use <span data-link=\"h\">sample counts $1\\le n_i\\le M_i$ with $\\sum_i n_i=m$</span>. Assume <span data-link=\"hm\">$m\\le N$</span>. Take independent simple random samples without replacement within strata. Let $V_s(y)$ denote the variance of the sum of sample means weighted by $M_i/N$, and $V_0(y)$ the variance of the mean of a simple random sample of $m$ units without replacement from the whole population.\nFor a stratum of size $a$ with $k$ draws put\n$$L(a,k)=\\frac{a(a-k)}{k(a-1)},$$\nwith $L(1,1)=0$. Write $R(n)=\\max_i L(M_i,n_i)$. Suppose <span data-link=\"hg\">each $i$ with $n_i>1$ satisfies $L(M_i,n_i-1)\\ge R(n)$</span>. Among nonnegative $q$ for which some feasible integer allocation of $m$ draws satisfies $V_s(y)\\le qV_0(y)$ for every real response vector $y$, the least value is\n$$q_*=\\frac{R(n)}{L(N,m)}.$$\nUse $q_*=0$ for a census. The displayed allocation $n$ itself gives this guarantee.",
+    "summary": "The last-draw inequalities identify the best possible uniform variance factor among fixed positive stratum counts.",
+    "leanSignature": "theorem stratifiedSRS_minimax\n    (st : U → B) (n : B → ℕ) (m : ℕ)\n    -- USER-INPUT: Feasible positive counts totaling m.\n    (h : FitsStrata (stratumSize st) n m)\n    -- USER-INPUT: Last-draw inequalities.\n    (hg : GreedyStrata (stratumSize st) n)\n    -- USER-INPUT: The budget fits the population.\n    (hm : m ≤ Fintype.card U) :\n    IsLeast {q : ℝ | 0 ≤ q ∧\n      ∃ z, ∃ hz : FitsStrata (stratumSize st) z m,\n        ∀ y : U → ℝ, pmfVar (stratifiedSRS st z hz.2.1)\n            (stratifiedMeanEstimator st y) ≤\n          q * pmfVar (simpleRandomSampling m hm)\n            (sampleMean y)}\n      (peakSamplingLoss (stratumSize st) n /\n        samplingLoss (Fintype.card U) m)",
+    "formalizationNotes": "This combines the sharp comparison and the allocation certificate. The minimum ranges over sample allocations for the specified weighted mean. The benchmark can vanish on constants, so the guarantee uses multiplication.",
+    "hypotheses": [
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Feasible counts",
+        "note": "The integer sample counts satisfy $1\\le n_i\\le M_i$ in every stratum and $\\sum_i n_i=m$."
+      },
+      {
+        "id": "hg",
+        "leanToken": "(hg :",
+        "label": "Last draw",
+        "note": "Whenever $n_i>1$, the loss $L(M_i,n_i-1)$ before the last draw in stratum $i$ is at least every current $L(M_j,n_j)$."
+      },
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Feasible budget",
+        "note": "The total sample size $m$ is at most the population size $N$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 3, §3.2, p. 79, Eq. (3.3), derived minimax comparison of allocations",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "stratified sampling",
+      "sample allocation",
+      "minimax"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-stratified-precision-gap",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "stratifiedSRS_proportional_gap",
+    "fullName": "StatLean.ExperimentalDesign.stratifiedSRS_proportional_gap",
+    "title": "The exact variance gap under proportional allocation",
+    "citation": "Lohr (2010), Chapter 3, §3.4.1, p. 86, Eq. (3.11), gap preceding the comparison",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/Stratified/Precision.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Precision.html#StatLean.ExperimentalDesign.stratifiedSRS_proportional_gap",
+    "informal": "A finite population of $N$ units with fixed real responses is divided into strata of sizes $M_i$. Use <span data-link=\"h\">sample counts $1\\le n_i\\le M_i$ with $\\sum_i n_i=m$</span>. Suppose <span data-link=\"hm\">$m\\le N$</span> and <span data-link=\"hr\">$n_i/M_i=m/N$ for every $i$</span>. Take independent simple random samples without replacement within strata. Let $V_s(y)$ denote the variance of the sum of sample means weighted by $M_i/N$, and $V_0(y)$ the variance of the mean of a simple random sample of $m$ units without replacement from the whole population.\nWrite $D=\\sum_i M_i(\\bar y_i-\\bar y)^2$ for the between-stratum sum of squares, with stratum means $\\bar y_i$ and overall mean $\\bar y$. With $S_i^2$ the variance in stratum $i$ using divisor $M_i-1$ and zero for a singleton, form the correction\n$$C=\\sum_i(1-M_i/N) S_i^2.$$\nSet $\\ell=N(N-m)/(m(N-1))$, taking $\\ell=0$ when $N=1$. Then\n$$V_0(y)-V_s(y)=\\frac{\\ell}{N^2}(D-C).$$",
+    "summary": "The gain from proportional stratification balances variation between stratum means against a finite population correction.",
+    "leanSignature": "theorem stratifiedSRS_proportional_gap\n    (st : U → B) (n : B → ℕ) (m : ℕ)\n    -- USER-INPUT: Feasible positive counts totaling m.\n    (h : FitsStrata (stratumSize st) n m)\n    -- USER-INPUT: The budget fits the population.\n    (hm : m ≤ Fintype.card U)\n    -- USER-INPUT: Common sampling fraction.\n    (hr : ∀ b, n b * Fintype.card U = m * stratumSize st b)\n    (y : U → ℝ) :\n    pmfVar (simpleRandomSampling m hm) (sampleMean y) -\n        pmfVar (stratifiedSRS st n h.2.1)\n          (stratifiedMeanEstimator st y) =\n      samplingLoss (Fintype.card U) m /\n        (Fintype.card U : ℝ) ^ 2 *\n        (betweenStrataSS st y -\n          stratificationCorrection st y)",
+    "formalizationNotes": "The total-variance comparison in the text is rescaled for means. The result also covers a census, when the multiplier vanishes. Empty strata are ruled out by the counts.",
+    "hypotheses": [
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Feasible counts",
+        "note": "The integer sample counts satisfy $1\\le n_i\\le M_i$ in every stratum and $\\sum_i n_i=m$."
+      },
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Feasible budget",
+        "note": "The total sample size $m$ is at most the population size $N$."
+      },
+      {
+        "id": "hr",
+        "leanToken": "(hr :",
+        "label": "Common fraction",
+        "note": "In each stratum the fraction $n_i/M_i$ equals the overall sampling fraction $m/N$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 3, §3.4.1, p. 86, Eq. (3.11), gap preceding the comparison",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "stratified sampling",
+      "proportional allocation",
+      "variance"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-stratified-precision-signs",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "stratifiedSRS_proportional_compare",
+    "fullName": "StatLean.ExperimentalDesign.stratifiedSRS_proportional_compare",
+    "title": "Three precision comparisons at a common sampling fraction",
+    "citation": "Lohr (2010), Chapter 3, §3.4.1, p. 86, Eq. (3.11), strict comparisons and equality",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/Stratified/Precision.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Precision.html#StatLean.ExperimentalDesign.stratifiedSRS_proportional_compare",
+    "informal": "A finite population of $N$ units with fixed real responses is divided into strata of sizes $M_i$. Use <span data-link=\"h\">sample counts $1\\le n_i\\le M_i$ with $\\sum_i n_i=m$</span>. Assume <span data-link=\"hm\">$m<N$</span> and <span data-link=\"hr\">$n_i/M_i=m/N$ for every $i$</span>. Take independent simple random samples without replacement within strata. Let $V_s(y)$ denote the variance of the sum of sample means weighted by $M_i/N$, and $V_0(y)$ the variance of the mean of a simple random sample of $m$ units without replacement from the whole population.\nWrite $D=\\sum_i M_i(\\bar y_i-\\bar y)^2$ for the between-stratum sum of squares, with stratum means $\\bar y_i$ and overall mean $\\bar y$. With $S_i^2$ the variance in stratum $i$ using divisor $M_i-1$ and zero for a singleton, form the correction\n$$C=\\sum_i(1-M_i/N) S_i^2.$$\nFor each vector $y$, the <a href=\"#/result/expdesign-stratified-precision-gap\">exact variance gap</a> has a positive multiplier on $D-C$. Hence\n$$V_s<V_0 \\iff C<D,$$\n$$V_s=V_0 \\iff C=D,$$\n$$V_s>V_0 \\iff C>D.$$",
+    "summary": "The weighted spread of stratum means and the within-stratum correction decide the direction of the comparison, including equality.",
+    "leanSignature": "theorem stratifiedSRS_proportional_compare\n    (st : U → B) (n : B → ℕ) (m : ℕ)\n    -- USER-INPUT: Feasible positive counts totaling m.\n    (h : FitsStrata (stratumSize st) n m)\n    -- USER-INPUT: A proper subsample.\n    (hm : m < Fintype.card U)\n    -- USER-INPUT: Common sampling fraction.\n    (hr : ∀ b, n b * Fintype.card U = m * stratumSize st b)\n    (y : U → ℝ) :\n    let v := pmfVar (stratifiedSRS st n h.2.1)\n      (stratifiedMeanEstimator st y)\n    let u := pmfVar (simpleRandomSampling m hm.le)\n      (sampleMean y)\n    let d := betweenStrataSS st y\n    let c := stratificationCorrection st y\n    (v < u ↔ c < d) ∧ (v = u ↔ c = d) ∧ (u < v ↔ d < c)",
+    "formalizationNotes": "The formal statement separates all three signs using the positivity of the simple-sampling coefficient for a proper subsample. Equality can occur with two positive variances.",
+    "hypotheses": [
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Feasible counts",
+        "note": "The integer sample counts satisfy $1\\le n_i\\le M_i$ in every stratum and $\\sum_i n_i=m$."
+      },
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Proper subsample",
+        "note": "The budget $m$ is smaller than the population size $N$."
+      },
+      {
+        "id": "hr",
+        "leanToken": "(hr :",
+        "label": "Common fraction",
+        "note": "In each stratum the fraction $n_i/M_i$ equals the overall sampling fraction $m/N$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 3, §3.4.1, p. 86, Eq. (3.11), strict comparisons and equality",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "stratified sampling",
+      "proportional allocation",
+      "variance"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-stratified-precision-proportional",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "stratifiedSRS_proportional_worst",
+    "fullName": "StatLean.ExperimentalDesign.stratifiedSRS_proportional_worst",
+    "title": "The smallest stratum determines the worst proportional ratio",
+    "citation": "Lohr (2010), Chapter 3, §3.4.1, p. 86, Eq. (3.11), derived sharp coefficient ratio",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/Stratified/Precision.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Precision.html#StatLean.ExperimentalDesign.stratifiedSRS_proportional_worst",
+    "informal": "A finite population of $N$ units with fixed real responses is divided into strata of sizes $M_i$. Use <span data-link=\"h\">sample counts $1\\le n_i\\le M_i$ with $\\sum_i n_i=m$</span>. Assume <span data-link=\"hm\">$m<N$</span> and <span data-link=\"hr\">$n_i/M_i=m/N$ for every $i$</span>. Take <span data-link=\"hb\">a smallest stratum $b$</span> and set $K=M_b$. For a stratum of size $a$ with $k$ draws put\n$$L(a,k)=\\frac{a(a-k)}{k(a-1)},$$\nwith $L(1,1)=0$. Write $R(n)=\\max_i L(M_i,n_i)$. The ratio of the largest stratum coefficient to the overall coefficient is\n$$\\frac{R(n)}{L(N,m)}=\\frac{K(N-1)}{N(K-1)}.$$\nFor independent simple random samples without replacement within strata, this is the <a href=\"#/result/expdesign-stratified-precision-attained\">attainable worst ratio</a> of the variance of the mean weighted by $M_i/N$ to that under simple random sampling of $m$ units without replacement, over real responses with positive benchmark variance.",
+    "summary": "With a common sampling fraction below one, the smallest stratum controls the sharp variance factor.",
+    "leanSignature": "theorem stratifiedSRS_proportional_worst\n    (st : U → B) (n : B → ℕ) (m : ℕ)\n    -- USER-INPUT: Feasible positive counts totaling m.\n    (h : FitsStrata (stratumSize st) n m)\n    -- USER-INPUT: A proper subsample.\n    (hm : m < Fintype.card U)\n    -- USER-INPUT: Common sampling fraction.\n    (hr : ∀ b, n b * Fintype.card U = m * stratumSize st b)\n    (b : B)\n    -- USER-INPUT: A stratum of minimum size.\n    (hb : ∀ i, stratumSize st b ≤ stratumSize st i) :\n    peakSamplingLoss (stratumSize st) n /\n        samplingLoss (Fintype.card U) m =\n      (stratumSize st b : ℝ) * (Fintype.card U - 1 : ℝ) /\n        ((Fintype.card U : ℝ) * (stratumSize st b - 1 : ℝ))",
+    "formalizationNotes": "This consequence of the comparison is derived here. Positive counts and a common fraction below one force every stratum size to be at least two. The size factor decreases as the stratum size increases.",
+    "hypotheses": [
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Feasible counts",
+        "note": "The integer sample counts satisfy $1\\le n_i\\le M_i$ in every stratum and $\\sum_i n_i=m$."
+      },
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Proper subsample",
+        "note": "The budget $m$ is smaller than the population size $N$."
+      },
+      {
+        "id": "hr",
+        "leanToken": "(hr :",
+        "label": "Common fraction",
+        "note": "In each stratum the fraction $n_i/M_i$ equals the overall sampling fraction $m/N$."
+      },
+      {
+        "id": "hb",
+        "leanToken": "(hb :",
+        "label": "Smallest stratum",
+        "note": "The designated stratum $b$ satisfies $M_b\\le M_i$ for every $i$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 3, §3.4.1, p. 86, Eq. (3.11), derived sharp coefficient ratio",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "stratified sampling",
+      "proportional allocation",
+      "worst case"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-stratified-precision-optimum",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "peakSamplingLoss_min_iff",
+    "fullName": "StatLean.ExperimentalDesign.peakSamplingLoss_min_iff",
+    "title": "An exact test for a globally optimal allocation",
+    "citation": "Lohr (2010), Chapter 3, §3.2, p. 79, Eq. (3.3), derived global optimality criterion",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/Stratified/Precision.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Precision.html#StatLean.ExperimentalDesign.peakSamplingLoss_min_iff",
+    "informal": "Consider a nonempty finite set of strata of sizes $M_i$ and integer <span data-link=\"h\">sample counts $1\\le n_i\\le M_i$ with $\\sum_i n_i=m$</span>. For a stratum of size $a$ with $k$ draws put\n$$L(a,k)=\\frac{a(a-k)}{k(a-1)},$$\nwith $L(1,1)=0$. Write $R(n)=\\max_i L(M_i,n_i)$. Set $c=R(n)$ and\n$$r(a,c)=\\left\\lceil\\frac{a^2}{a+c(a-1)}\\right\\rceil.$$\nLet $s(a,c)$ equal $r(a,c)+1$ if $L(a,r(a,c))=c$ and $r(a,c)$ otherwise. Among all integer counts satisfying the same bounds and budget, $n$ minimizes the largest loss if and only if\n$$m<\\sum_i s(M_i,c).$$\nAn allocation that ties the minimum also passes this test.",
+    "summary": "A given allocation is optimal exactly when the budget cannot make every stratum loss strictly smaller than its current maximum.",
+    "leanSignature": "theorem peakSamplingLoss_min_iff\n    (M n : B → ℕ) (m : ℕ)\n    -- USER-INPUT: Feasible positive counts totaling m.\n    (h : FitsStrata M n m) :\n    (∀ z, FitsStrata M z m →\n      peakSamplingLoss M n ≤ peakSamplingLoss M z) ↔\n    m < ∑ i, strictStratumRequirement (M i)\n      (peakSamplingLoss M n)",
+    "formalizationNotes": "This criterion is derived by inverting strict inequalities, including ties at the threshold. At zero loss the strict requirement exceeds capacity by one. The test applies directly to a given plan, regardless of the order of its draws.",
+    "hypotheses": [
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Feasible counts",
+        "note": "The integer sample counts satisfy $1\\le n_i\\le M_i$ in every stratum and $\\sum_i n_i=m$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 3, §3.2, p. 79, Eq. (3.3), derived global optimality criterion",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "stratified sampling",
+      "sample allocation",
+      "optimization"
+    ]
+  },
+  {
+    "id": "expdesign-stratified-precision-unique",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "peakSamplingLoss_unique_iff",
+    "fullName": "StatLean.ExperimentalDesign.peakSamplingLoss_unique_iff",
+    "title": "An exact test for a unique optimal allocation",
+    "citation": "Lohr (2010), Chapter 3, §3.2, p. 79, Eq. (3.3), derived uniqueness criterion",
+    "shortRef": "Lohr (2010)",
+    "file": "StatLean/ExperimentalDesign/Stratified/Precision.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Precision.html#StatLean.ExperimentalDesign.peakSamplingLoss_unique_iff",
+    "informal": "Consider a nonempty finite set of strata of sizes $M_i$ and integer <span data-link=\"h\">sample counts $1\\le n_i\\le M_i$ with $\\sum_i n_i=m$</span>. For a stratum of size $a$ with $k$ draws put\n$$L(a,k)=\\frac{a(a-k)}{k(a-1)},$$\nwith $L(1,1)=0$. Write $R(n)=\\max_i L(M_i,n_i)$. Set $c=R(n)$. To keep a stratum loss at most $c$, the minimum count is\n$$r(a,c)=\\left\\lceil\\frac{a^2}{a+c(a-1)}\\right\\rceil.$$\nThe allocation $n$ has strictly smaller maximum loss than every different feasible vector of the same budget if and only if\n$$\\sum_i r(M_i,c)=m.$$",
+    "summary": "The minimizing vector of integer counts is unique exactly when its threshold forces every draw.",
+    "leanSignature": "theorem peakSamplingLoss_unique_iff\n    (M n : B → ℕ) (m : ℕ)\n    -- USER-INPUT: Feasible positive counts totaling m.\n    (h : FitsStrata M n m) :\n    (∀ z, FitsStrata M z m → z ≠ n →\n      peakSamplingLoss M n < peakSamplingLoss M z) ↔\n    ∑ i, stratumRequirement (M i) (peakSamplingLoss M n) =\n      m",
+    "formalizationNotes": "A derived necessity argument distributes any spare budget starting at a stratum that attains the positive maximum. This produces a different vector with no larger maximum. For a census the entire population is required.",
+    "hypotheses": [
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Feasible counts",
+        "note": "The integer sample counts satisfy $1\\le n_i\\le M_i$ in every stratum and $\\sum_i n_i=m$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "Chapter 3, §3.2, p. 79, Eq. (3.3), derived uniqueness criterion",
+      "keys": [
+        "lohr2010"
+      ]
+    },
+    "keywords": [
+      "stratified sampling",
+      "sample allocation",
+      "uniqueness"
+    ]
+  },
+  {
     "id": "expdesign-srs-inclusion-probability",
     "category": "expdesign",
     "kind": "theorem",

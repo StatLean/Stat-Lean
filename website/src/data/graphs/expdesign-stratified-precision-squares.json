@@ -1,0 +1,29 @@
+{
+  "root": "StatLean.ExperimentalDesign.populationSS_stratified",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.populationSS_stratified","label":"populationSS_stratified","full":"StatLean.ExperimentalDesign.populationSS_stratified","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"StatLean.ExperimentalDesign.populationSS","label":"populationSS","full":"StatLean.ExperimentalDesign.populationSS","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"StatLean.ExperimentalDesign.Stratum","label":"Stratum","full":"StatLean.ExperimentalDesign.Stratum","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Core.Stratification"},
+    {"id":"StatLean.ExperimentalDesign.betweenStrataSS","label":"betweenStrataSS","full":"StatLean.ExperimentalDesign.betweenStrataSS","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"StatLean.ExperimentalDesign.populationMean","label":"populationMean","full":"StatLean.ExperimentalDesign.populationMean","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Core.FinitePopulation"},
+    {"id":"StatLean.ExperimentalDesign.stratumSize","label":"stratumSize","full":"StatLean.ExperimentalDesign.stratumSize","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"Fintype.sum_fiberwise","label":"sum_fiberwise","full":"Fintype.sum_fiberwise","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Basic"},
+    {"id":"Finset.sum_add_distrib","label":"sum_add_distrib","full":"Finset.sum_add_distrib","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Basic"},
+    {"id":"Finset.sum_congr","label":"sum_congr","full":"Finset.sum_congr","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.populationSS_stratified","target":"StatLean.ExperimentalDesign.populationSS"},
+    {"source":"StatLean.ExperimentalDesign.populationSS_stratified","target":"StatLean.ExperimentalDesign.Stratum"},
+    {"source":"StatLean.ExperimentalDesign.populationSS_stratified","target":"StatLean.ExperimentalDesign.betweenStrataSS"},
+    {"source":"StatLean.ExperimentalDesign.populationSS_stratified","target":"StatLean.ExperimentalDesign.populationMean"},
+    {"source":"StatLean.ExperimentalDesign.populationSS_stratified","target":"StatLean.ExperimentalDesign.stratumSize"},
+    {"source":"StatLean.ExperimentalDesign.populationSS_stratified","target":"Fintype.sum_fiberwise"},
+    {"source":"StatLean.ExperimentalDesign.populationSS_stratified","target":"Finset.sum_add_distrib"},
+    {"source":"StatLean.ExperimentalDesign.populationSS_stratified","target":"Finset.sum_congr"},
+    {"source":"StatLean.ExperimentalDesign.populationSS","target":"StatLean.ExperimentalDesign.populationMean"},
+    {"source":"StatLean.ExperimentalDesign.betweenStrataSS","target":"StatLean.ExperimentalDesign.stratumSize"},
+    {"source":"StatLean.ExperimentalDesign.betweenStrataSS","target":"StatLean.ExperimentalDesign.populationMean"},
+    {"source":"StatLean.ExperimentalDesign.betweenStrataSS","target":"StatLean.ExperimentalDesign.Stratum"},
+    {"source":"StatLean.ExperimentalDesign.stratumSize","target":"StatLean.ExperimentalDesign.Stratum"}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "root": "StatLean.ExperimentalDesign.peakSamplingLoss_min_iff",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.peakSamplingLoss_min_iff","label":"peakSamplingLoss_min_iff","full":"StatLean.ExperimentalDesign.peakSamplingLoss_min_iff","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"StatLean.ExperimentalDesign.FitsStrata","label":"FitsStrata","full":"StatLean.ExperimentalDesign.FitsStrata","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"StatLean.ExperimentalDesign.peakSamplingLoss","label":"peakSamplingLoss","full":"StatLean.ExperimentalDesign.peakSamplingLoss","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"StatLean.ExperimentalDesign.strictStratumRequirement","label":"strictStratumRequirement","full":"StatLean.ExperimentalDesign.strictStratumRequirement","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"LT.lt.not_ge","label":"not_ge","full":"LT.lt.not_ge","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Defs.PartialOrder"},
+    {"id":"StatLean.ExperimentalDesign.samplingLoss","label":"samplingLoss","full":"StatLean.ExperimentalDesign.samplingLoss","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Precision"},
+    {"id":"LE.le.trans_lt","label":"trans_lt","full":"LE.le.trans_lt","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Basic"},
+    {"id":"LE.le.trans_eq","label":"trans_eq","full":"LE.le.trans_eq","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Basic"},
+    {"id":"Finset.sum_le_sum","label":"sum_le_sum","full":"Finset.sum_le_sum","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.BigOperators.Group.Finset"},
+    {"id":"IsOrderedAddMonoid.toAddLeftMono","label":"toAddLeftMono","full":"IsOrderedAddMonoid.toAddLeftMono","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Defs"},
+    {"id":"Finset.univ_nonempty","label":"univ_nonempty","full":"Finset.univ_nonempty","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Finset.BooleanAlgebra"},
+    {"id":"StatLean.ExperimentalDesign.stratumRequirement","label":"stratumRequirement","full":"StatLean.ExperimentalDesign.stratumRequirement","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Precision"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.peakSamplingLoss_min_iff","target":"StatLean.ExperimentalDesign.FitsStrata"},
+    {"source":"StatLean.ExperimentalDesign.peakSamplingLoss_min_iff","target":"StatLean.ExperimentalDesign.peakSamplingLoss"},
+    {"source":"StatLean.ExperimentalDesign.peakSamplingLoss_min_iff","target":"StatLean.ExperimentalDesign.strictStratumRequirement"},
+    {"source":"StatLean.ExperimentalDesign.peakSamplingLoss_min_iff","target":"LT.lt.not_ge"},
+    {"source":"StatLean.ExperimentalDesign.peakSamplingLoss_min_iff","target":"StatLean.ExperimentalDesign.samplingLoss"},
+    {"source":"StatLean.ExperimentalDesign.peakSamplingLoss_min_iff","target":"LE.le.trans_lt"},
+    {"source":"StatLean.ExperimentalDesign.peakSamplingLoss_min_iff","target":"LE.le.trans_eq"},
+    {"source":"StatLean.ExperimentalDesign.peakSamplingLoss_min_iff","target":"Finset.sum_le_sum"},
+    {"source":"StatLean.ExperimentalDesign.peakSamplingLoss_min_iff","target":"IsOrderedAddMonoid.toAddLeftMono"},
+    {"source":"StatLean.ExperimentalDesign.peakSamplingLoss","target":"Finset.univ_nonempty"},
+    {"source":"StatLean.ExperimentalDesign.peakSamplingLoss","target":"StatLean.ExperimentalDesign.samplingLoss"},
+    {"source":"StatLean.ExperimentalDesign.strictStratumRequirement","target":"StatLean.ExperimentalDesign.stratumRequirement"},
+    {"source":"StatLean.ExperimentalDesign.strictStratumRequirement","target":"StatLean.ExperimentalDesign.samplingLoss"}
+  ]
+}

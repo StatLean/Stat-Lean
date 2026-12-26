@@ -13,6 +13,7 @@ import StatLean.ExperimentalDesign.Factorial.TwoLevel
 import StatLean.ExperimentalDesign.Analysis.OneWayANOVA
 import StatLean.ExperimentalDesign.Stratified.ProductDesign
 import StatLean.ExperimentalDesign.Stratified.StratifiedEstimator
+import StatLean.ExperimentalDesign.Stratified.Precision
 
 /-!
 # StatLean.ExperimentalDesign — area umbrella
