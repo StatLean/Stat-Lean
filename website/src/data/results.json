@@ -38925,6 +38925,178 @@
     ]
   },
   {
+    "id": "compstat-collision-mean",
+    "category": "compstat",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "integral_collisionFrequency",
+    "fullName": "StatLean.ComputationalStatistics.integral_collisionFrequency",
+    "title": "Unbiasedness of the Collision Frequency",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2) and (7), derived here under pairwise independence",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/CollisionVariance.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/CollisionVariance.html#StatLean.ComputationalStatistics.integral_collisionFrequency",
+    "informal": "<p>Let <span data-link=\"hn\">$n\\ge 2$</span> observations $X_1,\\ldots,X_n$ on a common probability space be <span data-link=\"hx\">measurable with values in $m$ categories</span>. Assume <span data-link=\"hq\">$\\Pr(X_i=a)=q_a$ for all $i,a$</span>. Some categories may have zero probability. Suppose the observations are <span data-link=\"hp\">pairwise independent</span>.</p><p>The fraction of matching pairs of distinct observations is\n$$U=\\frac{1}{n(n-1)}\\sum_{i\\ne j}\\mathbf 1\\{X_i=X_j\\}.$$\nIt is unbiased for the collision probability.\n$$\\mathbb E[U]=\\sum_a q_a^2.$$</p>",
+    "summary": "The fraction of matching pairs estimates the probability that two independent draws from the common law coincide.",
+    "leanSignature": "theorem integral_collisionFrequency\n    (hn : 2 ≤ n) (hX : ∀ i, Measurable (X i))\n    (hp : Pairwise fun i j => IndepFun (X i) (X j) P)\n    (hq : ∀ i a, P.real {ω | X i ω = a} = q a) :\n    (∫ ω, collisionFrequency (fun i => X i ω) ∂P) = ∑ a, q a ^ 2",
+    "formalizationNotes": "Each pair matches in category $a$ with probability $q_a^2$. Linearity of expectation suffices even though different pair indicators may be dependent. Counting both orders gives the same fraction as counting each unordered pair once.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "hn : 2 ≤ n",
+        "label": "sample size",
+        "note": "The sample contains at least two observations."
+      },
+      {
+        "id": "hx",
+        "leanToken": "hX : ∀ i, Measurable (X i)",
+        "label": "measurable observations",
+        "note": "Each $X_i$ is a measurable map into the finite category set."
+      },
+      {
+        "id": "hp",
+        "leanToken": "hp : Pairwise fun i j => IndepFun (X i) (X j) P",
+        "label": "pairwise independence",
+        "note": "Any two distinct observations are independent."
+      },
+      {
+        "id": "hq",
+        "leanToken": "hq : ∀ i a, P.real {ω | X i ω = a} = q a",
+        "label": "common marginal law",
+        "note": "Every observation has category probabilities $q_a$."
+      }
+    ],
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2) and (7), derived here under pairwise independence",
+      "keys": [
+        "tiffeau-mayer2024",
+        "skorski2020"
+      ],
+      "biblio": "Skorski (2020), §1.1, (1) and (2), uses the ordered-pair representation of the collision estimator."
+    },
+    "hasGraph": true,
+    "keywords": [
+      "collision probability",
+      "unbiased estimator"
+    ]
+  },
+  {
+    "id": "compstat-collision-variance",
+    "category": "compstat",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "variance_collisionFrequency",
+    "fullName": "StatLean.ComputationalStatistics.variance_collisionFrequency",
+    "title": "Variance of the Collision Frequency under Four-Wise Independence",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (6), (8) and (9), derived here under four-wise independence",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/CollisionVariance.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/CollisionVariance.html#StatLean.ComputationalStatistics.variance_collisionFrequency",
+    "informal": "<p>Let <span data-link=\"hn\">$n\\ge 2$</span> observations $X_1,\\ldots,X_n$ on a common probability space be <span data-link=\"hx\">measurable with values in $m$ categories</span>. Assume <span data-link=\"hq\">$\\Pr(X_i=a)=q_a$ for all $i,a$</span>. Some categories may have zero probability. Suppose <span data-link=\"h4\">any set of at most four observations is jointly independent</span>.</p><p>The fraction of matching pairs of distinct observations is\n$$U=\\frac{1}{n(n-1)}\\sum_{i\\ne j}\\mathbf 1\\{X_i=X_j\\}.$$\nWith $Q=\\sum_a q_a^2$ and $T=\\sum_a q_a^3$, its sampling variance is\n$$\\operatorname{Var}(U)=\n\\frac{2(Q-Q^2)+4(n-2)(T-Q^2)}{n(n-1)}.$$</p>",
+    "summary": "Independence within every set of at most four observations suffices to determine the exact variance of the collision frequency.",
+    "leanSignature": "theorem variance_collisionFrequency\n    (hn : 2 ≤ n) (hX : ∀ i, Measurable (X i))\n    (h4 : ∀ s : Finset (Fin n), s.card ≤ 4 → iIndepFun (fun i : s => X i) P)\n    (hq : ∀ i a, P.real {ω | X i ω = a} = q a) :\n    Var[fun ω => collisionFrequency (fun i => X i ω); P] =\n      (2 * ((∑ a, q a ^ 2) - (∑ a, q a ^ 2) ^ 2) +\n        4 * (n - 2 : ℝ) * ((∑ a, q a ^ 3) - (∑ a, q a ^ 2) ^ 2)) / (n * (n - 1) : ℝ)",
+    "formalizationNotes": "Fix an ordered pair. The identical and reversed pairs each contribute $Q-Q^2$. Each of the $4(n-2)$ pairs sharing exactly one index contributes $T-Q^2$. Disjoint pairs have zero covariance by independence of the four observations. This argument needs no independence of the full sample.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "hn : 2 ≤ n",
+        "label": "sample size",
+        "note": "The sample contains at least two observations."
+      },
+      {
+        "id": "hx",
+        "leanToken": "hX : ∀ i, Measurable (X i)",
+        "label": "measurable observations",
+        "note": "Each $X_i$ is a measurable map into the finite category set."
+      },
+      {
+        "id": "h4",
+        "leanToken": "h4 : ∀ s : Finset (Fin n), s.card ≤ 4 → iIndepFun (fun i : s => X i) P",
+        "label": "four-wise independence",
+        "note": "Each subfamily of at most four distinct observations is jointly independent."
+      },
+      {
+        "id": "hq",
+        "leanToken": "hq : ∀ i a, P.real {ω | X i ω = a} = q a",
+        "label": "common marginal law",
+        "note": "Every observation has category probabilities $q_a$."
+      }
+    ],
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (6), (8) and (9), derived here under four-wise independence",
+      "keys": [
+        "tiffeau-mayer2024",
+        "skorski2020"
+      ],
+      "biblio": "Skorski (2020), §1.1, (1) and (2), uses the ordered-pair representation of the collision estimator."
+    },
+    "hasGraph": true,
+    "keywords": [
+      "collision probability",
+      "variance"
+    ]
+  },
+  {
+    "id": "compstat-collision-iid",
+    "category": "compstat",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "variance_collisionFrequency_pi",
+    "fullName": "StatLean.ComputationalStatistics.variance_collisionFrequency_pi",
+    "title": "Sampling Variance of Simpson’s Unbiased Index",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2), (6), (8) and (9)",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/CollisionVariance.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/CollisionVariance.html#StatLean.ComputationalStatistics.variance_collisionFrequency_pi",
+    "informal": "<p>Take <span data-link=\"hn\">$n\\ge 2$</span> independent draws $X_1,\\ldots,X_n$ from the same distribution on $m$ categories, with <span data-link=\"hq0\">$q_a\\ge 0$ for each category</span> and <span data-link=\"hq1\">$\\sum_a q_a=1$</span>.</p><p>The fraction of matching pairs of distinct observations is\n$$U=\\frac{1}{n(n-1)}\\sum_{i\\ne j}\\mathbf 1\\{X_i=X_j\\}.$$\nWith $Q=\\sum_a q_a^2$ and $T=\\sum_a q_a^3$, its sampling variance is\n$$\\operatorname{Var}(U)=\n\\frac{2(Q-Q^2)+4(n-2)(T-Q^2)}{n(n-1)}.$$</p>",
+    "summary": "For independent categorical draws, the second and third power sums determine the sampling variance of Simpson’s unbiased collision estimator.",
+    "leanSignature": "theorem variance_collisionFrequency_pi\n    (hn : 2 ≤ n) (hq0 : ∀ a, 0 ≤ q a) (hq1 : ∑ a, q a = 1) :\n    variance collisionFrequency (Measure.pi fun _ : Fin n => categorical q) =\n      (2 * ((∑ a, q a ^ 2) - (∑ a, q a ^ 2) ^ 2) +\n        4 * (n - 2 : ℝ) * ((∑ a, q a ^ 3) - (∑ a, q a ^ 2) ^ 2)) / (n * (n - 1) : ℝ)",
+    "formalizationNotes": "Under the categorical product law each coordinate has the prescribed marginal and every subfamily is independent. For category counts $N_a$, the numerator of the fraction is $\\sum_a N_a(N_a-1)$, since the pair is ordered.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "hn : 2 ≤ n",
+        "label": "sample size",
+        "note": "The sample contains at least two observations."
+      },
+      {
+        "id": "hq0",
+        "leanToken": "hq0 : ∀ a, 0 ≤ q a",
+        "label": "nonnegative probabilities",
+        "note": "Each category has probability $q_a\\ge 0$."
+      },
+      {
+        "id": "hq1",
+        "leanToken": "hq1 : ∑ a, q a = 1",
+        "label": "unit total mass",
+        "note": "The probabilities sum to one."
+      }
+    ],
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2), (6), (8) and (9)",
+      "keys": [
+        "tiffeau-mayer2024",
+        "skorski2020"
+      ],
+      "biblio": "Skorski (2020), §1.1, (1) and (2), uses the ordered-pair representation of the collision estimator."
+    },
+    "hasGraph": true,
+    "keywords": [
+      "collision probability",
+      "multinomial distribution",
+      "variance"
+    ]
+  },
+  {
     "id": "compstat-bootstrap-mean",
     "category": "compstat",
     "kind": "theorem",

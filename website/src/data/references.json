@@ -5,6 +5,16 @@
     "html": "O. O. Aalen, \"Nonparametric inference for a family of counting processes,\" *The Annals of Statistics* **6**(4), 1978, pp. 701–726."
   },
   {
+    "key": "tiffeau-mayer2024",
+    "sortKey": "Tiffeau-Mayer",
+    "html": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024)."
+  },
+  {
+    "key": "skorski2020",
+    "sortKey": "Skorski",
+    "html": "M. Skorski, \"Concentration Bounds for the Collision Estimator,\" arXiv:2006.07366v4 (2020)."
+  },
+  {
     "key": "abadie-imbens2006",
     "sortKey": "Abadie",
     "html": "A. Abadie and G. W. Imbens, “Large sample properties of matching estimators for average treatment effects,” *Econometrica* **74** (2006), 235–267."
