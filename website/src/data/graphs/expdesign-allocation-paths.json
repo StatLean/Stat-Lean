@@ -1,0 +1,20 @@
+{
+  "root": "StatLean.ExperimentalDesign.isMinOn_allocationCost_iff_steps",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.isMinOn_allocationCost_iff_steps","label":"isMinOn_allocationCost_iff_steps","full":"StatLean.ExperimentalDesign.isMinOn_allocationCost_iff_steps","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.Stratified.Allocation"},
+    {"id":"StatLean.ExperimentalDesign.IsStratumAllocation","label":"IsStratumAllocation","full":"StatLean.ExperimentalDesign.IsStratumAllocation","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Allocation"},
+    {"id":"StatLean.ExperimentalDesign.allocationCost","label":"allocationCost","full":"StatLean.ExperimentalDesign.allocationCost","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Allocation"},
+    {"id":"StatLean.ExperimentalDesign.IsAllocationStep","label":"IsAllocationStep","full":"StatLean.ExperimentalDesign.IsAllocationStep","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Allocation"},
+    {"id":"le_rfl","label":"le_rfl","full":"le_rfl","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Defs.PartialOrder"},
+    {"id":"LE.le.trans","label":"trans","full":"LE.le.trans","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Basic"},
+    {"id":"StatLean.ExperimentalDesign.allocationGain","label":"allocationGain","full":"StatLean.ExperimentalDesign.allocationGain","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Allocation"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.isMinOn_allocationCost_iff_steps","target":"StatLean.ExperimentalDesign.IsStratumAllocation"},
+    {"source":"StatLean.ExperimentalDesign.isMinOn_allocationCost_iff_steps","target":"StatLean.ExperimentalDesign.allocationCost"},
+    {"source":"StatLean.ExperimentalDesign.isMinOn_allocationCost_iff_steps","target":"StatLean.ExperimentalDesign.IsAllocationStep"},
+    {"source":"StatLean.ExperimentalDesign.isMinOn_allocationCost_iff_steps","target":"le_rfl"},
+    {"source":"StatLean.ExperimentalDesign.isMinOn_allocationCost_iff_steps","target":"LE.le.trans"},
+    {"source":"StatLean.ExperimentalDesign.IsAllocationStep","target":"StatLean.ExperimentalDesign.allocationGain"}
+  ]
+}

@@ -33736,6 +33736,628 @@
     ]
   },
   {
+    "id": "expdesign-allocation-transfer",
+    "category": "expdesign",
+    "crossListed": [
+      "optimization"
+    ],
+    "kind": "theorem",
+    "leanName": "allocationCost_transfer",
+    "fullName": "StatLean.ExperimentalDesign.allocationCost_transfer",
+    "title": "Cost of Transferring One Sample Unit",
+    "citation": "Wright (2014), Equation (7) and §3 for the priority interpretation. The transfer identity is derived here.",
+    "shortRef": "Wright (2014), §4.1",
+    "file": "StatLean/ExperimentalDesign/Stratified/Allocation.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Allocation.html#StatLean.ExperimentalDesign.allocationCost_transfer",
+    "informal": "Let finitely many strata have real weights $a_i$ and integer sample size bounds with <span data-link=\"hl\">$\\ell_i\\ge 1$</span>. Take <span data-link=\"hx\">integers $\\ell_i\\le x_i\\le u_i$ with total $n$</span>. Set $C(x)=\\sum_i a_i/x_i$ and $d_i(k)=a_i/[k(k+1)]$. For <span data-link=\"hne\">distinct $i,j$</span> with <span data-link=\"hi\">$x_i>\\ell_i$</span> and <span data-link=\"hj\">$x_j<u_j$</span>, move one sample unit from $i$ to $j$. The new allocation $z$ still satisfies the bounds and total, and $$C(z)-C(x)=d_i(x_i-1)-d_j(x_j).$$",
+    "summary": "Compute the effect of a transfer from just the two affected strata.",
+    "leanSignature": "theorem allocationCost_transfer [DecidableEq B] (a : B → ℝ)\n    -- USER-INPUT: positive lower bounds.\n    (hl : ∀ b, 0 < l b)\n    -- USER-INPUT: current allocation.\n    (hx : IsStratumAllocation l u n x)\n    {i j : B}\n    -- USER-INPUT: distinct strata.\n    (hne : i ≠ j)\n    -- USER-INPUT: donor above its minimum.\n    (hi : l i < x i)\n    -- USER-INPUT: recipient below its maximum.\n    (hj : x j < u j) :\n    IsStratumAllocation l u n (transferUnit x i j) ∧\n      allocationCost a (transferUnit x i j) =\n        allocationCost a x + allocationGain (a i) (x i - 1)\n          - allocationGain (a j) (x j)",
+    "formalizationNotes": "This identity also holds for signed weights. The donor loses the benefit of its last unit. The recipient gains the benefit of its next unit. For the survey <a href=\"#/result/expdesign-allocation-variance\">variance formula</a>, the weights are nonnegative.",
+    "hypotheses": [
+      {
+        "id": "hl",
+        "leanToken": "hl : ∀ b, 0 < l b",
+        "label": "positive minima",
+        "note": "Every feasible stratum size is at least one."
+      },
+      {
+        "id": "hx",
+        "leanToken": "hx : IsStratumAllocation l u n x",
+        "label": "allocation $x$",
+        "note": "The integer counts satisfy $\\ell_i\\le x_i\\le u_i$ and $\\sum_i x_i=n$."
+      },
+      {
+        "id": "hne",
+        "leanToken": "hne : i ≠ j",
+        "label": "different strata",
+        "note": "One stratum loses a unit and another receives it."
+      },
+      {
+        "id": "hi",
+        "leanToken": "hi : l i < x i",
+        "label": "room to reduce",
+        "note": "Stratum $i$ can lose a unit without violating its lower bound."
+      },
+      {
+        "id": "hj",
+        "leanToken": "hj : x j < u j",
+        "label": "room to add",
+        "note": "Stratum $j$ has not reached its upper bound."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "T. Wright, \"A Simple Method of Exact Optimal Sample Allocation under Stratification with Any Mixed Constraint Patterns,\" U.S. Census Bureau, Research Report Series (Statistics #2014-07), 2014.",
+      "pointer": "Equation (7) and §3 for the priority interpretation. The transfer identity is derived here.",
+      "keys": [
+        "wright2014"
+      ]
+    },
+    "keywords": [
+      "integer allocation",
+      "stratified sampling"
+    ]
+  },
+  {
+    "id": "expdesign-allocation-bound",
+    "category": "expdesign",
+    "crossListed": [
+      "optimization"
+    ],
+    "kind": "theorem",
+    "leanName": "allocationCost_sub_le",
+    "fullName": "StatLean.ExperimentalDesign.allocationCost_sub_le",
+    "title": "Bounding the Savings from Reallocation",
+    "citation": "Wright (2014), §4.1, (17)–(18) and Algorithm III for the setting. The result is derived here.",
+    "shortRef": "Wright (2014), §4.1",
+    "file": "StatLean/ExperimentalDesign/Stratified/Allocation.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Allocation.html#StatLean.ExperimentalDesign.allocationCost_sub_le",
+    "informal": "Consider a finite collection of strata with <span data-link=\"ha\">weights $a_i\\ge 0$</span> and integer bounds with <span data-link=\"hl\">$\\ell_i\\ge 1$</span>. A feasible allocation has integer sizes $z_i$ between $\\ell_i$ and $u_i$ with total $n$. For <span data-link=\"hx\">a feasible $x$</span>, write $C(x)=\\sum_i a_i/x_i$ and $d_i(k)=a_i/[k(k+1)]$. A transfer from $i$ to $j$ is allowed if $i\\ne j$, $x_i>\\ell_i$ and $x_j<u_j$. Take <span data-link=\"hy\">any feasible allocation $y$ at the same total</span>. If <span data-link=\"he\">$d_j(x_j)-d_i(x_i-1)\\le\\varepsilon$ for all allowed transfers</span>, then $$C(x)-C(y)\\le\\varepsilon\\sum_i (x_i-y_i)_+,$$ where $r_+=\\max(r,0)$.",
+    "summary": "A bound on the saving from one transfer controls the saving from moving any number of sample units.",
+    "leanSignature": "theorem allocationCost_sub_le {ε : ℝ}\n    -- USER-INPUT: nonnegative variance weights.\n    (ha : ∀ b, 0 ≤ a b)\n    -- USER-INPUT: positive lower bounds.\n    (hl : ∀ b, 0 < l b)\n    -- USER-INPUT: starting allocation.\n    (hx : IsStratumAllocation l u n x)\n    -- USER-INPUT: comparison allocation.\n    (hy : IsStratumAllocation l u n y)\n    -- USER-INPUT: cap on any transfer saving.\n    (he : ∀ i j, i ≠ j → l i < x i → x j < u j →\n      allocationGain (a j) (x j) ≤\n        allocationGain (a i) (x i - 1) + ε) :\n    allocationCost a x - allocationCost a y ≤\n      ε * ∑ b, (↑(x b - y b) : ℝ)",
+    "formalizationNotes": "The sum counts the units that have to move. For each stratum the successive gains decrease, so each change is bounded using the <a href=\"#/result/expdesign-allocation-transfer\">first transfer</a> in that direction. All comparisons in the hypothesis use the original allocation.",
+    "hypotheses": [
+      {
+        "id": "ha",
+        "leanToken": "ha : ∀ b, 0 ≤ a b",
+        "label": "nonnegative weights",
+        "note": "A stratum may contribute zero variance. All marginal gains are nonnegative."
+      },
+      {
+        "id": "hl",
+        "leanToken": "hl : ∀ b, 0 < l b",
+        "label": "positive minima",
+        "note": "Every feasible stratum size is at least one."
+      },
+      {
+        "id": "hx",
+        "leanToken": "hx : IsStratumAllocation l u n x",
+        "label": "allocation $x$",
+        "note": "The integer counts satisfy $\\ell_i\\le x_i\\le u_i$ and $\\sum_i x_i=n$."
+      },
+      {
+        "id": "hy",
+        "leanToken": "hy : IsStratumAllocation l u n y",
+        "label": "allocation $y$",
+        "note": "The comparison uses the same bounds and the same total number of samples."
+      },
+      {
+        "id": "he",
+        "leanToken": "he : ∀ i j, i ≠ j → l i < x i → x j < u j →",
+        "label": "bound on savings",
+        "note": "The decrease in the criterion from any single feasible transfer out of $x$ is at most $\\varepsilon$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "T. Wright, \"A Simple Method of Exact Optimal Sample Allocation under Stratification with Any Mixed Constraint Patterns,\" U.S. Census Bureau, Research Report Series (Statistics #2014-07), 2014.",
+      "pointer": "§4.1, (17)–(18) and Algorithm III for the setting. The result is derived here.",
+      "keys": [
+        "wright2014"
+      ]
+    },
+    "keywords": [
+      "integer allocation",
+      "stratified sampling"
+    ]
+  },
+  {
+    "id": "expdesign-allocation-intervals",
+    "category": "expdesign",
+    "crossListed": [
+      "optimization"
+    ],
+    "kind": "theorem",
+    "leanName": "allocationCost_box_iff",
+    "fullName": "StatLean.ExperimentalDesign.allocationCost_box_iff",
+    "title": "Uniform Guarantees for Interval Weights",
+    "citation": "Wright (2014), §4.1, (17)–(18) and Algorithm III for the setting. The result is derived here.",
+    "shortRef": "Wright (2014), §4.1",
+    "file": "StatLean/ExperimentalDesign/Stratified/Allocation.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Allocation.html#StatLean.ExperimentalDesign.allocationCost_box_iff",
+    "informal": "For finitely many strata, let the weights range over $L_i\\le w_i\\le U_i$, with <span data-link=\"wLower\">$L_i\\ge0$</span> and <span data-link=\"wOrdered\">$L_i\\le U_i$</span>. Feasible allocations have integer sizes $\\ell_i\\le z_i\\le u_i$ with <span data-link=\"hl\">$\\ell_i\\ge1$</span> and total $n$. Fix <span data-link=\"hx\">a feasible allocation $x$</span> and a real number $\\varepsilon$. Write $C_w(z)=\\sum_i w_i/z_i$ and $d(a,k)=a/[k(k+1)]$. For every such $w$ and every feasible $y$, $$C_w(x)-C_w(y)\\le\\varepsilon\\sum_i\\max(x_i-y_i,0)$$ if and only if $$d(U_j,x_j)\\le d(L_i,x_i-1)+\\varepsilon$$ whenever $i\\ne j$, $x_i>\\ell_i$, and $x_j<u_j$.",
+    "summary": "Test an allocation against a whole range of variance weights using just the interval endpoints.",
+    "leanSignature": "theorem allocationCost_box_iff {lo hi : B → ℝ} {ε : ℝ}\n    -- USER-INPUT: nonnegative lower endpoints.\n    (ha : ∀ b, 0 ≤ lo b)\n    -- USER-INPUT: nonempty weight intervals.\n    (hb : ∀ b, lo b ≤ hi b)\n    -- USER-INPUT: positive lower sample sizes.\n    (hl : ∀ b, 0 < l b)\n    -- USER-INPUT: feasible allocation.\n    (hx : IsStratumAllocation l u n x) :\n    (∀ w : B → ℝ, (∀ b, lo b ≤ w b ∧ w b ≤ hi b) →\n      ∀ y, IsStratumAllocation l u n y →\n        allocationCost w x - allocationCost w y ≤\n          ε * ∑ b, (↑(x b - y b) : ℝ)) ↔\n      ∀ i j, i ≠ j → l i < x i → x j < u j →\n        allocationGain (hi j) (x j) ≤\n          allocationGain (lo i) (x i - 1) + ε",
+    "formalizationNotes": "For sufficiency use the <a href=\"#/result/expdesign-allocation-bound\">fixed-weight bound</a>. For necessity choose the upper endpoint at the receiving stratum and the lower endpoints elsewhere, then transfer one unit. With $\\varepsilon=0$ this tests whether the same allocation minimizes the cost separately at every admissible weight vector. The intervals are supplied as inputs.",
+    "hypotheses": [
+      {
+        "id": "wLower",
+        "leanToken": "ha : ∀ b, 0 ≤ lo b",
+        "label": "nonnegative lower endpoints",
+        "note": "Each admissible value can be treated as a variance weight."
+      },
+      {
+        "id": "wOrdered",
+        "leanToken": "hb : ∀ b, lo b ≤ hi b",
+        "label": "nonempty intervals",
+        "note": "All combinations of endpoints are allowed, even for zero-width intervals."
+      },
+      {
+        "id": "hl",
+        "leanToken": "hl : ∀ b, 0 < l b",
+        "label": "positive minima",
+        "note": "Every feasible stratum size is at least one."
+      },
+      {
+        "id": "hx",
+        "leanToken": "hx : IsStratumAllocation l u n x",
+        "label": "allocation $x$",
+        "note": "The integer counts satisfy $\\ell_i\\le x_i\\le u_i$ and $\\sum_i x_i=n$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "T. Wright, \"A Simple Method of Exact Optimal Sample Allocation under Stratification with Any Mixed Constraint Patterns,\" U.S. Census Bureau, Research Report Series (Statistics #2014-07), 2014.",
+      "pointer": "§4.1, (17)–(18) and Algorithm III for the setting. The result is derived here.",
+      "keys": [
+        "wright2014"
+      ]
+    },
+    "keywords": [
+      "integer allocation",
+      "stratified sampling",
+      "uncertainty"
+    ]
+  },
+  {
+    "id": "expdesign-allocation-optimal",
+    "category": "expdesign",
+    "crossListed": [
+      "optimization"
+    ],
+    "kind": "theorem",
+    "leanName": "isMinOn_allocationCost_iff",
+    "fullName": "StatLean.ExperimentalDesign.isMinOn_allocationCost_iff",
+    "title": "An Optimality Test for Integer Allocations",
+    "citation": "Wright (2014), §4.1, (17)–(18) and Algorithm III for the setting. The result is derived here.",
+    "shortRef": "Wright (2014), §4.1",
+    "file": "StatLean/ExperimentalDesign/Stratified/Allocation.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Allocation.html#StatLean.ExperimentalDesign.isMinOn_allocationCost_iff",
+    "informal": "Consider a finite collection of strata with <span data-link=\"ha\">weights $a_i\\ge 0$</span> and integer bounds with <span data-link=\"hl\">$\\ell_i\\ge 1$</span>. A feasible allocation has integer sizes $z_i$ between $\\ell_i$ and $u_i$ with total $n$. For <span data-link=\"hx\">a feasible $x$</span>, write $C(x)=\\sum_i a_i/x_i$ and $d_i(k)=a_i/[k(k+1)]$. A transfer from $i$ to $j$ is allowed if $i\\ne j$, $x_i>\\ell_i$ and $x_j<u_j$. Then $x$ minimizes $C$ among all feasible allocations if and only if every allowed transfer satisfies $$d_j(x_j)\\le d_i(x_i-1).$$",
+    "summary": "Checking all one-unit transfers suffices to certify global optimality under integer bounds.",
+    "leanSignature": "theorem isMinOn_allocationCost_iff\n    -- USER-INPUT: nonnegative variance weights.\n    (ha : ∀ b, 0 ≤ a b)\n    -- USER-INPUT: positive lower bounds.\n    (hl : ∀ b, 0 < l b)\n    -- USER-INPUT: feasible allocation.\n    (hx : IsStratumAllocation l u n x) :\n    IsMinOn (allocationCost a)\n        {z | IsStratumAllocation l u n z} x ↔\n      ∀ i j, i ≠ j → l i < x i → x j < u j →\n        allocationGain (a j) (x j) ≤\n          allocationGain (a i) (x i - 1)",
+    "formalizationNotes": "Necessity follows from the <a href=\"#/result/expdesign-allocation-transfer\">exact transfer cost</a>. Sufficiency follows from the <a href=\"#/result/expdesign-allocation-bound\">bound on total savings</a> with $\\varepsilon=0$. The criterion is applied to <a href=\"#/result/expdesign-allocation-design\">stratified sampling variance</a> with the finite population correction.",
+    "hypotheses": [
+      {
+        "id": "ha",
+        "leanToken": "ha : ∀ b, 0 ≤ a b",
+        "label": "nonnegative weights",
+        "note": "A stratum may contribute zero variance. All marginal gains are nonnegative."
+      },
+      {
+        "id": "hl",
+        "leanToken": "hl : ∀ b, 0 < l b",
+        "label": "positive minima",
+        "note": "Every feasible stratum size is at least one."
+      },
+      {
+        "id": "hx",
+        "leanToken": "hx : IsStratumAllocation l u n x",
+        "label": "allocation $x$",
+        "note": "The integer counts satisfy $\\ell_i\\le x_i\\le u_i$ and $\\sum_i x_i=n$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "T. Wright, \"A Simple Method of Exact Optimal Sample Allocation under Stratification with Any Mixed Constraint Patterns,\" U.S. Census Bureau, Research Report Series (Statistics #2014-07), 2014.",
+      "pointer": "§4.1, (17)–(18) and Algorithm III for the setting. The result is derived here.",
+      "keys": [
+        "wright2014"
+      ]
+    },
+    "keywords": [
+      "integer allocation",
+      "stratified sampling"
+    ]
+  },
+  {
+    "id": "expdesign-allocation-unique",
+    "category": "expdesign",
+    "crossListed": [
+      "optimization"
+    ],
+    "kind": "theorem",
+    "leanName": "allocationCost_strict_iff",
+    "fullName": "StatLean.ExperimentalDesign.allocationCost_strict_iff",
+    "title": "When the Optimal Integer Allocation Is Unique",
+    "citation": "Wright (2014), §4.1, (17)–(18) and Algorithm III for the setting. The result is derived here.",
+    "shortRef": "Wright (2014), §4.1",
+    "file": "StatLean/ExperimentalDesign/Stratified/Allocation.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Allocation.html#StatLean.ExperimentalDesign.allocationCost_strict_iff",
+    "informal": "Consider a finite collection of strata with <span data-link=\"ha\">weights $a_i\\ge 0$</span> and integer bounds with <span data-link=\"hl\">$\\ell_i\\ge 1$</span>. A feasible allocation has integer sizes $z_i$ between $\\ell_i$ and $u_i$ with total $n$. For <span data-link=\"hx\">a feasible $x$</span>, write $C(x)=\\sum_i a_i/x_i$ and $d_i(k)=a_i/[k(k+1)]$. A transfer from $i$ to $j$ is allowed if $i\\ne j$, $x_i>\\ell_i$ and $x_j<u_j$. We have $C(x)<C(z)$ for every distinct feasible $z$ if and only if every allowed transfer satisfies $$d_j(x_j)<d_i(x_i-1).$$",
+    "summary": "Strict separation of gains across different strata characterizes uniqueness, including when some weights vanish.",
+    "leanSignature": "theorem allocationCost_strict_iff\n    -- USER-INPUT: nonnegative variance weights.\n    (ha : ∀ b, 0 ≤ a b)\n    -- USER-INPUT: positive lower bounds.\n    (hl : ∀ b, 0 < l b)\n    -- USER-INPUT: feasible allocation.\n    (hx : IsStratumAllocation l u n x) :\n    (∀ z, IsStratumAllocation l u n z → x ≠ z →\n      allocationCost a x < allocationCost a z) ↔\n      ∀ i j, i ≠ j → l i < x i → x j < u j →\n        allocationGain (a j) (x j) <\n          allocationGain (a i) (x i - 1)",
+    "formalizationNotes": "The proof compares the cheapest unit to remove with the most valuable one to add among coordinates changed by a competitor. A tie for a feasible transfer at a <a href=\"#/result/expdesign-allocation-optimal\">minimizer</a> gives a second minimizer. If no transfers are allowed, the test is vacuous and the allocation is forced.",
+    "hypotheses": [
+      {
+        "id": "ha",
+        "leanToken": "ha : ∀ b, 0 ≤ a b",
+        "label": "nonnegative weights",
+        "note": "A stratum may contribute zero variance. All marginal gains are nonnegative."
+      },
+      {
+        "id": "hl",
+        "leanToken": "hl : ∀ b, 0 < l b",
+        "label": "positive minima",
+        "note": "Every feasible stratum size is at least one."
+      },
+      {
+        "id": "hx",
+        "leanToken": "hx : IsStratumAllocation l u n x",
+        "label": "allocation $x$",
+        "note": "The integer counts satisfy $\\ell_i\\le x_i\\le u_i$ and $\\sum_i x_i=n$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "T. Wright, \"A Simple Method of Exact Optimal Sample Allocation under Stratification with Any Mixed Constraint Patterns,\" U.S. Census Bureau, Research Report Series (Statistics #2014-07), 2014.",
+      "pointer": "§4.1, (17)–(18) and Algorithm III for the setting. The result is derived here.",
+      "keys": [
+        "wright2014"
+      ]
+    },
+    "keywords": [
+      "integer allocation",
+      "stratified sampling"
+    ]
+  },
+  {
+    "id": "expdesign-allocation-threshold",
+    "category": "expdesign",
+    "crossListed": [
+      "optimization"
+    ],
+    "kind": "theorem",
+    "leanName": "isMinOn_allocationCost_iff_threshold",
+    "fullName": "StatLean.ExperimentalDesign.isMinOn_allocationCost_iff_threshold",
+    "title": "A Common Threshold for Optimal Sample Sizes",
+    "citation": "Wright (2014), §4.1, (17)–(18) and Algorithm III for the setting. The result is derived here.",
+    "shortRef": "Wright (2014), §4.1",
+    "file": "StatLean/ExperimentalDesign/Stratified/Allocation.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Allocation.html#StatLean.ExperimentalDesign.isMinOn_allocationCost_iff_threshold",
+    "informal": "Consider a finite collection of strata with <span data-link=\"ha\">weights $a_i\\ge 0$</span> and integer bounds with <span data-link=\"hl\">$\\ell_i\\ge 1$</span>. A feasible allocation has integer sizes $z_i$ between $\\ell_i$ and $u_i$ with total $n$. For <span data-link=\"hx\">a feasible $x$</span>, write $C(x)=\\sum_i a_i/x_i$ and $d_i(k)=a_i/[k(k+1)]$. Then $x$ minimizes $C$ among feasible allocations if and only if there is a number $t\\ge0$ satisfying both inequalities $$\\begin{aligned}d_j(x_j)&\\le t &&\\text{if }x_j<u_j,\\\\t&\\le d_i(x_i-1)&&\\text{if }x_i>\\ell_i.\\end{aligned}$$",
+    "summary": "One number separates the gains still available from the gains that would be lost by removing a unit.",
+    "leanSignature": "theorem isMinOn_allocationCost_iff_threshold\n    -- USER-INPUT: nonnegative variance weights.\n    (ha : ∀ b, 0 ≤ a b)\n    -- USER-INPUT: positive lower bounds.\n    (hl : ∀ b, 0 < l b)\n    -- USER-INPUT: feasible allocation.\n    (hx : IsStratumAllocation l u n x) :\n    IsMinOn (allocationCost a)\n        {z | IsStratumAllocation l u n z} x ↔\n      ∃ t : ℝ, 0 ≤ t ∧\n        (∀ j, x j < u j → allocationGain (a j) (x j) ≤ t) ∧\n        ∀ i, l i < x i →\n          t ≤ allocationGain (a i) (x i - 1)",
+    "formalizationNotes": "Take $t$ to be the largest available gain, or zero if no more samples fit. The <a href=\"#/result/expdesign-allocation-optimal\">transfer criterion</a> compares distinct strata. Decreasing gains handle the two inequalities within a single stratum.",
+    "hypotheses": [
+      {
+        "id": "ha",
+        "leanToken": "ha : ∀ b, 0 ≤ a b",
+        "label": "nonnegative weights",
+        "note": "A stratum may contribute zero variance. All marginal gains are nonnegative."
+      },
+      {
+        "id": "hl",
+        "leanToken": "hl : ∀ b, 0 < l b",
+        "label": "positive minima",
+        "note": "Every feasible stratum size is at least one."
+      },
+      {
+        "id": "hx",
+        "leanToken": "hx : IsStratumAllocation l u n x",
+        "label": "allocation $x$",
+        "note": "The integer counts satisfy $\\ell_i\\le x_i\\le u_i$ and $\\sum_i x_i=n$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "T. Wright, \"A Simple Method of Exact Optimal Sample Allocation under Stratification with Any Mixed Constraint Patterns,\" U.S. Census Bureau, Research Report Series (Statistics #2014-07), 2014.",
+      "pointer": "§4.1, (17)–(18) and Algorithm III for the setting. The result is derived here.",
+      "keys": [
+        "wright2014"
+      ]
+    },
+    "keywords": [
+      "integer allocation",
+      "stratified sampling"
+    ]
+  },
+  {
+    "id": "expdesign-allocation-successor",
+    "category": "expdesign",
+    "crossListed": [
+      "optimization"
+    ],
+    "kind": "theorem",
+    "leanName": "isMinOn_allocationCost_succ",
+    "fullName": "StatLean.ExperimentalDesign.isMinOn_allocationCost_succ",
+    "title": "Increasing the Sample Budget by One",
+    "citation": "Wright (2014), §4.1, (17)–(18) and Algorithm III. We use a one-unit formulation.",
+    "shortRef": "Wright (2014), §4.1",
+    "file": "StatLean/ExperimentalDesign/Stratified/Allocation.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Allocation.html#StatLean.ExperimentalDesign.isMinOn_allocationCost_succ",
+    "informal": "Consider a finite collection of strata with <span data-link=\"ha\">weights $a_i\\ge 0$</span> and integer bounds with <span data-link=\"hl\">$\\ell_i\\ge 1$</span>. A feasible allocation has integer sizes $z_i$ between $\\ell_i$ and $u_i$ with total $n$. For <span data-link=\"hx\">a feasible $x$</span>, write $C(x)=\\sum_i a_i/x_i$ and $d_i(k)=a_i/[k(k+1)]$. Suppose <span data-link=\"hm\">$x$ minimizes $C$ at total $n$</span>. Choose a stratum <span data-link=\"hj\">$j$ with $x_j<u_j$</span> for which <span data-link=\"hmax\">$d_j(x_j)$ is largest among all strata below their upper bounds</span>. Increasing $x_j$ by one, leaving all other sizes unchanged, gives a feasible minimizer $y$ at total $n+1$ with $$C(y)=C(x)-d_j(x_j).$$",
+    "summary": "A single maximum-gain choice updates an optimal allocation when one more observation becomes available.",
+    "leanSignature": "theorem isMinOn_allocationCost_succ [DecidableEq B] {j : B}\n    -- USER-INPUT: nonnegative variance weights.\n    (ha : ∀ b, 0 ≤ a b)\n    -- USER-INPUT: positive lower bounds.\n    (hl : ∀ b, 0 < l b)\n    -- USER-INPUT: starting allocation.\n    (hx : IsStratumAllocation l u n x)\n    -- USER-INPUT: optimality at the original budget.\n    (hm : IsMinOn (allocationCost a)\n      {z | IsStratumAllocation l u n z} x)\n    -- USER-INPUT: available place.\n    (hj : x j < u j)\n    -- USER-INPUT: maximal gain among available places.\n    (hmax : ∀ b, x b < u b →\n      allocationGain (a b) (x b) ≤\n        allocationGain (a j) (x j)) :\n    let y := update x j (x j + 1)\n    IsStratumAllocation l u (n + 1) y ∧\n      IsMinOn (allocationCost a)\n        {z | IsStratumAllocation l u (n + 1) z} y ∧\n      allocationCost a y =\n        allocationCost a x - allocationGain (a j) (x j)",
+    "formalizationNotes": "Any maximizing stratum can be used. Its current gain becomes a <a href=\"#/result/expdesign-allocation-threshold\">common threshold</a> for the new allocation. This is the stepwise form of the priority rule in Algorithm III.",
+    "hypotheses": [
+      {
+        "id": "ha",
+        "leanToken": "ha : ∀ b, 0 ≤ a b",
+        "label": "nonnegative weights",
+        "note": "A stratum may contribute zero variance. All marginal gains are nonnegative."
+      },
+      {
+        "id": "hl",
+        "leanToken": "hl : ∀ b, 0 < l b",
+        "label": "positive minima",
+        "note": "Every feasible stratum size is at least one."
+      },
+      {
+        "id": "hx",
+        "leanToken": "hx : IsStratumAllocation l u n x",
+        "label": "allocation $x$",
+        "note": "The integer counts satisfy $\\ell_i\\le x_i\\le u_i$ and $\\sum_i x_i=n$."
+      },
+      {
+        "id": "hm",
+        "leanToken": "hm : IsMinOn (allocationCost a)",
+        "label": "current optimum",
+        "note": "At the original budget no feasible allocation has smaller cost."
+      },
+      {
+        "id": "hj",
+        "leanToken": "hj : x j < u j",
+        "label": "room to add",
+        "note": "Stratum $j$ has not reached its upper bound."
+      },
+      {
+        "id": "hmax",
+        "leanToken": "hmax : ∀ b, x b < u b →",
+        "label": "largest available gain",
+        "note": "Stratum $j$ is a maximizer among all strata with capacity to spare."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "T. Wright, \"A Simple Method of Exact Optimal Sample Allocation under Stratification with Any Mixed Constraint Patterns,\" U.S. Census Bureau, Research Report Series (Statistics #2014-07), 2014.",
+      "pointer": "§4.1, (17)–(18) and Algorithm III. We use a one-unit formulation.",
+      "keys": [
+        "wright2014"
+      ]
+    },
+    "keywords": [
+      "integer allocation",
+      "stratified sampling"
+    ]
+  },
+  {
+    "id": "expdesign-allocation-existence",
+    "category": "expdesign",
+    "crossListed": [
+      "optimization"
+    ],
+    "kind": "theorem",
+    "leanName": "exists_isMinOn_allocationCost",
+    "fullName": "StatLean.ExperimentalDesign.exists_isMinOn_allocationCost",
+    "title": "Existence at Every Feasible Sample Size",
+    "citation": "Wright (2014), §4.1, (17)–(18) and Algorithm III. We use a one-unit formulation.",
+    "shortRef": "Wright (2014), §4.1",
+    "file": "StatLean/ExperimentalDesign/Stratified/Allocation.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Allocation.html#StatLean.ExperimentalDesign.exists_isMinOn_allocationCost",
+    "informal": "Consider finitely many strata with <span data-link=\"ha\">weights $a_i\\ge0$</span>, <span data-link=\"hl\">positive integer minima $\\ell_i$</span> and <span data-link=\"hu\">integer maxima $u_i\\ge\\ell_i$</span>. For an integer budget $n$ satisfying <span data-link=\"hlo\">$\\sum_i\\ell_i\\le n$</span> and <span data-link=\"hup\">$n\\le\\sum_i u_i$</span>, there exists an integer allocation attaining the minimum of $$\\sum_i\\frac{a_i}{x_i}\\qquad\\text{subject to}\\quad \\ell_i\\le x_i\\le u_i,\\quad\\sum_i x_i=n.$$",
+    "summary": "Every total between the sum of the lower bounds and the sum of the upper bounds admits an optimal integer allocation.",
+    "leanSignature": "theorem exists_isMinOn_allocationCost\n    -- USER-INPUT: nonnegative variance weights.\n    (ha : ∀ b, 0 ≤ a b)\n    -- USER-INPUT: positive lower bounds.\n    (hl : ∀ b, 0 < l b)\n    -- USER-INPUT: compatible upper bounds.\n    (hu : ∀ b, l b ≤ u b)\n    -- USER-INPUT: enough samples for all minima.\n    (hlo : ∑ b, l b ≤ n)\n    -- USER-INPUT: enough capacity for the budget.\n    (hup : n ≤ ∑ b, u b) :\n    ∃ x, IsStratumAllocation l u n x ∧\n      IsMinOn (allocationCost a)\n        {z | IsStratumAllocation l u n z} x",
+    "formalizationNotes": "Start by giving each stratum its minimum and apply the <a href=\"#/result/expdesign-allocation-successor\">one-unit extension</a> to a stratum with largest available gain. This proof also covers the empty index set with budget zero.",
+    "hypotheses": [
+      {
+        "id": "ha",
+        "leanToken": "ha : ∀ b, 0 ≤ a b",
+        "label": "nonnegative weights",
+        "note": "A stratum may contribute zero variance. All marginal gains are nonnegative."
+      },
+      {
+        "id": "hl",
+        "leanToken": "hl : ∀ b, 0 < l b",
+        "label": "positive minima",
+        "note": "Every feasible stratum size is at least one."
+      },
+      {
+        "id": "hu",
+        "leanToken": "hu : ∀ b, l b ≤ u b",
+        "label": "consistent bounds",
+        "note": "Every stratum has at least one permitted sample size."
+      },
+      {
+        "id": "hlo",
+        "leanToken": "hlo : ∑ b, l b ≤ n",
+        "label": "minimum budget",
+        "note": "The sample is large enough to meet all lower bounds."
+      },
+      {
+        "id": "hup",
+        "leanToken": "hup : n ≤ ∑ b, u b",
+        "label": "capacity",
+        "note": "There is room to distribute all $n$ places."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "T. Wright, \"A Simple Method of Exact Optimal Sample Allocation under Stratification with Any Mixed Constraint Patterns,\" U.S. Census Bureau, Research Report Series (Statistics #2014-07), 2014.",
+      "pointer": "§4.1, (17)–(18) and Algorithm III. We use a one-unit formulation.",
+      "keys": [
+        "wright2014"
+      ]
+    },
+    "keywords": [
+      "integer allocation",
+      "stratified sampling"
+    ]
+  },
+  {
+    "id": "expdesign-allocation-paths",
+    "category": "expdesign",
+    "crossListed": [
+      "optimization"
+    ],
+    "kind": "theorem",
+    "leanName": "isMinOn_allocationCost_iff_steps",
+    "fullName": "StatLean.ExperimentalDesign.isMinOn_allocationCost_iff_steps",
+    "title": "Which Allocations Can the Priority Rule Reach?",
+    "citation": "Wright (2014), §4.1, (17)–(18) and Algorithm III for the setting. The result is derived here.",
+    "shortRef": "Wright (2014), §4.1",
+    "file": "StatLean/ExperimentalDesign/Stratified/Allocation.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Allocation.html#StatLean.ExperimentalDesign.isMinOn_allocationCost_iff_steps",
+    "informal": "Consider a finite collection of strata with <span data-link=\"ha\">weights $a_i\\ge 0$</span> and integer bounds with <span data-link=\"hl\">$\\ell_i\\ge 1$</span>. A feasible allocation has integer sizes $z_i$ between $\\ell_i$ and $u_i$ with total $n$. For <span data-link=\"hx\">a feasible $x$</span>, write $C(x)=\\sum_i a_i/x_i$ and $d_i(k)=a_i/[k(k+1)]$. Start at the minima $z_i=\\ell_i$. At each step increase any one size $z_j$ by one subject to $$z_j<u_j,\\qquad d_j(z_j)=\\max_{i:\\,z_i<u_i} d_i(z_i).$$ Then $x$ minimizes $C$ among feasible allocations if and only if some finite sequence of these steps reaches $x$.",
+    "summary": "All optimal allocations can be obtained by suitable choices among tied gains.",
+    "leanSignature": "theorem isMinOn_allocationCost_iff_steps [DecidableEq B]\n    -- USER-INPUT: nonnegative variance weights.\n    (ha : ∀ b, 0 ≤ a b)\n    -- USER-INPUT: positive lower bounds.\n    (hl : ∀ b, 0 < l b)\n    -- USER-INPUT: feasible allocation.\n    (hx : IsStratumAllocation l u n x) :\n    IsMinOn (allocationCost a)\n        {z | IsStratumAllocation l u n z} x ↔\n      Relation.ReflTransGen (IsAllocationStep a u) l x",
+    "formalizationNotes": "The <a href=\"#/result/expdesign-allocation-successor\">extension theorem</a> shows each step preserves optimality. Conversely, choose the best gain among strata still below a prescribed optimum. The <a href=\"#/result/expdesign-allocation-optimal\">one-unit criterion</a> shows no stratum already at its target can do better. A sequence of length zero is allowed.",
+    "hypotheses": [
+      {
+        "id": "ha",
+        "leanToken": "ha : ∀ b, 0 ≤ a b",
+        "label": "nonnegative weights",
+        "note": "A stratum may contribute zero variance. All marginal gains are nonnegative."
+      },
+      {
+        "id": "hl",
+        "leanToken": "hl : ∀ b, 0 < l b",
+        "label": "positive minima",
+        "note": "Every feasible stratum size is at least one."
+      },
+      {
+        "id": "hx",
+        "leanToken": "hx : IsStratumAllocation l u n x",
+        "label": "allocation $x$",
+        "note": "The integer counts satisfy $\\ell_i\\le x_i\\le u_i$ and $\\sum_i x_i=n$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "T. Wright, \"A Simple Method of Exact Optimal Sample Allocation under Stratification with Any Mixed Constraint Patterns,\" U.S. Census Bureau, Research Report Series (Statistics #2014-07), 2014.",
+      "pointer": "§4.1, (17)–(18) and Algorithm III for the setting. The result is derived here.",
+      "keys": [
+        "wright2014"
+      ]
+    },
+    "keywords": [
+      "integer allocation",
+      "stratified sampling"
+    ]
+  },
+  {
+    "id": "expdesign-allocation-variance",
+    "category": "expdesign",
+    "crossListed": [
+      "optimization"
+    ],
+    "kind": "theorem",
+    "leanName": "stratifiedSRS_variance_eq_allocationCost",
+    "fullName": "StatLean.ExperimentalDesign.stratifiedSRS_variance_eq_allocationCost",
+    "title": "Separating the Finite Population Correction",
+    "citation": "Wright (2014), Equations (3), (6) for the total, rescaled here to a mean.",
+    "shortRef": "Wright (2014), (6)",
+    "file": "StatLean/ExperimentalDesign/Stratified/Allocation.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Allocation.html#StatLean.ExperimentalDesign.stratifiedSRS_variance_eq_allocationCost",
+    "informal": "Fix a finite population of size $N$ partitioned into strata of sizes $N_i$, with a fixed real response for each individual. In each stratum take an independent simple random sample without replacement. Estimate the population mean by $\\widehat\\mu=\\sum_i (N_i/N)\\bar Y_i$, with $\\bar Y_i$ the sample mean in stratum $i$. Choose integer sizes with <span data-link=\"h\">$x_i\\le N_i$</span> and <span data-link=\"hp\">$x_i\\ge 1$</span>. Let $S_i^2$ be the within-stratum population variance with divisor $N_i-1$, taken as zero for a singleton. Write $a_i=(N_i/N)^2 S_i^2$. The sample mean estimator has variance $$\\operatorname{Var}(\\widehat\\mu)=\\sum_i\\frac{a_i}{x_i}-\\sum_i\\frac{a_i}{N_i}.$$",
+    "summary": "Only the first sum varies when sample sizes change within a fixed population.",
+    "leanSignature": "theorem stratifiedSRS_variance_eq_allocationCost\n    (st : U → B) (f : U → ℝ)\n    -- USER-INPUT: all samples fit their strata.\n    (h : ∀ b, x b ≤ Fintype.card (Stratum st b))\n    -- USER-INPUT: every stratum is sampled.\n    (hp : ∀ b, 0 < x b) :\n    pmfVar (stratifiedSRS st x h)\n        (stratifiedMeanEstimator st f) =\n      allocationCost (stratumVarianceWeight st f) x -\n        allocationCost (stratumVarianceWeight st f)\n          (fun b => Fintype.card (Stratum st b))",
+    "formalizationNotes": "Subtracting the cost of sampling every unit rewrites the <a href=\"#/result/expdesign-stratified-mean-variance\">stratified variance formula</a>. It turns Wright's objective for a total into the criterion for the mean. A singleton stratum contributes zero.",
+    "hypotheses": [
+      {
+        "id": "h",
+        "leanToken": "h : ∀ b, x b ≤ Fintype.card (Stratum st b)",
+        "label": "sample sizes fit",
+        "note": "Each stratum contains at least as many units as are sampled from it."
+      },
+      {
+        "id": "hp",
+        "leanToken": "hp : ∀ b, 0 < x b",
+        "label": "all strata sampled",
+        "note": "Every within-stratum mean uses at least one observation."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "T. Wright, \"A Simple Method of Exact Optimal Sample Allocation under Stratification with Any Mixed Constraint Patterns,\" U.S. Census Bureau, Research Report Series (Statistics #2014-07), 2014.",
+      "pointer": "Equations (3), (6) for the total, rescaled here to a mean.",
+      "keys": [
+        "wright2014",
+        "cochran1977"
+      ],
+      "biblio": "Cochran (1977), Chapter 5, gives the variance of the stratified sample mean."
+    },
+    "keywords": [
+      "integer allocation",
+      "stratified sampling",
+      "finite population"
+    ]
+  },
+  {
+    "id": "expdesign-allocation-design",
+    "category": "expdesign",
+    "crossListed": [
+      "optimization"
+    ],
+    "kind": "theorem",
+    "leanName": "stratifiedSRS_variance_min_iff",
+    "fullName": "StatLean.ExperimentalDesign.stratifiedSRS_variance_min_iff",
+    "title": "Optimal Integer Allocation for the Stratified Mean",
+    "citation": "Wright (2014), Equations (6)–(7) and §4.1, Algorithm III. The variance criterion is derived here.",
+    "shortRef": "Wright (2014), §4.1",
+    "file": "StatLean/ExperimentalDesign/Stratified/Allocation.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/Stratified/Allocation.html#StatLean.ExperimentalDesign.stratifiedSRS_variance_min_iff",
+    "informal": "Fix a finite population of size $N$ partitioned into strata of sizes $N_i$, with a fixed real response for each individual. In each stratum take an independent simple random sample without replacement. Estimate the population mean by $\\widehat\\mu=\\sum_i (N_i/N)\\bar Y_i$, with $\\bar Y_i$ the sample mean in stratum $i$. Let $S_i^2$ be the within-stratum population variance with divisor $N_i-1$, taken as zero for a singleton. Write $a_i=(N_i/N)^2 S_i^2$. Fix integer bounds with <span data-link=\"hl\">$\\ell_i\\ge1$</span> and <span data-link=\"cap\">$u_i\\le N_i$</span>. Consider <span data-link=\"hx\">integer sizes $\\ell_i\\le x_i\\le u_i$ with total $n$</span>. This allocation minimizes the sampling variance among all allocations with these bounds and total if and only if for every $i\\ne j$ with $x_i>\\ell_i$ and $x_j<u_j$, $$\\frac{a_j}{x_j(x_j+1)}\\le\\frac{a_i}{(x_i-1)x_i}.$$",
+    "summary": "Compare two marginal variances at a time to test a complete survey allocation.",
+    "leanSignature": "theorem stratifiedSRS_variance_min_iff\n    (st : U → B) (f : U → ℝ)\n    -- USER-INPUT: positive lower bounds.\n    (hl : ∀ b, 0 < l b)\n    -- USER-INPUT: upper bounds fit the strata.\n    (hu : ∀ b, u b ≤ Fintype.card (Stratum st b))\n    -- USER-INPUT: feasible allocation.\n    (hx : IsStratumAllocation l u n x) :\n    (∀ z (hz : IsStratumAllocation l u n z),\n      pmfVar (stratifiedSRS st x\n          (fun b => (hx.1 b).2.trans (hu b)))\n        (stratifiedMeanEstimator st f) ≤\n      pmfVar (stratifiedSRS st z\n          (fun b => (hz.1 b).2.trans (hu b)))\n        (stratifiedMeanEstimator st f)) ↔\n      ∀ i j, i ≠ j → l i < x i → x j < u j →\n        allocationGain (stratumVarianceWeight st f j) (x j) ≤\n          allocationGain (stratumVarianceWeight st f i)\n            (x i - 1)",
+    "formalizationNotes": "The <a href=\"#/result/expdesign-allocation-variance\">finite population correction</a> cancels in pairwise comparisons. The remaining terms satisfy the <a href=\"#/result/expdesign-allocation-optimal\">integer optimality criterion</a>. This is an equal-cost design comparison at the true stratum variances.",
+    "hypotheses": [
+      {
+        "id": "hl",
+        "leanToken": "hl : ∀ b, 0 < l b",
+        "label": "positive minima",
+        "note": "Every feasible stratum size is at least one."
+      },
+      {
+        "id": "cap",
+        "leanToken": "hu : ∀ b, u b ≤ Fintype.card (Stratum st b)",
+        "label": "population limits",
+        "note": "The upper bounds do not exceed the numbers of individuals available."
+      },
+      {
+        "id": "hx",
+        "leanToken": "hx : IsStratumAllocation l u n x",
+        "label": "allocation $x$",
+        "note": "The integer counts satisfy $\\ell_i\\le x_i\\le u_i$ and $\\sum_i x_i=n$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "T. Wright, \"A Simple Method of Exact Optimal Sample Allocation under Stratification with Any Mixed Constraint Patterns,\" U.S. Census Bureau, Research Report Series (Statistics #2014-07), 2014.",
+      "pointer": "Equations (6)–(7) and §4.1, Algorithm III. The variance criterion is derived here.",
+      "keys": [
+        "wright2014",
+        "cochran1977"
+      ],
+      "biblio": "Cochran (1977), Chapter 5, gives the variance of the stratified sample mean."
+    },
+    "keywords": [
+      "integer allocation",
+      "stratified sampling",
+      "finite population"
+    ]
+  },
+  {
     "id": "sl-risk",
     "category": "statlearning",
     "kind": "definition",

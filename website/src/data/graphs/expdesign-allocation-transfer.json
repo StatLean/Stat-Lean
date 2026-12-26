@@ -1,0 +1,34 @@
+{
+  "root": "StatLean.ExperimentalDesign.allocationCost_transfer",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.allocationCost_transfer","label":"allocationCost_transfer","full":"StatLean.ExperimentalDesign.allocationCost_transfer","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.Stratified.Allocation"},
+    {"id":"StatLean.ExperimentalDesign.IsStratumAllocation","label":"IsStratumAllocation","full":"StatLean.ExperimentalDesign.IsStratumAllocation","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Allocation"},
+    {"id":"StatLean.ExperimentalDesign.transferUnit","label":"transferUnit","full":"StatLean.ExperimentalDesign.transferUnit","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Allocation"},
+    {"id":"StatLean.ExperimentalDesign.allocationCost","label":"allocationCost","full":"StatLean.ExperimentalDesign.allocationCost","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Allocation"},
+    {"id":"StatLean.ExperimentalDesign.allocationGain","label":"allocationGain","full":"StatLean.ExperimentalDesign.allocationGain","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Allocation"},
+    {"id":"LT.lt.trans","label":"trans","full":"LT.lt.trans","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Basic"},
+    {"id":"Function.update_self","label":"update_self","full":"Function.update_self","kind":"mathlib","decl":"thm","module":"Mathlib.Logic.Function.Basic"},
+    {"id":"Function.update_of_ne","label":"update_of_ne","full":"Function.update_of_ne","kind":"mathlib","decl":"thm","module":"Mathlib.Logic.Function.Basic"},
+    {"id":"Nat.cast_one","label":"cast_one","full":"Nat.cast_one","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"Nat.cast_zero","label":"cast_zero","full":"Nat.cast_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"neg_eq_zero","label":"neg_eq_zero","full":"neg_eq_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Basic"},
+    {"id":"sub_eq_zero_of_eq","label":"sub_eq_zero_of_eq","full":"sub_eq_zero_of_eq","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Basic"},
+    {"id":"Nat.cast_add","label":"cast_add","full":"Nat.cast_add","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"LT.lt.trans_le","label":"trans_le","full":"LT.lt.trans_le","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.allocationCost_transfer","target":"StatLean.ExperimentalDesign.IsStratumAllocation"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_transfer","target":"StatLean.ExperimentalDesign.transferUnit"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_transfer","target":"StatLean.ExperimentalDesign.allocationCost"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_transfer","target":"StatLean.ExperimentalDesign.allocationGain"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_transfer","target":"LT.lt.trans"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_transfer","target":"Function.update_self"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_transfer","target":"Function.update_of_ne"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_transfer","target":"Nat.cast_one"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_transfer","target":"Nat.cast_zero"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_transfer","target":"neg_eq_zero"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_transfer","target":"sub_eq_zero_of_eq"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_transfer","target":"Nat.cast_add"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_transfer","target":"LT.lt.trans_le"}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "root": "StatLean.ExperimentalDesign.allocationCost_sub_le",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.allocationCost_sub_le","label":"allocationCost_sub_le","full":"StatLean.ExperimentalDesign.allocationCost_sub_le","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.Stratified.Allocation"},
+    {"id":"StatLean.ExperimentalDesign.IsStratumAllocation","label":"IsStratumAllocation","full":"StatLean.ExperimentalDesign.IsStratumAllocation","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Allocation"},
+    {"id":"StatLean.ExperimentalDesign.allocationGain","label":"allocationGain","full":"StatLean.ExperimentalDesign.allocationGain","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Allocation"},
+    {"id":"StatLean.ExperimentalDesign.allocationCost","label":"allocationCost","full":"StatLean.ExperimentalDesign.allocationCost","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Stratified.Allocation"},
+    {"id":"sub_self","label":"sub_self","full":"sub_self","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Defs"},
+    {"id":"Finset.sum_congr","label":"sum_congr","full":"Finset.sum_congr","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Basic"},
+    {"id":"tsub_self","label":"tsub_self","full":"tsub_self","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Sub.Basic"},
+    {"id":"CharP.cast_eq_zero","label":"cast_eq_zero","full":"CharP.cast_eq_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.CharP.Defs"},
+    {"id":"CharP.ofCharZero","label":"ofCharZero","full":"CharP.ofCharZero","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.CharP.Defs"},
+    {"id":"Finset.sum_const_zero","label":"sum_const_zero","full":"Finset.sum_const_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Defs"},
+    {"id":"LE.le.trans","label":"trans","full":"LE.le.trans","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Basic"},
+    {"id":"mul_le_mul_of_nonneg_right","label":"mul_le_mul_of_nonneg_right","full":"mul_le_mul_of_nonneg_right","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.GroupWithZero.Defs"},
+    {"id":"le_of_not_gt","label":"le_of_not_gt","full":"le_of_not_gt","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Defs.LinearOrder"},
+    {"id":"Nat.cast_zero","label":"cast_zero","full":"Nat.cast_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"LT.lt.le","label":"le","full":"LT.lt.le","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.allocationCost_sub_le","target":"StatLean.ExperimentalDesign.IsStratumAllocation"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_sub_le","target":"StatLean.ExperimentalDesign.allocationGain"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_sub_le","target":"StatLean.ExperimentalDesign.allocationCost"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_sub_le","target":"sub_self"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_sub_le","target":"Finset.sum_congr"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_sub_le","target":"tsub_self"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_sub_le","target":"CharP.cast_eq_zero"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_sub_le","target":"CharP.ofCharZero"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_sub_le","target":"Finset.sum_const_zero"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_sub_le","target":"LE.le.trans"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_sub_le","target":"mul_le_mul_of_nonneg_right"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_sub_le","target":"le_of_not_gt"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_sub_le","target":"Nat.cast_zero"},
+    {"source":"StatLean.ExperimentalDesign.allocationCost_sub_le","target":"LT.lt.le"}
+  ]
+}

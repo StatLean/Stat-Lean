@@ -2535,6 +2535,11 @@
     "html": "H. Wold, *A Study in the Analysis of Stationary Time Series*, Almqvist & Wiksell, Uppsala, 1938."
   },
   {
+    "key": "wright2014",
+    "sortKey": "Wright",
+    "html": "T. Wright, \"A Simple Method of Exact Optimal Sample Allocation under Stratification with Any Mixed Constraint Patterns,\" U.S. Census Bureau, Research Report Series (Statistics #2014-07), 2014."
+  },
+  {
     "key": "yang-barron1999",
     "sortKey": "Yang",
     "html": "Y. Yang and A. Barron, \"Information-theoretic determination of minimax rates of convergence,\" *The Annals of Statistics* **27**(5), 1999, pp. 1564–1599."
