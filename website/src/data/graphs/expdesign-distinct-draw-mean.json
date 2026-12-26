@@ -1,0 +1,39 @@
+{
+  "root": "StatLean.ExperimentalDesign.drawMean_unbiased",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.drawMean_unbiased","label":"drawMean_unbiased","full":"StatLean.ExperimentalDesign.drawMean_unbiased","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.SurveySampling.DistinctSampling"},
+    {"id":"StatLean.ExperimentalDesign.LabelInvariant","label":"LabelInvariant","full":"StatLean.ExperimentalDesign.LabelInvariant","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.DistinctSampling"},
+    {"id":"StatLean.ExperimentalDesign.pmfExpect","label":"pmfExpect","full":"StatLean.ExperimentalDesign.pmfExpect","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.ForMathlib.PMFExpectation"},
+    {"id":"StatLean.ExperimentalDesign.drawMean","label":"drawMean","full":"StatLean.ExperimentalDesign.drawMean","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.DistinctSampling"},
+    {"id":"StatLean.ExperimentalDesign.populationMean","label":"populationMean","full":"StatLean.ExperimentalDesign.populationMean","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Core.FinitePopulation"},
+    {"id":"StatLean.ExperimentalDesign.distinctUnits","label":"distinctUnits","full":"StatLean.ExperimentalDesign.distinctUnits","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.DistinctSampling"},
+    {"id":"one_mul","label":"one_mul","full":"one_mul","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"},
+    {"id":"StatLean.ExperimentalDesign.pmfExpect_const","label":"pmfExpect_const","full":"StatLean.ExperimentalDesign.pmfExpect_const","kind":"repo","decl":"thm","module":"StatLean.ExperimentalDesign.ForMathlib.PMFExpectation"},
+    {"id":"Finset.sum_mul","label":"sum_mul","full":"Finset.sum_mul","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Ring.Finset"},
+    {"id":"StatLean.ExperimentalDesign.sum_pmf_toReal","label":"sum_pmf_toReal","full":"StatLean.ExperimentalDesign.sum_pmf_toReal","kind":"repo","decl":"thm","module":"StatLean.ExperimentalDesign.ForMathlib.PMFExpectation"},
+    {"id":"ENNReal.toReal_sum","label":"toReal_sum","full":"ENNReal.toReal_sum","kind":"mathlib","decl":"thm","module":"Mathlib.Basic.ENNReal.BigOperators"},
+    {"id":"PMF.apply_ne_top","label":"apply_ne_top","full":"PMF.apply_ne_top","kind":"mathlib","decl":"thm","module":"Mathlib.Probability.ProbabilityMassFunction.Basic"},
+    {"id":"tsum_fintype","label":"tsum_fintype","full":"tsum_fintype","kind":"mathlib","decl":"thm","module":"Mathlib.Topology.Algebra.InfiniteSum.Basic"},
+    {"id":"PMF.tsum_coe","label":"tsum_coe","full":"PMF.tsum_coe","kind":"mathlib","decl":"thm","module":"Mathlib.Probability.ProbabilityMassFunction.Basic"},
+    {"id":"ENNReal.toReal_one","label":"toReal_one","full":"ENNReal.toReal_one","kind":"mathlib","decl":"thm","module":"Mathlib.Basic.ENNReal.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.drawMean_unbiased","target":"StatLean.ExperimentalDesign.LabelInvariant"},
+    {"source":"StatLean.ExperimentalDesign.drawMean_unbiased","target":"StatLean.ExperimentalDesign.pmfExpect"},
+    {"source":"StatLean.ExperimentalDesign.drawMean_unbiased","target":"StatLean.ExperimentalDesign.drawMean"},
+    {"source":"StatLean.ExperimentalDesign.drawMean_unbiased","target":"StatLean.ExperimentalDesign.populationMean"},
+    {"source":"StatLean.ExperimentalDesign.drawMean_unbiased","target":"StatLean.ExperimentalDesign.distinctUnits"},
+    {"source":"StatLean.ExperimentalDesign.drawMean_unbiased","target":"one_mul"},
+    {"source":"StatLean.ExperimentalDesign.drawMean_unbiased","target":"StatLean.ExperimentalDesign.pmfExpect_const"},
+    {"source":"StatLean.ExperimentalDesign.drawMean","target":"StatLean.ExperimentalDesign.populationMean"},
+    {"source":"StatLean.ExperimentalDesign.pmfExpect_const","target":"StatLean.ExperimentalDesign.pmfExpect"},
+    {"source":"StatLean.ExperimentalDesign.pmfExpect_const","target":"Finset.sum_mul"},
+    {"source":"StatLean.ExperimentalDesign.pmfExpect_const","target":"StatLean.ExperimentalDesign.sum_pmf_toReal"},
+    {"source":"StatLean.ExperimentalDesign.pmfExpect_const","target":"one_mul"},
+    {"source":"StatLean.ExperimentalDesign.sum_pmf_toReal","target":"ENNReal.toReal_sum"},
+    {"source":"StatLean.ExperimentalDesign.sum_pmf_toReal","target":"PMF.apply_ne_top"},
+    {"source":"StatLean.ExperimentalDesign.sum_pmf_toReal","target":"tsum_fintype"},
+    {"source":"StatLean.ExperimentalDesign.sum_pmf_toReal","target":"PMF.tsum_coe"},
+    {"source":"StatLean.ExperimentalDesign.sum_pmf_toReal","target":"ENNReal.toReal_one"}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "root": "StatLean.ExperimentalDesign.labelInvariant_uniform",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.labelInvariant_uniform","label":"labelInvariant_uniform","full":"StatLean.ExperimentalDesign.labelInvariant_uniform","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.SurveySampling.DistinctSampling"},
+    {"id":"StatLean.ExperimentalDesign.LabelInvariant","label":"LabelInvariant","full":"StatLean.ExperimentalDesign.LabelInvariant","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.DistinctSampling"},
+    {"id":"PMF.uniform","label":"uniform","full":"PMF.uniform","kind":"repo","decl":"def","module":"StatLean.ForMathlib.UniformPMF"},
+    {"id":"PMF.uniform_apply","label":"uniform_apply","full":"PMF.uniform_apply","kind":"repo","decl":"thm","module":"StatLean.ForMathlib.UniformPMF"},
+    {"id":"PMF.uniformOn","label":"uniformOn","full":"PMF.uniformOn","kind":"repo","decl":"def","module":"StatLean.ForMathlib.UniformPMF"},
+    {"id":"Finset.univ_nonempty","label":"univ_nonempty","full":"Finset.univ_nonempty","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Finset.BooleanAlgebra"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.labelInvariant_uniform","target":"StatLean.ExperimentalDesign.LabelInvariant"},
+    {"source":"StatLean.ExperimentalDesign.labelInvariant_uniform","target":"PMF.uniform"},
+    {"source":"StatLean.ExperimentalDesign.labelInvariant_uniform","target":"PMF.uniform_apply"},
+    {"source":"PMF.uniform","target":"PMF.uniformOn"},
+    {"source":"PMF.uniform","target":"Finset.univ_nonempty"},
+    {"source":"PMF.uniform_apply","target":"PMF.uniform"}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "root": "StatLean.ExperimentalDesign.correctedDistinctVariance_observable",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.correctedDistinctVariance_observable","label":"correctedDistinctVariance_observable","full":"StatLean.ExperimentalDesign.correctedDistinctVariance_observable","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.SurveySampling.DistinctSampling"},
+    {"id":"StatLean.ExperimentalDesign.UsesDrawnResponses","label":"UsesDrawnResponses","full":"StatLean.ExperimentalDesign.UsesDrawnResponses","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.DistinctSampling"},
+    {"id":"StatLean.ExperimentalDesign.correctedDistinctVariance","label":"correctedDistinctVariance","full":"StatLean.ExperimentalDesign.correctedDistinctVariance","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.DistinctSampling"},
+    {"id":"StatLean.ExperimentalDesign.distinctUnits","label":"distinctUnits","full":"StatLean.ExperimentalDesign.distinctUnits","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.DistinctSampling"},
+    {"id":"Finset.mem_image","label":"mem_image","full":"Finset.mem_image","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Finset.Image"},
+    {"id":"StatLean.ExperimentalDesign.distinctMean","label":"distinctMean","full":"StatLean.ExperimentalDesign.distinctMean","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.DistinctSampling"},
+    {"id":"StatLean.ExperimentalDesign.sampleMean","label":"sampleMean","full":"StatLean.ExperimentalDesign.sampleMean","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Core.Design"},
+    {"id":"Finset.sum_congr","label":"sum_congr","full":"Finset.sum_congr","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Basic"},
+    {"id":"StatLean.ExperimentalDesign.singletonSampleProb","label":"singletonSampleProb","full":"StatLean.ExperimentalDesign.singletonSampleProb","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.DistinctSampling"},
+    {"id":"StatLean.ExperimentalDesign.distinctSampleVariance","label":"distinctSampleVariance","full":"StatLean.ExperimentalDesign.distinctSampleVariance","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.DistinctSampling"},
+    {"id":"StatLean.ExperimentalDesign.pmfExpect","label":"pmfExpect","full":"StatLean.ExperimentalDesign.pmfExpect","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.ForMathlib.PMFExpectation"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.correctedDistinctVariance_observable","target":"StatLean.ExperimentalDesign.UsesDrawnResponses"},
+    {"source":"StatLean.ExperimentalDesign.correctedDistinctVariance_observable","target":"StatLean.ExperimentalDesign.correctedDistinctVariance"},
+    {"source":"StatLean.ExperimentalDesign.correctedDistinctVariance_observable","target":"StatLean.ExperimentalDesign.distinctUnits"},
+    {"source":"StatLean.ExperimentalDesign.correctedDistinctVariance_observable","target":"Finset.mem_image"},
+    {"source":"StatLean.ExperimentalDesign.correctedDistinctVariance_observable","target":"StatLean.ExperimentalDesign.distinctMean"},
+    {"source":"StatLean.ExperimentalDesign.correctedDistinctVariance_observable","target":"StatLean.ExperimentalDesign.sampleMean"},
+    {"source":"StatLean.ExperimentalDesign.correctedDistinctVariance_observable","target":"Finset.sum_congr"},
+    {"source":"StatLean.ExperimentalDesign.correctedDistinctVariance_observable","target":"StatLean.ExperimentalDesign.singletonSampleProb"},
+    {"source":"StatLean.ExperimentalDesign.correctedDistinctVariance_observable","target":"StatLean.ExperimentalDesign.distinctSampleVariance"},
+    {"source":"StatLean.ExperimentalDesign.correctedDistinctVariance","target":"StatLean.ExperimentalDesign.singletonSampleProb"},
+    {"source":"StatLean.ExperimentalDesign.correctedDistinctVariance","target":"StatLean.ExperimentalDesign.distinctUnits"},
+    {"source":"StatLean.ExperimentalDesign.correctedDistinctVariance","target":"StatLean.ExperimentalDesign.distinctSampleVariance"},
+    {"source":"StatLean.ExperimentalDesign.distinctMean","target":"StatLean.ExperimentalDesign.sampleMean"},
+    {"source":"StatLean.ExperimentalDesign.distinctMean","target":"StatLean.ExperimentalDesign.distinctUnits"},
+    {"source":"StatLean.ExperimentalDesign.singletonSampleProb","target":"StatLean.ExperimentalDesign.pmfExpect"},
+    {"source":"StatLean.ExperimentalDesign.singletonSampleProb","target":"StatLean.ExperimentalDesign.distinctUnits"},
+    {"source":"StatLean.ExperimentalDesign.distinctSampleVariance","target":"StatLean.ExperimentalDesign.distinctUnits"},
+    {"source":"StatLean.ExperimentalDesign.distinctSampleVariance","target":"StatLean.ExperimentalDesign.distinctMean"}
+  ]
+}
