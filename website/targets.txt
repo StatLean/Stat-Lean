@@ -166,6 +166,16 @@ lecam-tv-le-hellinger	StatLean.Minimaxity.lecam_tv_le_hellinger
 kldiv-map-le	StatLean.Minimaxity.klDiv_map_le
 gaussian-location-minimax-rate	StatLean.Minimaxity.gaussian_location_minimax_rate
 uniform-location-minimax-rate	StatLean.Minimaxity.uniform_location_minimax_rate
+minimax-multinomial-prior	StatLean.Minimaxity.integral_multinomialRisk
+minimax-multinomial-lower	StatLean.Minimaxity.multinomialBound_le_of_risk_le
+minimax-multinomial-admissible	StatLean.Minimaxity.eq_multinomialShrink_of_risk_le
+minimax-multinomial-threshold	StatLean.Minimaxity.exists_sum_multinomialCenter_eq_one
+minimax-multinomial-risk	StatLean.Minimaxity.multinomialRisk_shrink
+minimax-multinomial-value	StatLean.Minimaxity.multinomial_minimax
+minimax-multinomial-unique	StatLean.Minimaxity.multinomial_minimax_iff
+minimax-multinomial-unit	StatLean.Minimaxity.multinomial_minimax_unit
+minimax-multinomial-alternative	StatLean.Minimaxity.exists_ne_multinomialShrink_minimax
+minimax-multinomial-kernels	StatLean.Minimaxity.minimaxRisk_multinomial
 linear-regression-minimax-rate	StatLean.Minimaxity.linear_regression_minimax_rate
 sparse-linear-regression-minimax-rate	StatLean.Minimaxity.sparse_linear_regression_minimax_rate
 pca-minimax-rate	StatLean.Minimaxity.pca_minimax_rate

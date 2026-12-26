@@ -23,6 +23,7 @@ import StatLean.Minimaxity.Fano.LocalPacking
 import StatLean.Minimaxity.Fano.YangBarron
 import StatLean.Minimaxity.Examples.GaussianLocation
 import StatLean.Minimaxity.Examples.UniformLocation
+import StatLean.Minimaxity.Examples.Multinomial
 import StatLean.Minimaxity.Examples.LinearRegression
 import StatLean.Minimaxity.Examples.SparseLinearRegression
 import StatLean.Minimaxity.Examples.PCA

@@ -500,6 +500,11 @@
     "html": "H. Kahn and A. W. Marshall, \"Methods of reducing sample size in Monte Carlo computations,\" *Journal of the Operations Research Society of America* **1**(5), 1953, pp. 263–278."
   },
   {
+    "key": "kairouz-bonawitz-ramage2016",
+    "sortKey": "Kairouz",
+    "html": "P. Kairouz, K. Bonawitz and D. Ramage, \"Discrete Distribution Estimation under Local Privacy,\" *Proceedings of the 33rd International Conference on Machine Learning*, PMLR **48** (2016), pp. 2436–2444, supplementary material, Appendix E."
+  },
+  {
     "key": "metropolis-ulam1949",
     "sortKey": "Metropolis",
     "html": "N. Metropolis and S. Ulam, \"The Monte Carlo method,\" *Journal of the American Statistical Association* **44**(247), 1949, pp. 335–341."
@@ -803,6 +808,11 @@
     "key": "dwass1957",
     "sortKey": "Dwass",
     "html": "M. Dwass, “Modified randomization tests for nonparametric hypotheses,” *Annals of Mathematical Statistics* **28** (1957), 181–187."
+  },
+  {
+    "key": "dykstra1990",
+    "sortKey": "Dykstra",
+    "html": "R. Dykstra, \"Minimax Estimation of a Mean Vector for Distributions on a Compact Set,\" *ASTIN Bulletin* **20**(2), 1990, pp. 173–179."
   },
   {
     "key": "dynkin1951",

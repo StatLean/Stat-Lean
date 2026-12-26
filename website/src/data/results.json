@@ -8785,6 +8785,554 @@
     ]
   },
   {
+    "id": "minimax-multinomial-prior",
+    "category": "minimaxity",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "integral_multinomialRisk",
+    "fullName": "StatLean.Minimaxity.integral_multinomialRisk",
+    "title": "Dirichlet Average Risk of a Multinomial Rule",
+    "citation": "Dykstra (1990), Theorem 2.1 and §3, example (1), p. 177 for the weighted problem, finite prior identity derived here",
+    "shortRef": "Dykstra (1990), §3",
+    "file": "StatLean/Minimaxity/Examples/Multinomial.lean",
+    "docGenUrl": "../docs/StatLean/Minimaxity/Examples/Multinomial.html#StatLean.Minimaxity.integral_multinomialRisk",
+    "informal": "<p>Observe <span data-link=\"hn\">$n\\ge 1$ independent draws</span> from a common distribution $q$ on $m\\ge 1$ labels. The parameter space is the probability simplex $\\Delta_m$, including its boundary. Write $x$ for the ordered sample and $T_i(x)$ for the count of label $i$.</p><p>For arbitrary real weights $w_i$ put $L(u,v)=\\sum_i w_i(u_i-v_i)^2$. A rule $d$ reports any real vector of length $m$ and has risk $R(q,d)=\\mathbb E_q L(d(X),q)$.</p><p>Let $p$ satisfy <span data-link=\"hp\">$p_i>0$ for all labels</span> and <span data-link=\"hs\">$\\sum_i p_i=1$</span>.</p><p>With $a=\\sqrt n$, define\n$$\\delta_{p,i}(x)=\\frac{T_i(x)+a p_i}{n+a},\\qquad\nB(p)=\\frac{\\sum_i w_i p_i(1-p_i)}{(1+a)^2}.$$</p><p>Give $q$ the Dirichlet law with parameters $a p_i$. Let $\\rho_p(x)=\\mathbb E[\\prod_i q_i^{T_i(x)}]$ be the prior probability of one ordered sample. Then $R(q,d)$ is integrable under the prior and\n$$\\mathbb E[R(q,d)]=B(p)+\\sum_x \\rho_p(x)L(d(x),\\delta_p(x)).$$</p>",
+    "summary": "The average risk splits into a constant and a predictive average of squared deviations.",
+    "leanSignature": "theorem integral_multinomialRisk (w : Fin (k + 1) → ℝ)\n    (d : (Fin n → Fin (k + 1)) → Fin (k + 1) → ℝ)\n    -- USER-INPUT: positive sample size.\n    (hn : 0 < n)\n    -- USER-INPUT: positive Dirichlet center.\n    (hp : ∀ i, 0 < p i)\n    -- USER-INPUT: the center has unit mass.\n    (hs : ∑ i, p i = 1) :\n    Integrable\n      (fun θ => multinomialRisk w (simplexExtend θ) d)\n        (dirichletMeasure (fun i => Real.sqrt n * p i)) ∧\n      (∫ θ, multinomialRisk w (simplexExtend θ) d\n      ∂dirichletMeasure (fun i => Real.sqrt n * p i)) =\n      multinomialBound w p n +\n        ∑ x, multinomialPredictive p x *\n          weightedSqLoss w (d x) (multinomialShrink p x)",
+    "formalizationNotes": "Multiplying the prior density by a sample likelihood adds its counts to the parameters. The normalizing constant ratio gives $\\rho_p(x)$, with no multinomial coefficient. Integrating the difference of two losses needs only the posterior first moment. The identity also holds with signed weights.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "hn : 0 < n",
+        "label": "positive sample size",
+        "note": "There is at least one observation."
+      },
+      {
+        "id": "hp",
+        "leanToken": "hp : ∀ i, 0 < p i",
+        "label": "positive center",
+        "note": "All coordinates of the prior center are strictly positive."
+      },
+      {
+        "id": "hs",
+        "leanToken": "hs : ∑ i, p i = 1",
+        "label": "normalized center",
+        "note": "The center coordinates sum to one."
+      }
+    ],
+    "reference": {
+      "formal": "R. Dykstra, \"Minimax Estimation of a Mean Vector for Distributions on a Compact Set,\" *ASTIN Bulletin* **20**(2), 1990, pp. 173–179.",
+      "pointer": "Theorem 2.1 and §3, example (1), p. 177 for the weighted problem, finite prior identity derived here",
+      "keys": [
+        "dykstra1990"
+      ]
+    },
+    "hasGraph": true,
+    "keywords": [
+      "multinomial distribution",
+      "Dirichlet distribution",
+      "prior predictive distribution"
+    ]
+  },
+  {
+    "id": "minimax-multinomial-lower",
+    "category": "minimaxity",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "multinomialBound_le_of_risk_le",
+    "fullName": "StatLean.Minimaxity.multinomialBound_le_of_risk_le",
+    "title": "A Multinomial Risk Lower Bound from Any Center",
+    "citation": "Dykstra (1990), Theorem 2.1 and §3, example (1), p. 177 for the weighted problem, interior bound and closure derived here",
+    "shortRef": "Dykstra (1990), §3",
+    "file": "StatLean/Minimaxity/Examples/Multinomial.lean",
+    "docGenUrl": "../docs/StatLean/Minimaxity/Examples/Multinomial.html#StatLean.Minimaxity.multinomialBound_le_of_risk_le",
+    "informal": "<p>Observe <span data-link=\"hn\">$n\\ge 1$ independent draws</span> from a common distribution $q$ on $m\\ge 1$ labels. The parameter space is the probability simplex $\\Delta_m$, including its boundary. Write $x$ for the ordered sample and $T_i(x)$ for the count of label $i$.</p><p>For <span data-link=\"hw\">weights $w_i>0$</span>, a deterministic rule $d$ reports any real vector of length $m$. Its risk is\n$$R(q,d)=\\mathbb E_q\\!\\left[\\sum_i w_i(d_i(X)-q_i)^2\\right].$$</p><p>Let $p$ satisfy <span data-link=\"hp\">$p_i\\ge 0$ for all labels</span> and <span data-link=\"hs\">$\\sum_i p_i=1$</span>.</p><p>If $b$ is a real number and <span data-link=\"hd\">$R(q,d)\\le b$ for every $q\\in\\Delta_m$ with all $q_i>0$</span>, then\n$$b\\ge\\frac{\\sum_i w_i p_i(1-p_i)}{(1+\\sqrt n)^2}.$$</p>",
+    "summary": "Risk control for strictly positive laws gives a lower bound even at centers with zero coordinates.",
+    "leanSignature": "theorem multinomialBound_le_of_risk_le\n    -- USER-INPUT: positive sample size.\n    (hn : 0 < n)\n    -- USER-INPUT: positive loss weights.\n    (hw : ∀ i, 0 < w i)\n    -- USER-INPUT: nonnegative center, possibly on a face.\n    (hp : ∀ i, 0 ≤ p i)\n    -- USER-INPUT: unit mass.\n    (hs : ∑ i, p i = 1)\n    -- USER-INPUT: uniform bound on the open simplex.\n    (hd : ∀ q, (∀ i, 0 < q i) → ∑ i, q i = 1 →\n      multinomialRisk w q d ≤ b) :\n    multinomialBound w p n ≤ b",
+    "formalizationNotes": "First average the risk using positive Dirichlet parameters with total concentration $\\sqrt n$. Apply this bound at $(p_i+s)/(1+ms)$ and let $s$ decrease to zero. This step does not require a Dirichlet density with zero parameters.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "hn : 0 < n",
+        "label": "positive sample size",
+        "note": "There is at least one observation."
+      },
+      {
+        "id": "hw",
+        "leanToken": "hw : ∀ i, 0 < w i",
+        "label": "positive weights",
+        "note": "Each coordinate has a strictly positive weight $w_i$."
+      },
+      {
+        "id": "hp",
+        "leanToken": "hp : ∀ i, 0 ≤ p i",
+        "label": "nonnegative center",
+        "note": "Each center coordinate is nonnegative, allowing zeros."
+      },
+      {
+        "id": "hs",
+        "leanToken": "hs : ∑ i, p i = 1",
+        "label": "normalized center",
+        "note": "The center coordinates sum to one."
+      },
+      {
+        "id": "hd",
+        "leanToken": "hd : ∀ q",
+        "label": "interior risk bound",
+        "note": "The risk of $d$ is bounded above by $b$ at every strictly positive probability vector."
+      }
+    ],
+    "reference": {
+      "formal": "R. Dykstra, \"Minimax Estimation of a Mean Vector for Distributions on a Compact Set,\" *ASTIN Bulletin* **20**(2), 1990, pp. 173–179.",
+      "pointer": "Theorem 2.1 and §3, example (1), p. 177 for the weighted problem, interior bound and closure derived here",
+      "keys": [
+        "dykstra1990"
+      ]
+    },
+    "hasGraph": true,
+    "keywords": [
+      "multinomial distribution",
+      "minimax lower bound",
+      "Dirichlet distribution"
+    ]
+  },
+  {
+    "id": "minimax-multinomial-admissible",
+    "category": "minimaxity",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "eq_multinomialShrink_of_risk_le",
+    "fullName": "StatLean.Minimaxity.eq_multinomialShrink_of_risk_le",
+    "title": "Admissibility of Multinomial Shrinkage at Boundary Centers",
+    "citation": "Dykstra (1990), Theorem 2.1 and §3, example (1), p. 177 for the weighted problem, pointwise identification derived here",
+    "shortRef": "Dykstra (1990), §3",
+    "file": "StatLean/Minimaxity/Examples/Multinomial.lean",
+    "docGenUrl": "../docs/StatLean/Minimaxity/Examples/Multinomial.html#StatLean.Minimaxity.eq_multinomialShrink_of_risk_le",
+    "informal": "<p>Observe <span data-link=\"hn\">$n\\ge 1$ independent draws</span> from a common distribution $q$ on $m\\ge 1$ labels. The parameter space is the probability simplex $\\Delta_m$, including its boundary. Write $x$ for the ordered sample and $T_i(x)$ for the count of label $i$.</p><p>For <span data-link=\"hw\">weights $w_i>0$</span>, a deterministic rule $d$ reports any real vector of length $m$. Its risk is\n$$R(q,d)=\\mathbb E_q\\!\\left[\\sum_i w_i(d_i(X)-q_i)^2\\right].$$</p><p>Let $p$ satisfy <span data-link=\"hp\">$p_i\\ge 0$ for all labels</span> and <span data-link=\"hs\">$\\sum_i p_i=1$</span>.</p><p>With $a=\\sqrt n$, define\n$$\\delta_{p,i}(x)=\\frac{T_i(x)+a p_i}{n+a},\\qquad\nB(p)=\\frac{\\sum_i w_i p_i(1-p_i)}{(1+a)^2}.$$</p><p>Suppose <span data-link=\"hd\">$R(q,d)\\le R(q,\\delta_p)$ for every $q\\in\\Delta_m$ with strictly positive coordinates</span>. Then\n$$d(x)=\\delta_p(x)\\quad\\text{for every ordered sample }x.$$</p>",
+    "summary": "A risk comparison on the open simplex identifies the rule on every ordered sample.",
+    "leanSignature": "theorem eq_multinomialShrink_of_risk_le\n    -- USER-INPUT: positive sample size.\n    (hn : 0 < n)\n    -- USER-INPUT: positive loss weights.\n    (hw : ∀ i, 0 < w i)\n    -- USER-INPUT: nonnegative center.\n    (hp : ∀ i, 0 ≤ p i)\n    -- USER-INPUT: normalized center.\n    (hs : ∑ i, p i = 1)\n    -- USER-INPUT: comparison at every interior law.\n    (hd : ∀ q, (∀ i, 0 < q i) → ∑ i, q i = 1 →\n      multinomialRisk w q d ≤\n        multinomialRisk w q (multinomialShrink (n := n) p)) :\n    d = multinomialShrink p",
+    "formalizationNotes": "At any sample on which the rules differ, a center sufficiently close to $p$ makes its shrinkage estimate closer to $\\delta_p$ than to $d$ in weighted squared distance. Finiteness gives a single strictly positive center that works for all such samples. Its Dirichlet average would contradict the risk comparison.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "hn : 0 < n",
+        "label": "positive sample size",
+        "note": "There is at least one observation."
+      },
+      {
+        "id": "hw",
+        "leanToken": "hw : ∀ i, 0 < w i",
+        "label": "positive weights",
+        "note": "Each coordinate has a strictly positive weight $w_i$."
+      },
+      {
+        "id": "hp",
+        "leanToken": "hp : ∀ i, 0 ≤ p i",
+        "label": "nonnegative center",
+        "note": "Each center coordinate is nonnegative, allowing zeros."
+      },
+      {
+        "id": "hs",
+        "leanToken": "hs : ∑ i, p i = 1",
+        "label": "normalized center",
+        "note": "The center coordinates sum to one."
+      },
+      {
+        "id": "hd",
+        "leanToken": "hd : ∀ q",
+        "label": "interior comparison",
+        "note": "At every strictly positive probability vector, the risk of $d$ is at most that of $\\delta_p$."
+      }
+    ],
+    "reference": {
+      "formal": "R. Dykstra, \"Minimax Estimation of a Mean Vector for Distributions on a Compact Set,\" *ASTIN Bulletin* **20**(2), 1990, pp. 173–179.",
+      "pointer": "Theorem 2.1 and §3, example (1), p. 177 for the weighted problem, pointwise identification derived here",
+      "keys": [
+        "dykstra1990"
+      ]
+    },
+    "hasGraph": true,
+    "keywords": [
+      "multinomial distribution",
+      "admissibility",
+      "shrinkage estimator"
+    ]
+  },
+  {
+    "id": "minimax-multinomial-threshold",
+    "category": "minimaxity",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "exists_sum_multinomialCenter_eq_one",
+    "fullName": "StatLean.Minimaxity.exists_sum_multinomialCenter_eq_one",
+    "title": "A Normalizing Threshold for Multinomial Shrinkage",
+    "citation": "Dykstra (1990), Theorem 2.1 and §3, example (1), p. 177 for the weighted problem, threshold construction derived here",
+    "shortRef": "Dykstra (1990), §3",
+    "file": "StatLean/Minimaxity/Examples/Multinomial.lean",
+    "docGenUrl": "../docs/StatLean/Minimaxity/Examples/Multinomial.html#StatLean.Minimaxity.exists_sum_multinomialCenter_eq_one",
+    "informal": "<p>For $m\\ge 1$ labels, take <span data-link=\"hw\">strictly positive weights $w_i$</span> in the squared loss $\\sum_i w_i(u_i-q_i)^2$ for estimating the probability vector $q$. There is a real number $t$ such that\n$$\\sum_{i=1}^m \\max\\!\\left\\{0,\\frac{w_i-t}{2w_i}\\right\\}=1.$$\nThe summands therefore form a probability vector.</p>",
+    "summary": "A single threshold normalizes the center for any positive loss weights.",
+    "leanSignature": "theorem exists_sum_multinomialCenter_eq_one\n    -- USER-INPUT: positive loss weights.\n    (hw : ∀ i, 0 < w i) :\n    ∃ t, ∑ i, multinomialCenter w t i = 1",
+    "formalizationNotes": "The sum is continuous. With $W=\\max_i w_i$, it vanishes at $W$ and is at least one at $-W$. The positive part allows a solution on a face of the simplex.",
+    "hypotheses": [
+      {
+        "id": "hw",
+        "leanToken": "hw : ∀ i, 0 < w i",
+        "label": "positive weights",
+        "note": "Each coordinate has a strictly positive weight $w_i$."
+      }
+    ],
+    "reference": {
+      "formal": "R. Dykstra, \"Minimax Estimation of a Mean Vector for Distributions on a Compact Set,\" *ASTIN Bulletin* **20**(2), 1990, pp. 173–179.",
+      "pointer": "Theorem 2.1 and §3, example (1), p. 177 for the weighted problem, threshold construction derived here",
+      "keys": [
+        "dykstra1990"
+      ]
+    },
+    "hasGraph": true,
+    "keywords": [
+      "multinomial distribution",
+      "shrinkage estimator",
+      "minimax risk"
+    ]
+  },
+  {
+    "id": "minimax-multinomial-risk",
+    "category": "minimaxity",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "multinomialRisk_shrink",
+    "fullName": "StatLean.Minimaxity.multinomialRisk_shrink",
+    "title": "Exact Risk of Thresholded Multinomial Shrinkage",
+    "citation": "Dykstra (1990), Theorem 2.1 and §3, example (1), p. 177 for the weighted problem, exact deficit derived here",
+    "shortRef": "Dykstra (1990), §3",
+    "file": "StatLean/Minimaxity/Examples/Multinomial.lean",
+    "docGenUrl": "../docs/StatLean/Minimaxity/Examples/Multinomial.html#StatLean.Minimaxity.multinomialRisk_shrink",
+    "informal": "<p>Observe <span data-link=\"hn\">$n\\ge 1$ independent draws</span> from a common distribution $q$ on $m\\ge 1$ labels. The probabilities satisfy <span data-link=\"hq\">$q_i\\ge 0$</span> and <span data-link=\"hs\">$\\sum_i q_i=1$</span>. Write $x$ for the ordered sample and $T_i(x)$ for the count of label $i$.</p><p>For <span data-link=\"hw\">weights $w_i>0$</span>, a deterministic rule $d$ reports any real vector of length $m$. Its risk is\n$$R(q,d)=\\mathbb E_q\\!\\left[\\sum_i w_i(d_i(X)-q_i)^2\\right].$$</p><p>Choose a real threshold $t$ so that\n$$p_i=\\max\\!\\left\\{0,\\frac{w_i-t}{2w_i}\\right\\}$$\nsatisfies <span data-link=\"ht\">$\\sum_i p_i=1$</span>.</p><p>With $a=\\sqrt n$, define\n$$\\delta_{p,i}(x)=\\frac{T_i(x)+a p_i}{n+a},\\qquad\nB(p)=\\frac{\\sum_i w_i p_i(1-p_i)}{(1+a)^2}.$$</p><p>The exact risk is\n$$R(q,\\delta_p)=B(p)-\\frac{\\sum_i\\max\\{0,t-w_i\\}\\,q_i}{(1+a)^2}.$$</p>",
+    "summary": "Only labels with weight strictly below the threshold can lower the risk from its maximum.",
+    "leanSignature": "theorem multinomialRisk_shrink {q : Fin (k + 1) → ℝ}\n    -- USER-INPUT: positive sample size.\n    (hn : 0 < n)\n    -- USER-INPUT: positive loss weights.\n    (hw : ∀ i, 0 < w i)\n    -- USER-INPUT: a threshold that normalizes the center.\n    (ht : ∑ i, multinomialCenter w t i = 1)\n    -- USER-INPUT: nonnegative true probabilities.\n    (hq : ∀ i, 0 ≤ q i)\n    -- USER-INPUT: the true probabilities sum to one.\n    (hs : ∑ i, q i = 1) :\n    multinomialRisk w q\n      (multinomialShrink (n := n) (multinomialCenter w t)) =\n      multinomialBound w (multinomialCenter w t) n -\n        (∑ i, max 0 (t - w i) * q i) / (1 + Real.sqrt n) ^ 2",
+    "formalizationNotes": "Each count has mean $nq_i$ and variance $nq_i(1-q_i)$. Combining these marginal moments cancels the quadratic terms in $q_i$. The slope on coordinates with $p_i>0$ is $t/(1+\\sqrt n)^2$. Counts of different labels need not be independent.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "hn : 0 < n",
+        "label": "positive sample size",
+        "note": "There is at least one observation."
+      },
+      {
+        "id": "hw",
+        "leanToken": "hw : ∀ i, 0 < w i",
+        "label": "positive weights",
+        "note": "Each coordinate has a strictly positive weight $w_i$."
+      },
+      {
+        "id": "ht",
+        "leanToken": "ht : ∑ i, multinomialCenter w t i = 1",
+        "label": "normalizing threshold",
+        "note": "The real number $t$ makes the thresholded coordinates sum to one."
+      },
+      {
+        "id": "hq",
+        "leanToken": "hq : ∀ i, 0 ≤ q i",
+        "label": "nonnegative probabilities",
+        "note": "Any label may have zero probability."
+      },
+      {
+        "id": "hs",
+        "leanToken": "hs : ∑ i, q i = 1",
+        "label": "unit mass",
+        "note": "The true probabilities sum to one."
+      }
+    ],
+    "reference": {
+      "formal": "R. Dykstra, \"Minimax Estimation of a Mean Vector for Distributions on a Compact Set,\" *ASTIN Bulletin* **20**(2), 1990, pp. 173–179.",
+      "pointer": "Theorem 2.1 and §3, example (1), p. 177 for the weighted problem, exact deficit derived here",
+      "keys": [
+        "dykstra1990"
+      ]
+    },
+    "hasGraph": true,
+    "keywords": [
+      "multinomial distribution",
+      "mean squared error",
+      "shrinkage estimator"
+    ]
+  },
+  {
+    "id": "minimax-multinomial-value",
+    "category": "minimaxity",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "multinomial_minimax",
+    "fullName": "StatLean.Minimaxity.multinomial_minimax",
+    "title": "Exact Weighted Minimax Risk for Multinomial Probabilities",
+    "citation": "Dykstra (1990), Theorem 2.1 and §3, example (1), p. 177 for the weighted problem, threshold extension derived here",
+    "shortRef": "Dykstra (1990), §3",
+    "file": "StatLean/Minimaxity/Examples/Multinomial.lean",
+    "docGenUrl": "../docs/StatLean/Minimaxity/Examples/Multinomial.html#StatLean.Minimaxity.multinomial_minimax",
+    "informal": "<p>Observe <span data-link=\"hn\">$n\\ge 1$ independent draws</span> from a common distribution $q$ on $m\\ge 1$ labels. The parameter space is the probability simplex $\\Delta_m$, including its boundary. Write $x$ for the ordered sample and $T_i(x)$ for the count of label $i$.</p><p>For <span data-link=\"hw\">weights $w_i>0$</span>, a deterministic rule $d$ reports any real vector of length $m$. Its risk is\n$$R(q,d)=\\mathbb E_q\\!\\left[\\sum_i w_i(d_i(X)-q_i)^2\\right].$$</p><p>Choose a real threshold $t$ so that\n$$p_i=\\max\\!\\left\\{0,\\frac{w_i-t}{2w_i}\\right\\}$$\nsatisfies <span data-link=\"ht\">$\\sum_i p_i=1$</span>.</p><p>With $a=\\sqrt n$, define\n$$\\delta_{p,i}(x)=\\frac{T_i(x)+a p_i}{n+a},\\qquad\nB(p)=\\frac{\\sum_i w_i p_i(1-p_i)}{(1+a)^2}.$$</p><p>For every sample, $\\delta_p(x)\\in\\Delta_m$. For every $q\\in\\Delta_m$,\n$$R(q,\\delta_p)\\le R(p,\\delta_p)=B(p).$$\nAmong all deterministic rules, including those using the order of observations,\n$$\\min_d\\ \\sup_{q\\in\\Delta_m}R(q,d)=B(p).$$</p>",
+    "summary": "The thresholded rule outputs probabilities and attains the least possible uniform risk bound.",
+    "leanSignature": "theorem multinomial_minimax\n    -- USER-INPUT: positive sample size.\n    (hn : 0 < n)\n    -- USER-INPUT: positive loss weights.\n    (hw : ∀ i, 0 < w i)\n    -- USER-INPUT: threshold chosen to give unit mass.\n    (ht : ∑ i, multinomialCenter w t i = 1) :\n    let p := multinomialCenter w t\n    let d := multinomialShrink (n := n) p\n    (∀ x, (∀ i, 0 ≤ d x i) ∧ ∑ i, d x i = 1) ∧\n      (∀ q, (∀ i, 0 ≤ q i) → ∑ i, q i = 1 →\n        multinomialRisk w q d ≤ multinomialBound w p n) ∧\n      multinomialRisk w p d = multinomialBound w p n ∧\n      IsLeast (multinomialBounds w n) (multinomialBound w p n)",
+    "formalizationNotes": "The formal conclusion takes the least element of the set of achievable uniform bounds. The upper bound uses the exact risk, and the lower bound uses Dirichlet averages approaching the center from the interior. Truncation handles weights for which the unconstrained formula would have a negative coordinate.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "hn : 0 < n",
+        "label": "positive sample size",
+        "note": "There is at least one observation."
+      },
+      {
+        "id": "hw",
+        "leanToken": "hw : ∀ i, 0 < w i",
+        "label": "positive weights",
+        "note": "Each coordinate has a strictly positive weight $w_i$."
+      },
+      {
+        "id": "ht",
+        "leanToken": "ht : ∑ i, multinomialCenter w t i = 1",
+        "label": "normalizing threshold",
+        "note": "The real number $t$ makes the thresholded coordinates sum to one."
+      }
+    ],
+    "reference": {
+      "formal": "R. Dykstra, \"Minimax Estimation of a Mean Vector for Distributions on a Compact Set,\" *ASTIN Bulletin* **20**(2), 1990, pp. 173–179.",
+      "pointer": "Theorem 2.1 and §3, example (1), p. 177 for the weighted problem, threshold extension derived here",
+      "keys": [
+        "dykstra1990",
+        "kairouz-bonawitz-ramage2016"
+      ],
+      "biblio": "Kairouz, Bonawitz and Ramage (2016) give the equal-weight rule in Appendix E of the supplement."
+    },
+    "hasGraph": true,
+    "keywords": [
+      "multinomial distribution",
+      "minimax risk",
+      "shrinkage estimator"
+    ]
+  },
+  {
+    "id": "minimax-multinomial-unique",
+    "category": "minimaxity",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "multinomial_minimax_iff",
+    "fullName": "StatLean.Minimaxity.multinomial_minimax_iff",
+    "title": "Uniqueness at a Multinomial Threshold Tie",
+    "citation": "Dykstra (1990), Theorem 2.1 and §3, example (1), p. 177 for the weighted problem, uniqueness including ties derived here",
+    "shortRef": "Dykstra (1990), §3",
+    "file": "StatLean/Minimaxity/Examples/Multinomial.lean",
+    "docGenUrl": "../docs/StatLean/Minimaxity/Examples/Multinomial.html#StatLean.Minimaxity.multinomial_minimax_iff",
+    "informal": "<p>Observe <span data-link=\"hn\">$n\\ge 1$ independent draws</span> from a common distribution $q$ on $m\\ge 1$ labels. The parameter space is the probability simplex $\\Delta_m$, including its boundary. Write $x$ for the ordered sample and $T_i(x)$ for the count of label $i$.</p><p>For <span data-link=\"hw\">weights $w_i>0$</span>, a deterministic rule $d$ reports any real vector of length $m$. Its risk is\n$$R(q,d)=\\mathbb E_q\\!\\left[\\sum_i w_i(d_i(X)-q_i)^2\\right].$$</p><p>Choose a real threshold $t$ so that\n$$p_i=\\max\\!\\left\\{0,\\frac{w_i-t}{2w_i}\\right\\}$$\nsatisfies <span data-link=\"ht\">$\\sum_i p_i=1$</span>.</p><p>With $a=\\sqrt n$, define\n$$\\delta_{p,i}(x)=\\frac{T_i(x)+a p_i}{n+a},\\qquad\nB(p)=\\frac{\\sum_i w_i p_i(1-p_i)}{(1+a)^2}.$$</p><p>Assume <span data-link=\"hmin\">$t\\le w_i$ for every label</span>, allowing equality. A deterministic rule $d$ satisfies\n$$R(q,d)\\le B(p)\\quad\\text{for every }q\\in\\Delta_m$$\nif and only if $d(x)=\\delta_p(x)$ for every sample $x$.</p>",
+    "summary": "A zero center coordinate can coexist with a unique deterministic minimax rule.",
+    "leanSignature": "theorem multinomial_minimax_iff\n    (d : (Fin n → Fin (k + 1)) → Fin (k + 1) → ℝ)\n    -- USER-INPUT: positive sample size.\n    (hn : 0 < n)\n    -- USER-INPUT: positive loss weights.\n    (hw : ∀ i, 0 < w i)\n    -- USER-INPUT: a normalized threshold center.\n    (ht : ∑ i, multinomialCenter w t i = 1)\n    -- USER-INPUT: no weight is below the threshold.\n    (hmin : ∀ i, t ≤ w i) :\n    (∀ q, (∀ i, 0 ≤ q i) → ∑ i, q i = 1 →\n      multinomialRisk w q d ≤\n        multinomialBound w (multinomialCenter w t) n) ↔\n        d = multinomialShrink (multinomialCenter w t)",
+    "formalizationNotes": "The threshold rule has constant risk when no weight falls strictly below $t$. Its admissibility against comparisons on the interior gives equality of the rules even when some $p_i$ vanish.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "hn : 0 < n",
+        "label": "positive sample size",
+        "note": "There is at least one observation."
+      },
+      {
+        "id": "hw",
+        "leanToken": "hw : ∀ i, 0 < w i",
+        "label": "positive weights",
+        "note": "Each coordinate has a strictly positive weight $w_i$."
+      },
+      {
+        "id": "ht",
+        "leanToken": "ht : ∑ i, multinomialCenter w t i = 1",
+        "label": "normalizing threshold",
+        "note": "The real number $t$ makes the thresholded coordinates sum to one."
+      },
+      {
+        "id": "hmin",
+        "leanToken": "hmin : ∀ i, t ≤ w i",
+        "label": "no strict clipping",
+        "note": "Each weight is at least the threshold, with equality allowed."
+      }
+    ],
+    "reference": {
+      "formal": "R. Dykstra, \"Minimax Estimation of a Mean Vector for Distributions on a Compact Set,\" *ASTIN Bulletin* **20**(2), 1990, pp. 173–179.",
+      "pointer": "Theorem 2.1 and §3, example (1), p. 177 for the weighted problem, uniqueness including ties derived here",
+      "keys": [
+        "dykstra1990"
+      ]
+    },
+    "hasGraph": true,
+    "keywords": [
+      "multinomial distribution",
+      "minimax risk",
+      "admissibility"
+    ]
+  },
+  {
+    "id": "minimax-multinomial-unit",
+    "category": "minimaxity",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "multinomial_minimax_unit",
+    "fullName": "StatLean.Minimaxity.multinomial_minimax_unit",
+    "title": "Unique Minimax Rule for Unweighted Multinomial Loss",
+    "citation": "Kairouz et al. (2016), Appendix E, p. 5, (25)–(26) for the rule and risk, uniqueness derived here",
+    "shortRef": "Kairouz et al. (2016), App. E",
+    "file": "StatLean/Minimaxity/Examples/Multinomial.lean",
+    "docGenUrl": "../docs/StatLean/Minimaxity/Examples/Multinomial.html#StatLean.Minimaxity.multinomial_minimax_unit",
+    "informal": "<p>Observe <span data-link=\"hn\">$n\\ge 1$ independent draws</span> from a common distribution $q$ on $m\\ge 1$ labels. The parameter space is the probability simplex $\\Delta_m$, including its boundary. Write $x$ for the ordered sample and $T_i(x)$ for the count of label $i$.</p><p>For a deterministic rule $d$ with any real vector output of length $m$, let $R(q,d)=\\mathbb E_q[\\sum_i(d_i(X)-q_i)^2]$. The smallest achievable uniform upper bound is\n$$\\min_d\\ \\sup_{q\\in\\Delta_m} R(q,d)=\\frac{1-1/m}{(1+\\sqrt n)^2}.$$\nA rule has risk at most this bound for all $q$ if and only if, on every sample and for every label,\n$$d_i(x)=\\frac{T_i(x)+\\sqrt n/m}{n+\\sqrt n}.$$</p>",
+    "summary": "Adding a total pseudocount equal to the square root of the sample size is uniquely minimax.",
+    "leanSignature": "theorem multinomial_minimax_unit (k : ℕ)\n    -- USER-INPUT: positive sample size.\n    (hn : 0 < n) :\n    let w : Fin (k + 1) → ℝ := fun _ => 1\n    let p : Fin (k + 1) → ℝ := fun _ => 1 / ((k : ℝ) + 1)\n    let b := (1 - 1 / ((k : ℝ) + 1)) / (1 + Real.sqrt n) ^ 2\n    IsLeast (multinomialBounds w n) b ∧\n      ∀ d : (Fin n → Fin (k + 1)) → Fin (k + 1) → ℝ,\n        (∀ q, (∀ i, 0 ≤ q i) → ∑ i, q i = 1 →\n          multinomialRisk w q d ≤ b) ↔\n          d = multinomialShrink p",
+    "formalizationNotes": "Unit weights give threshold $1-2/m$ and center $(1/m,\\ldots,1/m)$. The finite-sample lower bound ranges over all ordered-sample rules. The one-label case has value zero.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "hn : 0 < n",
+        "label": "positive sample size",
+        "note": "There is at least one observation."
+      }
+    ],
+    "reference": {
+      "formal": "P. Kairouz, K. Bonawitz and D. Ramage, \"Discrete Distribution Estimation under Local Privacy,\" *Proceedings of the 33rd International Conference on Machine Learning*, PMLR **48** (2016), pp. 2436–2444, supplementary material, Appendix E.",
+      "pointer": "Appendix E, p. 5, (25)–(26) for the rule and risk, uniqueness derived here",
+      "keys": [
+        "kairouz-bonawitz-ramage2016",
+        "dykstra1990"
+      ],
+      "biblio": "Dykstra (1990) treats estimation of mean vectors on compact sets, including a weighted multinomial example."
+    },
+    "hasGraph": true,
+    "keywords": [
+      "multinomial distribution",
+      "minimax risk",
+      "shrinkage estimator"
+    ]
+  },
+  {
+    "id": "minimax-multinomial-alternative",
+    "category": "minimaxity",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "exists_ne_multinomialShrink_minimax",
+    "fullName": "StatLean.Minimaxity.exists_ne_multinomialShrink_minimax",
+    "title": "Nonuniqueness under Strict Multinomial Clipping",
+    "citation": "Dykstra (1990), Theorem 2.1 and §3, example (1), p. 177 for the weighted problem, second minimax rule derived here",
+    "shortRef": "Dykstra (1990), §3",
+    "file": "StatLean/Minimaxity/Examples/Multinomial.lean",
+    "docGenUrl": "../docs/StatLean/Minimaxity/Examples/Multinomial.html#StatLean.Minimaxity.exists_ne_multinomialShrink_minimax",
+    "informal": "<p>Observe <span data-link=\"hn\">$n\\ge 1$ independent draws</span> from a common distribution $q$ on $m\\ge 1$ labels. The parameter space is the probability simplex $\\Delta_m$, including its boundary. Write $x$ for the ordered sample and $T_i(x)$ for the count of label $i$.</p><p>For <span data-link=\"hw\">weights $w_i>0$</span>, a deterministic rule $d$ reports any real vector of length $m$. Its risk is\n$$R(q,d)=\\mathbb E_q\\!\\left[\\sum_i w_i(d_i(X)-q_i)^2\\right].$$</p><p>Choose a real threshold $t$ so that\n$$p_i=\\max\\!\\left\\{0,\\frac{w_i-t}{2w_i}\\right\\}$$\nsatisfies <span data-link=\"ht\">$\\sum_i p_i=1$</span>.</p><p>With $a=\\sqrt n$, define\n$$\\delta_{p,i}(x)=\\frac{T_i(x)+a p_i}{n+a},\\qquad\nB(p)=\\frac{\\sum_i w_i p_i(1-p_i)}{(1+a)^2}.$$</p><p>Suppose <span data-link=\"hj\">some label $j$ has $t>w_j$</span>. There exists a deterministic rule $d$ differing from $\\delta_p$ on at least one sample, with $d(x)\\in\\Delta_m$ on every sample, such that\n$$R(q,d)\\le B(p)\\quad\\text{for every }q\\in\\Delta_m.$$</p>",
+    "summary": "Strictly clipping one coordinate permits another probability-valued minimax rule.",
+    "leanSignature": "theorem exists_ne_multinomialShrink_minimax {j : Fin (k + 1)}\n    -- USER-INPUT: positive sample size.\n    (hn : 0 < n)\n    -- USER-INPUT: positive loss weights.\n    (hw : ∀ i, 0 < w i)\n    -- USER-INPUT: threshold chosen to give unit mass.\n    (ht : ∑ i, multinomialCenter w t i = 1)\n    -- USER-INPUT: a strictly clipped label.\n    (hj : w j < t) :\n    let p := multinomialCenter w t\n    ∃ d : (Fin n → Fin (k + 1)) → Fin (k + 1) → ℝ,\n      d ≠ multinomialShrink p ∧\n        (∀ x, (∀ i, 0 ≤ d x i) ∧ ∑ i, d x i = 1) ∧\n        ∀ q, (∀ i, 0 ≤ q i) → ∑ i, q i = 1 →\n          multinomialRisk w q d ≤ multinomialBound w p n",
+    "formalizationNotes": "Move $\\delta_p(x)$ toward $p$ by a small fixed multiple of the observed frequency $T_j(x)/n$. The additional risk is bounded by $(t-w_j)q_j/(1+\\sqrt n)^2$, which is available in the exact risk deficit. The rules differ on the sample consisting entirely of label $j$.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "hn : 0 < n",
+        "label": "positive sample size",
+        "note": "There is at least one observation."
+      },
+      {
+        "id": "hw",
+        "leanToken": "hw : ∀ i, 0 < w i",
+        "label": "positive weights",
+        "note": "Each coordinate has a strictly positive weight $w_i$."
+      },
+      {
+        "id": "ht",
+        "leanToken": "ht : ∑ i, multinomialCenter w t i = 1",
+        "label": "normalizing threshold",
+        "note": "The real number $t$ makes the thresholded coordinates sum to one."
+      },
+      {
+        "id": "hj",
+        "leanToken": "hj : w j < t",
+        "label": "strict clipping",
+        "note": "Some label $j$ has weight strictly smaller than the threshold."
+      }
+    ],
+    "reference": {
+      "formal": "R. Dykstra, \"Minimax Estimation of a Mean Vector for Distributions on a Compact Set,\" *ASTIN Bulletin* **20**(2), 1990, pp. 173–179.",
+      "pointer": "Theorem 2.1 and §3, example (1), p. 177 for the weighted problem, second minimax rule derived here",
+      "keys": [
+        "dykstra1990"
+      ]
+    },
+    "hasGraph": true,
+    "keywords": [
+      "multinomial distribution",
+      "minimax risk",
+      "shrinkage estimator"
+    ]
+  },
+  {
+    "id": "minimax-multinomial-kernels",
+    "category": "minimaxity",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "minimaxRisk_multinomial",
+    "fullName": "StatLean.Minimaxity.minimaxRisk_multinomial",
+    "title": "Multinomial Minimax Risk over Randomized Rules",
+    "citation": "Dykstra (1990), Theorem 2.1 and §3, example (1), p. 177 for the weighted problem, Markov kernel formulation derived here",
+    "shortRef": "Dykstra (1990), §3",
+    "file": "StatLean/Minimaxity/Examples/Multinomial.lean",
+    "docGenUrl": "../docs/StatLean/Minimaxity/Examples/Multinomial.html#StatLean.Minimaxity.minimaxRisk_multinomial",
+    "informal": "<p>Observe <span data-link=\"hn\">$n\\ge 1$ independent draws</span> from a common distribution $q$ on $m\\ge 1$ labels. The parameter space is the probability simplex $\\Delta_m$, including its boundary. Write $x$ for the ordered sample and $T_i(x)$ for the count of label $i$.</p><p>For <span data-link=\"hw\">weights $w_i>0$</span>, a randomized rule $K$ assigns a probability law on $\\mathbb R^m$ to every sample. Given $X$, draw the estimate $Y$ from $K(X,\\cdot)$ and write\n$$R(q,K)=\\mathbb E_q\\!\\left[\\sum_i w_i(Y_i-q_i)^2\\right].$$\nThe expectation can be infinite.</p><p>Choose a real threshold $t$ so that\n$$p_i=\\max\\!\\left\\{0,\\frac{w_i-t}{2w_i}\\right\\}$$\nsatisfies <span data-link=\"ht\">$\\sum_i p_i=1$</span>.</p><p>The exact value is\n$$\\inf_K\\ \\sup_{q\\in\\Delta_m} R(q,K)=\\frac{\\sum_i w_i p_i(1-p_i)}{(1+\\sqrt n)^2}.$$</p>",
+    "summary": "Allowing an arbitrary distribution on real vector actions after each sample leaves the minimax value unchanged.",
+    "leanSignature": "theorem minimaxRisk_multinomial {w : Fin (k + 1) → ℝ} {t : ℝ}\n    -- USER-INPUT: positive sample size.\n    (hn : 0 < n)\n    -- USER-INPUT: positive loss weights.\n    (hw : ∀ i, 0 < w i)\n    -- USER-INPUT: threshold chosen to give unit mass.\n    (ht : ∑ i, multinomialCenter w t i = 1) :\n    minimaxRisk (multinomialLoss w)\n      (multinomialExperiment (k + 1) n) =\n      ENNReal.ofReal\n        (multinomialBound w (multinomialCenter w t) n)",
+    "formalizationNotes": "Clip each random coordinate to $[0,1]$ and use its conditional mean given the sample. A supporting line to the square bounds the loss of this deterministic action without assuming a finite second moment for the original rule. A deterministic kernel attains the bound.",
+    "hypotheses": [
+      {
+        "id": "hn",
+        "leanToken": "hn : 0 < n",
+        "label": "positive sample size",
+        "note": "There is at least one observation."
+      },
+      {
+        "id": "hw",
+        "leanToken": "hw : ∀ i, 0 < w i",
+        "label": "positive weights",
+        "note": "Each coordinate has a strictly positive weight $w_i$."
+      },
+      {
+        "id": "ht",
+        "leanToken": "ht : ∑ i, multinomialCenter w t i = 1",
+        "label": "normalizing threshold",
+        "note": "The real number $t$ makes the thresholded coordinates sum to one."
+      }
+    ],
+    "reference": {
+      "formal": "R. Dykstra, \"Minimax Estimation of a Mean Vector for Distributions on a Compact Set,\" *ASTIN Bulletin* **20**(2), 1990, pp. 173–179.",
+      "pointer": "Theorem 2.1 and §3, example (1), p. 177 for the weighted problem, Markov kernel formulation derived here",
+      "keys": [
+        "dykstra1990"
+      ]
+    },
+    "hasGraph": true,
+    "keywords": [
+      "multinomial distribution",
+      "minimax risk",
+      "minimax lower bound"
+    ]
+  },
+  {
     "id": "linear-regression-minimax-rate",
     "category": "minimaxity",
     "kind": "theorem",

@@ -1,0 +1,36 @@
+{
+  "root": "StatLean.Minimaxity.multinomialRisk_shrink",
+  "nodes": [
+    {"id":"StatLean.Minimaxity.multinomialRisk_shrink","label":"multinomialRisk_shrink","full":"StatLean.Minimaxity.multinomialRisk_shrink","kind":"root","decl":"thm","module":"StatLean.Minimaxity.Examples.Multinomial"},
+    {"id":"StatLean.Minimaxity.multinomialCenter","label":"multinomialCenter","full":"StatLean.Minimaxity.multinomialCenter","kind":"repo","decl":"def","module":"StatLean.Minimaxity.Examples.Multinomial"},
+    {"id":"StatLean.Minimaxity.multinomialRisk","label":"multinomialRisk","full":"StatLean.Minimaxity.multinomialRisk","kind":"repo","decl":"def","module":"StatLean.Minimaxity.Examples.Multinomial"},
+    {"id":"StatLean.Minimaxity.multinomialShrink","label":"multinomialShrink","full":"StatLean.Minimaxity.multinomialShrink","kind":"repo","decl":"def","module":"StatLean.Minimaxity.Examples.Multinomial"},
+    {"id":"StatLean.Minimaxity.multinomialBound","label":"multinomialBound","full":"StatLean.Minimaxity.multinomialBound","kind":"repo","decl":"def","module":"StatLean.Minimaxity.Examples.Multinomial"},
+    {"id":"sub_div","label":"sub_div","full":"sub_div","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Field.Basic"},
+    {"id":"Finset.sum_congr","label":"sum_congr","full":"Finset.sum_congr","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Basic"},
+    {"id":"Finset.sum_sub_distrib","label":"sum_sub_distrib","full":"Finset.sum_sub_distrib","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Defs"},
+    {"id":"Finset.sum_add_distrib","label":"sum_add_distrib","full":"Finset.sum_add_distrib","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Basic"},
+    {"id":"Finset.mul_sum","label":"mul_sum","full":"Finset.mul_sum","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Ring.Finset"},
+    {"id":"sub_self","label":"sub_self","full":"sub_self","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Defs"},
+    {"id":"add_zero","label":"add_zero","full":"add_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"},
+    {"id":"StatLean.ComputationalStatistics.categorical","label":"categorical","full":"StatLean.ComputationalStatistics.categorical","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Core.Defs"},
+    {"id":"StatLean.Minimaxity.weightedSqLoss","label":"weightedSqLoss","full":"StatLean.Minimaxity.weightedSqLoss","kind":"repo","decl":"def","module":"StatLean.Minimaxity.Examples.Multinomial"},
+    {"id":"StatLean.ComputationalStatistics.categoricalCounts","label":"categoricalCounts","full":"StatLean.ComputationalStatistics.categoricalCounts","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.CategoricalCounts"}
+  ],
+  "edges": [
+    {"source":"StatLean.Minimaxity.multinomialRisk_shrink","target":"StatLean.Minimaxity.multinomialCenter"},
+    {"source":"StatLean.Minimaxity.multinomialRisk_shrink","target":"StatLean.Minimaxity.multinomialRisk"},
+    {"source":"StatLean.Minimaxity.multinomialRisk_shrink","target":"StatLean.Minimaxity.multinomialShrink"},
+    {"source":"StatLean.Minimaxity.multinomialRisk_shrink","target":"StatLean.Minimaxity.multinomialBound"},
+    {"source":"StatLean.Minimaxity.multinomialRisk_shrink","target":"sub_div"},
+    {"source":"StatLean.Minimaxity.multinomialRisk_shrink","target":"Finset.sum_congr"},
+    {"source":"StatLean.Minimaxity.multinomialRisk_shrink","target":"Finset.sum_sub_distrib"},
+    {"source":"StatLean.Minimaxity.multinomialRisk_shrink","target":"Finset.sum_add_distrib"},
+    {"source":"StatLean.Minimaxity.multinomialRisk_shrink","target":"Finset.mul_sum"},
+    {"source":"StatLean.Minimaxity.multinomialRisk_shrink","target":"sub_self"},
+    {"source":"StatLean.Minimaxity.multinomialRisk_shrink","target":"add_zero"},
+    {"source":"StatLean.Minimaxity.multinomialRisk","target":"StatLean.ComputationalStatistics.categorical"},
+    {"source":"StatLean.Minimaxity.multinomialRisk","target":"StatLean.Minimaxity.weightedSqLoss"},
+    {"source":"StatLean.Minimaxity.multinomialShrink","target":"StatLean.ComputationalStatistics.categoricalCounts"}
+  ]
+}
