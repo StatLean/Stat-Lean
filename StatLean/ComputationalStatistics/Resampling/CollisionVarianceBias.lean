@@ -3,9 +3,10 @@ import StatLean.ComputationalStatistics.Resampling.MultinomialMoments
 /-!
 # Estimating the sampling variance of the collision probability estimator
 
-With two or three i.i.d. categorical observations, every real statistic has absolute
-bias at least `1/32` somewhere on the simplex when estimating the sampling variance
-of the matching-pair fraction. On a binary alphabet this bound is sharp.
+Take two or three i.i.d. observations from an alphabet of at least two labels.
+For every real statistic estimating the sampling variance of the matching-pair
+fraction, the absolute bias is at least `1/32` at some distribution on this alphabet.
+The bound is sharp on a binary alphabet.
 
 Tiffeau-Mayer (2024), Eqs. (2), (4)–(6), gives the matching-pair statistic and a
 variance estimator using four or more observations. For the polynomial criterion for
@@ -19,6 +20,8 @@ namespace StatLean.ComputationalStatistics
 
 variable {m n : ℕ} {q : Fin m → ℝ}
 
+/-- For a sample of size at least two, the fraction of ordered pairs of distinct
+positions whose labels agree. -/
 private noncomputable def matchRate (x : Fin n → Fin m) : ℝ :=
   (∑ a, (categoricalCounts x a : ℝ) * (categoricalCounts x a - 1 : ℝ)) /
     (n * (n - 1 : ℝ))
@@ -96,6 +99,8 @@ private lemma prod_contrast (hn : 2 ≤ n) (hn' : n ≤ 3) {s : ℝ} (hs : s ^ 2
   · simp only [Fin.prod_univ_three]
     linear_combination -4 * (u 0 * v 1 * v 2 + v 0 * u 1 * v 2 + v 0 * v 1 * u 2) * hs
 
+/-- The affine path assigning weights `(1 + t) / 2` and `(1 - t) / 2` to labels
+`a` and `b`, adding the weights if the labels coincide. -/
 private noncomputable def binaryPath (a b : Fin m) (t : ℝ) (i : Fin m) : ℝ :=
   (if i = a then (1 + t) / 2 else 0) + (if i = b then (1 - t) / 2 else 0)
 
@@ -122,6 +127,8 @@ private lemma binaryPath_collision {a b : Fin m} (hab : a ≠ b) (t : ℝ) :
   simp
   ring
 
+/-- The sum of `f` over ordered samples weighted by products of `binaryPath` weights.
+For `|t| ≤ 1` this is the expectation under the corresponding i.i.d. law. -/
 private noncomputable def pathMean (a b : Fin m) (f : (Fin n → Fin m) → ℝ) (t : ℝ) : ℝ :=
   ∑ x, (∏ i, binaryPath a b t (x i)) * f x
 
@@ -141,8 +148,9 @@ private lemma pathMean_contrast (hn : 2 ≤ n) (hn' : n ≤ 3) {s : ℝ} (hs : s
   simp only [aff] at e
   linear_combination f x * e
 
-/-- For two or three observations, every statistic estimating the sampling variance
-of the matching-pair fraction has absolute bias at least `1/32` at some law. -/
+/-- With at least two labels and two or three i.i.d. observations, every statistic
+estimating the sampling variance of the matching-pair fraction has absolute bias
+at least `1/32` at some law. -/
 theorem exists_large_collisionVarianceBias
     -- USER-INPUT: two distinct labels are available
     (hm : 2 ≤ m)
@@ -178,8 +186,9 @@ theorem exists_large_collisionVarianceBias
   rw [neg_sq, hs] at hr
   linarith only [hu, hv, hw, hl, hr, pathMean_contrast hn hn' hs a b f]
 
-/-- No real statistic of the ordered sample is unbiased for the sampling variance
-of the matching-pair fraction over the whole simplex with two or three draws. -/
+/-- On an alphabet of at least two labels, no real statistic of two or three ordered
+i.i.d. draws is unbiased for the sampling variance of the matching-pair fraction
+over the whole probability simplex. -/
 theorem not_exists_unbiased_collisionVariance
     -- USER-INPUT: two distinct labels are available
     (hm : 2 ≤ m)
