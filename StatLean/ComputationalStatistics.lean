@@ -11,6 +11,7 @@ import StatLean.ComputationalStatistics.Resampling.ParticleResampling
 import StatLean.ComputationalStatistics.Resampling.BootstrapMoments
 import StatLean.ComputationalStatistics.Resampling.Jackknife
 import StatLean.ComputationalStatistics.Resampling.JackknifeBias
+import StatLean.ComputationalStatistics.Resampling.GoodTuring
 import StatLean.ComputationalStatistics.Partitioning.Holdout
 import StatLean.ComputationalStatistics.Partitioning.KFold
 

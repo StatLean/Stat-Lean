@@ -1860,6 +1860,11 @@
     "html": "A. O'Hagan, \"Fractional Bayes factors for model comparison,\" *Journal of the Royal Statistical Society, Series B* **57**(1), 1995, pp. 99–138."
   },
   {
+    "key": "ohannessian-dahleh2010",
+    "sortKey": "Ohannessian",
+    "html": "M. I. Ohannessian and M. A. Dahleh, “Distribution-Dependent Performance of the Good-Turing Estimator for the Missing Mass,” MTNS (2010)."
+  },
+  {
     "key": "ossiander1987",
     "sortKey": "Ossiander",
     "html": "M. Ossiander, \"A central limit theorem under metric entropy with $L_2$ bracketing,\" *The Annals of Probability* **15**(3), 1987, pp. 897–919."
@@ -1973,6 +1978,11 @@
     "key": "raiffa-schlaifer1961",
     "sortKey": "Raiffa",
     "html": "H. Raiffa and R. Schlaifer, *Applied Statistical Decision Theory*, Division of Research, Harvard Business School, Boston, 1961."
+  },
+  {
+    "key": "rajaraman-thangaraj-suresh2017",
+    "sortKey": "Rajaraman",
+    "html": "N. Rajaraman, A. Thangaraj and A. T. Suresh, “Minimax Risk for Missing Mass Estimation,” arXiv:1705.05006v1 (2017)."
   },
   {
     "key": "rao1945",

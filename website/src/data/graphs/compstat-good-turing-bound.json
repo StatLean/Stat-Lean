@@ -1,0 +1,37 @@
+{
+  "root": "StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass_le",
+  "nodes": [
+    {"id":"StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass_le","label":"integral_sq_goodTuring_sub_missingMass_le","full":"StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass_le","kind":"root","decl":"thm","module":"StatLean.ComputationalStatistics.Resampling.GoodTuring"},
+    {"id":"StatLean.ComputationalStatistics.categorical","label":"categorical","full":"StatLean.ComputationalStatistics.categorical","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Core.Defs"},
+    {"id":"StatLean.ComputationalStatistics.goodTuring","label":"goodTuring","full":"StatLean.ComputationalStatistics.goodTuring","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.GoodTuring"},
+    {"id":"StatLean.ComputationalStatistics.missingMass","label":"missingMass","full":"StatLean.ComputationalStatistics.missingMass","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.GoodTuring"},
+    {"id":"Nat.cast_one","label":"cast_one","full":"Nat.cast_one","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"one_mul","label":"one_mul","full":"one_mul","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"},
+    {"id":"Finset.sum_le_sum","label":"sum_le_sum","full":"Finset.sum_le_sum","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.BigOperators.Group.Finset"},
+    {"id":"IsOrderedAddMonoid.toAddLeftMono","label":"toAddLeftMono","full":"IsOrderedAddMonoid.toAddLeftMono","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Defs"},
+    {"id":"LE.le.trans_eq","label":"trans_eq","full":"LE.le.trans_eq","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Basic"},
+    {"id":"Finset.single_le_sum","label":"single_le_sum","full":"Finset.single_le_sum","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.BigOperators.Group.Finset"},
+    {"id":"Finset.mem_univ","label":"mem_univ","full":"Finset.mem_univ","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Fintype.Defs"},
+    {"id":"pow_le_pow_of_le_one","label":"pow_le_pow_of_le_one","full":"pow_le_pow_of_le_one","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.GroupWithZero.Basic"},
+    {"id":"pow_one","label":"pow_one","full":"pow_one","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"},
+    {"id":"Nat.cast_ofNat","label":"cast_ofNat","full":"Nat.cast_ofNat","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"StatLean.ComputationalStatistics.categoricalCounts","label":"categoricalCounts","full":"StatLean.ComputationalStatistics.categoricalCounts","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.CategoricalCounts"}
+  ],
+  "edges": [
+    {"source":"StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass_le","target":"StatLean.ComputationalStatistics.categorical"},
+    {"source":"StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass_le","target":"StatLean.ComputationalStatistics.goodTuring"},
+    {"source":"StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass_le","target":"StatLean.ComputationalStatistics.missingMass"},
+    {"source":"StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass_le","target":"Nat.cast_one"},
+    {"source":"StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass_le","target":"one_mul"},
+    {"source":"StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass_le","target":"Finset.sum_le_sum"},
+    {"source":"StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass_le","target":"IsOrderedAddMonoid.toAddLeftMono"},
+    {"source":"StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass_le","target":"LE.le.trans_eq"},
+    {"source":"StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass_le","target":"Finset.single_le_sum"},
+    {"source":"StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass_le","target":"Finset.mem_univ"},
+    {"source":"StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass_le","target":"pow_le_pow_of_le_one"},
+    {"source":"StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass_le","target":"pow_one"},
+    {"source":"StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass_le","target":"Nat.cast_ofNat"},
+    {"source":"StatLean.ComputationalStatistics.goodTuring","target":"StatLean.ComputationalStatistics.categoricalCounts"},
+    {"source":"StatLean.ComputationalStatistics.missingMass","target":"StatLean.ComputationalStatistics.categoricalCounts"}
+  ]
+}

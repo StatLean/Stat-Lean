@@ -39201,6 +39201,203 @@
     ]
   },
   {
+    "id": "compstat-good-turing-bias",
+    "category": "compstat",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "integral_goodTuring_sub_missingMass",
+    "fullName": "StatLean.ComputationalStatistics.integral_goodTuring_sub_missingMass",
+    "title": "Mean Error of the Good–Turing Missing Mass Estimate",
+    "citation": "Rajaraman et al. (2017), p. 1, (1) and §I-A for the definitions, bias derived here",
+    "shortRef": "Rajaraman et al. (2017), p. 1",
+    "file": "StatLean/ComputationalStatistics/Resampling/GoodTuring.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/GoodTuring.html#StatLean.ComputationalStatistics.integral_goodTuring_sub_missingMass",
+    "informal": "<p>Take <span data-link=\"hn\">$n\\ge 1$ independent draws</span> from the same distribution on $m$ labels, with <span data-link=\"h0\">$q_i\\ge 0$</span> and <span data-link=\"h1\">$\\sum_i q_i=1$</span>.</p><p>Let $N_i$ count the occurrences of label $i$. The missing mass $M$ is the conditional probability that the next independent draw has a label absent from the sample. The Good–Turing estimate $G$ is the number of labels seen once divided by the sample size.\n$$M=\\sum_i q_i\\mathbf{1}\\{N_i=0\\},\\qquad G=\\frac1n\\sum_i\\mathbf{1}\\{N_i=1\\}.$$</p><p>Taking expectation over the sample gives\n$$\\mathbb E_q[G-M]=\\sum_i q_i^2(1-q_i)^{n-1}.$$</p>",
+    "summary": "The expected signed error is a nonnegative sum of contributions from individual labels.",
+    "leanSignature": "theorem integral_goodTuring_sub_missingMass\n    -- USER-INPUT: nonnegative masses (Rajaraman et al., §I).\n    (hq0 : ∀ i, 0 ≤ q i)\n    -- USER-INPUT: unit mass (Rajaraman et al., §I).\n    (hq1 : ∑ i, q i = 1)\n    -- USER-INPUT: the sample is nonempty.\n    (hn : 1 ≤ n) :\n    ∫ x, goodTuring x - missingMass q x\n      ∂(Measure.pi fun _ : Fin n => categorical q) =\n      ∑ i, q i ^ 2 * (1 - q i) ^ (n - 1)",
+    "formalizationNotes": "For a label of probability $p$, the empty and singleton probabilities are $(1-p)^n$ and $np(1-p)^{n-1}$. Weighting these two terms gives the displayed bias, including the case $n=1$.",
+    "hypotheses": [
+      {
+        "id": "h0",
+        "leanToken": "hq0 : ∀ i, 0 ≤ q i",
+        "label": "nonnegative probabilities",
+        "note": "Every label has probability $q_i\\ge 0$, which may be zero."
+      },
+      {
+        "id": "h1",
+        "leanToken": "hq1 : ∑ i, q i = 1",
+        "label": "unit total mass",
+        "note": "The probabilities of all labels sum to one."
+      },
+      {
+        "id": "hn",
+        "leanToken": "hn : 1 ≤ n",
+        "label": "positive sample size",
+        "note": "The sample has at least one observation."
+      }
+    ],
+    "reference": {
+      "formal": "N. Rajaraman, A. Thangaraj and A. T. Suresh, “Minimax Risk for Missing Mass Estimation,” arXiv:1705.05006v1 (2017).",
+      "pointer": "p. 1, (1) and §I-A for the definitions, bias derived here",
+      "keys": [
+        "rajaraman-thangaraj-suresh2017",
+        "ohannessian-dahleh2010"
+      ],
+      "biblio": "Ohannessian and Dahleh (2010) study how the performance of the Good–Turing estimator depends on the underlying discrete distribution."
+    },
+    "hasGraph": true,
+    "keywords": [
+      "missing mass",
+      "Good–Turing estimator",
+      "bias"
+    ]
+  },
+  {
+    "id": "compstat-good-turing-risk",
+    "category": "compstat",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "integral_sq_goodTuring_sub_missingMass",
+    "fullName": "StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass",
+    "title": "Exact Mean Squared Error of the Good–Turing Estimate",
+    "citation": "Rajaraman et al. (2017), p. 2, §II-A, (3) and subsequent joint probabilities, simplified here",
+    "shortRef": "Rajaraman et al. (2017), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/GoodTuring.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/GoodTuring.html#StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass",
+    "informal": "<p>Take <span data-link=\"hn\">$n\\ge 2$ independent draws</span> from the same distribution on $m$ labels, with <span data-link=\"h0\">$q_i\\ge 0$</span> and <span data-link=\"h1\">$\\sum_i q_i=1$</span>.</p><p>Let $N_i$ count the occurrences of label $i$. The missing mass $M$ is the conditional probability that the next independent draw has a label absent from the sample. The Good–Turing estimate $G$ is the number of labels seen once divided by the sample size.\n$$M=\\sum_i q_i\\mathbf{1}\\{N_i=0\\},\\qquad G=\\frac1n\\sum_i\\mathbf{1}\\{N_i=1\\}.$$</p><p>Write $R_n(q)=\\mathbb E_q[(G-M)^2]$, where both $G$ and $M$ depend on the sample.</p><p>Define\n$$A_n(x)=(1-x)^{n-1}+nx(1-x)^n,$$\n$$C_n(t)=(nt^2-1)(1-t)^{n-2}.$$\nThen\n$$nR_n(q)=\\sum_i q_i A_n(q_i)+\\sum_{i\\ne j}q_i q_j C_n(q_i+q_j).$$\nThe second sum runs over ordered pairs. An exponent of zero gives one, including at base zero.</p>",
+    "summary": "The risk separates into a sum over labels and a correction for pairs of distinct labels.",
+    "leanSignature": "theorem integral_sq_goodTuring_sub_missingMass\n    -- USER-INPUT: nonnegative masses (Rajaraman et al., §I).\n    (hq0 : ∀ i, 0 ≤ q i)\n    -- USER-INPUT: unit mass (Rajaraman et al., §I).\n    (hq1 : ∑ i, q i = 1)\n    -- USER-INPUT: at least two draws for paired singletons.\n    (hn : 2 ≤ n) :\n    n * (∫ x, (goodTuring x - missingMass q x) ^ 2\n      ∂(Measure.pi fun _ : Fin n => categorical q)) =\n      (∑ i, q i * ((1 - q i) ^ (n - 1) +\n        n * q i * (1 - q i) ^ n)) +\n        ∑ i, ∑ j ∈ univ.erase i,\n          q i * q j * (n * (q i + q j) ^ 2 - 1) *\n            (1 - (q i + q j)) ^ (n - 2)",
+    "formalizationNotes": "Condition on the first draw to obtain the joint probabilities that two distinct counts each take a prescribed value in $\\{0,1\\}$. Expanding $n^2(G-M)^2$ with these probabilities gives the two sums after division by $n$. This retains the dependence between counts.",
+    "hypotheses": [
+      {
+        "id": "h0",
+        "leanToken": "hq0 : ∀ i, 0 ≤ q i",
+        "label": "nonnegative probabilities",
+        "note": "Every label has probability $q_i\\ge 0$, which may be zero."
+      },
+      {
+        "id": "h1",
+        "leanToken": "hq1 : ∑ i, q i = 1",
+        "label": "unit total mass",
+        "note": "The probabilities of all labels sum to one."
+      },
+      {
+        "id": "hn",
+        "leanToken": "hn : 2 ≤ n",
+        "label": "two or more draws",
+        "note": "The sample contains at least two observations."
+      }
+    ],
+    "reference": {
+      "formal": "N. Rajaraman, A. Thangaraj and A. T. Suresh, “Minimax Risk for Missing Mass Estimation,” arXiv:1705.05006v1 (2017).",
+      "pointer": "p. 2, §II-A, (3) and subsequent joint probabilities, simplified here",
+      "keys": [
+        "rajaraman-thangaraj-suresh2017",
+        "ohannessian-dahleh2010"
+      ],
+      "biblio": "Ohannessian and Dahleh (2010) study how the performance of the Good–Turing estimator depends on the underlying discrete distribution."
+    },
+    "hasGraph": true,
+    "keywords": [
+      "missing mass",
+      "Good–Turing estimator",
+      "mean squared error"
+    ]
+  },
+  {
+    "id": "compstat-good-turing-bound",
+    "category": "compstat",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "integral_sq_goodTuring_sub_missingMass_le",
+    "fullName": "StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass_le",
+    "title": "A Uniform Risk Bound for Missing Mass Estimation",
+    "citation": "Rajaraman et al. (2017), p. 2, §II-A, (3) for the risk expansion, uniform bound derived here",
+    "shortRef": "Rajaraman et al. (2017), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/GoodTuring.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/GoodTuring.html#StatLean.ComputationalStatistics.integral_sq_goodTuring_sub_missingMass_le",
+    "informal": "<p>Take <span data-link=\"hn\">$n\\ge 1$ independent draws</span> from the same distribution on $m$ labels, with <span data-link=\"h0\">$q_i\\ge 0$</span> and <span data-link=\"h1\">$\\sum_i q_i=1$</span>.</p><p>Let $N_i$ count the occurrences of label $i$. The missing mass $M$ is the conditional probability that the next independent draw has a label absent from the sample. The Good–Turing estimate $G$ is the number of labels seen once divided by the sample size.\n$$M=\\sum_i q_i\\mathbf{1}\\{N_i=0\\},\\qquad G=\\frac1n\\sum_i\\mathbf{1}\\{N_i=1\\}.$$</p><p>Write $R_n(q)=\\mathbb E_q[(G-M)^2]$, where both $G$ and $M$ depend on the sample.</p><p>For every such distribution and sample size,\n$$nR_n(q)\\le\\frac54.$$</p>",
+    "summary": "The Good–Turing mean squared error is at most five fourths divided by the sample size.",
+    "leanSignature": "theorem integral_sq_goodTuring_sub_missingMass_le\n    -- USER-INPUT: nonnegative masses (Rajaraman et al., §I).\n    (hq0 : ∀ i, 0 ≤ q i)\n    -- USER-INPUT: unit mass (Rajaraman et al., §I).\n    (hq1 : ∑ i, q i = 1)\n    -- USER-INPUT: the sample size is positive.\n    (hn : 1 ≤ n) :\n    n * (∫ x, (goodTuring x - missingMass q x) ^ 2\n      ∂(Measure.pi fun _ : Fin n => categorical q)) ≤ 5 / 4",
+    "formalizationNotes": "At $n=1$ the risk is $\\sum_i q_i^3$. For $n=2$, put $Q=\\sum_i q_i^2$ and $D=Q^2-\\sum_i q_i^4$. Then $R_2=Q-Q^2+3D$ and $4D\\le\\min(Q,1-Q)$. From three draws onward the same-label and distinct-label terms in the scaled risk are at most $21/20$ and $1/5$, respectively. This all-sample bound is derived here.",
+    "hypotheses": [
+      {
+        "id": "h0",
+        "leanToken": "hq0 : ∀ i, 0 ≤ q i",
+        "label": "nonnegative probabilities",
+        "note": "Every label has probability $q_i\\ge 0$, which may be zero."
+      },
+      {
+        "id": "h1",
+        "leanToken": "hq1 : ∑ i, q i = 1",
+        "label": "unit total mass",
+        "note": "The probabilities of all labels sum to one."
+      },
+      {
+        "id": "hn",
+        "leanToken": "hn : 1 ≤ n",
+        "label": "positive sample size",
+        "note": "The sample has at least one observation."
+      }
+    ],
+    "reference": {
+      "formal": "N. Rajaraman, A. Thangaraj and A. T. Suresh, “Minimax Risk for Missing Mass Estimation,” arXiv:1705.05006v1 (2017).",
+      "pointer": "p. 2, §II-A, (3) for the risk expansion, uniform bound derived here",
+      "keys": [
+        "rajaraman-thangaraj-suresh2017",
+        "ohannessian-dahleh2010"
+      ],
+      "biblio": "Ohannessian and Dahleh (2010) study how the performance of the Good–Turing estimator depends on the underlying discrete distribution."
+    },
+    "hasGraph": true,
+    "keywords": [
+      "missing mass",
+      "Good–Turing estimator",
+      "risk function"
+    ]
+  },
+  {
+    "id": "compstat-good-turing-sharp",
+    "category": "compstat",
+    "crossListed": [
+      "pointestimation"
+    ],
+    "kind": "theorem",
+    "leanName": "isGreatest_goodTuring_scaledRisk",
+    "fullName": "StatLean.ComputationalStatistics.isGreatest_goodTuring_scaledRisk",
+    "title": "The Sharp Uniform Constant for Good–Turing Risk",
+    "citation": "Rajaraman et al. (2017), p. 1, (1) and §I-A for the model, maximum and attainment derived here",
+    "shortRef": "Rajaraman et al. (2017), p. 1",
+    "file": "StatLean/ComputationalStatistics/Resampling/GoodTuring.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/GoodTuring.html#StatLean.ComputationalStatistics.isGreatest_goodTuring_scaledRisk",
+    "informal": "<p>Let $n\\ge1$ and $m\\ge1$ vary. For each probability vector $q$ on $m$ labels, allowing zero probabilities, take $n$ independent draws from $q$.</p><p>Let $N_i$ count the occurrences of label $i$. The missing mass $M$ is the conditional probability that the next independent draw has a label absent from the sample. The Good–Turing estimate $G$ is the number of labels seen once divided by the sample size.\n$$M=\\sum_i q_i\\mathbf{1}\\{N_i=0\\},\\qquad G=\\frac1n\\sum_i\\mathbf{1}\\{N_i=1\\}.$$</p><p>Write $R_n(q)=\\mathbb E_q[(G-M)^2]$, where both $G$ and $M$ depend on the sample.</p><p>The largest scaled risk is\n$$\\max_{m,n,q} nR_n(q)=\\frac54.$$\nTwo draws from $q=(1/2,1/2)$ attain it.</p>",
+    "summary": "Two fair binary draws attain the maximum of sample size times risk over all finite laws and positive sample sizes.",
+    "leanSignature": "theorem isGreatest_goodTuring_scaledRisk :\n    IsGreatest {r : ℝ | ∃ (m n : ℕ) (q : Fin m → ℝ),\n      1 ≤ n ∧ (∀ i, 0 ≤ q i) ∧ (∑ i, q i) = 1 ∧\n      r = n * (∫ x, (goodTuring x - missingMass q x) ^ 2\n        ∂(Measure.pi fun _ : Fin n => categorical q))} (5 / 4)",
+    "formalizationNotes": "The two observations agree with probability $1/2$, giving squared error $1/4$. Otherwise both labels appear once and the squared error is one. Thus $R_2=5/8$. The constant applies across sample sizes for this fixed estimator. Optimality among different estimators is outside the claim.",
+    "hypotheses": [],
+    "reference": {
+      "formal": "N. Rajaraman, A. Thangaraj and A. T. Suresh, “Minimax Risk for Missing Mass Estimation,” arXiv:1705.05006v1 (2017).",
+      "pointer": "p. 1, (1) and §I-A for the model, maximum and attainment derived here",
+      "keys": [
+        "rajaraman-thangaraj-suresh2017",
+        "ohannessian-dahleh2010"
+      ],
+      "biblio": "Ohannessian and Dahleh (2010) study how the performance of the Good–Turing estimator depends on the underlying discrete distribution."
+    },
+    "hasGraph": true,
+    "keywords": [
+      "missing mass",
+      "Good–Turing estimator",
+      "mean squared error"
+    ]
+  },
+  {
     "id": "compstat-holdout",
     "category": "compstat",
     "kind": "theorem",
