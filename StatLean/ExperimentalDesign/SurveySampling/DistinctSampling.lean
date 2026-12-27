@@ -68,7 +68,12 @@ noncomputable def singletonSampleProb (D : PMF (Fin n → U)) : ℝ :=
 def UsesDrawnResponses (D : PMF (Fin n → U)) (T : (U → ℝ) → (Fin n → U) → ℝ) : Prop :=
   ∀ x ∈ D.support, ∀ y z, (∀ t, y (x t) = z (x t)) → T y x = T z x
 
-/-- A correction for the probability of seeing only one distinct unit. -/
+/-- A correction for the probability of seeing only one distinct unit.
+The target is the unconditional design variance of `distinctMean`. The report on a given
+sample can differ from both the squared error and the variance conditional on the number
+of distinct labels. For two independent uniform draws from two units with responses 0
+and 1, the singleton probability is 1/2. Seeing both gives zero error and a report of
+1/4. A repeat gives squared error 1/4 and a zero report. Both quantities average 1/8. -/
 noncomputable def correctedDistinctVariance (D : PMF (Fin n → U))
     (y : U → ℝ) (x : Fin n → U) : ℝ :=
   let q := singletonSampleProb D
@@ -652,7 +657,8 @@ theorem correctedDistinctVariance_nonneg
     (mul_nonneg (inv_nonneg.mpr (sub_nonneg.mpr hk)) (Finset.sum_nonneg fun _ _ => sq_nonneg _))
 
 /-- If observing at least two different labels has positive probability, the
-singleton correction recovers the full design variance of the distinct mean. -/
+expectation of the corrected statistic equals the full design variance of the
+distinct mean. Conditioning on the number of distinct units can break this equality. -/
 theorem correctedDistinctVariance_unbiased
     (D : PMF (Fin n → U))
     -- USER-INPUT: At least one draw is made.
