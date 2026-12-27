@@ -3,14 +3,16 @@ import StatLean.ComputationalStatistics.Resampling.MultinomialMoments
 /-!
 # Squared error of empirical frequencies under heterogeneous sampling
 
-For pairwise independent categorical observations, the empirical frequency vector
-estimates the average marginal law. At a fixed average, the risk reduction relative
-to i.i.d. sampling is the sum of squared marginal deviations divided by `n²`.
+The empirical frequencies of categorical observations estimate their average marginal law.
+Only the events of seeing the same fixed category across observations need to be pairwise
+independent. This permits dependence between observations. At a fixed average, the risk
+reduction relative to i.i.d. sampling is the sum of squared marginal deviations divided
+by `n²`.
 
 **Reference.** W. Tang and F. Tang, *The Poisson Binomial Distribution – Old & New*,
 arXiv:1908.10024v1 (2019), §2, p. 2, (2.1), gives the scalar variance formula for
 independent Bernoulli trials. We derive the vector risk and equality criterion here.
-Only indicators of a fixed category across observations need to be pairwise independent.
+The last three results specialize the event hypotheses to pairwise independent observations.
 -/
 
 open MeasureTheory ProbabilityTheory
@@ -33,7 +35,7 @@ private lemma marginal_sum_one (hX : ∀ i, Measurable (X i))
     hu, probReal_univ]
 
 private lemma categoricalCounts_sq_error (hX : ∀ i, Measurable (X i))
-    (hind : Pairwise fun i k => IndepFun (X i) (X k) P)
+    (hind : ∀ j, Pairwise fun i k => IndepSet {ω | X i ω = j} {ω | X k ω = j} P)
     (hq : ∀ i j, P.real {ω | X i ω = j} = q i j)
     (hb : ∀ j, (∑ i, q i j) / n = b j) (j : Fin m) :
     Integrable (fun ω => ((categoricalCounts (fun i => X i ω) j : ℝ) / n - b j) ^ 2) P ∧
@@ -53,13 +55,9 @@ private lemma categoricalCounts_sq_error (hX : ∀ i, Measurable (X i))
   have hp : (↑(Finset.univ : Finset (Fin n)) : Set (Fin n)).Pairwise
       fun i k => IndepFun (Z i) (Z k) P := by
     intro i _ k _ hik
-    have hm : Measurable (fun x : Fin m => if x = j then (1 : ℝ) else 0) :=
-      measurable_of_finite _
-    have hz (l) : Z l = (fun x => if x = j then (1 : ℝ) else 0) ∘ X l := by
-      funext ω
-      simp [Z, A, Set.indicator]
-    rw [hz, hz]
-    exact (hind hik).comp hm hm
+    have hz (l) : Measurable[MeasurableSpace.generateFrom {A l}] (Z l) :=
+      measurable_const.indicator (MeasurableSpace.measurableSet_generateFrom (by simp))
+    exact indep_of_indep_of_le (hind j hik) (hz i).comap_le (hz k).comap_le
   have hc : (fun ω => (categoricalCounts (fun i => X i ω) j : ℝ)) = ∑ i, Z i := by
     funext ω
     simp only [categoricalCounts, Finset.card_filter, Nat.cast_sum, Finset.sum_apply]
@@ -83,10 +81,10 @@ private lemma categoricalCounts_sq_error (hX : ∀ i, Measurable (X i))
     simp_rw [hv]
 
 /-- Exact squared error risk of empirical frequencies about the average marginal law
-of pairwise independent observations, allowing different laws and zero probabilities. -/
-theorem integral_sq_error_heterogeneousFrequency [NeZero n]
+when, for each fixed category, its occurrence events are pairwise independent. -/
+theorem frequency_risk_of_indepSet [NeZero n]
     (hX : ∀ i, Measurable (X i))
-    (hind : Pairwise fun i k => IndepFun (X i) (X k) P)
+    (hind : ∀ j, Pairwise fun i k => IndepSet {ω | X i ω = j} {ω | X k ω = j} P)
     (hq : ∀ i j, P.real {ω | X i ω = j} = q i j)
     (hb : ∀ j, (∑ i, q i j) / n = b j) :
     (∫ ω, ∑ j, ((categoricalCounts (fun i => X i ω) j : ℝ) / n - b j) ^ 2 ∂P) =
@@ -109,6 +107,58 @@ private lemma sum_sq_marginal_deviation [NeZero n]
     Fintype.card_fin, nsmul_eq_mul]
   ring
 
+/-- Under pairwise independence within each category, the i.i.d. benchmark exceeds the
+risk by the total squared deviation of marginal laws divided by the squared sample size. -/
+theorem frequency_risk_add_deviation_of_indepSet [NeZero n]
+    (hX : ∀ i, Measurable (X i))
+    (hind : ∀ j, Pairwise fun i k => IndepSet {ω | X i ω = j} {ω | X k ω = j} P)
+    (hq : ∀ i j, P.real {ω | X i ω = j} = q i j)
+    (hb : ∀ j, (∑ i, q i j) / n = b j) :
+    (∫ ω, ∑ j, ((categoricalCounts (fun i => X i ω) j : ℝ) / n - b j) ^ 2 ∂P) +
+      (∑ i, ∑ j, (q i j - b j) ^ 2) / n ^ 2 = (1 - ∑ j, b j ^ 2) / n := by
+  have hn : (n : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne n
+  rw [frequency_risk_of_indepSet hX hind hq hb, sum_sq_marginal_deviation hb,
+    Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  field_simp
+  ring
+
+/-- Under the event hypothesis, risk is bounded by the i.i.d. benchmark. Equality
+characterizes equal marginal laws, even if the observations are dependent. -/
+theorem frequency_risk_le_and_eq_iff_of_indepSet [NeZero n]
+    (hX : ∀ i, Measurable (X i))
+    (hind : ∀ j, Pairwise fun i k => IndepSet {ω | X i ω = j} {ω | X k ω = j} P)
+    (hq : ∀ i j, P.real {ω | X i ω = j} = q i j)
+    (hb : ∀ j, (∑ i, q i j) / n = b j) :
+    (∫ ω, ∑ j, ((categoricalCounts (fun i => X i ω) j : ℝ) / n - b j) ^ 2 ∂P) ≤
+      (1 - ∑ j, b j ^ 2) / n ∧
+    ((∫ ω, ∑ j, ((categoricalCounts (fun i => X i ω) j : ℝ) / n - b j) ^ 2 ∂P) =
+      (1 - ∑ j, b j ^ 2) / n ↔ ∀ i j, q i j = b j) := by
+  have hn : (n : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne n
+  rw [← frequency_risk_add_deviation_of_indepSet hX hind hq hb]
+  refine ⟨le_add_of_nonneg_right (by positivity), ?_⟩
+  rw [left_eq_add, div_eq_zero_iff, or_iff_left (pow_ne_zero _ hn),
+    Finset.sum_eq_zero_iff_of_nonneg (fun i _ => Finset.sum_nonneg fun j _ => sq_nonneg _)]
+  simp only [Finset.mem_univ, forall_const,
+    Finset.sum_eq_zero_iff_of_nonneg (fun j _ => sq_nonneg _), sq_eq_zero_iff, sub_eq_zero]
+
+private lemma sameCategory_indepSet (hX : ∀ i, Measurable (X i))
+    (hind : Pairwise fun i k => IndepFun (X i) (X k) P) :
+    ∀ j, Pairwise fun i k => IndepSet {ω | X i ω = j} {ω | X k ω = j} P := by
+  intro j i k hik
+  exact (indepFun_iff_indepSet_preimage (hX i) (hX k)).mp (hind hik) {j} {j}
+    (measurableSet_singleton j) (measurableSet_singleton j)
+
+/-- Exact squared error risk of empirical frequencies about the average marginal law
+of pairwise independent observations, allowing different laws and zero probabilities. -/
+theorem integral_sq_error_heterogeneousFrequency [NeZero n]
+    (hX : ∀ i, Measurable (X i))
+    (hind : Pairwise fun i k => IndepFun (X i) (X k) P)
+    (hq : ∀ i j, P.real {ω | X i ω = j} = q i j)
+    (hb : ∀ j, (∑ i, q i j) / n = b j) :
+    (∫ ω, ∑ j, ((categoricalCounts (fun i => X i ω) j : ℝ) / n - b j) ^ 2 ∂P) =
+      (∑ i, (1 - ∑ j, q i j ^ 2)) / n ^ 2 :=
+  frequency_risk_of_indepSet hX (sameCategory_indepSet hX hind) hq hb
+
 /-- At a fixed average marginal law, heterogeneity reduces risk from the i.i.d. benchmark
 by the total squared deviation of the marginal laws divided by the squared sample size. -/
 theorem integral_sq_error_heterogeneousFrequency_add_deviation [NeZero n]
@@ -117,12 +167,8 @@ theorem integral_sq_error_heterogeneousFrequency_add_deviation [NeZero n]
     (hq : ∀ i j, P.real {ω | X i ω = j} = q i j)
     (hb : ∀ j, (∑ i, q i j) / n = b j) :
     (∫ ω, ∑ j, ((categoricalCounts (fun i => X i ω) j : ℝ) / n - b j) ^ 2 ∂P) +
-      (∑ i, ∑ j, (q i j - b j) ^ 2) / n ^ 2 = (1 - ∑ j, b j ^ 2) / n := by
-  have hn : (n : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne n
-  rw [integral_sq_error_heterogeneousFrequency hX hind hq hb, sum_sq_marginal_deviation hb,
-    Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  field_simp
-  ring
+      (∑ i, ∑ j, (q i j - b j) ^ 2) / n ^ 2 = (1 - ∑ j, b j ^ 2) / n :=
+  frequency_risk_add_deviation_of_indepSet hX (sameCategory_indepSet hX hind) hq hb
 
 /-- Risk is bounded by the i.i.d. benchmark, with equality exactly when all marginal
 laws coincide with their average. Equality does not imply joint independence. -/
@@ -134,13 +180,7 @@ theorem integral_sq_error_heterogeneousFrequency_le_and_eq_iff [NeZero n]
     (∫ ω, ∑ j, ((categoricalCounts (fun i => X i ω) j : ℝ) / n - b j) ^ 2 ∂P) ≤
       (1 - ∑ j, b j ^ 2) / n ∧
     ((∫ ω, ∑ j, ((categoricalCounts (fun i => X i ω) j : ℝ) / n - b j) ^ 2 ∂P) =
-      (1 - ∑ j, b j ^ 2) / n ↔ ∀ i j, q i j = b j) := by
-  have hn : (n : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne n
-  rw [← integral_sq_error_heterogeneousFrequency_add_deviation hX hind hq hb]
-  refine ⟨le_add_of_nonneg_right (by positivity), ?_⟩
-  rw [left_eq_add, div_eq_zero_iff, or_iff_left (pow_ne_zero _ hn),
-    Finset.sum_eq_zero_iff_of_nonneg (fun i _ => Finset.sum_nonneg fun j _ => sq_nonneg _)]
-  simp only [Finset.mem_univ, forall_const,
-    Finset.sum_eq_zero_iff_of_nonneg (fun j _ => sq_nonneg _), sq_eq_zero_iff, sub_eq_zero]
+      (1 - ∑ j, b j ^ 2) / n ↔ ∀ i j, q i j = b j) :=
+  frequency_risk_le_and_eq_iff_of_indepSet hX (sameCategory_indepSet hX hind) hq hb
 
 end StatLean.ComputationalStatistics

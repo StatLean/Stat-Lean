@@ -3,6 +3,7 @@
   "nodes": [
     {"id":"StatLean.ComputationalStatistics.integral_sq_error_heterogeneousFrequency","label":"integral_sq_error_heterogeneousFrequency","full":"StatLean.ComputationalStatistics.integral_sq_error_heterogeneousFrequency","kind":"root","decl":"thm","module":"StatLean.ComputationalStatistics.Resampling.HeterogeneousRisk"},
     {"id":"StatLean.ComputationalStatistics.categoricalCounts","label":"categoricalCounts","full":"StatLean.ComputationalStatistics.categoricalCounts","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.CategoricalCounts"},
+    {"id":"StatLean.ComputationalStatistics.frequency_risk_of_indepSet","label":"frequency_risk_of_indepSet","full":"StatLean.ComputationalStatistics.frequency_risk_of_indepSet","kind":"repo","decl":"thm","module":"StatLean.ComputationalStatistics.Resampling.HeterogeneousRisk"},
     {"id":"MeasureTheory.integral_finsetSum","label":"integral_finsetSum","full":"MeasureTheory.integral_finsetSum","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Integral.Bochner.Basic"},
     {"id":"Finset.sum_congr","label":"sum_congr","full":"Finset.sum_congr","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Basic"},
     {"id":"Finset.sum_div","label":"sum_div","full":"Finset.sum_div","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Field"},
@@ -11,10 +12,12 @@
   ],
   "edges": [
     {"source":"StatLean.ComputationalStatistics.integral_sq_error_heterogeneousFrequency","target":"StatLean.ComputationalStatistics.categoricalCounts"},
-    {"source":"StatLean.ComputationalStatistics.integral_sq_error_heterogeneousFrequency","target":"MeasureTheory.integral_finsetSum"},
-    {"source":"StatLean.ComputationalStatistics.integral_sq_error_heterogeneousFrequency","target":"Finset.sum_congr"},
-    {"source":"StatLean.ComputationalStatistics.integral_sq_error_heterogeneousFrequency","target":"Finset.sum_div"},
-    {"source":"StatLean.ComputationalStatistics.integral_sq_error_heterogeneousFrequency","target":"Finset.sum_comm"},
-    {"source":"StatLean.ComputationalStatistics.integral_sq_error_heterogeneousFrequency","target":"Finset.sum_sub_distrib"}
+    {"source":"StatLean.ComputationalStatistics.integral_sq_error_heterogeneousFrequency","target":"StatLean.ComputationalStatistics.frequency_risk_of_indepSet"},
+    {"source":"StatLean.ComputationalStatistics.frequency_risk_of_indepSet","target":"StatLean.ComputationalStatistics.categoricalCounts"},
+    {"source":"StatLean.ComputationalStatistics.frequency_risk_of_indepSet","target":"MeasureTheory.integral_finsetSum"},
+    {"source":"StatLean.ComputationalStatistics.frequency_risk_of_indepSet","target":"Finset.sum_congr"},
+    {"source":"StatLean.ComputationalStatistics.frequency_risk_of_indepSet","target":"Finset.sum_div"},
+    {"source":"StatLean.ComputationalStatistics.frequency_risk_of_indepSet","target":"Finset.sum_comm"},
+    {"source":"StatLean.ComputationalStatistics.frequency_risk_of_indepSet","target":"Finset.sum_sub_distrib"}
   ]
 }
