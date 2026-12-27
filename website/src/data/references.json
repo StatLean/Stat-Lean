@@ -2240,6 +2240,11 @@
     "html": "C. Spearman, \"The proof and measurement of association between two things,\" *The American Journal of Psychology* **15**(1), 1904, pp. 72–101."
   },
   {
+    "key": "statcan2011",
+    "sortKey": "Statistics Canada",
+    "html": "Statistics Canada, Statistical Methodology Research and Development Program 2010–2011 Achievements. Catalogue no. 12-206-X."
+  },
+  {
     "key": "steele1986",
     "sortKey": "Steele",
     "html": "J. M. Steele, \"An Efron–Stein inequality for nonsymmetric statistics,\" *The Annals of Statistics* **14**(2), 1986, pp. 753–758."

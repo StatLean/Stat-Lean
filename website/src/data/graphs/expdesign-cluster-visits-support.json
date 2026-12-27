@@ -1,0 +1,31 @@
+{
+  "root": "StatLean.ExperimentalDesign.mem_support_balancedClusters",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.mem_support_balancedClusters","label":"mem_support_balancedClusters","full":"StatLean.ExperimentalDesign.mem_support_balancedClusters","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"},
+    {"id":"StatLean.ExperimentalDesign.FeasibleVisits","label":"FeasibleVisits","full":"StatLean.ExperimentalDesign.FeasibleVisits","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"},
+    {"id":"StatLean.ExperimentalDesign.balancedClusters","label":"balancedClusters","full":"StatLean.ExperimentalDesign.balancedClusters","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"},
+    {"id":"StatLean.ExperimentalDesign.clusterVisits","label":"clusterVisits","full":"StatLean.ExperimentalDesign.clusterVisits","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"},
+    {"id":"StatLean.ExperimentalDesign.clusterPower","label":"clusterPower","full":"StatLean.ExperimentalDesign.clusterPower","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"},
+    {"id":"StatLean.ExperimentalDesign.balancedPower","label":"balancedPower","full":"StatLean.ExperimentalDesign.balancedPower","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"},
+    {"id":"PMF.uniformOn","label":"uniformOn","full":"PMF.uniformOn","kind":"repo","decl":"def","module":"StatLean.ForMathlib.UniformPMF"},
+    {"id":"StatLean.ExperimentalDesign.SamplingDesign","label":"SamplingDesign","full":"StatLean.ExperimentalDesign.SamplingDesign","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Core.Design"},
+    {"id":"PMF.mem_support_uniformOn_iff","label":"mem_support_uniformOn_iff","full":"PMF.mem_support_uniformOn_iff","kind":"repo","decl":"thm","module":"StatLean.ForMathlib.UniformPMF"},
+    {"id":"StatLean.ExperimentalDesign.clusterLoad","label":"clusterLoad","full":"StatLean.ExperimentalDesign.clusterLoad","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.mem_support_balancedClusters","target":"StatLean.ExperimentalDesign.FeasibleVisits"},
+    {"source":"StatLean.ExperimentalDesign.mem_support_balancedClusters","target":"StatLean.ExperimentalDesign.balancedClusters"},
+    {"source":"StatLean.ExperimentalDesign.mem_support_balancedClusters","target":"StatLean.ExperimentalDesign.clusterVisits"},
+    {"source":"StatLean.ExperimentalDesign.mem_support_balancedClusters","target":"StatLean.ExperimentalDesign.clusterPower"},
+    {"source":"StatLean.ExperimentalDesign.mem_support_balancedClusters","target":"StatLean.ExperimentalDesign.balancedPower"},
+    {"source":"StatLean.ExperimentalDesign.mem_support_balancedClusters","target":"PMF.uniformOn"},
+    {"source":"StatLean.ExperimentalDesign.mem_support_balancedClusters","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.mem_support_balancedClusters","target":"PMF.mem_support_uniformOn_iff"},
+    {"source":"StatLean.ExperimentalDesign.balancedClusters","target":"StatLean.ExperimentalDesign.FeasibleVisits"},
+    {"source":"StatLean.ExperimentalDesign.balancedClusters","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.balancedClusters","target":"PMF.uniformOn"},
+    {"source":"StatLean.ExperimentalDesign.clusterVisits","target":"StatLean.ExperimentalDesign.clusterLoad"},
+    {"source":"StatLean.ExperimentalDesign.clusterPower","target":"StatLean.ExperimentalDesign.clusterLoad"},
+    {"source":"PMF.mem_support_uniformOn_iff","target":"PMF.uniformOn"}
+  ]
+}

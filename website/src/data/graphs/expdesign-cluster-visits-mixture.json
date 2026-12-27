@@ -1,0 +1,38 @@
+{
+  "root": "StatLean.ExperimentalDesign.visitDesign_expect",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.visitDesign_expect","label":"visitDesign_expect","full":"StatLean.ExperimentalDesign.visitDesign_expect","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"},
+    {"id":"StatLean.ExperimentalDesign.BracketsPower","label":"BracketsPower","full":"StatLean.ExperimentalDesign.BracketsPower","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"},
+    {"id":"StatLean.ExperimentalDesign.visitWeight","label":"visitWeight","full":"StatLean.ExperimentalDesign.visitWeight","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"},
+    {"id":"StatLean.ExperimentalDesign.pmfExpect","label":"pmfExpect","full":"StatLean.ExperimentalDesign.pmfExpect","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.ForMathlib.PMFExpectation"},
+    {"id":"StatLean.ExperimentalDesign.visitDesign","label":"visitDesign","full":"StatLean.ExperimentalDesign.visitDesign","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"},
+    {"id":"StatLean.ExperimentalDesign.balancedClusters","label":"balancedClusters","full":"StatLean.ExperimentalDesign.balancedClusters","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"},
+    {"id":"StatLean.ExperimentalDesign.FeasibleVisits","label":"FeasibleVisits","full":"StatLean.ExperimentalDesign.FeasibleVisits","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"},
+    {"id":"StatLean.ExperimentalDesign.balancedPower","label":"balancedPower","full":"StatLean.ExperimentalDesign.balancedPower","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"},
+    {"id":"StatLean.ExperimentalDesign.targetPower","label":"targetPower","full":"StatLean.ExperimentalDesign.targetPower","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"},
+    {"id":"StatLean.ExperimentalDesign.SamplingDesign","label":"SamplingDesign","full":"StatLean.ExperimentalDesign.SamplingDesign","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Core.Design"},
+    {"id":"PMF.uniformOn","label":"uniformOn","full":"PMF.uniformOn","kind":"repo","decl":"def","module":"StatLean.ForMathlib.UniformPMF"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.visitDesign_expect","target":"StatLean.ExperimentalDesign.BracketsPower"},
+    {"source":"StatLean.ExperimentalDesign.visitDesign_expect","target":"StatLean.ExperimentalDesign.visitWeight"},
+    {"source":"StatLean.ExperimentalDesign.visitDesign_expect","target":"StatLean.ExperimentalDesign.pmfExpect"},
+    {"source":"StatLean.ExperimentalDesign.visitDesign_expect","target":"StatLean.ExperimentalDesign.visitDesign"},
+    {"source":"StatLean.ExperimentalDesign.visitDesign_expect","target":"StatLean.ExperimentalDesign.balancedClusters"},
+    {"source":"StatLean.ExperimentalDesign.visitDesign_expect","target":"StatLean.ExperimentalDesign.FeasibleVisits"},
+    {"source":"StatLean.ExperimentalDesign.visitDesign_expect","target":"StatLean.ExperimentalDesign.balancedPower"},
+    {"source":"StatLean.ExperimentalDesign.visitDesign_expect","target":"StatLean.ExperimentalDesign.targetPower"},
+    {"source":"StatLean.ExperimentalDesign.BracketsPower","target":"StatLean.ExperimentalDesign.FeasibleVisits"},
+    {"source":"StatLean.ExperimentalDesign.BracketsPower","target":"StatLean.ExperimentalDesign.balancedPower"},
+    {"source":"StatLean.ExperimentalDesign.BracketsPower","target":"StatLean.ExperimentalDesign.targetPower"},
+    {"source":"StatLean.ExperimentalDesign.visitWeight","target":"StatLean.ExperimentalDesign.targetPower"},
+    {"source":"StatLean.ExperimentalDesign.visitWeight","target":"StatLean.ExperimentalDesign.balancedPower"},
+    {"source":"StatLean.ExperimentalDesign.visitDesign","target":"StatLean.ExperimentalDesign.BracketsPower"},
+    {"source":"StatLean.ExperimentalDesign.visitDesign","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.visitDesign","target":"StatLean.ExperimentalDesign.balancedClusters"},
+    {"source":"StatLean.ExperimentalDesign.visitDesign","target":"StatLean.ExperimentalDesign.visitWeight"},
+    {"source":"StatLean.ExperimentalDesign.balancedClusters","target":"StatLean.ExperimentalDesign.FeasibleVisits"},
+    {"source":"StatLean.ExperimentalDesign.balancedClusters","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.balancedClusters","target":"PMF.uniformOn"}
+  ]
+}

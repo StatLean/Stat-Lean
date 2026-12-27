@@ -1,0 +1,23 @@
+{
+  "root": "StatLean.ExperimentalDesign.balancedPower_isLeast",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.balancedPower_isLeast","label":"balancedPower_isLeast","full":"StatLean.ExperimentalDesign.balancedPower_isLeast","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"},
+    {"id":"StatLean.ExperimentalDesign.FeasibleVisits","label":"FeasibleVisits","full":"StatLean.ExperimentalDesign.FeasibleVisits","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"},
+    {"id":"StatLean.ExperimentalDesign.clusterVisits","label":"clusterVisits","full":"StatLean.ExperimentalDesign.clusterVisits","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"},
+    {"id":"StatLean.ExperimentalDesign.clusterPower","label":"clusterPower","full":"StatLean.ExperimentalDesign.clusterPower","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"},
+    {"id":"StatLean.ExperimentalDesign.balancedPower","label":"balancedPower","full":"StatLean.ExperimentalDesign.balancedPower","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"},
+    {"id":"sub_le_iff_le_add","label":"sub_le_iff_le_add","full":"sub_le_iff_le_add","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Group.Unbundled.Basic"},
+    {"id":"IsOrderedAddMonoid.toAddRightMono","label":"toAddRightMono","full":"IsOrderedAddMonoid.toAddRightMono","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Defs"},
+    {"id":"StatLean.ExperimentalDesign.clusterLoad","label":"clusterLoad","full":"StatLean.ExperimentalDesign.clusterLoad","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.BalancedClusters"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.balancedPower_isLeast","target":"StatLean.ExperimentalDesign.FeasibleVisits"},
+    {"source":"StatLean.ExperimentalDesign.balancedPower_isLeast","target":"StatLean.ExperimentalDesign.clusterVisits"},
+    {"source":"StatLean.ExperimentalDesign.balancedPower_isLeast","target":"StatLean.ExperimentalDesign.clusterPower"},
+    {"source":"StatLean.ExperimentalDesign.balancedPower_isLeast","target":"StatLean.ExperimentalDesign.balancedPower"},
+    {"source":"StatLean.ExperimentalDesign.balancedPower_isLeast","target":"sub_le_iff_le_add"},
+    {"source":"StatLean.ExperimentalDesign.balancedPower_isLeast","target":"IsOrderedAddMonoid.toAddRightMono"},
+    {"source":"StatLean.ExperimentalDesign.clusterVisits","target":"StatLean.ExperimentalDesign.clusterLoad"},
+    {"source":"StatLean.ExperimentalDesign.clusterPower","target":"StatLean.ExperimentalDesign.clusterLoad"}
+  ]
+}

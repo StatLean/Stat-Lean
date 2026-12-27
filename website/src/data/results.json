@@ -33640,6 +33640,762 @@
     ]
   },
   {
+    "id": "expdesign-cluster-visits-pairs",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "preservesSRS_iff_pairs",
+    "fullName": "StatLean.ExperimentalDesign.preservesSRS_iff_pairs",
+    "title": "When a survey preserves simple-sample precision",
+    "citation": "Contributor-provided statement. Background in Statistics Canada (2010–2011), Controlled random sampling",
+    "shortRef": "Statistics Canada (2010–2011), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.html#StatLean.ExperimentalDesign.preservesSRS_iff_pairs",
+    "informal": "A finite population has $N$ labeled units. Fix $m\\le N$ with <span data-link=\"hp\">$m>0$</span>. The design $D$ <span data-link=\"hD\">always selects $m$ units</span>. For units $u,v$, let $\\pi_{uv}$ denote the probability of selecting both, including $\\pi_{uu}$ for one unit. Write $\\pi^0_{uv}$ for the same probabilities in a simple random sample of size $m$ without replacement. Under $D$, for every response vector the sample mean is unbiased for the population mean and its variance is at most that under simple random sampling without replacement if and only if\n$$\\pi_{uv}=\\pi^0_{uv}\\quad\\text{for all }u,v.$$",
+    "summary": "Uniform precision for the ordinary sample mean is equivalent to matching all pair inclusion probabilities.",
+    "leanSignature": "theorem preservesSRS_iff_pairs\n    (D : SamplingDesign U) (m : ℕ)\n    -- LEAN-ONLY: The reference sample exists.\n    (hm : m ≤ Fintype.card U)\n    -- USER-INPUT: Measure at least one unit.\n    (hp : 0 < m)\n    -- USER-INPUT: The measurement count is fixed.\n    (hD : HasSampleSize D m) :\n    PreservesSRS D m hm ↔ ∀ i j,\n      pairInclusionProb D i j =\n        pairInclusionProb (simpleRandomSampling m hm) i j",
+    "formalizationNotes": "Test unbiasedness on one unit at a time. For two units, the variance inequalities for the sum and difference of their indicators give opposite bounds on their joint inclusion probability. The same argument also covers a census.",
+    "hypotheses": [
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive sample size",
+        "note": "The survey measures $m>0$ units."
+      },
+      {
+        "id": "hD",
+        "leanToken": "(hD :",
+        "label": "Fixed sample size",
+        "note": "Every sample having positive probability under $D$ contains exactly $m$ units."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "Statistics Canada, Statistical Methodology Research and Development Program 2010–2011 Achievements. Catalogue no. 12-206-X.",
+      "pointer": "Sampling and estimation, “Controlled random sampling” (background). Contributor derivation of the pair criterion",
+      "keys": [
+        "statcan2011"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "inclusion probability",
+      "sample mean"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-cluster-visits-equality",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "preservesSRS_variance",
+    "fullName": "StatLean.ExperimentalDesign.preservesSRS_variance",
+    "title": "Uniform variance control forces equality",
+    "citation": "Contributor-provided statement. Background in Statistics Canada (2010–2011), Controlled random sampling",
+    "shortRef": "Statistics Canada (2010–2011), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.html#StatLean.ExperimentalDesign.preservesSRS_variance",
+    "informal": "On a finite population of $N$ units let $m\\le N$ with <span data-link=\"hp\">$m>0$</span>. The design $D$ <span data-link=\"hD\">always selects $m$ units</span>. Suppose <span data-link=\"h\">for every response vector the sample mean is unbiased for the population mean and its variance is at most that under simple random sampling without replacement</span>. For every vector $y$ of real population values, with sample mean $\\bar y_S$ and simple-sample design $D_0$ of size $m$,\n$$\\operatorname{Var}_D(\\bar y_S)=\\operatorname{Var}_{D_0}(\\bar y_S).$$",
+    "summary": "No population can give a strict variance gain under the uniform guarantee.",
+    "leanSignature": "theorem preservesSRS_variance\n    (D : SamplingDesign U) (m : ℕ)\n    -- LEAN-ONLY: The reference sample exists.\n    (hm : m ≤ Fintype.card U)\n    -- USER-INPUT: Measure at least one unit.\n    (hp : 0 < m)\n    -- USER-INPUT: The measurement count is fixed.\n    (hD : HasSampleSize D m)\n    -- USER-INPUT: The guarantee holds for all populations.\n    (h : PreservesSRS D m hm) (y : U → ℝ) :\n    pmfVar D (sampleMean y) =\n      pmfVar (simpleRandomSampling m hm) (sampleMean y)",
+    "formalizationNotes": "By the <a href=\"#/result/expdesign-cluster-visits-pairs\">pair criterion</a>, the two designs agree on all the terms in the first and second moments of the mean. The designs may assign different probabilities to entire samples.",
+    "hypotheses": [
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive sample size",
+        "note": "The survey measures $m>0$ units."
+      },
+      {
+        "id": "hD",
+        "leanToken": "(hD :",
+        "label": "Fixed sample size",
+        "note": "Every sample having positive probability under $D$ contains exactly $m$ units."
+      },
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Uniform precision",
+        "note": "For all real responses the ordinary sample mean is unbiased and its variance does not exceed that for a simple random sample of equal size."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "Statistics Canada, Statistical Methodology Research and Development Program 2010–2011 Achievements. Catalogue no. 12-206-X.",
+      "pointer": "Sampling and estimation, “Controlled random sampling” (background). Contributor derivation of the variance equality",
+      "keys": [
+        "statcan2011"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sample mean",
+      "design variance"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-cluster-visits-power",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "preservesSRS_power",
+    "fullName": "StatLean.ExperimentalDesign.preservesSRS_power",
+    "title": "A necessary moment of site loads",
+    "citation": "Contributor-provided statement. Background in Statistics Canada (2010–2011), Controlled random sampling",
+    "shortRef": "Statistics Canada (2010–2011), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.html#StatLean.ExperimentalDesign.preservesSRS_power",
+    "informal": "Consider $H$ sites of $B$ units each, with $N=HB$ distinct labeled units. Fix $m\\le N$ with <span data-link=\"hp\">$m>0$</span>. The design $D$ <span data-link=\"hD\">always selects $m$ units</span>. Let $a_g$ count sampled units at site $g$, $K$ count sites with $a_g>0$, and $P=\\sum_g a_g^2$. Suppose <span data-link=\"h\">for every response vector the sample mean is unbiased for the population mean and its variance is at most that under simple random sampling without replacement</span>. Then\n$$\\mathbb E_D P=m+\\frac{m(m-1)(B-1)}{N-1}.$$\nFor a single-unit population take the second term to be zero.",
+    "summary": "Every admissible survey matches the simple-sample expectation of the sum of squared site loads.",
+    "leanSignature": "theorem preservesSRS_power\n    (D : SamplingDesign (G × I)) (m : ℕ)\n    -- LEAN-ONLY: The reference sample exists.\n    (hm : m ≤ Fintype.card (G × I))\n    -- USER-INPUT: The number measured is positive.\n    (hp : 0 < m)\n    -- USER-INPUT: Every draw measures this many units.\n    (hD : HasSampleSize D m)\n    -- USER-INPUT: Precision is preserved for every response.\n    (h : PreservesSRS D m hm) :\n    pmfExpect D clusterPower =\n      targetPower (Fintype.card (G × I))\n        (Fintype.card I) m",
+    "formalizationNotes": "Each square counts ordered pairs at a site, including a unit paired with itself. Sum the inclusion probabilities over these pairs. The design may be asymmetric.",
+    "hypotheses": [
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive sample size",
+        "note": "The survey measures $m>0$ units."
+      },
+      {
+        "id": "hD",
+        "leanToken": "(hD :",
+        "label": "Fixed sample size",
+        "note": "Every sample having positive probability under $D$ contains exactly $m$ units."
+      },
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Uniform precision",
+        "note": "For all real responses the ordinary sample mean is unbiased and its variance does not exceed that for a simple random sample of equal size."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "Statistics Canada, Statistical Methodology Research and Development Program 2010–2011 Achievements. Catalogue no. 12-206-X.",
+      "pointer": "Sampling and estimation, “Controlled random sampling” (background). Contributor derivation of the load moment",
+      "keys": [
+        "statcan2011"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "inclusion probability",
+      "design variance"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-cluster-visits-rates",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "clusterRates_preservesSRS_iff",
+    "fullName": "StatLean.ExperimentalDesign.clusterRates_preservesSRS_iff",
+    "title": "Checking precision with one load moment",
+    "citation": "Contributor-provided statement. Background in Statistics Canada (2010–2011), Controlled random sampling",
+    "shortRef": "Statistics Canada (2010–2011), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.html#StatLean.ExperimentalDesign.clusterRates_preservesSRS_iff",
+    "informal": "Consider $H$ sites of $B$ units each, with $N=HB$ distinct labeled units. Assume <span data-link=\"hG\">$H\\ge2$</span> and <span data-link=\"hI\">$B\\ge2$</span>. Fix $m\\le N$ with <span data-link=\"hp\">$m>0$</span>. The design $D$ <span data-link=\"hD\">always selects $m$ units</span>. Let $a_g$ count sampled units at site $g$, $K$ count sites with $a_g>0$, and $P=\\sum_g a_g^2$. For units $u,v$, let $\\pi_{uv}$ denote the probability of selecting both, including $\\pi_{uu}$ for one unit. Suppose <span data-link=\"hr\">$\\pi_{uv}$ depends only on whether $u=v$, the units are distinct at one site, or they lie at different sites</span>. For every vector of real values on the population, the ordinary sample mean must be unbiased for the population mean and have variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample</a> of the same size without replacement. This requirement holds exactly when\n$$\\mathbb E_D P=m+\\frac{m(m-1)(B-1)}{N-1}.$$",
+    "summary": "Three common inclusion rates reduce a condition on all responses to one scalar equality.",
+    "leanSignature": "theorem clusterRates_preservesSRS_iff\n    (D : SamplingDesign (G × I)) (m : ℕ)\n    -- USER-INPUT: At least two sites.\n    (hG : 1 < Fintype.card G)\n    -- USER-INPUT: At least two units per site.\n    (hI : 1 < Fintype.card I)\n    -- LEAN-ONLY: The reference sample exists.\n    (hm : m ≤ Fintype.card (G × I))\n    -- USER-INPUT: The number measured is positive.\n    (hp : 0 < m)\n    -- USER-INPUT: The sample size is fixed.\n    (hD : HasSampleSize D m)\n    -- USER-INPUT: First and second rates respect sites.\n    (hr : ∃ a b c, HasClusterRates D a b c) :\n    PreservesSRS D m hm ↔ pmfExpect D clusterPower =\n      targetPower (Fintype.card (G × I))\n        (Fintype.card I) m",
+    "formalizationNotes": "The fixed sample size determines the diagonal probability and the total number of ordered pairs. The load moment determines the same-site pairs and hence also the cross-site pairs. A fixed labeled sample can match this moment without being unbiased if the rate condition is dropped.",
+    "hypotheses": [
+      {
+        "id": "hG",
+        "leanToken": "(hG :",
+        "label": "At least two sites",
+        "note": "The number of sites satisfies $H\\ge2$."
+      },
+      {
+        "id": "hI",
+        "leanToken": "(hI :",
+        "label": "Multiple units per site",
+        "note": "Each site has the same size $B\\ge2$."
+      },
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive sample size",
+        "note": "The survey measures $m>0$ units."
+      },
+      {
+        "id": "hD",
+        "leanToken": "(hD :",
+        "label": "Fixed sample size",
+        "note": "Every sample having positive probability under $D$ contains exactly $m$ units."
+      },
+      {
+        "id": "hr",
+        "leanToken": "(hr :",
+        "label": "Three inclusion rates",
+        "note": "Inclusion probabilities for ordered pairs are constant within each of the diagonal, same-site distinct and different-site classes."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "Statistics Canada, Statistical Methodology Research and Development Program 2010–2011 Achievements. Catalogue no. 12-206-X.",
+      "pointer": "Sampling and estimation, “Controlled random sampling” (background). Contributor derivation of the three-rate criterion",
+      "keys": [
+        "statcan2011"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "inclusion probability",
+      "sample mean"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-cluster-visits-minimum",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "balancedPower_isLeast",
+    "fullName": "StatLean.ExperimentalDesign.balancedPower_isLeast",
+    "title": "Least squared load for a fixed number of visits",
+    "citation": "Contributor-provided statement. Background in Statistics Canada (2010–2011), Controlled random sampling",
+    "shortRef": "Statistics Canada (2010–2011), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.html#StatLean.ExperimentalDesign.balancedPower_isLeast",
+    "informal": "Consider $H$ sites of $B$ units each, with $N=HB$ distinct labeled units. Let $a_g$ count sampled units at site $g$, $K$ count sites with $a_g>0$, and $P=\\sum_g a_g^2$. Given <span data-link=\"hk\">$1\\le k\\le\\min(H,m)$ and $m\\le kB$</span>, put $q=\\lfloor m/k\\rfloor$ and $r=m-kq$. Among samples of $m$ units visiting $k$ sites, the least possible $P$ is\n$$F(k)=(2q+1)m-kq(q+1).$$\nIt is attained with $k-r$ sites of load $q$ and $r$ of load $q+1$.",
+    "summary": "Spreading units as evenly as the integers allow minimizes the sum of squared loads.",
+    "leanSignature": "theorem balancedPower_isLeast\n    (G I : Type*) [Fintype G] [Fintype I]\n    [DecidableEq G] [DecidableEq I] (m k : ℕ)\n    -- USER-INPUT: The sites have enough room for these draws.\n    (hk : FeasibleVisits (Fintype.card G)\n      (Fintype.card I) m k) :\n    IsLeast {x | ∃ s : Finset (G × I),\n      s.card = m ∧ clusterVisits s = k ∧ clusterPower s = x}\n      (balancedPower m k)",
+    "formalizationNotes": "The proof constructs subsets inside each selected site. The case of a full load is valid because no extra unit is assigned when the remainder is zero.",
+    "hypotheses": [
+      {
+        "id": "hk",
+        "leanToken": "(hk :",
+        "label": "Feasible visit count",
+        "note": "The count $k$ satisfies $1\\le k\\le\\min(H,m)$ and $m\\le kB$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "Statistics Canada, Statistical Methodology Research and Development Program 2010–2011 Achievements. Catalogue no. 12-206-X.",
+      "pointer": "Sampling and estimation, “Controlled random sampling” (background). Contributor derivation of the integer minimum",
+      "keys": [
+        "statcan2011"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "integer allocation"
+    ]
+  },
+  {
+    "id": "expdesign-cluster-visits-bracket",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "exists_bracketsPower",
+    "fullName": "StatLean.ExperimentalDesign.exists_bracketsPower",
+    "title": "Two adjacent visit counts bracket the target",
+    "citation": "Contributor-provided statement. Background in Statistics Canada (2010–2011), Controlled random sampling",
+    "shortRef": "Statistics Canada (2010–2011), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.html#StatLean.ExperimentalDesign.exists_bracketsPower",
+    "informal": "Consider $H$ sites of $B$ units each, with $N=HB$ distinct labeled units. Assume <span data-link=\"hI\">$B\\ge2$</span>, <span data-link=\"hp\">$m\\ge2$</span> and <span data-link=\"h\">$m\\le(H-1)B$</span>. Call $j$ feasible if $1\\le j\\le\\min(H,m)$ and $m\\le jB$. With $q_j=\\lfloor m/j\\rfloor$, write $F(j)=(2q_j+1)m-jq_j(q_j+1)$. Put $C=m+m(m-1)(B-1)/(N-1)$. There exist adjacent feasible counts $k,k+1$ satisfying\n$$F(k+1)\\le C\\le F(k).$$",
+    "summary": "A feasible pair of neighboring visit counts always brackets the target moment in the interior budget range.",
+    "leanSignature": "theorem exists_bracketsPower\n    (G I : Type*) [Fintype G] [Fintype I]\n    (m : ℕ)\n    -- USER-INPUT: At least two units per site.\n    (hI : 1 < Fintype.card I)\n    -- USER-INPUT: At least two measurements.\n    (hp : 1 < m)\n    -- USER-INPUT: It is possible to omit a site.\n    (h : m ≤ (Fintype.card G - 1) * Fintype.card I) :\n    ∃ k, BracketsPower (Fintype.card G)\n      (Fintype.card I) m k",
+    "formalizationNotes": "The lowest feasible visit count gives an upper bound for the target. At the largest feasible count, the lower bound on squared loads holds for every sample. Its expectation under simple sampling gives the other endpoint.",
+    "hypotheses": [
+      {
+        "id": "hI",
+        "leanToken": "(hI :",
+        "label": "Multiple units per site",
+        "note": "Each site has the same size $B\\ge2$."
+      },
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "At least two measurements",
+        "note": "The sample size satisfies $m\\ge2$."
+      },
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Omittable site",
+        "note": "The measurements fit within all but one site, so $m\\le(H-1)B$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "Statistics Canada, Statistical Methodology Research and Development Program 2010–2011 Achievements. Catalogue no. 12-206-X.",
+      "pointer": "Sampling and estimation, “Controlled random sampling” (background). Contributor derivation of the adjacent counts",
+      "keys": [
+        "statcan2011"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "integer allocation"
+    ]
+  },
+  {
+    "id": "expdesign-cluster-visits-support",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "mem_support_balancedClusters",
+    "fullName": "StatLean.ExperimentalDesign.mem_support_balancedClusters",
+    "title": "Support of a balanced cluster design",
+    "citation": "Contributor-provided statement. Background in Statistics Canada (2010–2011), Controlled random sampling",
+    "shortRef": "Statistics Canada (2010–2011), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.html#StatLean.ExperimentalDesign.mem_support_balancedClusters",
+    "informal": "Consider $H$ sites of $B$ units each, with $N=HB$ distinct labeled units. Let $a_g$ count sampled units at site $g$, $K$ count sites with $a_g>0$, and $P=\\sum_g a_g^2$. Let <span data-link=\"hk\">$1\\le k\\le\\min(H,m)$ and $m\\le kB$</span>. With $q_j=\\lfloor m/j\\rfloor$, write $F(j)=(2q_j+1)m-jq_j(q_j+1)$. Choose uniformly from the samples of size $m$ with $k$ visits and least squared load. A sample $S$ has positive probability exactly when\n$$|S|=m,\\qquad K=k,\\qquad P=F(k).$$",
+    "summary": "A balanced design has exactly the minimizing labeled samples in its support.",
+    "leanSignature": "theorem mem_support_balancedClusters\n    (m k : ℕ)\n    -- USER-INPUT: This many visits is feasible.\n    (hk : FeasibleVisits (Fintype.card G) (Fintype.card I) m k)\n    (s : Finset (G × I)) :\n    s ∈ (balancedClusters G I m k hk).support ↔\n      s.card = m ∧ clusterVisits s = k ∧\n        clusterPower s = balancedPower m k",
+    "formalizationNotes": "The <a href=\"#/result/expdesign-cluster-visits-minimum\">integer minimum</a> is attained, so the uniform distribution is well defined even if every visited site must be sampled in full.",
+    "hypotheses": [
+      {
+        "id": "hk",
+        "leanToken": "(hk :",
+        "label": "Feasible visit count",
+        "note": "The count $k$ satisfies $1\\le k\\le\\min(H,m)$ and $m\\le kB$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "Statistics Canada, Statistical Methodology Research and Development Program 2010–2011 Achievements. Catalogue no. 12-206-X.",
+      "pointer": "Sampling and estimation, “Controlled random sampling” (background). Contributor derivation of the balanced support",
+      "keys": [
+        "statcan2011"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-cluster-visits-mixture",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "visitDesign_expect",
+    "fullName": "StatLean.ExperimentalDesign.visitDesign_expect",
+    "title": "Evaluating the two-design mixture",
+    "citation": "Contributor-provided statement. Background in Statistics Canada (2010–2011), Controlled random sampling",
+    "shortRef": "Statistics Canada (2010–2011), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.html#StatLean.ExperimentalDesign.visitDesign_expect",
+    "informal": "Consider $H$ sites of $B$ units each, with $N=HB$ distinct labeled units. Let $a_g$ count sampled units at site $g$, $K$ count sites with $a_g>0$, and $P=\\sum_g a_g^2$. Call $j$ feasible if $1\\le j\\le\\min(H,m)$ and $m\\le jB$. With $q_j=\\lfloor m/j\\rfloor$, write $F(j)=(2q_j+1)m-jq_j(q_j+1)$. Put $C=m+m(m-1)(B-1)/(N-1)$. Suppose <span data-link=\"h\">$k,k+1$ are feasible and $F(k+1)\\le C\\le F(k)$</span>. Let $Q_j$ be uniform on samples of size $m$ with $K=j$ and $P=F(j)$. Write $p=(C-F(k+1))/(F(k)-F(k+1))$. The weight $p$ lies in $[0,1]$. For the design $D$ mixing $Q_k$ and $Q_{k+1}$ with weights $p$ and $1-p$, every real statistic $f$ of the sample satisfies\n$$\\mathbb E_D f=p\\,\\mathbb E_{Q_k} f+(1-p)\\,\\mathbb E_{Q_{k+1}}f.$$",
+    "summary": "The mixture works for every statistic of the selected sample, including the visit count.",
+    "leanSignature": "theorem visitDesign_expect\n    (m k : ℕ)\n    -- USER-INPUT: Adjacent counts bracket the target moment.\n    (h : BracketsPower (Fintype.card G) (Fintype.card I) m k)\n    (f : Finset (G × I) → ℝ) :\n    let p := visitWeight (Fintype.card G) (Fintype.card I) m k\n    0 ≤ p ∧ p ≤ 1 ∧ pmfExpect (visitDesign G I m k h) f =\n      p * pmfExpect (balancedClusters G I m k h.1) f +\n      (1 - p) *\n      pmfExpect (balancedClusters G I m (k + 1) h.2.1) f",
+    "formalizationNotes": "The finite sampling law is defined by the weighted sum of the two probability masses. Equalities at the endpoints give a pure design without division by zero.",
+    "hypotheses": [
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Adjacent feasible counts",
+        "note": "The counts $k,k+1$ are feasible and satisfy $F(k+1)\\le C\\le F(k)$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "Statistics Canada, Statistical Methodology Research and Development Program 2010–2011 Achievements. Catalogue no. 12-206-X.",
+      "pointer": "Sampling and estimation, “Controlled random sampling” (background). Contributor derivation of the mixture law",
+      "keys": [
+        "statcan2011"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-cluster-visits-components",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "balancedClusters_rates",
+    "fullName": "StatLean.ExperimentalDesign.balancedClusters_rates",
+    "title": "Inclusion probabilities of a balanced survey",
+    "citation": "Contributor-provided statement. Background in Statistics Canada (2010–2011), Controlled random sampling",
+    "shortRef": "Statistics Canada (2010–2011), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.html#StatLean.ExperimentalDesign.balancedClusters_rates",
+    "informal": "Consider $H$ sites of $B$ units each, with $N=HB$ distinct labeled units. Assume <span data-link=\"hG\">$H\\ge2$</span> and <span data-link=\"hI\">$B\\ge2$</span>. Fix <span data-link=\"hk\">$1\\le k\\le\\min(H,m)$ with $m\\le kB$</span>. Choose uniformly among size-$m$ samples visiting $k$ sites with the least sum $F$ of squared site loads. For units $u,v$, let $\\pi_{uv}$ denote the probability of selecting both, including $\\pi_{uu}$ for one unit. The individual and distinct same-site rates are\n$$\\pi_{uu}=\\frac mN,\\qquad\\pi_{\\rm same}=\\frac{F-m}{N(B-1)}.$$\nFor units at different sites the rate is\n$$\\pi_{\\rm cross}=\\frac{m^2-F}{N(N-B)}.$$",
+    "summary": "Three explicit rates describe the inclusion of one or two units before mixing.",
+    "leanSignature": "theorem balancedClusters_rates\n    (G I : Type*) [Fintype G] [Fintype I]\n    [DecidableEq G] [DecidableEq I] (m k : ℕ)\n    -- USER-INPUT: At least two sites.\n    (hG : 1 < Fintype.card G)\n    -- USER-INPUT: At least two units per site.\n    (hI : 1 < Fintype.card I)\n    -- USER-INPUT: This many visits is feasible.\n    (hk : FeasibleVisits (Fintype.card G)\n      (Fintype.card I) m k) :\n    let N : ℝ := Fintype.card (G × I)\n    let B : ℝ := Fintype.card I\n    let F := balancedPower m k\n    HasClusterRates (balancedClusters G I m k hk) (m / N)\n      ((F - m) / (N * (B - 1)))\n      (((m : ℝ) ^ 2 - F) / (N * (N - B)))",
+    "formalizationNotes": "Site permutations and independent permutations of labels within each site preserve the uniform law. The sampled ordered pairs split into the diagonal, the remaining within-site pairs and the cross-site pairs.",
+    "hypotheses": [
+      {
+        "id": "hG",
+        "leanToken": "(hG :",
+        "label": "At least two sites",
+        "note": "The number of sites satisfies $H\\ge2$."
+      },
+      {
+        "id": "hI",
+        "leanToken": "(hI :",
+        "label": "Multiple units per site",
+        "note": "Each site has the same size $B\\ge2$."
+      },
+      {
+        "id": "hk",
+        "leanToken": "(hk :",
+        "label": "Feasible visit count",
+        "note": "The count $k$ satisfies $1\\le k\\le\\min(H,m)$ and $m\\le kB$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "Statistics Canada, Statistical Methodology Research and Development Program 2010–2011 Achievements. Catalogue no. 12-206-X.",
+      "pointer": "Sampling and estimation, “Controlled random sampling” (background). Contributor derivation of the component inclusion rates",
+      "keys": [
+        "statcan2011"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "inclusion probability",
+      "sample mean"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-cluster-visits-bound",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "expectedVisits_lower",
+    "fullName": "StatLean.ExperimentalDesign.expectedVisits_lower",
+    "title": "A sharp lower bound on expected visits",
+    "citation": "Contributor-provided statement. Background in Statistics Canada (2010–2011), Controlled random sampling",
+    "shortRef": "Statistics Canada (2010–2011), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.html#StatLean.ExperimentalDesign.expectedVisits_lower",
+    "informal": "Consider $H$ sites of $B$ units each, with $N=HB$ distinct labeled units. The design $D$ <span data-link=\"hD\">always selects $m$ units</span>. Let $a_g$ count sampled units at site $g$, $K$ count sites with $a_g>0$, and $P=\\sum_g a_g^2$. Call $j$ feasible if $1\\le j\\le\\min(H,m)$ and $m\\le jB$. With $q_j=\\lfloor m/j\\rfloor$, write $F(j)=(2q_j+1)m-jq_j(q_j+1)$. Put $C=m+m(m-1)(B-1)/(N-1)$. Suppose <span data-link=\"h\">$k,k+1$ are feasible and $F(k+1)\\le C\\le F(k)$</span>. Assume <span data-link=\"he\">$\\mathbb E_D P=C$</span>. Then\n$$\\mathbb E_D K\\ge k+1-\\frac{C-F(k+1)}{F(k)-F(k+1)}.$$\nThe design need not be symmetric.",
+    "summary": "The squared-load moment alone implies a lower bound on the expected number of sites visited.",
+    "leanSignature": "theorem expectedVisits_lower\n    (D : SamplingDesign (G × I)) (m k : ℕ)\n    -- USER-INPUT: The survey fixes the number measured.\n    (hD : HasSampleSize D m)\n    -- USER-INPUT: Adjacent counts bracket the target moment.\n    (h : BracketsPower (Fintype.card G) (Fintype.card I) m k)\n    -- USER-INPUT: The squared loads match the target in mean.\n    (he : pmfExpect D clusterPower =\n      targetPower (Fintype.card (G × I)) (Fintype.card I) m) :\n    (k : ℝ) + 1 -\n      visitWeight (Fintype.card G) (Fintype.card I) m k ≤\n        expectedVisits D",
+    "formalizationNotes": "The chord between the two neighboring <a href=\"#/result/expdesign-cluster-visits-minimum\">minimum squared loads</a> is a lower bound at every integer visit count. Taking expectations gives the result even for sample laws that fail to preserve precision.",
+    "hypotheses": [
+      {
+        "id": "hD",
+        "leanToken": "(hD :",
+        "label": "Fixed sample size",
+        "note": "Every sample having positive probability under $D$ contains exactly $m$ units."
+      },
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Adjacent feasible counts",
+        "note": "The counts $k,k+1$ are feasible and satisfy $F(k+1)\\le C\\le F(k)$."
+      },
+      {
+        "id": "he",
+        "leanToken": "(he :",
+        "label": "Matched load moment",
+        "note": "The expected sum of squared site loads is $m+m(m-1)(B-1)/(N-1)$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "Statistics Canada, Statistical Methodology Research and Development Program 2010–2011 Achievements. Catalogue no. 12-206-X.",
+      "pointer": "Sampling and estimation, “Controlled random sampling” (background). Contributor derivation of the visit bound",
+      "keys": [
+        "statcan2011"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "integer allocation",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-cluster-visits-optimum",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "visitDesign_optimal",
+    "fullName": "StatLean.ExperimentalDesign.visitDesign_optimal",
+    "title": "A design minimizing expected visits",
+    "citation": "Contributor-provided statement. Background in Statistics Canada (2010–2011), Controlled random sampling",
+    "shortRef": "Statistics Canada (2010–2011), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.html#StatLean.ExperimentalDesign.visitDesign_optimal",
+    "informal": "Consider $H$ sites of $B$ units each, with $N=HB$ distinct labeled units. Assume <span data-link=\"hG\">$H\\ge2$</span> and <span data-link=\"hI\">$B\\ge2$</span> and choose $m\\le N$. Let $a_g$ count sampled units at site $g$, $K$ count sites with $a_g>0$, and $P=\\sum_g a_g^2$. Call $j$ feasible if $1\\le j\\le\\min(H,m)$ and $m\\le jB$. With $q_j=\\lfloor m/j\\rfloor$, write $F(j)=(2q_j+1)m-jq_j(q_j+1)$. Put $C=m+m(m-1)(B-1)/(N-1)$. Suppose <span data-link=\"h\">$k,k+1$ are feasible and $F(k+1)\\le C\\le F(k)$</span>. Let $Q_j$ be uniform on samples of size $m$ with $K=j$ and $P=F(j)$. Write $p=(C-F(k+1))/(F(k)-F(k+1))$. Use $Q_k$ with probability $p$ and $Q_{k+1}$ otherwise. This design always measures $m$ units. For every vector of real values on the population, the ordinary sample mean must be unbiased for the population mean and have variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample</a> of the same size without replacement. The mixture meets this requirement and minimizes expected visits over all designs meeting it with exactly $m$ measurements. Its cost is\n$$\\min_D \\mathbb E_D K=k+1-p.$$",
+    "summary": "Mixing two balanced surveys minimizes expected visits under a guarantee for every population response.",
+    "leanSignature": "theorem visitDesign_optimal\n    (G I : Type*) [Fintype G] [Fintype I]\n    [DecidableEq G] [DecidableEq I] (m k : ℕ)\n    -- USER-INPUT: At least two sites.\n    (hG : 1 < Fintype.card G)\n    -- USER-INPUT: At least two units per site.\n    (hI : 1 < Fintype.card I)\n    -- LEAN-ONLY: The reference sample exists.\n    (hm : m ≤ Fintype.card (G × I))\n    -- USER-INPUT: Adjacent counts bracket the target moment.\n    (h : BracketsPower (Fintype.card G) (Fintype.card I) m k) :\n    let D := visitDesign G I m k h\n    HasSampleSize D m ∧ PreservesSRS D m hm ∧\n      expectedVisits D = k + 1 -\n        visitWeight (Fintype.card G) (Fintype.card I) m k ∧\n      IsLeast (visitCosts G I m hm) (expectedVisits D)",
+    "formalizationNotes": "The mixture matches the required <a href=\"#/result/expdesign-cluster-visits-power\">load moment</a> and has three common inclusion rates. It attains the lower bound even against asymmetric competitors. Only the sample design varies. The estimator remains the ordinary sample mean.",
+    "hypotheses": [
+      {
+        "id": "hG",
+        "leanToken": "(hG :",
+        "label": "At least two sites",
+        "note": "The number of sites satisfies $H\\ge2$."
+      },
+      {
+        "id": "hI",
+        "leanToken": "(hI :",
+        "label": "Multiple units per site",
+        "note": "Each site has the same size $B\\ge2$."
+      },
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Adjacent feasible counts",
+        "note": "The counts $k,k+1$ are feasible and satisfy $F(k+1)\\le C\\le F(k)$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "Statistics Canada, Statistical Methodology Research and Development Program 2010–2011 Achievements. Catalogue no. 12-206-X.",
+      "pointer": "Sampling and estimation, “Controlled random sampling” (background). Contributor derivation of the optimal design",
+      "keys": [
+        "statcan2011"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "design variance",
+      "sample mean"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-cluster-visits-contact",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "expectedVisits_optimal_iff",
+    "fullName": "StatLean.ExperimentalDesign.expectedVisits_optimal_iff",
+    "title": "Which sample designs are optimal?",
+    "citation": "Contributor-provided statement. Background in Statistics Canada (2010–2011), Controlled random sampling",
+    "shortRef": "Statistics Canada (2010–2011), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.html#StatLean.ExperimentalDesign.expectedVisits_optimal_iff",
+    "informal": "Consider $H$ sites of $B$ units each, with $N=HB$ distinct labeled units. Assume <span data-link=\"hG\">$H\\ge2$</span> and <span data-link=\"hI\">$B\\ge2$</span> and $m\\le N$. Let $a_g$ count sampled units at site $g$, $K$ count sites with $a_g>0$, and $P=\\sum_g a_g^2$. Call $j$ feasible if $1\\le j\\le\\min(H,m)$ and $m\\le jB$. With $q_j=\\lfloor m/j\\rfloor$, write $F(j)=(2q_j+1)m-jq_j(q_j+1)$. Put $C=m+m(m-1)(B-1)/(N-1)$. Suppose <span data-link=\"h\">$k,k+1$ are feasible and $F(k+1)\\le C\\le F(k)$</span>. The design $D$ <span data-link=\"hD\">always selects $m$ units</span>. Assume <span data-link=\"hs\">for every response vector the sample mean is unbiased for the population mean and its variance is at most that under simple random sampling without replacement</span>. Put $d=F(k)-F(k+1)$. Among all designs satisfying these requirements with $m$ measurements, $D$ minimizes expected visits if and only if every sample of positive probability satisfies\n$$P+dK=F(k+1)+d(k+1).$$",
+    "summary": "Equality can be tested separately on each supported sample.",
+    "leanSignature": "theorem expectedVisits_optimal_iff\n    (D : SamplingDesign (G × I)) (m k : ℕ)\n    -- USER-INPUT: At least two sites.\n    (hG : 1 < Fintype.card G)\n    -- USER-INPUT: At least two units per site.\n    (hI : 1 < Fintype.card I)\n    -- LEAN-ONLY: The reference sample exists.\n    (hm : m ≤ Fintype.card (G × I))\n    -- USER-INPUT: Adjacent counts bracket the target moment.\n    (h : BracketsPower (Fintype.card G) (Fintype.card I) m k)\n    -- USER-INPUT: The number measured is fixed.\n    (hD : HasSampleSize D m)\n    -- USER-INPUT: Precision is preserved for every response.\n    (hs : PreservesSRS D m hm) :\n    let d := balancedPower m k - balancedPower m (k + 1)\n    IsLeast (visitCosts G I m hm) (expectedVisits D) ↔\n      ∀ s ∈ D.support, clusterPower s + d * clusterVisits s =\n        balancedPower m (k + 1) + d * (k + 1 : ℝ)",
+    "formalizationNotes": "The pointwise lower bound has nonnegative slack. Its mean vanishes exactly when it vanishes throughout the support. More than two visit counts can lie on the same line, so this criterion allows different optimal designs.",
+    "hypotheses": [
+      {
+        "id": "hG",
+        "leanToken": "(hG :",
+        "label": "At least two sites",
+        "note": "The number of sites satisfies $H\\ge2$."
+      },
+      {
+        "id": "hI",
+        "leanToken": "(hI :",
+        "label": "Multiple units per site",
+        "note": "Each site has the same size $B\\ge2$."
+      },
+      {
+        "id": "h",
+        "leanToken": "(h :",
+        "label": "Adjacent feasible counts",
+        "note": "The counts $k,k+1$ are feasible and satisfy $F(k+1)\\le C\\le F(k)$."
+      },
+      {
+        "id": "hD",
+        "leanToken": "(hD :",
+        "label": "Fixed sample size",
+        "note": "Every sample having positive probability under $D$ contains exactly $m$ units."
+      },
+      {
+        "id": "hs",
+        "leanToken": "(hs :",
+        "label": "Uniform precision",
+        "note": "For all real responses the ordinary sample mean is unbiased and its variance does not exceed that for a simple random sample of equal size."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "Statistics Canada, Statistical Methodology Research and Development Program 2010–2011 Achievements. Catalogue no. 12-206-X.",
+      "pointer": "Sampling and estimation, “Controlled random sampling” (background). Contributor derivation of the equality criterion",
+      "keys": [
+        "statcan2011"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design",
+      "design variance"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-cluster-visits-forced",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "expectedVisits_forced",
+    "fullName": "StatLean.ExperimentalDesign.expectedVisits_forced",
+    "title": "Visit counts forced by the budget",
+    "citation": "Contributor-provided statement. Background in Statistics Canada (2010–2011), Controlled random sampling",
+    "shortRef": "Statistics Canada (2010–2011), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.html#StatLean.ExperimentalDesign.expectedVisits_forced",
+    "informal": "Consider $H$ sites of $B$ units each, with $N=HB$ distinct labeled units. The design $D$ <span data-link=\"hD\">always selects $m$ units</span>. Let $K$ count occupied sites. One draw forces one visit, while a sample too large to fit in all but one site must visit them all. Thus\n$$\\begin{aligned}\nm=1&\\implies\\mathbb E_D K=1,\\\\\nm>(H-1)B&\\implies\\mathbb E_D K=H.\n\\end{aligned}$$\nWhen $H=0$, take $H-1$ to be zero in the second condition.",
+    "summary": "The smallest and largest budgets can determine the cost before the design is chosen.",
+    "leanSignature": "theorem expectedVisits_forced\n    (D : SamplingDesign (G × I)) (m : ℕ)\n    -- USER-INPUT: The sample size is fixed.\n    (hD : HasSampleSize D m) :\n    (m = 1 → expectedVisits D = 1) ∧\n    ((Fintype.card G - 1) * Fintype.card I < m →\n      expectedVisits D = Fintype.card G)",
+    "formalizationNotes": "Every sample has at most one occupied site per draw, and the number of draws is bounded by total capacity at the occupied sites. Neither unbiasedness nor a variance comparison is required.",
+    "hypotheses": [
+      {
+        "id": "hD",
+        "leanToken": "(hD :",
+        "label": "Fixed sample size",
+        "note": "Every sample having positive probability under $D$ contains exactly $m$ units."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "Statistics Canada, Statistical Methodology Research and Development Program 2010–2011 Achievements. Catalogue no. 12-206-X.",
+      "pointer": "Sampling and estimation, “Controlled random sampling” (background). Contributor derivation of the forced visits",
+      "keys": [
+        "statcan2011"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-cluster-visits-existence",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "exists_minimumVisits",
+    "fullName": "StatLean.ExperimentalDesign.exists_minimumVisits",
+    "title": "An optimal design for every budget",
+    "citation": "Contributor-provided statement. Background in Statistics Canada (2010–2011), Controlled random sampling",
+    "shortRef": "Statistics Canada (2010–2011), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.html#StatLean.ExperimentalDesign.exists_minimumVisits",
+    "informal": "Consider $H$ sites of $B$ units each, with $N=HB$ distinct labeled units. Assume <span data-link=\"hG\">$H\\ge2$</span> and <span data-link=\"hI\">$B\\ge2$</span>. Choose $m\\le N$ with <span data-link=\"hp\">$m>0$</span>. Let $\\mathcal A$ consist of designs that always measure $m$ units and meet the following requirement. For every vector of real values on the population, the ordinary sample mean must be unbiased for the population mean and have variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample</a> of the same size without replacement. For the number $K$ of visited sites, some design $D_*$ in $\\mathcal A$ satisfies\n$$\\mathbb E_{D_*}K=\\min_{D\\in\\mathcal A}\\mathbb E_D K.$$",
+    "summary": "Every positive feasible measurement budget admits a least-cost design.",
+    "leanSignature": "theorem exists_minimumVisits\n    (G I : Type*) [Fintype G] [Fintype I]\n    [DecidableEq G] [DecidableEq I] (m : ℕ)\n    -- USER-INPUT: At least two sites.\n    (hG : 1 < Fintype.card G)\n    -- USER-INPUT: At least two units per site.\n    (hI : 1 < Fintype.card I)\n    -- USER-INPUT: Measure at least one unit.\n    (hp : 0 < m)\n    -- LEAN-ONLY: There are enough units to measure.\n    (hm : m ≤ Fintype.card (G × I)) :\n    ∃ D : SamplingDesign (G × I),\n      HasSampleSize D m ∧ PreservesSRS D m hm ∧\n      IsLeast (visitCosts G I m hm) (expectedVisits D)",
+    "formalizationNotes": "If the visit count is forced, simple sampling is optimal. Otherwise the <a href=\"#/result/expdesign-cluster-visits-bracket\">bracketing result</a> and the <a href=\"#/result/expdesign-cluster-visits-optimum\">explicit mixture</a> supply a minimizer. Existence does not imply uniqueness.",
+    "hypotheses": [
+      {
+        "id": "hG",
+        "leanToken": "(hG :",
+        "label": "At least two sites",
+        "note": "The number of sites satisfies $H\\ge2$."
+      },
+      {
+        "id": "hI",
+        "leanToken": "(hI :",
+        "label": "Multiple units per site",
+        "note": "Each site has the same size $B\\ge2$."
+      },
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive sample size",
+        "note": "The survey measures $m>0$ units."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "Statistics Canada, Statistical Methodology Research and Development Program 2010–2011 Achievements. Catalogue no. 12-206-X.",
+      "pointer": "Sampling and estimation, “Controlled random sampling” (background). Contributor derivation of the existence",
+      "keys": [
+        "statcan2011"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design",
+      "sample mean"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-cluster-visits-savings",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "fewerVisits_iff",
+    "fullName": "StatLean.ExperimentalDesign.fewerVisits_iff",
+    "title": "When can a survey visit strictly fewer sites?",
+    "citation": "Contributor-provided statement. Background in Statistics Canada (2010–2011), Controlled random sampling",
+    "shortRef": "Statistics Canada (2010–2011), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.html#StatLean.ExperimentalDesign.fewerVisits_iff",
+    "informal": "Consider $H$ sites of $B$ units each, with $N=HB$ distinct labeled units. Assume <span data-link=\"hG\">$H\\ge2$</span> and <span data-link=\"hI\">$B\\ge2$</span>. Choose $m\\le N$ with <span data-link=\"hp\">$m>0$</span>. Compare designs that always measure $m$ units. For every vector of real values on the population, the ordinary sample mean must be unbiased for the population mean and have variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample</a> of the same size without replacement. Some such design has strictly fewer expected visits than simple random sampling if and only if\n$$\\begin{gathered}\nB\\ge3,\\quad 3\\le m\\le(H-1)B,\\\\\nH\\ge3\\quad\\text{or}\\quad m\\ge4 .\n\\end{gathered}$$",
+    "summary": "Site size, the number of sites and the measurement budget decide whether savings are possible.",
+    "leanSignature": "theorem fewerVisits_iff\n    (G I : Type*) [Fintype G] [Fintype I]\n    [DecidableEq G] [DecidableEq I] (m : ℕ)\n    -- USER-INPUT: At least two sites.\n    (hG : 1 < Fintype.card G)\n    -- USER-INPUT: At least two units per site.\n    (hI : 1 < Fintype.card I)\n    -- USER-INPUT: Measure at least one unit.\n    (hp : 0 < m)\n    -- LEAN-ONLY: There are enough units to measure.\n    (hm : m ≤ Fintype.card (G × I)) :\n    (∃ D : SamplingDesign (G × I),\n      HasSampleSize D m ∧ PreservesSRS D m hm ∧\n      expectedVisits D <\n        expectedVisits (simpleRandomSampling m hm)) ↔\n    3 ≤ Fintype.card I ∧ 3 ≤ m ∧\n      m ≤ (Fintype.card G - 1) * Fintype.card I ∧\n      (3 ≤ Fintype.card G ∨ 4 ≤ m)",
+    "formalizationNotes": "At four or more draws, transferring a unit from a load of at least three to a load of one can change the squared loads while keeping visits fixed. At three draws one can instead compare three distinct load profiles. For sites of size two, the load moment already fixes the expected visits.",
+    "hypotheses": [
+      {
+        "id": "hG",
+        "leanToken": "(hG :",
+        "label": "At least two sites",
+        "note": "The number of sites satisfies $H\\ge2$."
+      },
+      {
+        "id": "hI",
+        "leanToken": "(hI :",
+        "label": "Multiple units per site",
+        "note": "Each site has the same size $B\\ge2$."
+      },
+      {
+        "id": "hp",
+        "leanToken": "(hp :",
+        "label": "Positive sample size",
+        "note": "The survey measures $m>0$ units."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "Statistics Canada, Statistical Methodology Research and Development Program 2010–2011 Achievements. Catalogue no. 12-206-X.",
+      "pointer": "Sampling and estimation, “Controlled random sampling” (background). Contributor derivation of the strict savings",
+      "keys": [
+        "statcan2011"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "design variance",
+      "sampling design"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "expdesign-cluster-visits-benchmark",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "srs_expectedVisits",
+    "fullName": "StatLean.ExperimentalDesign.srs_expectedVisits",
+    "title": "Expected visits in a simple random sample",
+    "citation": "Contributor-provided statement. Background in Statistics Canada (2010–2011), Controlled random sampling",
+    "shortRef": "Statistics Canada (2010–2011), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/BalancedClusters.html#StatLean.ExperimentalDesign.srs_expectedVisits",
+    "informal": "Consider $H$ sites of $B$ units each, with $N=HB$ distinct labeled units. Choose $m\\le N$ units by simple random sampling without replacement. Let $K$ count the sites represented in the sample. Then\n$$\\mathbb E K=H\\left(1-\\frac{\\binom{(H-1)B}{m}}{\\binom{N}{m}}\\right).$$\nUse a zero numerator when fewer than $m$ units remain outside a given site. If there are no sites, both the number of visits and its expectation are zero.",
+    "summary": "The probability of missing a given site gives the exact simple-sampling cost.",
+    "leanSignature": "theorem srs_expectedVisits\n    (G I : Type*) [Fintype G] [Fintype I]\n    [DecidableEq G] [DecidableEq I] (m : ℕ)\n    -- LEAN-ONLY: The reference sample exists.\n    (hm : m ≤ Fintype.card (G × I)) :\n    expectedVisits (simpleRandomSampling m hm) =\n      Fintype.card G * (1 -\n        (Nat.choose\n          ((Fintype.card G - 1) * Fintype.card I) m : ℝ) /\n          Nat.choose (Fintype.card (G × I)) m)",
+    "formalizationNotes": "The proof counts samples in the complement of one site and sums visit indicators. It includes the empty sample and the census. For an empty site set the formal expression uses truncated subtraction on natural numbers.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "Statistics Canada, Statistical Methodology Research and Development Program 2010–2011 Achievements. Catalogue no. 12-206-X.",
+      "pointer": "Sampling and estimation, “Controlled random sampling” (background). Contributor derivation of the simple-sample cost",
+      "keys": [
+        "statcan2011"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "simple random sampling"
+    ]
+  },
+  {
     "id": "expdesign-stratified-mean-unbiased",
     "category": "expdesign",
     "kind": "theorem",
