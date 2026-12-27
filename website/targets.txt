@@ -645,6 +645,7 @@ expdesign-ht-bias-cut	StatLean.ExperimentalDesign.htVarianceBias_mem_of_cut_le
 expdesign-ht-bias-shift	StatLean.ExperimentalDesign.exists_htVarianceBias_of_cut_le
 expdesign-ht-bias-table	StatLean.ExperimentalDesign.exists_htVarianceBias_iff_table
 expdesign-ht-bias-dual	StatLean.ExperimentalDesign.exists_htVarianceBias_iff_dual
+expdesign-ht-bias-endpoints	StatLean.ExperimentalDesign.htVarianceBias_endpoints
 expdesign-srs-inclusion-probability	StatLean.ExperimentalDesign.srs_inclusionProb
 expdesign-srs-sample-mean-unbiased	StatLean.ExperimentalDesign.srs_sampleMean_unbiased
 expdesign-srs-sample-mean-variance	StatLean.ExperimentalDesign.srs_sampleMean_variance

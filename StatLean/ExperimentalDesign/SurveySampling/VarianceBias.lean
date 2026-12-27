@@ -12,6 +12,7 @@ estimator**. A pair with zero probability of joint inclusion cannot be seen toge
 * `exists_unbiased_htVariance_iff` characterizes unbiased estimation on the box,
   allowing some responses to be known exactly.
 * `htVarianceBias_mem_of_cut_le` bounds the bias by cuts of the missing-pair graph.
+* `htVarianceBias_endpoints` attains the two endpoints for a maximum cut.
 * `exists_htVarianceBias_iff_table` reduces arbitrary rules on a real box to a finite
   system of linear inequalities. `exists_htVarianceBias_iff_dual` gives its dual test.
 
@@ -399,9 +400,8 @@ private lemma corner_filter (r v : U → ℝ)
   · rw [ite_eq_left hi, ← hv i, abs_of_pos hi]
   · rw [ite_eq_right hi, ← hv i, abs_of_nonpos (not_lt.mp hi), neg_neg]
 
-/-- The missing-pair bias is bounded by cut weights. With a maximum cut of weight
-`K` both endpoints are attained at corners. Translating the estimate by `2*K - W`
-bounds absolute bias by `2*K`, where `W = missingPairSum D r`. -/
+/-- A common upper bound on cut weights gives a bias interval for the centered rule.
+If the bound is loose, the lower endpoint need not be attained. -/
 theorem htVarianceBias_mem_of_cut_le
     (D : SamplingDesign U) (c r : U → ℝ)
     -- USER-INPUT: Every unit can be sampled.
@@ -438,6 +438,35 @@ theorem htVarianceBias_mem_of_cut_le
   rw [h0, pmfExpect_const, zero_add] at hu
   rw [htVarianceBias_estimate D c y hp]
   exact hu
+
+/-- With a maximum cut of weight `K`, both endpoints of the bias interval for the
+centered rule occur at box vertices. This describes this particular rule. Other
+observable estimates may have a narrower bias range. -/
+theorem htVarianceBias_endpoints
+    (D : SamplingDesign U) (c r : U → ℝ)
+    -- USER-INPUT: Every unit can be sampled.
+    (hp : ∀ i, 0 < inclusionProb D i)
+    -- USER-INPUT: Radii may be zero.
+    (hr : ∀ i, 0 ≤ r i)
+    (K : ℝ)
+    -- USER-INPUT: A largest cut weight, attained by some cut.
+    (hK : IsGreatest (Set.range (missingPairCut D r)) K) :
+    (∀ y : U → ℝ, (∀ i, |y i - c i| ≤ r i) →
+      htVarianceBias D (htVarianceEstimate D c) y ∈
+        Set.Icc (missingPairSum D r - 4 * K) (missingPairSum D r)) ∧
+    (∃ y : U → ℝ, (∀ i, |y i - c i| = r i) ∧
+      htVarianceBias D (htVarianceEstimate D c) y = missingPairSum D r) ∧
+    (∃ z : U → ℝ, (∀ i, |z i - c i| = r i) ∧
+      htVarianceBias D (htVarianceEstimate D c) z = missingPairSum D r - 4 * K) := by
+  obtain ⟨A, hA⟩ := hK.1
+  refine ⟨htVarianceBias_mem_of_cut_le D c r hp hr K (fun B => hK.2 ⟨B, rfl⟩),
+    ⟨r + c, ?_, ?_⟩, ⟨corner r A + c, ?_, ?_⟩⟩
+  · intro i
+    rw [Pi.add_apply, add_sub_cancel_right, abs_of_nonneg (hr i)]
+  · rw [htVarianceBias_estimate D c _ hp, add_sub_cancel_right]
+  · intro i
+    rw [Pi.add_apply, add_sub_cancel_right, abs_corner r hr A i]
+  · rw [htVarianceBias_estimate D c _ hp, add_sub_cancel_right, missingPairSum_corner, hA]
 
 /-- The rule may be translated to control both absolute bias and one-sided
 conservative bias. A common upper bound for all cut weights suffices. -/
