@@ -3058,5 +3058,25 @@
     "key": "casella-berger2002",
     "sortKey": "Casella",
     "html": "G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed., Duxbury, Pacific Grove, CA, 2002."
+  },
+  {
+    "key": "lahiri2000",
+    "sortKey": "Lahiri",
+    "html": "P. Lahiri and R. Mukerjee (2000). On a Simplification of the Linear Programming Approach to Controlled Sampling. <i>Statistica Sinica</i> 10, 1171–1178."
+  },
+  {
+    "key": "madinagy2004",
+    "sortKey": "Mádi-Nagy",
+    "html": "G. Mádi-Nagy and A. Prékopa (2004). On Multivariate Discrete Moment Problems and Their Applications to Bounding Expectations and Probabilities. <i>Mathematics of Operations Research</i> 29(2), 229–258."
+  },
+  {
+    "key": "dawson1967",
+    "sortKey": "Dawson",
+    "html": "D. A. Dawson and D. Sankoff (1967). An Inequality for Probabilities. <i>Proceedings of the American Mathematical Society</i> 18(3), 504–507."
+  },
+  {
+    "key": "burke1993",
+    "sortKey": "Burke",
+    "html": "J. V. Burke and M. C. Ferris (1993). Weak Sharp Minima in Mathematical Programming. <i>SIAM Journal on Control and Optimization</i> 31(5), 1340–1359."
   }
 ]

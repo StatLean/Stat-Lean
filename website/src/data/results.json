@@ -33640,6 +33640,1459 @@
     ]
   },
   {
+    "id": "expdesign-site-load-realization",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "implementation_iff",
+    "fullName": "StatLean.ExperimentalDesign.SiteSampling.implementation_iff",
+    "title": "Which site counts can a survey realize?",
+    "citation": "Count-law formulation of Lahiri and Mukerjee (2000), Lemma 2 and Theorem 1, pp. 1173–1176.",
+    "shortRef": "Lahiri and Mukerjee (2000)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/SiteLoads.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/SiteLoads.html#StatLean.ExperimentalDesign.SiteSampling.implementation_iff",
+    "informal": "Partition $N$ people by site, with $B_i$ at site $i$. Draw <span data-link=\"h1\">$m>0$</span> distinct people, where <span data-link=\"h2\">$m\\le N$</span>. Write $L_i$ for the number drawn from site $i$. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size.\n\nTake any distribution on integer loads with $0\\le L_i\\le B_i$ and $\\sum_i L_i=m$. It is the load law of some eligible design if and only if for every pair of sites\n$$\n\\begin{aligned}\nE L_i &= mB_i/N,\\\\\nE\\,g_{ij}(L) &= \\pi_2\\,g_{ij}(B),\n\\end{aligned}\n$$\nwhere $g_{ij}(v)=v_i(v_j-\\delta_{ij})$ counts ordered pairs of distinct people. The indicator $\\delta_{ij}$ equals one for $i=j$ and zero otherwise. Here $\\pi_2=m(m-1)/(N(N-1))$ for $N>1$ and $\\pi_2=0$ for $N=1$.",
+    "summary": "First and joint second moments decide whether a prescribed load law can be implemented.",
+    "leanSignature": "theorem implementation_iff (hm : m ≤ Fintype.card U) (hp : 0 < m) (P : PMF ↥(profiles c m)) :\n    (∃ D : SamplingDesign U, HasSampleSize D m ∧ PreservesSRS D m hm ∧\n      ∀ f : (G → ℕ) → ℝ, pmfExpect D (fun s => f (counts c s)) =\n        pmfExpect P (fun l => f l.val)) ↔ Matches c m P Subtype.val",
+    "formalizationNotes": "For sufficiency, condition on the load and draw uniformly over the corresponding samples. Necessity applies even to designs without this conditional symmetry. This extends the class-count formulation to the one-person boundary.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hp :",
+        "label": "Positive sample size"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hm :",
+        "label": "Feasible size"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Lahiri and R. Mukerjee (2000). On a Simplification of the Linear Programming Approach to Controlled Sampling. Statistica Sinica 10, 1171–1178.",
+      "pointer": "Lemma 2 and Theorem 1, pp. 1173–1176. Count laws and implementation, including small samples.",
+      "keys": [
+        "lahiri2000"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-site-cost-values",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "cost_attainable_iff",
+    "fullName": "StatLean.ExperimentalDesign.SiteSampling.cost_attainable_iff",
+    "title": "Attainable costs from a smaller moment problem",
+    "citation": "Count-law formulation of Lahiri and Mukerjee (2000), Lemma 2 and Theorem 1, pp. 1173–1176.",
+    "shortRef": "Lahiri and Mukerjee (2000)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/SiteLoads.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/SiteLoads.html#StatLean.ExperimentalDesign.SiteSampling.cost_attainable_iff",
+    "informal": "Partition $N$ people by site, with $B_i$ at site $i$. Draw <span data-link=\"h1\">$m>0$</span> distinct people, where <span data-link=\"h2\">$m\\le N$</span>. Write $L_i$ for the number drawn from site $i$. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size.\n\nFix any real charge $f(L)$. A number $z$ is its mean cost under some eligible design if and only if some distribution on integral loads $0\\le L_i\\le B_i$ summing to $m$ has $E f(L)=z$ and satisfies the <a href=\"#/result/expdesign-site-load-realization\">matching equations</a>. The matching equations are\n$$\n\\begin{aligned}\nE L_i &= mB_i/N,\\\\\nE\\,g_{ij}(L) &= \\pi_2\\,g_{ij}(B),\n\\end{aligned}\n$$\nwhere $g_{ij}(v)=v_i(v_j-\\delta_{ij})$ counts ordered pairs of distinct people. The indicator $\\delta_{ij}$ equals one for $i=j$ and zero otherwise. Here $\\pi_2=m(m-1)/(N(N-1))$ for $N>1$ and $\\pi_2=0$ for $N=1$.",
+    "summary": "A distribution on counts suffices for optimization of every count-dependent cost.",
+    "leanSignature": "theorem cost_attainable_iff (c : U → G) (hm : m ≤ Fintype.card U) (hp : 0 < m)\n    (f : (G → ℕ) → ℝ) (z : ℝ) :\n    (∃ D : SamplingDesign U, HasSampleSize D m ∧ PreservesSRS D m hm ∧\n      pmfExpect D (fun s => f (counts c s)) = z) ↔\n    ∃ P : PMF ↥(profiles c m), Matches c m P Subtype.val ∧\n      pmfExpect P (fun l => f l.val) = z",
+    "formalizationNotes": "The proof transfers a law in either direction and preserves the expectation of every function of the load. The reduction includes indicators of samples to be avoided as well as additive trip costs.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hp :",
+        "label": "Positive sample size"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hm :",
+        "label": "Feasible size"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Lahiri and R. Mukerjee (2000). On a Simplification of the Linear Programming Approach to Controlled Sampling. Statistica Sinica 10, 1171–1178.",
+      "pointer": "Lemma 2 and Theorem 1, pp. 1173–1176. Count laws and implementation, including small samples.",
+      "keys": [
+        "lahiri2000"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-site-quadratic-certificate",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "optimal_of_quadratic",
+    "fullName": "StatLean.ExperimentalDesign.SiteSampling.optimal_of_quadratic",
+    "title": "Certifying a minimum with a quadratic function",
+    "citation": "Contributor-provided statement. Mádi-Nagy and Prékopa (2004), Equations (1.1)–(1.3), pp. 229–230 (background).",
+    "shortRef": "Mádi-Nagy and Prékopa (2004), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/SiteLoads.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/SiteLoads.html#StatLean.ExperimentalDesign.SiteSampling.optimal_of_quadratic",
+    "informal": "Partition $N$ people by site, with $B_i$ at site $i$. Draw <span data-link=\"h1\">$m>0$</span> distinct people, where <span data-link=\"h2\">$m\\le N$</span>. Write $L_i$ for the number drawn from site $i$. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size.\n\nLet $P$ be a law on integer loads within these capacities and summing to $m$. Suppose <span data-link=\"h3\">its first and joint second moments match those of a simple random sample</span>. For a real cost $f$, let $Q$ be a quadratic polynomial in the counts, including possible linear and constant terms. If <span data-link=\"h4\">$Q\\le f$ on every feasible load</span> and <span data-link=\"h5\">$Q=f$ on every load given positive mass by $P$</span>, then $E_P f$ is the least mean cost over eligible designs. Some design attains this value.",
+    "summary": "A lower polynomial matching cost on the chosen support proves optimality.",
+    "leanSignature": "theorem optimal_of_quadratic (hm : m ≤ Fintype.card U) (hp : 0 < m)\n    (P : PMF ↥(profiles c m)) (ht : Matches c m P Subtype.val)\n    (f : (G → ℕ) → ℝ) (b : ℝ) (a : G → ℝ) (d : G → G → ℝ)\n    (bound : ∀ l ∈ profiles c m, quadratic b a d l ≤ f l)\n    (tight : ∀ l ∈ P.support, quadratic b a d l.val = f l.val) :\n    IsLeast {z | ∃ D : SamplingDesign U, HasSampleSize D m ∧ PreservesSRS D m hm ∧\n      pmfExpect D (fun s => f (counts c s)) = z} (pmfExpect P (fun l => f l.val))",
+    "formalizationNotes": "The formula uses factorial terms on the diagonal. Adjusting the linear part recovers the ordinary quadratic basis. The comparison includes all designs on individuals.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hp :",
+        "label": "Positive sample size"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hm :",
+        "label": "Feasible size"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(ht :",
+        "label": "Matched load moments"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(bound :",
+        "label": "Pointwise lower bound"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(tight :",
+        "label": "Exact on support"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "G. Mádi-Nagy and A. Prékopa (2004). On Multivariate Discrete Moment Problems and Their Applications to Bounding Expectations and Probabilities. Mathematics of Operations Research 29(2), 229–258.",
+      "pointer": "Equations (1.1)–(1.3), pp. 229–230 (background). Contributor derivation for fixed-size survey loads.",
+      "keys": [
+        "madinagy2004"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-site-trade",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "one_site_change",
+    "fullName": "StatLean.ExperimentalDesign.SiteSampling.Exchange.one_site_change",
+    "title": "Avoid one site more often without shifting other marginal loads",
+    "citation": "Contributor-provided statement. Lahiri and Mukerjee (2000), Theorem 1, pp. 1174–1176 (background).",
+    "shortRef": "Lahiri and Mukerjee (2000), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/SiteLoads.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/SiteLoads.html#StatLean.ExperimentalDesign.SiteSampling.Exchange.one_site_change",
+    "informal": "A survey covers <span data-link=\"h1\">nonempty sites</span>, with <span data-link=\"h2\">at least three sites</span> in total. Among $N$ people, choose <span data-link=\"h3\">$m\\ge3$</span> without replacement, <span data-link=\"h4\">$m\\le N$</span>. A designated site $g$ has <span data-link=\"h5\">at least three people</span> and <span data-link=\"h6\">at least $m$ people live outside it</span>.\n\nAn eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size. There is an eligible design that raises the probability of skipping $g$ above the simple random sampling probability by exactly $\\binom Nm^{-1}$, while every other site's individual count distribution is unchanged.",
+    "summary": "A local change raises the chance of avoiding one site and preserves all other single-site count laws.",
+    "leanSignature": "theorem one_site_change (c : U → G) (hs : Function.Surjective c)\n    (hg : 3 ≤ Fintype.card G) (g : G) (hm : m ≤ Fintype.card U)\n    (hp : 3 ≤ m) (hx : 3 ≤ #(frame c g)) (hy : m ≤ Fintype.card U - #(frame c g)) :\n    ∃ D : SamplingDesign U, HasSampleSize D m ∧ PreservesSRS D m hm ∧\n      (∀ h, h ≠ g → ∀ f : ℕ → ℝ, pmfExpect D (fun s => f (counts c s h)) =\n        pmfExpect (simpleRandomSampling m hm) (fun s => f (counts c s h))) ∧\n      pmfExpect D (fun s => if counts c s g = 0 then 1 else 0) =\n        pmfExpect (simpleRandomSampling m hm) (fun s => if counts c s g = 0 then 1 else 0) +\n          (Nat.choose (Fintype.card U) m : ℝ)⁻¹",
+    "formalizationNotes": "The result controls each other count separately. Joint distributions of several other counts may change. The change has the mass of one simple random sample.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hs :",
+        "label": "Populated sites"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hg :",
+        "label": "Multiple sites"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hp :",
+        "label": "At least three"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hm :",
+        "label": "Feasible size"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hx :",
+        "label": "Large enough site"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hy :",
+        "label": "Feasible avoidance"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Lahiri and R. Mukerjee (2000). On a Simplification of the Linear Programming Approach to Controlled Sampling. Statistica Sinica 10, 1171–1178.",
+      "pointer": "Theorem 1, pp. 1174–1176 (background). Contributor derivation of the local change and savings criterion.",
+      "keys": [
+        "lahiri2000"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-site-strict-savings",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "strict_visit_saving_iff",
+    "fullName": "StatLean.ExperimentalDesign.SiteSampling.strict_visit_saving_iff",
+    "title": "When can unequal sites be visited more cheaply?",
+    "citation": "Contributor-provided statement. Lahiri and Mukerjee (2000), Theorem 1, pp. 1174–1176 (background).",
+    "shortRef": "Lahiri and Mukerjee (2000), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/SiteLoads.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/SiteLoads.html#StatLean.ExperimentalDesign.SiteSampling.strict_visit_saving_iff",
+    "informal": "There are <span data-link=\"h1\">at least three</span> <span data-link=\"h2\">nonempty sites</span>, with $B_i$ people at site $i$ and $N=\\sum_i B_i$. Charge <span data-link=\"h3\">$p_i\\ge0$</span> once for each visited site. Draw <span data-link=\"h4\">$m>0$</span> distinct people with <span data-link=\"h5\">$m\\le N$</span>. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size.\n\nSome eligible design has strictly lower expected cost than simple random sampling if and only if $m\\ge3$ and at least one site satisfies\n$$p_i>0,\\qquad 3\\le B_i\\le N-m.$$",
+    "summary": "A single positively priced site with room for three people and a feasible omission characterizes strict savings.",
+    "leanSignature": "theorem strict_visit_saving_iff (c : U → G) (hc : Function.Surjective c)\n    (hg : 3 ≤ Fintype.card G) (p : G → ℝ) (hp : ∀ g, 0 ≤ p g)\n    (hm : m ≤ Fintype.card U) (hm' : 0 < m) :\n    (∃ D : SamplingDesign U, HasSampleSize D m ∧ PreservesSRS D m hm ∧\n      pmfExpect D (fun s => visitBill p (counts c s)) <\n        pmfExpect (simpleRandomSampling m hm) (fun s => visitBill p (counts c s))) ↔\n    3 ≤ m ∧ ∃ g, 0 < p g ∧ 3 ≤ #(frame c g) ∧ m ≤ Fintype.card U - #(frame c g)",
+    "formalizationNotes": "The necessity uses that the probability of visiting a site of capacity at most two is fixed by the first two factorial moments. With a larger site the single-site change supplies sufficiency.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hg :",
+        "label": "Multiple sites"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hc :",
+        "label": "Populated sites"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hp :",
+        "label": "Nonnegative fees"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hm' :",
+        "label": "Positive sample size"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hm :",
+        "label": "Feasible size"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Lahiri and R. Mukerjee (2000). On a Simplification of the Linear Programming Approach to Controlled Sampling. Statistica Sinica 10, 1171–1178.",
+      "pointer": "Theorem 1, pp. 1174–1176 (background). Contributor derivation of the local change and savings criterion.",
+      "keys": [
+        "lahiri2000"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-joint-visit-deficit",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "strict_visit_gap",
+    "fullName": "StatLean.ExperimentalDesign.TripleVisits.strict_visit_gap",
+    "title": "The price of matching pairs across sites",
+    "citation": "Contributor-provided statement. Dawson and Sankoff (1967), Theorem 1.1 and §2 (marginal bound).",
+    "shortRef": "Dawson and Sankoff (1967), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/LoadComparisons.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/LoadComparisons.html#StatLean.ExperimentalDesign.TripleVisits.strict_visit_gap",
+    "informal": "Take <span data-link=\"h1\">$r\\ge6$</span> one-person sites and two larger workplaces. <span data-link=\"h2\">Each workplace has $2r+3$ people</span>, so <span data-link=\"h3\">$N=5r+6$</span> and <span data-link=\"h4\">$N\\ge3$</span>. Draw three people. A visit is charged for each workplace represented and for each singleton drawn.\n\nLet $x$ be the least mean visits among laws of nonnegative integer counts within capacity and summing to three that match the mean and expected within-workplace pair count of each workplace separately to simple random sampling. Let $y$ be the least mean visits under eligible designs on individuals. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size. Both minima are attained and\n$$y-x=\\frac{2r+3}{N(N-1)}>0.$$",
+    "summary": "Separate workplace moments permit a strictly cheaper plan than uniform precision permits.",
+    "leanSignature": "theorem strict_visit_gap (r : ℕ) (hr : 6 ≤ r) (c : U → Fin 3)\n    (hN : Fintype.card U = frameSize (2 * r + 3) (2 * r + 3) r)\n    (hc : ∀ j, (frame c j).card = sizes (2 * r + 3) (2 * r + 3) r j)\n    (hm : 3 ≤ Fintype.card U) :\n    ∃ x y : ℝ,\n      IsLeast {z : ℝ | ∃ (n : ℕ) (P : PMF (Fin n)) (L : Fin n → Fin 3 → ℕ),\n        Calibrated (2 * r + 3) (2 * r + 3) r P L ∧ pmfExpect P (fun i => visits (L i)) = z} x ∧\n      IsLeast {z : ℝ | ∃ D : SamplingDesign U, HasSampleSize D 3 ∧ PreservesSRS D 3 hm ∧\n        pmfExpect D (fun s => visits (counts c s)) = z} y ∧\n      x < y ∧ y - x = (2 * (r : ℝ) + 3) / scale (2 * r + 3) (2 * r + 3) r",
+    "formalizationNotes": "The distinction arises from the probability of taking two individuals from singleton sites. The construction implements the full set of pair constraints on the population.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hr :",
+        "label": "Many singletons"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hc :",
+        "label": "Workplace sizes"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hN :",
+        "label": "Population size"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hm :",
+        "label": "Three possible draws"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "D. A. Dawson and D. Sankoff (1967). An Inequality for Probabilities. Proceedings of the American Mathematical Society 18(3), 504–507.",
+      "pointer": "Theorem 1.1 and §2 (marginal bound). Contributor calculation for simultaneous site constraints.",
+      "keys": [
+        "dawson1967"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-four-site-pair-frontier",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "four_sites_frontier",
+    "fullName": "StatLean.ExperimentalDesign.TripleVisits.four_sites_frontier",
+    "title": "A two-person deficit at a given visit budget",
+    "citation": "Contributor-provided statement. Dawson and Sankoff (1967), Theorem 1.1 and §2 (marginal bound).",
+    "shortRef": "Dawson and Sankoff (1967), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/LoadComparisons.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/LoadComparisons.html#StatLean.ExperimentalDesign.TripleVisits.four_sites_frontier",
+    "informal": "There are two sites with six people each and two further people at separate sites. Write $(X,Y,Z)$ for the numbers drawn from the two large sites and from the remaining pair. A load is integral, within capacities and sums to three. Its visit count is $K=\\mathbf1_{X>0}+\\mathbf1_{Y>0}+Z$. A locally calibrated law matches the means of $X,Y$ and both within-site pair counts $\\binom X2,\\binom Y2$ to simple random sampling without replacement.\n\nLet <span data-link=\"h1\">$s\\ge0$</span> with <span data-link=\"h2\">$s\\le2$</span>. Among locally calibrated laws with $182 E K\\le366+s$, the minimum of\n$$6-182 E\\binom Z2$$\nis exactly $4-2s$. This quantity measures the missing pair probability on a scale where a simple random sample assigns weight six to that pair.",
+    "summary": "Increasing the visit budget closes the remaining pair deficit at an exact linear rate.",
+    "leanSignature": "theorem four_sites_frontier {t : ℝ} (ht : 0 ≤ t) (ht' : t ≤ 2) :\n    IsLeast {s : ℝ | ∃ (n : ℕ) (P : PMF (Fin n)) (L : Fin n → Fin 3 → ℕ),\n      Calibrated 6 6 2 P L ∧\n      182 * pmfExpect P (fun i => visits (L i)) ≤ 366 + t ∧\n      shortfall 6 6 2 P L = s} (4 - 2 * t)",
+    "formalizationNotes": "The expectation need only satisfy the two large-site marginal calibrations. The finite construction reaches the lower bound at every intermediate budget.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(ht :",
+        "label": "Nonnegative allowance"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht' :",
+        "label": "Budget range"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "D. A. Dawson and D. Sankoff (1967). An Inequality for Probabilities. Proceedings of the American Mathematical Society 18(3), 504–507.",
+      "pointer": "Theorem 1.1 and §2 (marginal bound). Contributor calculation for simultaneous site constraints.",
+      "keys": [
+        "dawson1967"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-four-site-local-minimum",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "four_sites_local",
+    "fullName": "StatLean.ExperimentalDesign.TripleVisits.four_sites_local",
+    "title": "The four-site minimum under separate calibration",
+    "citation": "Contributor-provided statement. Dawson and Sankoff (1967), Theorem 1.1 and §2 (marginal bound).",
+    "shortRef": "Dawson and Sankoff (1967), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/LoadComparisons.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/LoadComparisons.html#StatLean.ExperimentalDesign.TripleVisits.four_sites_local",
+    "informal": "There are two sites with six people each and two further people at separate sites. Write $(X,Y,Z)$ for the numbers drawn from the two large sites and from the remaining pair. A load is integral, within capacities and sums to three. Its visit count is $K=\\mathbf1_{X>0}+\\mathbf1_{Y>0}+Z$. A locally calibrated law matches the means of $X,Y$ and both within-site pair counts $\\binom X2,\\binom Y2$ to simple random sampling without replacement.\n\nAmong all locally calibrated laws, the minimum of $E K$ equals $183/91$. There is a law attaining this value.",
+    "summary": "Calibration within each of two workplaces gives a visit minimum below the one for uniform precision.",
+    "leanSignature": "theorem four_sites_local :\n    IsLeast {z : ℝ | ∃ (n : ℕ) (P : PMF (Fin n)) (L : Fin n → Fin 3 → ℕ),\n      Calibrated 6 6 2 P L ∧ pmfExpect P (fun i => visits (L i)) = z}\n      (183 / 91)",
+    "formalizationNotes": "The two one-person sites contribute separately even though their aggregate draw count occupies a single coordinate. The law of counts is the optimization variable.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "D. A. Dawson and D. Sankoff (1967). An Inequality for Probabilities. Proceedings of the American Mathematical Society 18(3), 504–507.",
+      "pointer": "Theorem 1.1 and §2 (marginal bound). Contributor calculation for simultaneous site constraints.",
+      "keys": [
+        "dawson1967"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-four-site-full-minimum",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "four_sites_full",
+    "fullName": "StatLean.ExperimentalDesign.TripleVisits.four_sites_full",
+    "title": "The four-site minimum under uniform precision",
+    "citation": "Contributor-provided statement. Dawson and Sankoff (1967), Theorem 1.1 and §2 (marginal bound).",
+    "shortRef": "Dawson and Sankoff (1967), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/LoadComparisons.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/LoadComparisons.html#StatLean.ExperimentalDesign.TripleVisits.four_sites_full",
+    "informal": "There are <span data-link=\"h1\">14 people</span> at <span data-link=\"h2\">two sites of six and two sites of one</span>. Select three distinct people, <span data-link=\"h3\">within the population size</span>. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size. The minimum expected number of different sites visited by an eligible design is $184/91$, and is attained. This exceeds the <a href=\"#/result/expdesign-four-site-local-minimum\">minimum with separate within-site calibration</a> by $1/91$.",
+    "summary": "Matching precision for every response forces one more ninety-first of a visit in expectation.",
+    "leanSignature": "theorem four_sites_full (c : U → Fin 3) (hN : Fintype.card U = frameSize 6 6 2)\n    (hc : ∀ j, (frame c j).card = sizes 6 6 2 j) (hm : 3 ≤ Fintype.card U) :\n    IsLeast {z : ℝ | ∃ D : SamplingDesign U, HasSampleSize D 3 ∧ PreservesSRS D 3 hm ∧\n      pmfExpect D (fun s => visits (counts c s)) = z} (184 / 91)",
+    "formalizationNotes": "The third count is the number of singleton sites visited. Separate calibration only fixes the two large-site count means and their within-site factorial second moments.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hN :",
+        "label": "Population size"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hc :",
+        "label": "Four site sizes"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hm :",
+        "label": "Feasible sample"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "D. A. Dawson and D. Sankoff (1967). An Inequality for Probabilities. Proceedings of the American Mathematical Society 18(3), 504–507.",
+      "pointer": "Theorem 1.1 and §2 (marginal bound). Contributor calculation for simultaneous site constraints.",
+      "keys": [
+        "dawson1967"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-three-draw-price-rule",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "optimal_prices",
+    "fullName": "StatLean.ExperimentalDesign.TripleVisits.optimal_prices",
+    "title": "A price rule for two workplaces and individual addresses",
+    "citation": "Contributor-provided statement. Dawson and Sankoff (1967), Theorem 1.1 and §2 (marginal bound).",
+    "shortRef": "Dawson and Sankoff (1967), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/LoadComparisons.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/LoadComparisons.html#StatLean.ExperimentalDesign.TripleVisits.optimal_prices",
+    "informal": "With <span data-link=\"h1\">workplace sizes $a,b$ and $r$ individual addresses</span>, <span data-link=\"h2\">$N=a+b+r$</span>, draw three distinct people. Assume <span data-link=\"h3\">$a\\ge3$</span> and <span data-link=\"h4\">$N\\ge3$</span>. Pay <span data-link=\"h5\">$p\\ge0$</span> and <span data-link=\"h6\">$q\\ge0$</span> for visiting the workplaces and a fee $w_i$ for each individual address visited. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size.\n\nLet $S=N(N-1)$. Write $u,v$ for $S$ times the respective probabilities of drawing all three from one workplace. Assume <span data-link=\"h7\">$u+v\\ge k\\ge0$ for every eligible design and every nonnegative split of $k$ is attainable</span>. Write $s=\\min(p,q)$ and $C(j)=3j(N-j)/S$. The individual addresses contribute $A=(3/N)\\sum_i w_i$, where the sum runs over those addresses only. The minimum expected bill equals\n$$pC(a)+qC(b)+sk/S+A.$$\nAn eligible design attains it precisely when all three quantities $s(u+v-k)$, $(p-s)u$ and $(q-s)v$ vanish.",
+    "summary": "The unavoidable all-workplace mass can be assigned to the cheaper workplace.",
+    "leanSignature": "theorem optimal_prices (c : U → Fin 3) (hN : Fintype.card U = frameSize a b r)\n    (hc : ∀ j, #(frame c j) = sizes a b r j) (ha : 3 ≤ a) (hm : 3 ≤ Fintype.card U)\n    {k p q : ℝ} (hk : SharpCharge a b r c hm k) (hp : 0 ≤ p) (hq : 0 ≤ q)\n    (w : U → ℝ) :\n    IsLeast {z : ℝ | ∃ D : SamplingDesign U, HasSampleSize D 3 ∧ PreservesSRS D 3 hm ∧\n        pmfExpect D (bill c p q w) = z}\n      (fixedBill a b r c p q w + min p q * k / scale a b r) ∧\n    ∀ D : SamplingDesign U, HasSampleSize D 3 → PreservesSRS D 3 hm →\n      (pmfExpect D (bill c p q w) = fixedBill a b r c p q w + min p q * k / scale a b r ↔\n        Efficient p q k (pureMass a b r c D 0) (pureMass a b r c D 1))",
+    "formalizationNotes": "The premise describes an attainable segment in the two scaled probabilities. It is verified separately in the seven-load family and the four-site example. Tied or zero prices are included.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hc :",
+        "label": "Group sizes"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hN :",
+        "label": "Population size"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(ha :",
+        "label": "Large workplace"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hm :",
+        "label": "Feasible sample"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hp :",
+        "label": "First fee"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hq :",
+        "label": "Second fee"
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hk :",
+        "label": "Attainable boundary"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "D. A. Dawson and D. Sankoff (1967). An Inequality for Probabilities. Proceedings of the American Mathematical Society 18(3), 504–507.",
+      "pointer": "Theorem 1.1 and §2 (marginal bound). Contributor calculation for simultaneous site constraints.",
+      "keys": [
+        "dawson1967"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-three-site-direction",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "design_bound",
+    "fullName": "StatLean.ExperimentalDesign.SixVisits.design_bound",
+    "title": "An integer lower bound for any three site sizes",
+    "citation": "Contributor-provided statement. Mádi-Nagy and Prékopa (2004), Equations (1.1)–(1.3), pp. 229–230 (background).",
+    "shortRef": "Mádi-Nagy and Prékopa (2004), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ThreeSiteBounds.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ThreeSiteBounds.html#StatLean.ExperimentalDesign.SixVisits.design_bound",
+    "informal": "Partition $N$ people into three groups of sizes $B_1,B_2,B_3$. Fix <span data-link=\"h1\">an integer $t\\ge1$</span> with <span data-link=\"h2\">$m=6t\\le N$</span>, and choose <span data-link=\"h3\">$a\\in\\{-1,1\\}$</span>. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size. Consider <span data-link=\"h4\">a design taking exactly $6t$ people</span> that <span data-link=\"h5\">is eligible</span>. Let $L_i$ count people sampled at site $i$ and let $K$ count the sites visited. Compute the moments\n$$u_i=E[L_i(L_i-3t)]$$\nunder simple random sampling. They are the same under every eligible design by the <a href=\"#/result/expdesign-site-load-realization\">matching equations</a>. Write $S=\\sum_i u_i$ and $C=2a(3u_1-S)/(9t+a)$. Then\n$$E K\\ge 2+\\frac{C-S}{6t^2}.$$\nEquality holds precisely when every positive-probability load is the equal three-way split or visits two sites and either omits the first site while splitting evenly, or draws $3t$ or $3t+a$ from the first site.",
+    "summary": "Two choices of sign and three choices of the first site give six lower bounds.",
+    "leanSignature": "theorem design_bound (c : U → Fin 3) {D : SamplingDesign U} (ht : 1 ≤ t)\n    (hm : 6 * t ≤ Fintype.card U) (ha : Direction a) (hs : HasSampleSize D (6 * t))\n    (hd : PreservesSRS D (6 * t) hm) :\n    let V := floorAt t a (target c t 0) (target c t 1) (target c t 2)\n    V ≤ pmfExpect D (bill c) ∧\n      (pmfExpect D (bill c) = V ↔\n        ∀ s ∈ D.support, Tight t a (counts c s 0) (counts c s 1) (counts c s 2))",
+    "formalizationNotes": "Each inequality comes from the integer counts. A design need not be invariant under permutations of equal-sized groups.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(ht :",
+        "label": "Positive scale"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hm :",
+        "label": "Feasible sample"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(ha :",
+        "label": "Direction"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hs :",
+        "label": "Fixed sample size"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hd :",
+        "label": "Uniform precision"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "G. Mádi-Nagy and A. Prékopa (2004). On Multivariate Discrete Moment Problems and Their Applications to Bounding Expectations and Probabilities. Mathematics of Operations Research 29(2), 229–258.",
+      "pointer": "Equations (1.1)–(1.3), pp. 229–230 (background). Contributor derivation for fixed-size survey loads.",
+      "keys": [
+        "madinagy2004"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-six-load-plan",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "exact_design",
+    "fullName": "StatLean.ExperimentalDesign.CloseSites.exact_design",
+    "title": "A six-load sampling plan for nearly equal sites",
+    "citation": "Contributor-provided statement. Lahiri and Mukerjee (2000), Lemma 2 and Theorem 1 (moment reduction).",
+    "shortRef": "Lahiri and Mukerjee (2000), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ThreeSiteDesign.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ThreeSiteDesign.html#StatLean.ExperimentalDesign.CloseSites.exact_design",
+    "informal": "The three sites have <span data-link=\"h1\">$b+1,b,b$ people</span>, for $N=3b+1$. Draw $6t$ different people with <span data-link=\"h2\">$t\\ge1$</span> and <span data-link=\"h3\">$6t\\le N$</span>. Assume <span data-link=\"h4\">$b\\ge3t$</span>. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size.\n\nTwo reference loads are $(2t,2t,2t)$ and $(0,3t,3t)$. Choose two further rows and include their reflections obtained by swapping the last two coordinates. The candidates are\n$$\n\\begin{aligned}\nR_j&=(3t+j,3t-j,0),\\\\\nT&=(2t+1,2t-1,2t).\n\\end{aligned}\n$$\nWrite $A=(3t+1)(3t+2)$ and $C=(b+1)(18t+4)$. Use the first applicable row of the table.\n$$\n\\begin{array}{ll}\nR_0,R_1 & 9t^2+14t\\le 9b+3,\\\\\nT,R_1 & b=3t,\\\\\nR_1,R_2 & A(t+2)<C,\\\\\nT,R_2 & \\text{otherwise}.\n\\end{array}\n$$\n\nUse the unique weights that sum to one and match the first and joint second moments of a simple random sample. Equivalently solve for the expectations of $1,Y,Z,Y^2,YZ,Z^2$, where $Y,Z$ are the second and third counts. These probabilities are positive. Some eligible design has exactly these expectations for every real function of the labeled loads.",
+    "summary": "Six explicit rows give a feasible survey on individuals for every eligible pair of integer parameters.",
+    "leanSignature": "theorem exact_design (hc : Sized c b) (ht : 1 ≤ t) (hb : 3 * t ≤ b)\n    (hm : 6 * t ≤ Fintype.card U) :\n    ∃ D : SamplingDesign U, HasSampleSize D (6 * t) ∧ PreservesSRS D (6 * t) hm ∧\n    ∀ F : (Fin 3 → ℕ) → ℝ, pmfExpect D (fun s => F (counts c s)) = rule t b F",
+    "formalizationNotes": "Within a chosen row, select uniformly conditional on the three counts. The Lean formula gives the masses by solving two scalar equations after the two smaller sites are treated symmetrically.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hc :",
+        "label": "Site capacities"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Positive integer"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hm :",
+        "label": "Feasible sample"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hb :",
+        "label": "Omission possible"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Lahiri and R. Mukerjee (2000). On a Simplification of the Linear Programming Approach to Controlled Sampling. Statistica Sinica 10, 1171–1178.",
+      "pointer": "Lemma 2 and Theorem 1 (moment reduction). Contributor derivation of the three-site solution.",
+      "keys": [
+        "lahiri2000"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-near-site-minimum",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "minimum_visits",
+    "fullName": "StatLean.ExperimentalDesign.CloseSites.minimum_visits",
+    "title": "The minimum number of visits for capacities differing by one",
+    "citation": "Contributor-provided statement. Lahiri and Mukerjee (2000), Lemma 2 and Theorem 1 (moment reduction).",
+    "shortRef": "Lahiri and Mukerjee (2000), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ThreeSiteDesign.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ThreeSiteDesign.html#StatLean.ExperimentalDesign.CloseSites.minimum_visits",
+    "informal": "The three sites have <span data-link=\"h1\">$b+1,b,b$ people</span>, for $N=3b+1$. Draw $6t$ different people with <span data-link=\"h2\">$t\\ge1$</span> and <span data-link=\"h3\">$6t\\le N$</span>. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size. The cost is the number of distinct sites visited.\n\nIf $b<3t$ the minimum expected cost is three. Otherwise take the <a href=\"#/result/expdesign-six-load-plan\">six-load construction</a> described below. Two reference loads are $(2t,2t,2t)$ and $(0,3t,3t)$. Choose two further rows and include their reflections obtained by swapping the last two coordinates. The candidates are\n$$\n\\begin{aligned}\nR_j&=(3t+j,3t-j,0),\\\\\nT&=(2t+1,2t-1,2t).\n\\end{aligned}\n$$\nWrite $A=(3t+1)(3t+2)$ and $C=(b+1)(18t+4)$. Use the first applicable row of the table.\n$$\n\\begin{array}{ll}\nR_0,R_1 & 9t^2+14t\\le 9b+3,\\\\\nT,R_1 & b=3t,\\\\\nR_1,R_2 & A(t+2)<C,\\\\\nT,R_2 & \\text{otherwise}.\n\\end{array}\n$$\n\nUse the unique weights that sum to one and match the first and joint second moments of a simple random sample. Equivalently solve for the expectations of $1,Y,Z,Y^2,YZ,Z^2$, where $Y,Z$ are the second and third counts. The minimum is two plus the total weight on rows visiting all three sites, and an eligible design attains it.",
+    "summary": "Four parameter regions determine the exact visit minimum for the nearly equal three-site problem.",
+    "leanSignature": "theorem minimum_visits (hc : Sized c b) (ht : 1 ≤ t) (hm : 6 * t ≤ Fintype.card U) :\n    IsLeast {z : ℝ | ∃ D : SamplingDesign U, HasSampleSize D (6 * t) ∧\n      PreservesSRS D (6 * t) hm ∧ pmfExpect D (bill c) = z} (minimum t b)",
+    "formalizationNotes": "The lower bound uses a quadratic polynomial in two counts. Selecting a different region changes the points of equality and keeps every reference mass positive.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hc :",
+        "label": "Site capacities"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Positive integer"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hm :",
+        "label": "Feasible sample"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Lahiri and R. Mukerjee (2000). On a Simplification of the Linear Programming Approach to Controlled Sampling. Statistica Sinica 10, 1171–1178.",
+      "pointer": "Lemma 2 and Theorem 1 (moment reduction). Contributor derivation of the three-site solution.",
+      "keys": [
+        "lahiri2000"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-near-site-savings",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "saving_iff",
+    "fullName": "StatLean.ExperimentalDesign.CloseSites.saving_iff",
+    "title": "When can three nearly equal sites save a visit in expectation?",
+    "citation": "Contributor-provided statement. Lahiri and Mukerjee (2000), Lemma 2 and Theorem 1 (moment reduction).",
+    "shortRef": "Lahiri and Mukerjee (2000), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ThreeSiteDesign.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ThreeSiteDesign.html#StatLean.ExperimentalDesign.CloseSites.saving_iff",
+    "informal": "The three sites have <span data-link=\"h1\">$b+1,b,b$ people</span>, for $N=3b+1$. Draw $6t$ different people with <span data-link=\"h2\">$t\\ge1$</span> and <span data-link=\"h3\">$6t\\le N$</span>. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size.\n\nThe minimum expected number of different sites visited by an eligible design is strictly below the simple random sampling benchmark if and only if $b\\ge3t$.",
+    "summary": "The ability to omit the largest site exactly marks strict savings over the baseline.",
+    "leanSignature": "theorem saving_iff (hc : Sized c b) (ht : 1 ≤ t) (hm : 6 * t ≤ Fintype.card U) :\n    minimum t b < pmfExpect (simpleRandomSampling (6 * t) hm) (bill c) ↔ 3 * t ≤ b",
+    "formalizationNotes": "Below the threshold even the two largest sites hold fewer than the required number of people. At or above it, the simple random sample assigns positive probability to a load with strictly positive slack.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hc :",
+        "label": "Site capacities"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Positive integer"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hm :",
+        "label": "Feasible sample"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Lahiri and R. Mukerjee (2000). On a Simplification of the Linear Programming Approach to Controlled Sampling. Statistica Sinica 10, 1171–1178.",
+      "pointer": "Lemma 2 and Theorem 1 (moment reduction). Contributor derivation of the three-site solution.",
+      "keys": [
+        "lahiri2000"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-six-load-unique",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "equality_iff",
+    "fullName": "StatLean.ExperimentalDesign.CloseSites.equality_iff",
+    "title": "Uniqueness of the optimal distribution of site counts",
+    "citation": "Contributor-provided statement. Lahiri and Mukerjee (2000), Lemma 2 and Theorem 1 (moment reduction).",
+    "shortRef": "Lahiri and Mukerjee (2000), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ThreeSiteDesign.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ThreeSiteDesign.html#StatLean.ExperimentalDesign.CloseSites.equality_iff",
+    "informal": "The three sites have <span data-link=\"h1\">$b+1,b,b$ people</span>, for $N=3b+1$. Draw $6t$ different people with <span data-link=\"h2\">$t\\ge1$</span> and <span data-link=\"h3\">$6t\\le N$</span>. Assume <span data-link=\"h4\">$b\\ge3t$</span>. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size. Consider <span data-link=\"h5\">a design taking exactly $6t$ people</span> that <span data-link=\"h6\">is eligible</span>.\n\nTwo reference loads are $(2t,2t,2t)$ and $(0,3t,3t)$. Choose two further rows and include their reflections obtained by swapping the last two coordinates. The candidates are\n$$\n\\begin{aligned}\nR_j&=(3t+j,3t-j,0),\\\\\nT&=(2t+1,2t-1,2t).\n\\end{aligned}\n$$\nWrite $A=(3t+1)(3t+2)$ and $C=(b+1)(18t+4)$. Use the first applicable row of the table.\n$$\n\\begin{array}{ll}\nR_0,R_1 & 9t^2+14t\\le 9b+3,\\\\\nT,R_1 & b=3t,\\\\\nR_1,R_2 & A(t+2)<C,\\\\\nT,R_2 & \\text{otherwise}.\n\\end{array}\n$$\n\nUse the unique weights that sum to one and match the first and joint second moments of a simple random sample. Equivalently solve for the expectations of $1,Y,Z,Y^2,YZ,Z^2$, where $Y,Z$ are the second and third counts. The design minimizes expected visits if and only if every real function of its load has the same expectation as under this law.",
+    "summary": "Attaining the minimum fixes the complete distribution of counts even for asymmetric designs.",
+    "leanSignature": "theorem equality_iff (hc : Sized c b) (ht : 1 ≤ t) (hb : 3 * t ≤ b)\n    (hm : 6 * t ≤ Fintype.card U) {D : SamplingDesign U}\n    (hs : HasSampleSize D (6 * t)) (hd : PreservesSRS D (6 * t) hm) :\n    pmfExpect D (bill c) = minimum t b ↔ ∀ F : (Fin 3 → ℕ) → ℝ,\n      pmfExpect D (fun s => F (counts c s)) = rule t b F",
+    "formalizationNotes": "The six moment columns have full rank. Uniqueness concerns labeled loads and allows different individual sample probabilities conditional on a load.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hc :",
+        "label": "Site capacities"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Positive integer"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hm :",
+        "label": "Feasible sample"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hb :",
+        "label": "Omission possible"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hs :",
+        "label": "Fixed sample size"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hd :",
+        "label": "Uniform precision"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Lahiri and R. Mukerjee (2000). On a Simplification of the Linear Programming Approach to Controlled Sampling. Statistica Sinica 10, 1171–1178.",
+      "pointer": "Lemma 2 and Theorem 1 (moment reduction). Contributor derivation of the three-site solution.",
+      "keys": [
+        "lahiri2000"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-six-load-support",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "six_required",
+    "fullName": "StatLean.ExperimentalDesign.CloseSites.six_required",
+    "title": "Every optimal policy uses exactly six labeled loads",
+    "citation": "Contributor-provided statement. Lahiri and Mukerjee (2000), Lemma 2 and Theorem 1 (moment reduction).",
+    "shortRef": "Lahiri and Mukerjee (2000), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ThreeSiteDesign.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ThreeSiteDesign.html#StatLean.ExperimentalDesign.CloseSites.six_required",
+    "informal": "The three sites have <span data-link=\"h1\">$b+1,b,b$ people</span>, for $N=3b+1$. Draw $6t$ different people with <span data-link=\"h2\">$t\\ge1$</span> and <span data-link=\"h3\">$6t\\le N$</span>. Assume <span data-link=\"h4\">$b\\ge3t$</span>. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size. Consider <span data-link=\"h5\">a design taking exactly $6t$ people</span> that <span data-link=\"h6\">is eligible</span>. Suppose <span data-link=\"h7\">it attains the least expected visit count</span>.\n\nTwo reference loads are $(2t,2t,2t)$ and $(0,3t,3t)$. Choose two further rows and include their reflections obtained by swapping the last two coordinates. The candidates are\n$$\n\\begin{aligned}\nR_j&=(3t+j,3t-j,0),\\\\\nT&=(2t+1,2t-1,2t).\n\\end{aligned}\n$$\nWrite $A=(3t+1)(3t+2)$ and $C=(b+1)(18t+4)$. Use the first applicable row of the table.\n$$\n\\begin{array}{ll}\nR_0,R_1 & 9t^2+14t\\le 9b+3,\\\\\nT,R_1 & b=3t,\\\\\nR_1,R_2 & A(t+2)<C,\\\\\nT,R_2 & \\text{otherwise}.\n\\end{array}\n$$\n\nAll six rows are distinct. A labeled load occurs with positive probability if and only if it is one of these six rows.",
+    "summary": "No eligible optimum can use five or fewer labeled count vectors.",
+    "leanSignature": "theorem six_required (hc : Sized c b) (ht : 1 ≤ t) (hb : 3 * t ≤ b)\n    (hm : 6 * t ≤ Fintype.card U) {D : SamplingDesign U}\n    (hs : HasSampleSize D (6 * t)) (hd : PreservesSRS D (6 * t) hm)\n    (he : pmfExpect D (bill c) = minimum t b) :\n    let R := choices t (first t (selectRows t b).1) (side t (selectRows t b).2)\n    Function.Injective R ∧ ∀ l, (∃ s ∈ D.support, counts c s = l) ↔ ∃ a, R a = l",
+    "formalizationNotes": "Strict positivity of all six masses is needed in addition to the supporting polynomial. Permuting individuals within a site does not create another count vector.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hc :",
+        "label": "Site capacities"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Positive integer"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hm :",
+        "label": "Feasible sample"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hb :",
+        "label": "Omission possible"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hs :",
+        "label": "Fixed sample size"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hd :",
+        "label": "Uniform precision"
+      },
+      {
+        "id": "h7",
+        "leanToken": "(he :",
+        "label": "Optimality"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. Lahiri and R. Mukerjee (2000). On a Simplification of the Linear Programming Approach to Controlled Sampling. Statistica Sinica 10, 1171–1178.",
+      "pointer": "Lemma 2 and Theorem 1 (moment reduction). Contributor derivation of the three-site solution.",
+      "keys": [
+        "lahiri2000"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-seventh-load",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "insert_interval",
+    "fullName": "StatLean.ExperimentalDesign.CloseSites.insert_interval",
+    "title": "Inserting a chosen load while preserving survey precision",
+    "citation": "Contributor-provided statement. Mádi-Nagy and Prékopa (2004), Equations (1.1)–(1.3), pp. 229–230 (background).",
+    "shortRef": "Mádi-Nagy and Prékopa (2004), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/LoadPerturbations.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/LoadPerturbations.html#StatLean.ExperimentalDesign.CloseSites.insert_interval",
+    "informal": "Take <span data-link=\"h1\">three sites of sizes $b+1,b,b$</span>, and let <span data-link=\"h2\">$6t\\le 3b+1$</span>. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size.\n\nStart with the balanced loads $(2t,2t,2t)$ and $(0,3t,3t)$. Add a row $R_j=(3t+j,3t-j,0)$ and either another row $R_i$ or $T=(2t+1,2t-1,2t)$, along with the reflections of those two rows in the last two coordinates. Assume <span data-link=\"h3\">$t\\ge1$, $b\\ge3t$, each offset lies in $\\{0,1,2\\}$ and the rows fit</span>. Assume <span data-link=\"h4\">the six vectors of values of $1,Y,Z,Y^2,YZ,Z^2$ on these rows are independent</span>, where $Y,Z$ are the last two counts, and <span data-link=\"h5\">positive weights equal within reflected pairs reproduce all the simple random sampling moments of degree at most two</span>.\n\nFix <span data-link=\"h6\">any integral load $\\ell$ within capacity totaling $6t$</span>. There is $\\epsilon>0$ such that for each $0\\le p\\le\\epsilon$ an eligible design satisfies $E f(L)=p f(\\ell)$ simultaneously for all $f$ vanishing on the original six loads.",
+    "summary": "One can insert a specified load at any sufficiently small probability without changing the required moments.",
+    "leanSignature": "theorem insert_interval (hc : Sized c b) (hm : 6 * t ≤ Fintype.card U)\n    (hr : Room t b i j) (hi : IndependentRows t (first t i) (side t j))\n    (hw : Weights t b (first t i) (side t j) u v) (hl : Fits t b l) :\n    ∃ R : ℝ, 0 < R ∧ ∀ e, 0 ≤ e → e ≤ R →\n      ∃ D : SamplingDesign U, HasSampleSize D (6 * t) ∧\n      PreservesSRS D (6 * t) hm ∧ ∀ F : (Fin 3 → ℕ) → ℝ,\n        (∀ z, OnRows t (first t i) (side t j) z → F z = 0) →\n        pmfExpect D (fun a => F (counts c a)) = e * F l",
+    "formalizationNotes": "For a new row the indicator of that row gives probability exactly the prescribed mass. When the specified load is already among the six, the identity only asserts that no mass outside the six is needed.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hc :",
+        "label": "Site capacities"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hm :",
+        "label": "Feasible size"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hr :",
+        "label": "Feasible rows"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hi :",
+        "label": "Independent columns"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hw :",
+        "label": "Positive matched weights"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hl :",
+        "label": "Proposed load"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "G. Mádi-Nagy and A. Prékopa (2004). On Multivariate Discrete Moment Problems and Their Applications to Bounding Expectations and Probabilities. Mathematics of Operations Research 29(2), 229–258.",
+      "pointer": "Equations (1.1)–(1.3), pp. 229–230 (background). Contributor derivation for fixed-size survey loads.",
+      "keys": [
+        "madinagy2004"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-trip-quote-optimal",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "finite_price_test",
+    "fullName": "StatLean.ExperimentalDesign.CloseSites.Tariff.finite_price_test",
+    "title": "Which trip quotes preserve the minimum-visit plan?",
+    "citation": "Contributor-provided statement. Mádi-Nagy and Prékopa (2004), Equations (1.1)–(1.3) (moment programs).",
+    "shortRef": "Mádi-Nagy and Prékopa (2004), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/TripPrices.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/TripPrices.html#StatLean.ExperimentalDesign.CloseSites.Tariff.finite_price_test",
+    "informal": "The three sites have <span data-link=\"h1\">$b+1,b,b$ people</span>, for $N=3b+1$. Draw $6t$ different people with <span data-link=\"h2\">$t\\ge1$</span> and <span data-link=\"h3\">$6t\\le N$</span>. Assume <span data-link=\"h4\">$b\\ge3t$</span>. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size. Allow any real bill for each nonempty set of sites visited. Let $S$ be the six labeled loads of the unique minimum-visit law on counts. The <a href=\"#/result/expdesign-six-load-plan\">six-load construction</a> uses the equal split, $(0,3t,3t)$ and two reflected pairs. Each pair has the form $(3t+j,3t-j,0)$ with $j\\in\\{0,1,2\\}$ or $(2t+1,2t-1,2t)$, together with the swap of the last two sites. Call a row of the latter type a transfer.\n\nInterpolate the bill $f$ on $S$ by a quadratic $H$ in the last two counts. At each tested load compare the residual $f-H$ with zero. If there is no transfer, test the six full-visit displacements $(\\pm1,0),(0,\\pm1),\\pm(1,-1)$ of those counts from $(2t,2t)$. For $t=1$ only $(1,0),(-1,0),(0,-1)$ are needed. With a transfer, test every feasible one-person move along each of the three two-site edges from its contact in $S$. If the large site is full at its two-site contact, also test the full-visit displacement $(-1,-1)$. Also test every feasible load that takes everyone from a single site. The reference law still minimizes expected cost exactly when all these residuals are nonnegative.",
+    "summary": "At most nine comparisons decide optimality under a general bill for a set of visited sites.",
+    "leanSignature": "theorem finite_price_test {U : Type*} [Fintype U] [DecidableEq U] {c : U → Fin 3}\n    (hc : Sized c b) (hm : 6 * t ≤ Fintype.card U)\n    (ht : 1 ≤ t) (hb : 3 * t ≤ b) (q : Quote) :\n    ∃ P, Calibrated t (selectRows t b).1 (selectRows t b).2 (fee q) P ∧\n      (IsLeast {z | ∃ D : SamplingDesign U, HasSampleSize D (6 * t) ∧\n        PreservesSRS D (6 * t) hm ∧ charge c D (fee q) = z} (rule t b (fee q)) ↔\n          Checks t b q P)",
+    "formalizationNotes": "The quadratic interpolant exists for every quote. An edge contact is the two-site load in the support on that edge. The directions for the two smaller sites are checked separately.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hc :",
+        "label": "Site capacities"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Positive integer"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hm :",
+        "label": "Feasible sample"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hb :",
+        "label": "Omission possible"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "G. Mádi-Nagy and A. Prékopa (2004). On Multivariate Discrete Moment Problems and Their Applications to Bounding Expectations and Probabilities. Mathematics of Operations Research 29(2), 229–258.",
+      "pointer": "Equations (1.1)–(1.3) (moment programs). Contributor derivation of the trip price comparisons.",
+      "keys": [
+        "madinagy2004"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-site-fee-optimal",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "additive_price_test",
+    "fullName": "StatLean.ExperimentalDesign.CloseSites.Tariff.additive_price_test",
+    "title": "Which individual site prices preserve the visit plan?",
+    "citation": "Contributor-provided statement. Mádi-Nagy and Prékopa (2004), Equations (1.1)–(1.3) (moment programs).",
+    "shortRef": "Mádi-Nagy and Prékopa (2004), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/TripPrices.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/TripPrices.html#StatLean.ExperimentalDesign.CloseSites.Tariff.additive_price_test",
+    "informal": "The three sites have <span data-link=\"h1\">$b+1,b,b$ people</span>, for $N=3b+1$. Draw $6t$ different people with <span data-link=\"h2\">$t\\ge1$</span> and <span data-link=\"h3\">$6t\\le N$</span>. Assume <span data-link=\"h4\">$b\\ge3t$</span>. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size. Pay the sum of fixed real fees for the sites visited. Let $S$ be the six labeled loads of the unique minimum-visit law on counts. The <a href=\"#/result/expdesign-six-load-plan\">six-load construction</a> uses the equal split, $(0,3t,3t)$ and two reflected pairs. Each pair has the form $(3t+j,3t-j,0)$ with $j\\in\\{0,1,2\\}$ or $(2t+1,2t-1,2t)$, together with the swap of the last two sites. Call a row of the latter type a transfer.\n\nInterpolate the bill $f$ on $S$ by a quadratic $H$ in the last two counts. At each tested load compare the residual $f-H$ with zero. If there is no transfer, test the six full-visit displacements $(\\pm1,0),(0,\\pm1),\\pm(1,-1)$ of those counts from $(2t,2t)$. For $t=1$ only $(1,0),(-1,0),(0,-1)$ are needed. With a transfer, test every feasible one-person move along each of the three two-site edges from its contact in $S$. If the large site is full at its two-site contact, also test the full-visit displacement $(-1,-1)$. The minimum-visit law minimizes expected fees precisely when each of these at most six residuals is nonnegative. No additional comparison at a one-site sample is required.",
+    "summary": "For additive site fees, the tests at feasible one-site loads follow from the local comparisons.",
+    "leanSignature": "theorem additive_price_test {U : Type*} [Fintype U] [DecidableEq U] {c : U → Fin 3}\n    (hc : Sized c b) (hm : 6 * t ≤ Fintype.card U)\n    (ht : 1 ≤ t) (hb : 3 * t ≤ b) (x y z : ℝ) :\n    ∃ P, Calibrated t (selectRows t b).1 (selectRows t b).2 (fee (additive x y z)) P ∧\n      (IsLeast {v | ∃ D : SamplingDesign U, HasSampleSize D (6 * t) ∧\n        PreservesSRS D (6 * t) hm ∧ charge c D (fee (additive x y z)) = v}\n        (rule t b (fee (additive x y z))) ↔ LocalChecks t b P)",
+    "formalizationNotes": "The single-site price on each edge is determined by a contact of the interpolant. Additivity then bounds the pure-sample residuals, including when only the large site can supply the entire sample.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hc :",
+        "label": "Site capacities"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Positive integer"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hm :",
+        "label": "Feasible sample"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hb :",
+        "label": "Omission possible"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "G. Mádi-Nagy and A. Prékopa (2004). On Multivariate Discrete Moment Problems and Their Applications to Bounding Expectations and Probabilities. Mathematics of Operations Research 29(2), 229–258.",
+      "pointer": "Equations (1.1)–(1.3) (moment programs). Contributor derivation of the trip price comparisons.",
+      "keys": [
+        "madinagy2004"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-load-exact-penalty",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "exact_penalty",
+    "fullName": "StatLean.ExperimentalDesign.CloseSites.Tariff.exact_penalty",
+    "title": "The strongest penalties for changing loads",
+    "citation": "Contributor-provided statement. Burke and Ferris (1993), Theorem 3.5 (general polyhedral error bounds).",
+    "shortRef": "Burke and Ferris (1993), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/DepartureCost.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/DepartureCost.html#StatLean.ExperimentalDesign.CloseSites.Tariff.exact_penalty",
+    "informal": "The three sites have <span data-link=\"h1\">$b+1,b,b$ people</span>, for $N=3b+1$. Draw $6t$ different people with <span data-link=\"h2\">$t\\ge1$</span> and <span data-link=\"h3\">$6t\\le N$</span>. Assume <span data-link=\"h4\">$b\\ge3t$</span>. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size. For the <a href=\"#/result/expdesign-six-load-plan\">six-load plan</a>, write $S$ for its six labeled counts. They support the unique minimum-visit load distribution among eligible designs. Its probabilities solve the linear system matching normalization and all first and second moments of the counts to simple random sampling.\n\nFor a load cost $f$, let $V$ be its mean under the reference law. Let <span data-link=\"h5\">$H$ be the quadratic in the last two counts agreeing with $f$ on $S$</span>. A proposed real penalty $G$ is <span data-link=\"h6\">zero on $S$</span>. Then $E G(L)\\le E f(L)-V$ holds for every eligible design, with $L$ its load, if and only if\n$$G(\\ell)\\le f(\\ell)-H(\\ell)$$\nfor every feasible integer load $\\ell$. Feasibility means staying within the three capacities and summing to $6t$.",
+    "summary": "One quadratic interpolation gives all pointwise cost penalties simultaneously.",
+    "leanSignature": "theorem exact_penalty (hc : Sized c b) (hm : 6 * t ≤ Fintype.card U)\n    (ht : 1 ≤ t) (hb : 3 * t ≤ b) (h : Prices t b F P)\n    (hg : ∀ l, Marked t b l → G l = 0) :\n    (∀ D : SamplingDesign U, HasSampleSize D (6 * t) → PreservesSRS D (6 * t) hm →\n      charge c D G ≤ charge c D F - rule t b F) ↔\n      ∀ l, Fits t b l → G l ≤ slack t F P l",
+    "formalizationNotes": "Each violated comparison is witnessed by a distribution inserting that load at small positive probability. The proof implements this distribution on people.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hc :",
+        "label": "Site capacities"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Positive integer"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hm :",
+        "label": "Feasible sample"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hb :",
+        "label": "Omission possible"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(h :",
+        "label": "Quadratic interpolation"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hg :",
+        "label": "Free reference loads"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "J. V. Burke and M. C. Ferris (1993). Weak Sharp Minima in Mathematical Programming. SIAM Journal on Control and Optimization 31(5), 1340–1359.",
+      "pointer": "Theorem 3.5 (general polyhedral error bounds). Contributor derivation of exact penalties for the six-load policy.",
+      "keys": [
+        "burke1993"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-load-departure-equality",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "departure_equality",
+    "fullName": "StatLean.ExperimentalDesign.CloseSites.Tariff.departure_equality",
+    "title": "When does a departure cost exactly the minimum?",
+    "citation": "Contributor-provided statement. Burke and Ferris (1993), Theorem 3.5 (general polyhedral error bounds).",
+    "shortRef": "Burke and Ferris (1993), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/DepartureCost.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/DepartureCost.html#StatLean.ExperimentalDesign.CloseSites.Tariff.departure_equality",
+    "informal": "The three sites have <span data-link=\"h1\">$b+1,b,b$ people</span>, for $N=3b+1$. Draw $6t$ different people with <span data-link=\"h2\">$t\\ge1$</span> and $6t\\le N$. Assume <span data-link=\"h3\">$b\\ge3t$</span>. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size. For the <a href=\"#/result/expdesign-six-load-plan\">six-load plan</a>, write $S$ for its six labeled counts. They support the unique minimum-visit load distribution among eligible designs. Its probabilities solve the linear system matching normalization and all first and second moments of the counts to simple random sampling.\n\nFor a load cost $f$, let $V$ be its mean under the reference law. Let <span data-link=\"h4\">$H$ be the quadratic in the last two counts agreeing with $f$ on $S$</span>. Take <span data-link=\"h5\">$r$ equal to the least $f-H$ among feasible integer loads outside $S$</span>. Consider <span data-link=\"h6\">a design taking exactly $6t$ people</span> that <span data-link=\"h7\">is eligible</span>. If $p$ is its probability of leaving $S$, then\n$$r p=E f(L)-V$$\nif and only if every positive-probability sample with load outside $S$ has residual exactly $r$.",
+    "summary": "Equality forces every departure to lie on a minimum-residual load.",
+    "leanSignature": "theorem departure_equality (hc : Sized c b) (ht : 1 ≤ t) (hb : 3 * t ≤ b)\n    (h : Prices t b F P) (hr : Margin t b F P r)\n    (hs : HasSampleSize D (6 * t)) (hd : PreservesSRS D (6 * t) hm) :\n    r * charge c D (leak t b) = charge c D F - rule t b F ↔\n    ∀ s ∈ D.support, ¬Marked t b (counts c s) → slack t F P (counts c s) = r",
+    "formalizationNotes": "No positivity of the slope is required. The equality condition follows from a nonnegative residual after subtracting the proposed charge on each departure.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hc :",
+        "label": "Site capacities"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Positive integer"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hb :",
+        "label": "Omission possible"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(h :",
+        "label": "Quadratic interpolation"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hr :",
+        "label": "Smallest residual"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hs :",
+        "label": "Fixed sample size"
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hd :",
+        "label": "Uniform precision"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "J. V. Burke and M. C. Ferris (1993). Weak Sharp Minima in Mathematical Programming. SIAM Journal on Control and Optimization 31(5), 1340–1359.",
+      "pointer": "Theorem 3.5 (general polyhedral error bounds). Contributor derivation of exact penalties for the six-load policy.",
+      "keys": [
+        "burke1993"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-load-retain-unique",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "retains_unique",
+    "fullName": "StatLean.ExperimentalDesign.CloseSites.Tariff.retains_unique",
+    "title": "A uniqueness criterion after changing the charge",
+    "citation": "Contributor-provided statement. Burke and Ferris (1993), Theorem 3.5 (general polyhedral error bounds).",
+    "shortRef": "Burke and Ferris (1993), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/DepartureCost.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/DepartureCost.html#StatLean.ExperimentalDesign.CloseSites.Tariff.retains_unique",
+    "informal": "The three sites have <span data-link=\"h1\">$b+1,b,b$ people</span>, for $N=3b+1$. Draw $6t$ different people with <span data-link=\"h2\">$t\\ge1$</span> and <span data-link=\"h3\">$6t\\le N$</span>. Assume <span data-link=\"h4\">$b\\ge3t$</span>. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size. For the <a href=\"#/result/expdesign-six-load-plan\">six-load plan</a>, write $S$ for its six labeled counts. They support the unique minimum-visit load distribution among eligible designs. Its probabilities solve the linear system matching normalization and all first and second moments of the counts to simple random sampling.\n\nFor a load cost $f$, let $V$ be its mean under the reference law. Let <span data-link=\"h5\">$H$ be the quadratic in the last two counts agreeing with $f$ on $S$</span>. Take <span data-link=\"h6\">$r$ equal to the least $f-H$ among feasible integer loads outside $S$</span>. Then every eligible design costing at most $V$ in expectation agrees with the reference load law if and only if $r>0$. Agreement means that all real functions of the loads have the same expectation.",
+    "summary": "Strict positivity away from the reference support characterizes preservation of the unique optimal load law.",
+    "leanSignature": "theorem retains_unique (hc : Sized c b) (hm : 6 * t ≤ Fintype.card U)\n    (ht : 1 ≤ t) (hb : 3 * t ≤ b) (h : Prices t b F P) (hr : Margin t b F P r) :\n    (∀ R : SamplingDesign U, HasSampleSize R (6 * t) → PreservesSRS R (6 * t) hm →\n      charge c R F ≤ rule t b F → ∀ G, charge c R G = rule t b G) ↔ 0 < r",
+    "formalizationNotes": "If the margin vanishes, arbitrarily small positive departures can have exactly the same mean cost. If it is negative, some eligible designs are cheaper.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hc :",
+        "label": "Site capacities"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Positive integer"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hm :",
+        "label": "Feasible sample"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hb :",
+        "label": "Omission possible"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(h :",
+        "label": "Quadratic interpolation"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hr :",
+        "label": "Smallest residual"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "J. V. Burke and M. C. Ferris (1993). Weak Sharp Minima in Mathematical Programming. SIAM Journal on Control and Optimization 31(5), 1340–1359.",
+      "pointer": "Theorem 3.5 (general polyhedral error bounds). Contributor derivation of exact penalties for the six-load policy.",
+      "keys": [
+        "burke1993"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-load-local-cost",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "local_cost",
+    "fullName": "StatLean.ExperimentalDesign.CloseSites.Tariff.local_cost",
+    "title": "The exact cost of a small prescribed departure probability",
+    "citation": "Contributor-provided statement. Burke and Ferris (1993), Theorem 3.5 (general polyhedral error bounds).",
+    "shortRef": "Burke and Ferris (1993), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/DepartureCost.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/DepartureCost.html#StatLean.ExperimentalDesign.CloseSites.Tariff.local_cost",
+    "informal": "The three sites have <span data-link=\"h1\">$b+1,b,b$ people</span>, for $N=3b+1$. Draw $6t$ different people with <span data-link=\"h2\">$t\\ge1$</span> and <span data-link=\"h3\">$6t\\le N$</span>. Assume <span data-link=\"h4\">$b\\ge3t$</span>. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size. For the <a href=\"#/result/expdesign-six-load-plan\">six-load plan</a>, write $S$ for its six labeled counts. They support the unique minimum-visit load distribution among eligible designs. Its probabilities solve the linear system matching normalization and all first and second moments of the counts to simple random sampling.\n\nFor a load cost $f$, let $V$ be its mean under the reference law. Let <span data-link=\"h5\">$H$ be the quadratic in the last two counts agreeing with $f$ on $S$</span>. Take <span data-link=\"h6\">$r$ equal to the least $f-H$ among feasible integer loads outside $S$</span>. There is $\\epsilon>0$ such that for each $0\\le p\\le\\epsilon$, the minimum of $E f(L)$ over eligible designs with $\\Pr(L\\notin S)=p$ is exactly $V+rp$. Each stated minimum is attained.",
+    "summary": "The lower cost boundary is linear on a nonempty interval starting at zero departure probability.",
+    "leanSignature": "theorem local_cost (hc : Sized c b) (hm : 6 * t ≤ Fintype.card U)\n    (ht : 1 ≤ t) (hb : 3 * t ≤ b) (h : Prices t b F P) (hr : Margin t b F P r) :\n    ∃ ε : ℝ, 0 < ε ∧ ∀ p, 0 ≤ p → p ≤ ε →\n    IsLeast {x | ∃ R : SamplingDesign U, HasSampleSize R (6 * t) ∧\n      PreservesSRS R (6 * t) hm ∧ charge c R (leak t b) = p ∧ charge c R F = x}\n        (rule t b F + r * p)",
+    "formalizationNotes": "The bound holds at all feasible departure probabilities. The theorem guarantees attainability along the initial segment and does not specify a maximal endpoint.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hc :",
+        "label": "Site capacities"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Positive integer"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hm :",
+        "label": "Feasible sample"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hb :",
+        "label": "Omission possible"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(h :",
+        "label": "Quadratic interpolation"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hr :",
+        "label": "Smallest residual"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "J. V. Burke and M. C. Ferris (1993). Weak Sharp Minima in Mathematical Programming. SIAM Journal on Control and Optimization 31(5), 1340–1359.",
+      "pointer": "Theorem 3.5 (general polyhedral error bounds). Contributor derivation of exact penalties for the six-load policy.",
+      "keys": [
+        "burke1993"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-trip-quote-margin",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "quote_guarantee",
+    "fullName": "StatLean.ExperimentalDesign.CloseSites.Tariff.quote_guarantee",
+    "title": "Ten tests for a guarantee on departure cost",
+    "citation": "Contributor-provided statement. Burke and Ferris (1993), Theorem 3.5 (general polyhedral error bounds).",
+    "shortRef": "Burke and Ferris (1993), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/DepartureCost.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/DepartureCost.html#StatLean.ExperimentalDesign.CloseSites.Tariff.quote_guarantee",
+    "informal": "The three sites have <span data-link=\"h1\">$b+1,b,b$ people</span>, for $N=3b+1$. Draw $6t$ different people with <span data-link=\"h2\">$t\\ge1$</span> and <span data-link=\"h3\">$6t\\le N$</span>. Assume <span data-link=\"h4\">$b\\ge3t$</span>. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size. Let $S$ be the six labeled loads of the unique minimum-visit law on counts. The <a href=\"#/result/expdesign-six-load-plan\">six-load construction</a> uses the equal split, $(0,3t,3t)$ and two reflected pairs. Each pair has the form $(3t+j,3t-j,0)$ with $j\\in\\{0,1,2\\}$ or $(2t+1,2t-1,2t)$, together with the swap of the last two sites. Call a row of the latter type a transfer.\n\nLet $f$ be a real bill depending only on the set of sites visited. Let <span data-link=\"h5\">$H$ be the quadratic in the last two counts interpolating $f$ on $S$</span>. Use displacements of the final two counts from $(2t,2t)$. Without transfers test $(\\pm1,0),(0,\\pm1),\\pm(1,-1)$. With transfers test $(-1,-1)$ and every feasible neighboring load along a two-site edge from its contact in $S$. A neighboring load moves one person between the two visited sites. Add every feasible load confined to one site.\n\nFor <span data-link=\"h6\">$d\\ge0$</span>, each tested residual $f-H$ is at least $d$ if and only if every eligible design has\n$$E f(L)\\ge V+d\\Pr(L\\notin S),$$\nwhere $V$ is the reference mean bill.",
+    "summary": "The sharp cost guarantee is equivalent to at most ten local inequalities, whatever the population size.",
+    "leanSignature": "theorem quote_guarantee (hc : Sized c b) (hm : 6 * t ≤ Fintype.card U)\n    (ht : 1 ≤ t) (hb : 3 * t ≤ b) (h : Prices t b (fee q) P) (hn : 0 ≤ d) :\n    (∀ D : SamplingDesign U, HasSampleSize D (6 * t) → PreservesSRS D (6 * t) hm →\n      d * charge c D (leak t b) ≤ charge c D (fee q) - rule t b (fee q)) ↔ FareGap t b q P d",
+    "formalizationNotes": "A full-visit move that can be omitted when deciding optimality may be needed to determine a positive cost margin. The full list retains it.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hc :",
+        "label": "Site capacities"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Positive integer"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hm :",
+        "label": "Feasible sample"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hb :",
+        "label": "Omission possible"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(h :",
+        "label": "Interpolated cost"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hn :",
+        "label": "Nonnegative threshold"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "J. V. Burke and M. C. Ferris (1993). Weak Sharp Minima in Mathematical Programming. SIAM Journal on Control and Optimization 31(5), 1340–1359.",
+      "pointer": "Theorem 3.5 (general polyhedral error bounds). Contributor derivation of exact penalties for the six-load policy.",
+      "keys": [
+        "burke1993"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-trip-additive-margin",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "additive_guarantee",
+    "fullName": "StatLean.ExperimentalDesign.CloseSites.Tariff.additive_guarantee",
+    "title": "Seven tests for additive visit fees",
+    "citation": "Contributor-provided statement. Burke and Ferris (1993), Theorem 3.5 (general polyhedral error bounds).",
+    "shortRef": "Burke and Ferris (1993), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/DepartureCost.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/DepartureCost.html#StatLean.ExperimentalDesign.CloseSites.Tariff.additive_guarantee",
+    "informal": "The three sites have <span data-link=\"h1\">$b+1,b,b$ people</span>, for $N=3b+1$. Draw $6t$ different people with <span data-link=\"h2\">$t\\ge1$</span> and <span data-link=\"h3\">$6t\\le N$</span>. Assume <span data-link=\"h4\">$b\\ge3t$</span>. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size. Let $f$ be the sum of real fees for the visited sites. Let $S$ be the six labeled loads of the unique minimum-visit law on counts. The <a href=\"#/result/expdesign-six-load-plan\">six-load construction</a> uses the equal split, $(0,3t,3t)$ and two reflected pairs. Each pair has the form $(3t+j,3t-j,0)$ with $j\\in\\{0,1,2\\}$ or $(2t+1,2t-1,2t)$, together with the swap of the last two sites. Call a row of the latter type a transfer.\n\nThere is a quadratic $H$ in the last two counts interpolating $f$ on $S$. Use displacements of the final two counts from $(2t,2t)$. Without transfers test $(\\pm1,0),(0,\\pm1),\\pm(1,-1)$. With transfers test $(-1,-1)$ and every feasible neighboring load along a two-site edge from its contact in $S$. A neighboring load moves one person between the two visited sites. For each $d\\ge0$, all these residuals $f-H$ are at least $d$ if and only if every eligible design satisfies\n$$E f(L)\\ge V+d\\Pr(L\\notin S)$$\nwith $V$ the mean bill under the minimum-visit law.",
+    "summary": "Single-site loads need no extra checks even for the sharp positive margin.",
+    "leanSignature": "theorem additive_guarantee {U : Type*} [Fintype U] [DecidableEq U] {c : U → Fin 3}\n    (hc : Sized c b) (hm : 6 * t ≤ Fintype.card U) (ht : 1 ≤ t)\n    (hb : 3 * t ≤ b) (x y z : ℝ) :\n    let F := fee (additive x y z)\n    ∃ P, Prices t b F P ∧ ∀ d : ℝ, 0 ≤ d →\n      ((∀ D : SamplingDesign U, HasSampleSize D (6 * t) → PreservesSRS D (6 * t) hm →\n        d * charge c D (leak t b) ≤ charge c D F - rule t b F) ↔ LocalGap t b P d)",
+    "formalizationNotes": "The argument bounds the pure-sample residuals by the same lower threshold as the local comparisons. Site fees may differ and can have either sign.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hc :",
+        "label": "Site capacities"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Positive integer"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hm :",
+        "label": "Feasible sample"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hb :",
+        "label": "Omission possible"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "J. V. Burke and M. C. Ferris (1993). Weak Sharp Minima in Mathematical Programming. SIAM Journal on Control and Optimization 31(5), 1340–1359.",
+      "pointer": "Theorem 3.5 (general polyhedral error bounds). Contributor derivation of exact penalties for the six-load policy.",
+      "keys": [
+        "burke1993"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-trip-discount-equality",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "worst_discount_iff",
+    "fullName": "StatLean.ExperimentalDesign.CloseSites.Tariff.worst_discount_iff",
+    "title": "All equality cases for the seven-tenths factor",
+    "citation": "Contributor-provided statement. Mádi-Nagy and Prékopa (2004), Equations (1.1)–(1.3) (background).",
+    "shortRef": "Mádi-Nagy and Prékopa (2004), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/VisitPriceLoss.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/VisitPriceLoss.html#StatLean.ExperimentalDesign.CloseSites.Tariff.worst_discount_iff",
+    "informal": "At sites of sizes $b+1,b,b$ take $6t$ distinct people, with <span data-link=\"h1\">$t\\ge1$</span> and <span data-link=\"h2\">$b\\ge3t$</span>. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size. Let $S$ be the six labeled loads of the unique minimum-visit law on counts. The <a href=\"#/result/expdesign-six-load-plan\">six-load construction</a> uses the equal split, $(0,3t,3t)$ and two reflected pairs. Each pair has the form $(3t+j,3t-j,0)$ with $j\\in\\{0,1,2\\}$ or $(2t+1,2t-1,2t)$, together with the swap of the last two sites. Call a row of the latter type a transfer.\n\nLet $f$ add the fees $x,y,z$ of the sites visited. Take <span data-link=\"h3\">the quadratic $H$ in the last two counts agreeing with $f$ on $S$</span>. Take <span data-link=\"h4\">$r$ equal to the least $f-H$ among feasible integer loads outside $S$</span>. Use displacements of the last two counts from $(2t,2t)$. Without a transfer test $(\\pm1,0),(0,\\pm1),\\pm(1,-1)$. With a transfer test the feasible one-person moves along each two-site edge from its contact in $S$. Include $(-1,-1)$ if the large site is full at its two-site contact. For <span data-link=\"h5\">$d>0$</span>, suppose <span data-link=\"h6\">each tested residual is at least $d$</span>. Then $r=7d/10$ if and only if $t=5$, $17\\le b\\le19$, the large site charges $x=155d/2$ and both smaller sites charge $y=z=81d$.",
+    "summary": "Only three frames and a single price ratio can attain the uniform factor at a positive threshold.",
+    "leanSignature": "theorem worst_discount_iff (ht : 1 ≤ t) (hb : 3 * t ≤ b)\n    (h : Prices t b (fee (additive x y z)) P)\n    (hr : Margin t b (fee (additive x y z)) P r) (hd : 0 < d) (hs : ShortGap t b P d) :\n    r = 7 / 10 * d ↔ t = 5 ∧ 17 ≤ b ∧ b ≤ 19 ∧\n      x = 155 / 2 * d ∧ y = 81 * d ∧ z = 81 * d",
+    "formalizationNotes": "At equality both diagonal coefficients are the threshold. Solving the three equations at loads omitting one site gives the fees in the original units.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(ht :",
+        "label": "Positive integer"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hb :",
+        "label": "Omission possible"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(h :",
+        "label": "Quadratic interpolation"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hr :",
+        "label": "Smallest residual"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hd :",
+        "label": "Positive threshold"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hs :",
+        "label": "Short test passes"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "G. Mádi-Nagy and A. Prékopa (2004). On Multivariate Discrete Moment Problems and Their Applications to Bounding Expectations and Probabilities. Mathematics of Operations Research 29(2), 229–258.",
+      "pointer": "Equations (1.1)–(1.3) (background). Contributor derivation of the sharp conversion factor for visit prices.",
+      "keys": [
+        "madinagy2004"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-trip-discount-witness",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "example_path",
+    "fullName": "StatLean.ExperimentalDesign.CloseSites.Tariff.example_path",
+    "title": "A family attaining the sharp loss for each sample size",
+    "citation": "Contributor-provided statement. Mádi-Nagy and Prékopa (2004), Equations (1.1)–(1.3) (background).",
+    "shortRef": "Mádi-Nagy and Prékopa (2004), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/VisitPriceLoss.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/VisitPriceLoss.html#StatLean.ExperimentalDesign.CloseSites.Tariff.example_path",
+    "informal": "For <span data-link=\"h1\">capacities $b+1,b,b$</span> take $6t$ distinct people with <span data-link=\"h2\">$t\\ge5$</span> and <span data-link=\"h3\">$6t\\le3b+1$</span>. Assume <span data-link=\"h4\">$b\\ge3t+2$, $9t^2+14t>9b+3$ and $(3t+1)(3t+2)(t+2)\\ge(b+1)(18t+4)$</span>. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size.\n\nPay $6t^2+t$ for visiting the large site and $6t^2+4t-8$ for each other site visited. Let $V$ be the expected bill of the minimum-visit law. Its support $S$ consists of $(2t,2t,2t)$, $(0,3t,3t)$, $(2t+1,2t-1,2t)$, $(3t+2,3t-2,0)$ and the reflections of the last two in the small sites.\n\nFor some $\\epsilon>0$ and every $0\\le p\\le\\epsilon$, the minimum bill in expectation among eligible designs leaving $S$ with probability $p$ equals $V+(2-3/t)p$.",
+    "summary": "The cost of a small departure can be strictly below every price difference measured along a two-site edge.",
+    "leanSignature": "theorem example_path (hc : Sized c b) (hm : 6 * t ≤ Fintype.card U)\n    (ht : 5 ≤ t) (hf : FreeMoves t b) :\n    ∃ ε : ℝ, 0 < ε ∧ ∀ p, 0 ≤ p → p ≤ ε →\n      IsLeast {v | ∃ D : SamplingDesign U, HasSampleSize D (6 * t) ∧\n        PreservesSRS D (6 * t) hm ∧ charge c D (leak t b) = p ∧\n          charge c D (fee (testFare t)) = v}\n        (rule t b (fee (testFare t)) + (2 - 3 / (t : ℝ)) * p)",
+    "formalizationNotes": "All four available moves on the edges containing the large site have residual two. A full-visit move has residual two minus three divided by the scale.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hc :",
+        "label": "Three site sizes"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Sample scale"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hm :",
+        "label": "Feasible size"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hf :",
+        "label": "Free edge moves"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "G. Mádi-Nagy and A. Prékopa (2004). On Multivariate Discrete Moment Problems and Their Applications to Bounding Expectations and Probabilities. Mathematics of Operations Research 29(2), 229–258.",
+      "pointer": "Equations (1.1)–(1.3) (background). Contributor derivation of the sharp conversion factor for visit prices.",
+      "keys": [
+        "madinagy2004"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-trip-discount-factor",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "greatest_factor",
+    "fullName": "StatLean.ExperimentalDesign.CloseSites.Tariff.greatest_factor",
+    "title": "A sharp uniform factor for visit costs",
+    "citation": "Contributor-provided statement. Mádi-Nagy and Prékopa (2004), Equations (1.1)–(1.3) (background).",
+    "shortRef": "Mádi-Nagy and Prékopa (2004), background",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/VisitPriceLoss.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/VisitPriceLoss.html#StatLean.ExperimentalDesign.CloseSites.Tariff.greatest_factor",
+    "informal": "Draw $6t$ distinct people at sites of sizes $b+1,b,b$ with $t\\ge1$ and $b\\ge3t$. An eligible design makes the sample mean unbiased for every real response vector, with variance at most that of a <a href=\"#/result/expdesign-srs-sample-mean-variance\">simple random sample without replacement</a> of the same size. Let $S$ be the six labeled loads of the unique minimum-visit law on counts. The <a href=\"#/result/expdesign-six-load-plan\">six-load construction</a> uses the equal split, $(0,3t,3t)$ and two reflected pairs. Each pair has the form $(3t+j,3t-j,0)$ with $j\\in\\{0,1,2\\}$ or $(2t+1,2t-1,2t)$, together with the swap of the last two sites. Call a row of the latter type a transfer.\n\nLet $f$ be the sum of real site fees for the sites visited. Interpolate $f$ on $S$ by a quadratic $H$ in the final two counts. Use displacements of the last two counts from $(2t,2t)$. Without a transfer test $(\\pm1,0),(0,\\pm1),\\pm(1,-1)$. With a transfer test the feasible one-person moves along each two-site edge from its contact in $S$. Include $(-1,-1)$ if the large site is full at its two-site contact.\n\nSuppose each tested residual $f-H$ is at least $d\\ge0$. If $V$ is the bill in expectation under the minimum-visit law, the largest constant $a$ for which\n$$E f(L)\\ge V+a d\\Pr(L\\notin S)$$\nholds for all these frames, fees, thresholds and eligible designs is $7/10$.",
+    "summary": "The shorter list used to decide optimality keeps at least seventy percent of its tested cost margin.",
+    "leanSignature": "theorem greatest_factor : IsGreatest {v | ValidFactor v} (7 / 10)",
+    "formalizationNotes": "A weighted sum of the two edge comparisons cancels a diagonal coefficient. A 52-person population with 30 measurements rules out every larger uniform factor.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "G. Mádi-Nagy and A. Prékopa (2004). On Multivariate Discrete Moment Problems and Their Applications to Bounding Expectations and Probabilities. Mathematics of Operations Research 29(2), 229–258.",
+      "pointer": "Equations (1.1)–(1.3) (background). Contributor derivation of the sharp conversion factor for visit prices.",
+      "keys": [
+        "madinagy2004"
+      ]
+    },
+    "keywords": [
+      "cluster sampling",
+      "sampling design"
+    ]
+  },
+  {
     "id": "expdesign-stratified-mean-unbiased",
     "category": "expdesign",
     "kind": "theorem",

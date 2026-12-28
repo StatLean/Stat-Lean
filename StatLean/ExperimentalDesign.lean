@@ -9,6 +9,17 @@ import StatLean.ExperimentalDesign.Randomization.Blocked
 import StatLean.ExperimentalDesign.SurveySampling.InclusionProbability
 import StatLean.ExperimentalDesign.SurveySampling.HorvitzThompson
 import StatLean.ExperimentalDesign.SurveySampling.SimpleRandomSampling
+import StatLean.ExperimentalDesign.ForMathlib.PMFSupport
+import StatLean.ExperimentalDesign.SurveySampling.SampleSize
+import StatLean.ExperimentalDesign.SurveySampling.MeanPrecision
+import StatLean.ExperimentalDesign.SurveySampling.SiteLoads
+import StatLean.ExperimentalDesign.SurveySampling.LoadComparisons
+import StatLean.ExperimentalDesign.SurveySampling.ThreeSiteBounds
+import StatLean.ExperimentalDesign.SurveySampling.ThreeSiteDesign
+import StatLean.ExperimentalDesign.SurveySampling.LoadPerturbations
+import StatLean.ExperimentalDesign.SurveySampling.TripPrices
+import StatLean.ExperimentalDesign.SurveySampling.DepartureCost
+import StatLean.ExperimentalDesign.SurveySampling.VisitPriceLoss
 import StatLean.ExperimentalDesign.Factorial.TwoLevel
 import StatLean.ExperimentalDesign.Analysis.OneWayANOVA
 import StatLean.ExperimentalDesign.Stratified.ProductDesign
