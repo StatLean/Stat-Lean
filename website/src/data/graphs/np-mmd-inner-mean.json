@@ -1,0 +1,22 @@
+{
+  "root": "StatLean.NonparametricStatistics.integral_innerStatistic",
+  "nodes": [
+    {"id":"StatLean.NonparametricStatistics.integral_innerStatistic","label":"integral_innerStatistic","full":"StatLean.NonparametricStatistics.integral_innerStatistic","kind":"root","decl":"thm","module":"StatLean.NonparametricStatistics.ForMathlib.InnerStatistic"},
+    {"id":"StatLean.NonparametricStatistics.innerStatistic","label":"innerStatistic","full":"StatLean.NonparametricStatistics.innerStatistic","kind":"repo","decl":"def","module":"StatLean.NonparametricStatistics.ForMathlib.InnerStatistic"},
+    {"id":"MeasureTheory.integral_finsetSum","label":"integral_finsetSum","full":"MeasureTheory.integral_finsetSum","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Integral.Bochner.Basic"},
+    {"id":"MeasureTheory.MemLp.integrable","label":"integrable","full":"MeasureTheory.MemLp.integrable","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Function.L1Space.Integrable"},
+    {"id":"Nat.cast_one","label":"cast_one","full":"Nat.cast_one","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"MeasureTheory.IsZeroOrProbabilityMeasure.toIsFiniteMeasure","label":"toIsFiniteMeasure","full":"MeasureTheory.IsZeroOrProbabilityMeasure.toIsFiniteMeasure","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Measure.Typeclasses.Probability"},
+    {"id":"Fintype.sum_prod_type","label":"sum_prod_type","full":"Fintype.sum_prod_type","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Fintype.BigOperators"},
+    {"id":"Finset.sum_congr","label":"sum_congr","full":"Finset.sum_congr","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.NonparametricStatistics.integral_innerStatistic","target":"StatLean.NonparametricStatistics.innerStatistic"},
+    {"source":"StatLean.NonparametricStatistics.integral_innerStatistic","target":"MeasureTheory.integral_finsetSum"},
+    {"source":"StatLean.NonparametricStatistics.integral_innerStatistic","target":"MeasureTheory.MemLp.integrable"},
+    {"source":"StatLean.NonparametricStatistics.integral_innerStatistic","target":"Nat.cast_one"},
+    {"source":"StatLean.NonparametricStatistics.integral_innerStatistic","target":"MeasureTheory.IsZeroOrProbabilityMeasure.toIsFiniteMeasure"},
+    {"source":"StatLean.NonparametricStatistics.integral_innerStatistic","target":"Fintype.sum_prod_type"},
+    {"source":"StatLean.NonparametricStatistics.integral_innerStatistic","target":"Finset.sum_congr"}
+  ]
+}

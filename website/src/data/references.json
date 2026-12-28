@@ -1105,6 +1105,11 @@
     "html": "R. J. Gray, \"A class of K-sample tests for comparing the cumulative incidence of a competing risk,\" *The Annals of Statistics* **16**(3), 1988, pp. 1141–1154."
   },
   {
+    "key": "gretton2012",
+    "sortKey": "Gretton",
+    "html": "A. Gretton, K. M. Borgwardt, M. J. Rasch, B. Schölkopf and A. Smola, \"A Kernel Two-Sample Test,\" *Journal of Machine Learning Research* **13**, 2012, pp. 723–773."
+  },
+  {
     "key": "hairer-mattingly2011",
     "sortKey": "Hairer",
     "html": "M. Hairer and J. C. Mattingly, \"Yet another look at Harris' ergodic theorem for Markov chains,\" in *Seminar on Stochastic Analysis, Random Fields and Applications VI*, Progress in Probability **63**, Birkhäuser, Basel, 2011, pp. 109–117."
@@ -1773,6 +1778,11 @@
     "key": "moreau1965",
     "sortKey": "Moreau",
     "html": "J.-J. Moreau, \"Proximité et dualité dans un espace hilbertien,\" *Bulletin de la Société Mathématique de France* **93**, 1965, pp. 273–299."
+  },
+  {
+    "key": "muandet2017",
+    "sortKey": "Muandet",
+    "html": "K. Muandet, K. Fukumizu, B. Sriperumbudur and B. Schölkopf, \"Kernel Mean Embedding of Distributions: A Review and Beyond,\" *Foundations and Trends in Machine Learning* **10** (1–2), 2017, pp. 1–141."
   },
   {
     "key": "murphy-vandervaart2000",
@@ -2498,6 +2508,11 @@
     "key": "watson1964",
     "sortKey": "Watson",
     "html": "G. S. Watson, \"Smooth regression analysis,\" *Sankhyā: The Indian Journal of Statistics, Series A* **26**(4), 1964, pp. 359–372."
+  },
+  {
+    "key": "wei-jalali-sutherland2026v2",
+    "sortKey": "Wei",
+    "html": "A. Wei, M. Jalali and D. J. Sutherland, \"Maximum Mean Discrepancy with Unequal Sample Sizes via Generalized U-Statistics,\" *Transactions on Machine Learning Research*, 2026. Version cited here is arXiv:2512.13997v2, 9 July 2026."
   },
   {
     "key": "white1980",

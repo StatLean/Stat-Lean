@@ -16491,6 +16491,1251 @@
     ]
   },
   {
+    "id": "np-mmd-inner-moment",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "innerStatistic_memLp_two",
+    "fullName": "StatLean.NonparametricStatistics.innerStatistic_memLp_two",
+    "title": "Square integrability of a weighted inner product sum",
+    "citation": "Contributor derivation. Wei et al. (2026), v2, Setting A, Proposition 2.1 and equation (1), p. 3 (motivation). Contributor derivation for general inner products.",
+    "shortRef": "Wei et al. (2026), v2",
+    "file": "StatLean/NonparametricStatistics/ForMathlib/InnerStatistic.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/ForMathlib/InnerStatistic.html#StatLean.NonparametricStatistics.innerStatistic_memLp_two",
+    "informal": "Let $Z_i$ be finitely many <span data-link=\"h1\">jointly independent</span> random elements of a real inner product space, with <span data-link=\"h2\">$\\mathbb E\\|Z_i\\|^2<\\infty$ for every $i$</span>. Fix a real matrix $W$ with <span data-link=\"h3\">$W_{ii}=0$</span>. The ordered sum over all pairs has a finite second moment,\n$$\\begin{aligned}\n&S_W=\\sum_{i,j}W_{ij}\\langle Z_i,Z_j\\rangle, \\\\\n&\\mathbb E S_W^2<\\infty.\n\\end{aligned}$$",
+    "summary": "Deleting the diagonal allows a quadratic statistic to have finite variance under individual second moments.",
+    "leanSignature": "theorem innerStatistic_memLp_two\n    -- USER-INPUT: joint independence of the observations\n    (hi : iIndepFun Z P)\n    -- USER-INPUT: finite second moments\n    (hL : ∀ i, MemLp (Z i) 2 P)\n    -- USER-INPUT: no self-pairs\n    (hd : ∀ i, W i i = 0) :\n    MemLp (fun ω => innerStatistic W (fun i => Z i ω)) 2 P",
+    "formalizationNotes": "Each off-diagonal square is bounded by a product of squared norms of independent observations. The diagonal terms vanish before integration. Symmetry of $W$ is unnecessary here.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hi :",
+        "label": "joint independence",
+        "note": "The finite family of observations is jointly independent."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hL :",
+        "label": "second moments",
+        "note": "Each observation is almost surely strongly measurable and satisfies $\\mathbb E\\|Z_i\\|^2<\\infty$."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hd :",
+        "label": "zero diagonal",
+        "note": "Every self-pair has weight $W_{ii}=0$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Wei, M. Jalali and D. J. Sutherland, \"Maximum Mean Discrepancy with Unequal Sample Sizes via Generalized U-Statistics,\" *Transactions on Machine Learning Research*, 2026. Version cited here is arXiv:2512.13997v2, 9 July 2026.",
+      "pointer": "Setting A, Proposition 2.1 and equation (1), p. 3 (motivation). Contributor derivation for general inner products.",
+      "keys": [
+        "wei-jalali-sutherland2026v2"
+      ]
+    },
+    "keywords": [
+      "variance",
+      "kernel function"
+    ]
+  },
+  {
+    "id": "np-mmd-inner-mean",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "integral_innerStatistic",
+    "fullName": "StatLean.NonparametricStatistics.integral_innerStatistic",
+    "title": "Mean of a weighted inner product sum",
+    "citation": "Contributor derivation. Wei et al. (2026), v2, Setting A, Proposition 2.1 and equation (1), p. 3 (motivation). Contributor derivation for general inner products.",
+    "shortRef": "Wei et al. (2026), v2",
+    "file": "StatLean/NonparametricStatistics/ForMathlib/InnerStatistic.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/ForMathlib/InnerStatistic.html#StatLean.NonparametricStatistics.integral_innerStatistic",
+    "informal": "Let $Z_i$ be finitely many <span data-link=\"h1\">jointly independent</span> random elements of a real Hilbert space, with <span data-link=\"h2\">$\\mathbb E\\|Z_i\\|^2<\\infty$ for every $i$</span>. Fix a real matrix $W$ with <span data-link=\"h3\">$W_{ii}=0$</span>. Write $u_i=\\mathbb E Z_i$. Then\n$$\\begin{aligned}\n&\\mathbb E\\sum_{i,j} W_{ij}\\langle Z_i,Z_j\\rangle\\\\\n&=\\sum_{i,j} W_{ij}\\langle u_i,u_j\\rangle.\n\\end{aligned}$$",
+    "summary": "Replacing independent inputs by their means gives the expectation of a fixed off-diagonal inner product sum.",
+    "leanSignature": "theorem integral_innerStatistic\n    -- USER-INPUT: joint independence of the observations\n    (hi : iIndepFun Z P)\n    -- USER-INPUT: finite second moments\n    (hL : ∀ i, MemLp (Z i) 2 P)\n    -- USER-INPUT: no self-pairs\n    (hd : ∀ i, W i i = 0) :\n    (∫ ω, innerStatistic W (fun i => Z i ω) ∂P) =\n      innerStatistic W (fun i => ∫ ω, Z i ω ∂P)",
+    "formalizationNotes": "Independence factors the expectation for distinct indices even when their laws differ. The means are Bochner integrals.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hi :",
+        "label": "joint independence",
+        "note": "The finite family of observations is jointly independent."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hL :",
+        "label": "second moments",
+        "note": "Each observation is almost surely strongly measurable and satisfies $\\mathbb E\\|Z_i\\|^2<\\infty$."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hd :",
+        "label": "zero diagonal",
+        "note": "Every self-pair has weight $W_{ii}=0$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Wei, M. Jalali and D. J. Sutherland, \"Maximum Mean Discrepancy with Unequal Sample Sizes via Generalized U-Statistics,\" *Transactions on Machine Learning Research*, 2026. Version cited here is arXiv:2512.13997v2, 9 July 2026.",
+      "pointer": "Setting A, Proposition 2.1 and equation (1), p. 3 (motivation). Contributor derivation for general inner products.",
+      "keys": [
+        "wei-jalali-sutherland2026v2"
+      ]
+    },
+    "keywords": [
+      "unbiasedness",
+      "kernel function"
+    ]
+  },
+  {
+    "id": "np-mmd-inner-variance",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "variance_innerStatistic",
+    "fullName": "StatLean.NonparametricStatistics.variance_innerStatistic",
+    "title": "Exact variance of a weighted inner product sum",
+    "citation": "Contributor derivation. Wei et al. (2026), v2, Setting A, Proposition 2.1 and equation (1), p. 3 (motivation). Contributor derivation for general inner products.",
+    "shortRef": "Wei et al. (2026), v2",
+    "file": "StatLean/NonparametricStatistics/ForMathlib/InnerStatistic.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/ForMathlib/InnerStatistic.html#StatLean.NonparametricStatistics.variance_innerStatistic",
+    "informal": "Let $Z_i$ be finitely many <span data-link=\"h1\">jointly independent</span>, <span data-link=\"h2\">measurable</span> observations in a separable real Hilbert space with <span data-link=\"h3\">$\\mathbb E\\|Z_i\\|^2<\\infty$</span>. Fix a <span data-link=\"h4\">symmetric</span> real matrix $W$ with <span data-link=\"h5\">zero diagonal</span>. Set $u_i=\\mathbb E Z_i$, $D_i=Z_i-u_i$, $r_i=\\sum_jW_{ij}u_j$ and $S_W=\\sum_{i,j}W_{ij}\\langle Z_i,Z_j\\rangle$. Then\n$$\\begin{aligned}\n&\\operatorname{Var}(S_W)\\\\\n&=4\\sum_i \\mathbb E\\langle D_i,r_i\\rangle^2\\\\\n&+2\\sum_{i\\ne j}W_{ij}^2\\mathbb E\\langle D_i,D_j\\rangle^2.\n\\end{aligned}$$",
+    "summary": "Centering each input separates the variance into contributions from single observations and unordered pairs.",
+    "leanSignature": "theorem variance_innerStatistic\n    -- USER-INPUT: joint independence of the observations\n    (hi : iIndepFun Z P)\n    -- USER-INPUT: measurability of the observations\n    (hm : ∀ i, Measurable (Z i))\n    -- USER-INPUT: finite second moments\n    (hL : ∀ i, MemLp (Z i) 2 P)\n    -- USER-INPUT: symmetric weights\n    (hs : ∀ i j, W i j = W j i)\n    -- USER-INPUT: no self-pairs\n    (hd : ∀ i, W i i = 0) :\n    let u := fun i => ∫ ω, Z i ω ∂P\n    let D := fun i ω => Z i ω - u i\n    Var[fun ω => innerStatistic W (fun i => Z i ω); P] =\n      4 * (∑ i, ∫ ω, ⟪D i ω, innerDirection W u i⟫ ^ 2 ∂P) +\n        2 * ∑ i, ∑ j, W i j ^ 2 * ∫ ω, ⟪D i ω, D j ω⟫ ^ 2 ∂P",
+    "formalizationNotes": "In products of centered terms, an index occurring only once gives zero expectation. Equal or reversed pairs give the factor two. The formal sum includes diagonal indices with coefficient zero. A diagonal square need not be integrable.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hi :",
+        "label": "joint independence",
+        "note": "The finite family of observations is jointly independent."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hm :",
+        "label": "measurable observations",
+        "note": "Each observation is measurable for the Borel sets of the Hilbert space."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hL :",
+        "label": "second moments",
+        "note": "Each observation is almost surely strongly measurable and satisfies $\\mathbb E\\|Z_i\\|^2<\\infty$."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hs :",
+        "label": "symmetric weights",
+        "note": "The weights obey $W_{ij}=W_{ji}$ for every pair of indices."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hd :",
+        "label": "zero diagonal",
+        "note": "Every self-pair has weight $W_{ii}=0$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Wei, M. Jalali and D. J. Sutherland, \"Maximum Mean Discrepancy with Unequal Sample Sizes via Generalized U-Statistics,\" *Transactions on Machine Learning Research*, 2026. Version cited here is arXiv:2512.13997v2, 9 July 2026.",
+      "pointer": "Setting A, Proposition 2.1 and equation (1), p. 3 (motivation). Contributor derivation for general inner products.",
+      "keys": [
+        "wei-jalali-sutherland2026v2"
+      ]
+    },
+    "keywords": [
+      "variance",
+      "kernel function"
+    ]
+  },
+  {
+    "id": "np-mmd-section-moment",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "kernelFun_memLp_two",
+    "fullName": "StatLean.NonparametricStatistics.kernelFun_memLp_two",
+    "title": "Second moment of the kernel section",
+    "citation": "Contributor derivation. Muandet et al. (2017), §3.1, Definition 3.1 and Lemma 3.1 (context). Contributor derivation of the second-moment criterion.",
+    "shortRef": "Muandet et al. (2017)",
+    "file": "StatLean/NonparametricStatistics/KernelMean/Embedding.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/KernelMean/Embedding.html#StatLean.NonparametricStatistics.kernelFun_memLp_two",
+    "informal": "Let $H$ be a real <a href=\"#/result/np-rkhs-def\">reproducing kernel Hilbert space</a> on a measurable space with kernel $k$ and sections $\\phi(x)=k(x,\\cdot)$ satisfying $f(x)=\\langle f,\\phi(x)\\rangle$ for $f\\in H$. Let $P$ be a measure. Assume $\\phi$ is <span data-link=\"h1\">almost everywhere strongly measurable under $P$</span> and <span data-link=\"h2\">$x\\mapsto k(x,x)$ is integrable under $P$</span>. Then $\\phi$ is square integrable,\n$$\\int\\|\\phi(x)\\|^2\\,dP(x)<\\infty.$$",
+    "summary": "Integrability of the kernel diagonal supplies the second moment of the entire feature vector.",
+    "leanSignature": "theorem kernelFun_memLp_two\n    -- USER-INPUT: strong measurability of the kernel section\n    (hφ : AEStronglyMeasurable (kernelFun H) P)\n    -- USER-INPUT: finite expected kernel diagonal\n    (hd : Integrable (fun x => scalarKernel H x x) P) :\n    MemLp (kernelFun H) 2 P",
+    "formalizationNotes": "The reproducing identity gives $\\|\\phi(x)\\|^2=k(x,x)$ pointwise. Almost everywhere strong measurability is supplied separately.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hφ :",
+        "label": "strong measurability",
+        "note": "The section map agrees almost everywhere under $P$ with a strongly measurable map."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hd :",
+        "label": "integrable diagonal",
+        "note": "The real function $x\\mapsto k(x,x)$ is integrable under $P$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "K. Muandet, K. Fukumizu, B. Sriperumbudur and B. Schölkopf, \"Kernel Mean Embedding of Distributions: A Review and Beyond,\" *Foundations and Trends in Machine Learning* **10** (1–2), 2017, pp. 1–141.",
+      "pointer": "§3.1, Definition 3.1 and Lemma 3.1 (context). Contributor derivation of the second-moment criterion.",
+      "keys": [
+        "muandet2017"
+      ]
+    },
+    "keywords": [
+      "kernel mean embedding",
+      "reproducing kernel Hilbert space"
+    ]
+  },
+  {
+    "id": "np-mmd-mean-evaluation",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "inner_kernelMean",
+    "fullName": "StatLean.NonparametricStatistics.inner_kernelMean",
+    "title": "Expectations as inner products with a kernel mean",
+    "citation": "Integral formulation. Muandet et al. (2017), Definition 3.1 and Lemma 3.1. Integral form with explicit Bochner integrability.",
+    "shortRef": "Muandet et al. (2017)",
+    "file": "StatLean/NonparametricStatistics/KernelMean/Embedding.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/KernelMean/Embedding.html#StatLean.NonparametricStatistics.inner_kernelMean",
+    "informal": "Let $H$ be a real <a href=\"#/result/np-rkhs-def\">reproducing kernel Hilbert space</a> on a measurable space with kernel $k$ and sections $\\phi(x)=k(x,\\cdot)$ satisfying $f(x)=\\langle f,\\phi(x)\\rangle$ for $f\\in H$. Suppose <span data-link=\"h1\">$\\phi$ is Bochner integrable under a measure $P$</span>. Its mean $\\mu_P=\\int\\phi\\,dP$ reproduces integrals of all $f\\in H$,\n$$\\langle f,\\mu_P\\rangle=\\int f(x)\\,dP(x).$$",
+    "summary": "The kernel mean represents integration on the reproducing kernel Hilbert space.",
+    "leanSignature": "theorem inner_kernelMean\n    -- USER-INPUT: integrability of the kernel section\n    (hP : Integrable (kernelFun H) P) (f : H) :\n    ⟪f, kernelMean H P⟫ = ∫ x, f x ∂P",
+    "formalizationNotes": "The integration identity follows by applying the continuous linear functional given by inner product with a fixed vector. Explicit integrability also allows measures of arbitrary total mass.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hP :",
+        "label": "integrability under $P$",
+        "note": "The section map $x\\mapsto k(x,\\cdot)$ is Bochner integrable under $P$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "K. Muandet, K. Fukumizu, B. Sriperumbudur and B. Schölkopf, \"Kernel Mean Embedding of Distributions: A Review and Beyond,\" *Foundations and Trends in Machine Learning* **10** (1–2), 2017, pp. 1–141.",
+      "pointer": "Definition 3.1 and Lemma 3.1. Integral form with explicit Bochner integrability.",
+      "keys": [
+        "muandet2017"
+      ]
+    },
+    "keywords": [
+      "kernel mean embedding",
+      "reproducing kernel Hilbert space"
+    ]
+  },
+  {
+    "id": "np-mmd-mean-product",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "inner_kernelMean_kernelMean",
+    "fullName": "StatLean.NonparametricStatistics.inner_kernelMean_kernelMean",
+    "title": "Inner product of two kernel means",
+    "citation": "Integral formulation. Muandet et al. (2017), Definition 3.1, Lemma 3.1 and §3.5. Integral formulation.",
+    "shortRef": "Muandet et al. (2017)",
+    "file": "StatLean/NonparametricStatistics/KernelMean/Embedding.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/KernelMean/Embedding.html#StatLean.NonparametricStatistics.inner_kernelMean_kernelMean",
+    "informal": "Let $H$ be a real <a href=\"#/result/np-rkhs-def\">reproducing kernel Hilbert space</a> on a measurable space with kernel $k$ and sections $\\phi(x)=k(x,\\cdot)$ satisfying $f(x)=\\langle f,\\phi(x)\\rangle$ for $f\\in H$. For measures $P,Q$, suppose $\\phi$ is <span data-link=\"h1\">Bochner integrable under $P$</span> and <span data-link=\"h2\">Bochner integrable under $Q$</span>. Write $\\mu_R=\\int\\phi\\,dR$. The inner product of these means is the iterated kernel integral\n$$\\begin{aligned}\n&\\langle\\mu_P,\\mu_Q\\rangle\\\\\n&=\\int\\!\\Bigl(\\int k(x,y)\\,dQ(y)\\Bigr)\\\\\n&\\qquad dP(x).\n\\end{aligned}$$",
+    "summary": "Two distributions can be compared through a kernel integral without constructing feature coordinates.",
+    "leanSignature": "theorem inner_kernelMean_kernelMean\n    -- USER-INPUT: integrability under the first law\n    (hP : Integrable (kernelFun H) P)\n    -- USER-INPUT: integrability under the second law\n    (hQ : Integrable (kernelFun H) Q) :\n    ⟪kernelMean H P, kernelMean H Q⟫ =\n      ∫ x, ∫ y, scalarKernel H x y ∂Q ∂P",
+    "formalizationNotes": "Apply the <a href=\"#/result/np-mmd-mean-evaluation\">integration identity</a> twice, first to a mean and then to a section. The iterated integral has a specified order.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hP :",
+        "label": "integrability under $P$",
+        "note": "The section map $x\\mapsto k(x,\\cdot)$ is Bochner integrable under $P$."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hQ :",
+        "label": "integrability under $Q$",
+        "note": "The section map $x\\mapsto k(x,\\cdot)$ is Bochner integrable under $Q$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "K. Muandet, K. Fukumizu, B. Sriperumbudur and B. Schölkopf, \"Kernel Mean Embedding of Distributions: A Review and Beyond,\" *Foundations and Trends in Machine Learning* **10** (1–2), 2017, pp. 1–141.",
+      "pointer": "Definition 3.1, Lemma 3.1 and §3.5. Integral formulation.",
+      "keys": [
+        "muandet2017"
+      ]
+    },
+    "keywords": [
+      "kernel mean embedding",
+      "reproducing kernel Hilbert space"
+    ]
+  },
+  {
+    "id": "np-mmd-unit-ball",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "kernelDiscrepancy_isGreatest",
+    "fullName": "StatLean.NonparametricStatistics.kernelDiscrepancy_isGreatest",
+    "title": "Maximum mean discrepancy on the closed unit ball",
+    "citation": "Closed unit ball. Gretton et al. (2012), Lemma 4. Attainment included with explicit integrability.",
+    "shortRef": "Gretton et al. (2012)",
+    "file": "StatLean/NonparametricStatistics/KernelMean/Embedding.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/KernelMean/Embedding.html#StatLean.NonparametricStatistics.kernelDiscrepancy_isGreatest",
+    "informal": "Let $H$ be a real <a href=\"#/result/np-rkhs-def\">reproducing kernel Hilbert space</a> on a measurable space with kernel $k$ and sections $\\phi(x)=k(x,\\cdot)$ satisfying $f(x)=\\langle f,\\phi(x)\\rangle$ for $f\\in H$. For measures $P,Q$, suppose $\\phi$ is <span data-link=\"h1\">Bochner integrable under $P$</span> and <span data-link=\"h2\">Bochner integrable under $Q$</span>. Write $\\mu_R=\\int\\phi\\,dR$. The largest signed difference of integrals on the closed unit ball is attained and equals the distance between the kernel means,\n$$\\begin{aligned}\n&\\max_{\\|f\\|\\le1}\\left(\\int f\\,dP-\\int f\\,dQ\\right)\\\\\n&=\\|\\mu_P-\\mu_Q\\|.\n\\end{aligned}$$",
+    "summary": "A normalized difference of kernel means attains the largest expectation gap, with a zero witness for equal means.",
+    "leanSignature": "theorem kernelDiscrepancy_isGreatest\n    -- USER-INPUT: integrability under the first law\n    (hP : Integrable (kernelFun H) P)\n    -- USER-INPUT: integrability under the second law\n    (hQ : Integrable (kernelFun H) Q) :\n    IsGreatest {z : ℝ | ∃ f : H, ‖f‖ ≤ 1 ∧\n      (∫ x, f x ∂P) - (∫ x, f x ∂Q) = z}\n      (kernelDiscrepancy H P Q)",
+    "formalizationNotes": "Cauchy–Schwarz gives the upper bound. A normalized difference attains it when the means differ. The zero function suffices when they coincide. No injectivity of the mean map is assumed.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hP :",
+        "label": "integrability under $P$",
+        "note": "The section map $x\\mapsto k(x,\\cdot)$ is Bochner integrable under $P$."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hQ :",
+        "label": "integrability under $Q$",
+        "note": "The section map $x\\mapsto k(x,\\cdot)$ is Bochner integrable under $Q$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Gretton, K. M. Borgwardt, M. J. Rasch, B. Schölkopf and A. Smola, \"A Kernel Two-Sample Test,\" *Journal of Machine Learning Research* **13**, 2012, pp. 723–773.",
+      "pointer": "Lemma 4. Attainment included with explicit integrability.",
+      "keys": [
+        "gretton2012"
+      ]
+    },
+    "keywords": [
+      "maximum mean discrepancy",
+      "kernel mean embedding"
+    ]
+  },
+  {
+    "id": "np-mmd-population",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "kernelDiscrepancy_sq",
+    "fullName": "StatLean.NonparametricStatistics.kernelDiscrepancy_sq",
+    "title": "Population formula for squared maximum mean discrepancy",
+    "citation": "Population identity. Gretton et al. (2012), §2.2, Lemma 6. Population identity in iterated integral form.",
+    "shortRef": "Gretton et al. (2012)",
+    "file": "StatLean/NonparametricStatistics/KernelMean/Embedding.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/KernelMean/Embedding.html#StatLean.NonparametricStatistics.kernelDiscrepancy_sq",
+    "informal": "Let $H$ be a real <a href=\"#/result/np-rkhs-def\">reproducing kernel Hilbert space</a> on a measurable space with kernel $k$ and sections $\\phi(x)=k(x,\\cdot)$ satisfying $f(x)=\\langle f,\\phi(x)\\rangle$ for $f\\in H$. For measures $P,Q$, suppose $\\phi$ is <span data-link=\"h1\">Bochner integrable under $P$</span> and <span data-link=\"h2\">Bochner integrable under $Q$</span>. Write $\\mu_R=\\int\\phi\\,dR$. Put $K(R,S)=\\int(\\int k(x,y)\\,dS(y))\\,dR(x)$. The squared distance between the means is\n$$\\begin{aligned}\n&\\|\\mu_P-\\mu_Q\\|^2\\\\\n&=K(P,P)-2K(P,Q)\\\\\n&\\quad+K(Q,Q).\n\\end{aligned}$$",
+    "summary": "Three kernel integrals give the squared distance between kernel means.",
+    "leanSignature": "theorem kernelDiscrepancy_sq\n    -- USER-INPUT: integrability under the first law\n    (hP : Integrable (kernelFun H) P)\n    -- USER-INPUT: integrability under the second law\n    (hQ : Integrable (kernelFun H) Q) :\n    kernelDiscrepancy H P Q ^ 2 =\n      (∫ x, ∫ y, scalarKernel H x y ∂P ∂P) -\n      2 * (∫ x, ∫ y, scalarKernel H x y ∂Q ∂P) +\n      (∫ x, ∫ y, scalarKernel H x y ∂Q ∂Q)",
+    "formalizationNotes": "Expand the squared norm, then apply the <a href=\"#/result/np-mmd-mean-product\">kernel integral formula</a> for each inner product. Zero distance means equality of embeddings. Distinct distributions can have equal embeddings.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hP :",
+        "label": "integrability under $P$",
+        "note": "The section map $x\\mapsto k(x,\\cdot)$ is Bochner integrable under $P$."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hQ :",
+        "label": "integrability under $Q$",
+        "note": "The section map $x\\mapsto k(x,\\cdot)$ is Bochner integrable under $Q$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Gretton, K. M. Borgwardt, M. J. Rasch, B. Schölkopf and A. Smola, \"A Kernel Two-Sample Test,\" *Journal of Machine Learning Research* **13**, 2012, pp. 723–773.",
+      "pointer": "§2.2, Lemma 6. Population identity in iterated integral form.",
+      "keys": [
+        "gretton2012"
+      ]
+    },
+    "keywords": [
+      "maximum mean discrepancy",
+      "kernel mean embedding"
+    ]
+  },
+  {
+    "id": "np-mmd-weights",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "isContrastWeight_allPairsWeight",
+    "fullName": "StatLean.NonparametricStatistics.isContrastWeight_allPairsWeight",
+    "title": "Normalization of the all-pairs weights",
+    "citation": "Contributor derivation. Wei et al. (2026), v2, Equation (1), p. 3 (estimator). Contributor derivation for deterministic weights.",
+    "shortRef": "Wei et al. (2026), v2",
+    "file": "StatLean/NonparametricStatistics/KernelMean/TwoSample.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/KernelMean/TwoSample.html#StatLean.NonparametricStatistics.isContrastWeight_allPairsWeight",
+    "informal": "Split the indices into groups of sizes <span data-link=\"h1\">$m\\ge2$</span> and <span data-link=\"h2\">$n\\ge2$</span>. Let $W_0$ have zero diagonal, entries $1/[m(m-1)]$ and $1/[n(n-1)]$ within the respective groups off the diagonal, and $-1/(mn)$ across groups. This symmetric matrix has block totals\n$$\\begin{aligned}\n&\\sum_{i,j\\in X} W_{0,ij}\\\\\n&=\\sum_{i,j\\in Y} W_{0,ij}=1,\\\\\n&\\sum_{i\\in X,j\\in Y}W_{0,ij}\\\\\n&=\\sum_{i\\in Y,j\\in X}W_{0,ij}=-1,\n\\end{aligned}$$\nwhere $X$ and $Y$ are the two index sets.",
+    "summary": "Each within-group block contributes one unit of weight and each directed cross block contributes minus one.",
+    "leanSignature": "theorem isContrastWeight_allPairsWeight\n    -- USER-INPUT: the first sample admits distinct pairs\n    (hm : 2 ≤ m)\n    -- USER-INPUT: the second sample admits distinct pairs\n    (hn : 2 ≤ n) :\n    IsContrastWeight (allPairsWeight m n)",
+    "formalizationNotes": "The within-group sums run over ordered pairs. Both cross blocks are present, which gives a combined coefficient of $-2$ for the cross average.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hm :",
+        "label": "first sample size",
+        "note": "The first group has size $m\\ge 2$."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hn :",
+        "label": "second sample size",
+        "note": "The second group has size $n\\ge 2$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Wei, M. Jalali and D. J. Sutherland, \"Maximum Mean Discrepancy with Unequal Sample Sizes via Generalized U-Statistics,\" *Transactions on Machine Learning Research*, 2026. Version cited here is arXiv:2512.13997v2, 9 July 2026.",
+      "pointer": "Equation (1), p. 3 (estimator). Contributor derivation for deterministic weights.",
+      "keys": [
+        "wei-jalali-sutherland2026v2"
+      ]
+    },
+    "keywords": [
+      "maximum mean discrepancy"
+    ]
+  },
+  {
+    "id": "np-mmd-estimator",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "mmdSqEstimator_eq",
+    "fullName": "StatLean.NonparametricStatistics.mmdSqEstimator_eq",
+    "title": "All-pairs estimator of squared maximum mean discrepancy",
+    "citation": "Estimator identity. Wei et al. (2026), v2, Equation (1), p. 3. Ordered-pair representation.",
+    "shortRef": "Wei et al. (2026), v2",
+    "file": "StatLean/NonparametricStatistics/KernelMean/TwoSample.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/KernelMean/TwoSample.html#StatLean.NonparametricStatistics.mmdSqEstimator_eq",
+    "informal": "Let $k$ be a real reproducing kernel. Pool two lists of observations $X_1,\\ldots,X_m$ and $Y_1,\\ldots,Y_n$ into $Z$. Let $W_0$ have zero diagonal, entries $1/[m(m-1)]$ and $1/[n(n-1)]$ within the respective groups off the diagonal, and $-1/(mn)$ across groups. The statistic $T=\\sum_{i,j}W_{0,ij}k(Z_i,Z_j)$ expands as\n$$\\begin{aligned}\n&T=\\frac{\\sum_{i\\ne j}k(X_i,X_j)}{m(m-1)}\\\\\n&+\\frac{\\sum_{i\\ne j}k(Y_i,Y_j)}{n(n-1)} \\\\\n&-\\frac2{mn}\\sum_{i,j}k(X_i,Y_j).\n\\end{aligned}$$\nEach within-group sum counts both orders of distinct indices. A quotient with zero denominator is assigned zero in this algebraic identity.",
+    "summary": "The block-weight sum uses every cross pair and deletes only self-pairs within the two groups.",
+    "leanSignature": "theorem mmdSqEstimator_eq\n    (Z : TwoSampleIndex m n → Ω → X) (ω : Ω) :\n    let k := fun i j => scalarKernel H (Z i ω) (Z j ω)\n    mmdSqEstimator H Z ω =\n      (∑ i, ∑ j, if i = j then 0 else k (.inl i) (.inl j)) /\n        (m * ((m : ℝ) - 1)) +\n      (∑ i, ∑ j, if i = j then 0 else k (.inr i) (.inr j)) /\n        (n * ((n : ℝ) - 1)) -\n      2 * (∑ i, ∑ j, k (.inl i) (.inr j)) / (m * (n : ℝ))",
+    "formalizationNotes": "This is a pointwise identity. The <a href=\"#/result/np-mmd-unbiased\">unbiasedness theorem</a> requires at least two observations per group. The algebraic zero-denominator convention alone has no such statistical interpretation.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Wei, M. Jalali and D. J. Sutherland, \"Maximum Mean Discrepancy with Unequal Sample Sizes via Generalized U-Statistics,\" *Transactions on Machine Learning Research*, 2026. Version cited here is arXiv:2512.13997v2, 9 July 2026.",
+      "pointer": "Equation (1), p. 3. Ordered-pair representation.",
+      "keys": [
+        "wei-jalali-sutherland2026v2"
+      ]
+    },
+    "keywords": [
+      "maximum mean discrepancy",
+      "unbiased estimator"
+    ]
+  },
+  {
+    "id": "np-mmd-moment",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "weightedKernelStatistic_memLp_two",
+    "fullName": "StatLean.NonparametricStatistics.weightedKernelStatistic_memLp_two",
+    "title": "Square integrability of weighted kernel pairs",
+    "citation": "Contributor derivation. Wei et al. (2026), v2, Setting A and Proposition 2.1, p. 3. Contributor extension to finite weighted sums.",
+    "shortRef": "Wei et al. (2026), v2",
+    "file": "StatLean/NonparametricStatistics/KernelMean/TwoSample.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/KernelMean/TwoSample.html#StatLean.NonparametricStatistics.weightedKernelStatistic_memLp_two",
+    "informal": "Let $k$ have a separable real <a href=\"#/result/np-rkhs-def\">reproducing kernel Hilbert space</a> $H$, with section $\\phi(x)=k(x,\\cdot)$ and $k(x,y)=\\langle\\phi(x),\\phi(y)\\rangle$. Take <span data-link=\"h2\">jointly independent</span>, <span data-link=\"h3\">measurable</span> observations $X_1,\\ldots,X_m,Y_1,\\ldots,Y_n$ with <span data-link=\"h4\">laws $P$ in the first group and $Q$ in the second</span>. Assume <span data-link=\"h5\">$\\phi$ is measurable</span>, <span data-link=\"h6\">$\\mathbb E_P k(X,X)<\\infty$</span> and <span data-link=\"h7\">$\\mathbb E_Q k(Y,Y)<\\infty$</span>. In pooled order $Z=(X_1,\\ldots,X_m,Y_1,\\ldots,Y_n)$, write $S_W=\\sum_{i,j}W_{ij}k(Z_i,Z_j)$. For every fixed real matrix $W$ with <span data-link=\"h1\">zero diagonal</span>,\n$$\\mathbb E S_W^2<\\infty.$$",
+    "summary": "Individual feature second moments suffice for weighted kernel sums without self-pairs.",
+    "leanSignature": "theorem weightedKernelStatistic_memLp_two\n    -- USER-INPUT: no self-pairs\n    (hd : ∀ i, W i i = 0)\n    -- USER-INPUT: joint independence of both samples\n    (hi : iIndepFun Z ν)\n    -- USER-INPUT: measurability of the observations\n    (hz : ∀ i, Measurable (Z i))\n    -- USER-INPUT: common law within each group\n    (hlaw : ∀ i, ν.map (Z i) = sampleGroup P Q i)\n    -- USER-INPUT: measurable kernel sections\n    (hφ : Measurable (kernelFun H))\n    -- USER-INPUT: finite expected first-law diagonal\n    (hP : Integrable (fun x => scalarKernel H x x) P)\n    -- USER-INPUT: finite expected second-law diagonal\n    (hQ : Integrable (fun x => scalarKernel H x x) Q) :\n    MemLp (weightedKernelStatistic H W Z) 2 ν",
+    "formalizationNotes": "Use the <a href=\"#/result/np-mmd-inner-moment\">inner product bound</a> after mapping each observation to its kernel section. Squared diagonal kernel values need not have finite means.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hd :",
+        "label": "zero diagonal",
+        "note": "Every self-pair has weight $W_{ii}=0$."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hi :",
+        "label": "joint independence",
+        "note": "The combined sample is jointly independent, including across groups."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hz :",
+        "label": "measurable observations",
+        "note": "Each observation is a measurable map on the joint probability space."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hlaw :",
+        "label": "group laws",
+        "note": "Each first-group observation has law $P$ and each second-group observation has law $Q$."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hφ :",
+        "label": "measurable sections",
+        "note": "The map $x\\mapsto k(x,\\cdot)$ is measurable into the Hilbert space with its Borel sets."
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hP :",
+        "label": "diagonal under $P$",
+        "note": "The kernel diagonal $x\\mapsto k(x,x)$ is integrable under $P$."
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hQ :",
+        "label": "diagonal under $Q$",
+        "note": "The kernel diagonal $x\\mapsto k(x,x)$ is integrable under $Q$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Wei, M. Jalali and D. J. Sutherland, \"Maximum Mean Discrepancy with Unequal Sample Sizes via Generalized U-Statistics,\" *Transactions on Machine Learning Research*, 2026. Version cited here is arXiv:2512.13997v2, 9 July 2026.",
+      "pointer": "Setting A and Proposition 2.1, p. 3. Contributor extension to finite weighted sums.",
+      "keys": [
+        "wei-jalali-sutherland2026v2"
+      ]
+    },
+    "keywords": [
+      "kernel function",
+      "variance"
+    ]
+  },
+  {
+    "id": "np-mmd-weighted-mean",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "integral_weightedKernelStatistic",
+    "fullName": "StatLean.NonparametricStatistics.integral_weightedKernelStatistic",
+    "title": "Unbiasedness with normalized kernel weights",
+    "citation": "Contributor derivation. Wei et al. (2026), v2, Equation (1), p. 3 (estimator). Contributor derivation for deterministic weights.",
+    "shortRef": "Wei et al. (2026), v2",
+    "file": "StatLean/NonparametricStatistics/KernelMean/TwoSample.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/KernelMean/TwoSample.html#StatLean.NonparametricStatistics.integral_weightedKernelStatistic",
+    "informal": "Let $k$ have a separable real <a href=\"#/result/np-rkhs-def\">reproducing kernel Hilbert space</a> $H$, with section $\\phi(x)=k(x,\\cdot)$ and $k(x,y)=\\langle\\phi(x),\\phi(y)\\rangle$. Take <span data-link=\"h2\">jointly independent</span>, <span data-link=\"h3\">measurable</span> observations $X_1,\\ldots,X_m,Y_1,\\ldots,Y_n$ with <span data-link=\"h4\">laws $P$ in the first group and $Q$ in the second</span>. Assume <span data-link=\"h5\">$\\phi$ is measurable</span>, <span data-link=\"h6\">$\\mathbb E_P k(X,X)<\\infty$</span> and <span data-link=\"h7\">$\\mathbb E_Q k(Y,Y)<\\infty$</span>. In pooled order $Z=(X_1,\\ldots,X_m,Y_1,\\ldots,Y_n)$, write $S_W=\\sum_{i,j}W_{ij}k(Z_i,Z_j)$. Choose <span data-link=\"h1\">a fixed symmetric real matrix $W$ with zero diagonal, total $1$ in each within-group block and total $-1$ in each cross block</span>. With $\\mu_R=\\int\\phi\\,dR$, the <a href=\"#/result/np-mmd-unit-ball\">maximum mean discrepancy</a> is $\\|\\mu_P-\\mu_Q\\|$. Then\n$$\\mathbb E S_W=\\|\\mu_P-\\mu_Q\\|^2.$$",
+    "summary": "Within-block totals determine the expectation even for weights of either sign.",
+    "leanSignature": "theorem integral_weightedKernelStatistic\n    -- USER-INPUT: block-normalized contrast weights\n    (hw : IsContrastWeight W)\n    -- USER-INPUT: joint independence of both samples\n    (hi : iIndepFun Z ν)\n    -- USER-INPUT: measurability of the observations\n    (hz : ∀ i, Measurable (Z i))\n    -- USER-INPUT: common law within each group\n    (hlaw : ∀ i, ν.map (Z i) = sampleGroup P Q i)\n    -- USER-INPUT: measurable kernel sections\n    (hφ : Measurable (kernelFun H))\n    -- USER-INPUT: finite expected first-law diagonal\n    (hP : Integrable (fun x => scalarKernel H x x) P)\n    -- USER-INPUT: finite expected second-law diagonal\n    (hQ : Integrable (fun x => scalarKernel H x x) Q) :\n    (∫ ω, weightedKernelStatistic H W Z ω ∂ν) =\n      kernelDiscrepancy H P Q ^ 2",
+    "formalizationNotes": "The normalization itself forces both groups to have distinct pairs. A within-group block of size at most one would have total zero. The conclusion follows from <a href=\"#/result/np-mmd-population\">three population integrals</a>.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hw :",
+        "label": "contrast weights",
+        "note": "The fixed real matrix is symmetric with zero diagonal, within-group totals $1$ and cross-group totals $-1$."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hi :",
+        "label": "joint independence",
+        "note": "The combined sample is jointly independent, including across groups."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hz :",
+        "label": "measurable observations",
+        "note": "Each observation is a measurable map on the joint probability space."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hlaw :",
+        "label": "group laws",
+        "note": "Each first-group observation has law $P$ and each second-group observation has law $Q$."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hφ :",
+        "label": "measurable sections",
+        "note": "The map $x\\mapsto k(x,\\cdot)$ is measurable into the Hilbert space with its Borel sets."
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hP :",
+        "label": "diagonal under $P$",
+        "note": "The kernel diagonal $x\\mapsto k(x,x)$ is integrable under $P$."
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hQ :",
+        "label": "diagonal under $Q$",
+        "note": "The kernel diagonal $x\\mapsto k(x,x)$ is integrable under $Q$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Wei, M. Jalali and D. J. Sutherland, \"Maximum Mean Discrepancy with Unequal Sample Sizes via Generalized U-Statistics,\" *Transactions on Machine Learning Research*, 2026. Version cited here is arXiv:2512.13997v2, 9 July 2026.",
+      "pointer": "Equation (1), p. 3 (estimator). Contributor derivation for deterministic weights.",
+      "keys": [
+        "wei-jalali-sutherland2026v2"
+      ]
+    },
+    "keywords": [
+      "maximum mean discrepancy",
+      "unbiased estimator"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "np-mmd-unbiased",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "integral_mmdSqEstimator",
+    "fullName": "StatLean.NonparametricStatistics.integral_mmdSqEstimator",
+    "title": "Unbiasedness of the squared discrepancy estimator",
+    "citation": "Unbiased estimator. Wei et al. (2026), v2, Setting A and equation (1), p. 3. Unbiasedness of the all-cross-pairs estimator.",
+    "shortRef": "Wei et al. (2026), v2",
+    "file": "StatLean/NonparametricStatistics/KernelMean/TwoSample.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/KernelMean/TwoSample.html#StatLean.NonparametricStatistics.integral_mmdSqEstimator",
+    "informal": "Let $k$ have a separable real <a href=\"#/result/np-rkhs-def\">reproducing kernel Hilbert space</a> $H$, with section $\\phi(x)=k(x,\\cdot)$ and $k(x,y)=\\langle\\phi(x),\\phi(y)\\rangle$. Take <span data-link=\"h3\">jointly independent</span>, <span data-link=\"h4\">measurable</span> observations $X_1,\\ldots,X_m,Y_1,\\ldots,Y_n$ with <span data-link=\"h5\">laws $P$ in the first group and $Q$ in the second</span>, where <span data-link=\"h1\">$m\\ge2$</span> and <span data-link=\"h2\">$n\\ge2$</span>. Assume <span data-link=\"h6\">$\\phi$ is measurable</span>, <span data-link=\"h7\">$\\mathbb E_P k(X,X)<\\infty$</span> and <span data-link=\"h8\">$\\mathbb E_Q k(Y,Y)<\\infty$</span>. Write $T$ for the <a href=\"#/result/np-mmd-estimator\">sum of the two within-group kernel averages</a> over distinct indices minus twice the kernel average over all cross pairs. With $\\mu_R=\\int\\phi\\,dR$, the <a href=\"#/result/np-mmd-unit-ball\">maximum mean discrepancy</a> is $\\|\\mu_P-\\mu_Q\\|$. Then\n$$\\mathbb E T=\\|\\mu_P-\\mu_Q\\|^2.$$",
+    "summary": "Unequal independent samples estimate the squared distance between kernel means without bias.",
+    "leanSignature": "theorem integral_mmdSqEstimator\n    -- USER-INPUT: first sample has at least two observations\n    (hm : 2 ≤ m)\n    -- USER-INPUT: second sample has at least two observations\n    (hn : 2 ≤ n)\n    -- USER-INPUT: joint independence of both samples\n    (hi : iIndepFun Z ν)\n    -- USER-INPUT: measurability of the observations\n    (hz : ∀ i, Measurable (Z i))\n    -- USER-INPUT: common law within each group\n    (hlaw : ∀ i, ν.map (Z i) = sampleGroup P Q i)\n    -- USER-INPUT: measurable kernel sections\n    (hφ : Measurable (kernelFun H))\n    -- USER-INPUT: finite expected first-law diagonal\n    (hP : Integrable (fun x => scalarKernel H x x) P)\n    -- USER-INPUT: finite expected second-law diagonal\n    (hQ : Integrable (fun x => scalarKernel H x x) Q) :\n    (∫ ω, mmdSqEstimator H Z ω ∂ν) =\n      kernelDiscrepancy H P Q ^ 2",
+    "formalizationNotes": "Distinct indices have product laws. Replacing each kernel term by its expectation yields the <a href=\"#/result/np-mmd-population\">population formula</a>. An individual realization can be negative.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hm :",
+        "label": "first sample size",
+        "note": "The first group has size $m\\ge 2$."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hn :",
+        "label": "second sample size",
+        "note": "The second group has size $n\\ge 2$."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hi :",
+        "label": "joint independence",
+        "note": "The combined sample is jointly independent, including across groups."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hz :",
+        "label": "measurable observations",
+        "note": "Each observation is a measurable map on the joint probability space."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hlaw :",
+        "label": "group laws",
+        "note": "Each first-group observation has law $P$ and each second-group observation has law $Q$."
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hφ :",
+        "label": "measurable sections",
+        "note": "The map $x\\mapsto k(x,\\cdot)$ is measurable into the Hilbert space with its Borel sets."
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hP :",
+        "label": "diagonal under $P$",
+        "note": "The kernel diagonal $x\\mapsto k(x,x)$ is integrable under $P$."
+      },
+      {
+        "id": "h8",
+        "leanToken": "(hQ :",
+        "label": "diagonal under $Q$",
+        "note": "The kernel diagonal $x\\mapsto k(x,x)$ is integrable under $Q$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Wei, M. Jalali and D. J. Sutherland, \"Maximum Mean Discrepancy with Unequal Sample Sizes via Generalized U-Statistics,\" *Transactions on Machine Learning Research*, 2026. Version cited here is arXiv:2512.13997v2, 9 July 2026.",
+      "pointer": "Setting A and equation (1), p. 3. Unbiasedness of the all-cross-pairs estimator.",
+      "keys": [
+        "wei-jalali-sutherland2026v2"
+      ]
+    },
+    "keywords": [
+      "maximum mean discrepancy",
+      "unbiased estimator"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "np-mmd-variance",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "variance_mmdSqEstimator",
+    "fullName": "StatLean.NonparametricStatistics.variance_mmdSqEstimator",
+    "title": "Exact variance of the squared discrepancy estimator",
+    "citation": "Contributor derivation. Wei et al. (2026), v2, Equation (1), p. 3 and Theorem 3.4, p. 9 (comparison only). Contributor derivation.",
+    "shortRef": "Wei et al. (2026), v2",
+    "file": "StatLean/NonparametricStatistics/KernelMean/TwoSample.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/KernelMean/TwoSample.html#StatLean.NonparametricStatistics.variance_mmdSqEstimator",
+    "informal": "Let $k$ have a separable real <a href=\"#/result/np-rkhs-def\">reproducing kernel Hilbert space</a> $H$, with section $\\phi(x)=k(x,\\cdot)$ and $k(x,y)=\\langle\\phi(x),\\phi(y)\\rangle$. Take <span data-link=\"h3\">jointly independent</span>, <span data-link=\"h4\">measurable</span> observations $X_1,\\ldots,X_m,Y_1,\\ldots,Y_n$ with <span data-link=\"h5\">laws $P$ in the first group and $Q$ in the second</span>, where <span data-link=\"h1\">$m\\ge2$</span> and <span data-link=\"h2\">$n\\ge2$</span>. Assume <span data-link=\"h6\">$\\phi$ is measurable</span>, <span data-link=\"h7\">$\\mathbb E_P k(X,X)<\\infty$</span> and <span data-link=\"h8\">$\\mathbb E_Q k(Y,Y)<\\infty$</span>. Write $T$ for the <a href=\"#/result/np-mmd-estimator\">sum of the two within-group kernel averages</a> over distinct indices minus twice the kernel average over all cross pairs. Put $\\mu_R=\\mathbb E_R\\phi$, $\\delta=\\mu_P-\\mu_Q$, $U=\\phi(X_1)-\\mu_P$ and $V=\\phi(Y_1)-\\mu_Q$. With independent copies $U',V'$, define\n$$\\begin{aligned}\n&a=\\mathbb E\\langle U,\\delta\\rangle^2,\\\\\n& b=\\mathbb E\\langle V,\\delta\\rangle^2,\\\\\n&c=\\mathbb E\\langle U,U'\\rangle^2,\\\\\n& d=\\mathbb E\\langle V,V'\\rangle^2,\\\\\n&e=\\mathbb E\\langle U,V\\rangle^2.\n\\end{aligned}$$\nThe exact sampling variance is\n$$\\begin{aligned}\n&\\operatorname{Var}(T)=\\frac{4a}{m}+\\frac{4b}{n}\\\\\n&+\\frac{2c}{m(m-1)}+\\frac{2d}{n(n-1)}\\\\\n&+\\frac{4e}{mn}.\n\\end{aligned}$$",
+    "summary": "Two projection moments and three pair moments give an exact finite-sample variance for unequal sample sizes.",
+    "leanSignature": "theorem variance_mmdSqEstimator\n    -- USER-INPUT: first sample has at least two observations\n    (hm : 2 ≤ m)\n    -- USER-INPUT: second sample has at least two observations\n    (hn : 2 ≤ n)\n    -- USER-INPUT: joint independence of both samples\n    (hi : iIndepFun Z ν)\n    -- USER-INPUT: measurability of the observations\n    (hz : ∀ i, Measurable (Z i))\n    -- USER-INPUT: common law within each group\n    (hlaw : ∀ i, ν.map (Z i) = sampleGroup P Q i)\n    -- USER-INPUT: measurable kernel sections\n    (hφ : Measurable (kernelFun H))\n    -- USER-INPUT: finite expected first-law diagonal\n    (hP : Integrable (fun x => scalarKernel H x x) P)\n    -- USER-INPUT: finite expected second-law diagonal\n    (hQ : Integrable (fun x => scalarKernel H x x) Q) :\n    let d := kernelMean H P - kernelMean H Q\n    Var[mmdSqEstimator H Z; ν] =\n      4 * projectionMoment (kernelFun H) P d / m +\n      4 * projectionMoment (kernelFun H) Q d / n +\n      2 * interactionMoment (kernelFun H) P P /\n        (m * ((m : ℝ) - 1)) +\n      2 * interactionMoment (kernelFun H) Q Q /\n        (n * ((n : ℝ) - 1)) +\n      4 * interactionMoment (kernelFun H) P Q / (m * (n : ℝ))",
+    "formalizationNotes": "The <a href=\"#/result/np-mmd-inner-variance\">centered inner product decomposition</a> yields five nonnegative terms. Kernel terms sharing an observation can be dependent. The <a href=\"#/result/np-mmd-linear-gap\">scalar comparison</a> records how this derivation relates to the referenced expression.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hm :",
+        "label": "first sample size",
+        "note": "The first group has size $m\\ge 2$."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hn :",
+        "label": "second sample size",
+        "note": "The second group has size $n\\ge 2$."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hi :",
+        "label": "joint independence",
+        "note": "The combined sample is jointly independent, including across groups."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hz :",
+        "label": "measurable observations",
+        "note": "Each observation is a measurable map on the joint probability space."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hlaw :",
+        "label": "group laws",
+        "note": "Each first-group observation has law $P$ and each second-group observation has law $Q$."
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hφ :",
+        "label": "measurable sections",
+        "note": "The map $x\\mapsto k(x,\\cdot)$ is measurable into the Hilbert space with its Borel sets."
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hP :",
+        "label": "diagonal under $P$",
+        "note": "The kernel diagonal $x\\mapsto k(x,x)$ is integrable under $P$."
+      },
+      {
+        "id": "h8",
+        "leanToken": "(hQ :",
+        "label": "diagonal under $Q$",
+        "note": "The kernel diagonal $x\\mapsto k(x,x)$ is integrable under $Q$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Wei, M. Jalali and D. J. Sutherland, \"Maximum Mean Discrepancy with Unequal Sample Sizes via Generalized U-Statistics,\" *Transactions on Machine Learning Research*, 2026. Version cited here is arXiv:2512.13997v2, 9 July 2026.",
+      "pointer": "Equation (1), p. 3 and Theorem 3.4, p. 9 (comparison only). Contributor derivation.",
+      "keys": [
+        "wei-jalali-sutherland2026v2"
+      ]
+    },
+    "keywords": [
+      "maximum mean discrepancy",
+      "variance"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "np-mmd-null",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "variance_mmdSqEstimator_null",
+    "fullName": "StatLean.NonparametricStatistics.variance_mmdSqEstimator_null",
+    "title": "Variance under a common distribution",
+    "citation": "Contributor derivation. Wei et al. (2026), v2, Equation (1), p. 3 (estimator). Contributor derivation under a common law.",
+    "shortRef": "Wei et al. (2026), v2",
+    "file": "StatLean/NonparametricStatistics/KernelMean/TwoSample.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/KernelMean/TwoSample.html#StatLean.NonparametricStatistics.variance_mmdSqEstimator_null",
+    "informal": "Let $k$ have a separable real <a href=\"#/result/np-rkhs-def\">reproducing kernel Hilbert space</a> $H$, with section $\\phi(x)=k(x,\\cdot)$ and $k(x,y)=\\langle\\phi(x),\\phi(y)\\rangle$. Take <span data-link=\"h3\">jointly independent</span>, <span data-link=\"h4\">measurable</span> observations $X_1,\\ldots,X_m,Y_1,\\ldots,Y_n$ with <span data-link=\"h5\">common law $P$</span>, where <span data-link=\"h1\">$m\\ge2$</span> and <span data-link=\"h2\">$n\\ge2$</span>. Assume <span data-link=\"h6\">$\\phi$ is measurable</span> and <span data-link=\"h7\">$\\mathbb E_P k(X,X)<\\infty$</span>. Write $T$ for the <a href=\"#/result/np-mmd-estimator\">sum of the two within-group kernel averages</a> over distinct indices minus twice the kernel average over all cross pairs. Let $U=\\phi(X_1)-\\mathbb E_P\\phi$ and let $U'$ be an independent copy. Then\n$$\\begin{aligned}\n&\\operatorname{Var}(T)\\\\\n&=\\Bigl(\\frac{2}{m(m-1)}+\\frac{2}{n(n-1)}\\\\\n&+\\frac4{mn}\\Bigr)\\\\\n&\\cdot\\mathbb E\\langle U,U'\\rangle^2 .\n\\end{aligned}$$",
+    "summary": "One centered kernel moment determines the exact null variance for any two sample sizes.",
+    "leanSignature": "theorem variance_mmdSqEstimator_null\n    -- USER-INPUT: first sample has at least two observations\n    (hm : 2 ≤ m)\n    -- USER-INPUT: second sample has at least two observations\n    (hn : 2 ≤ n)\n    -- USER-INPUT: independence across both samples\n    (hi : iIndepFun Z ν)\n    -- USER-INPUT: measurability of the observations\n    (hz : ∀ i, Measurable (Z i))\n    -- USER-INPUT: both samples have the same law\n    (hlaw : ∀ i, ν.map (Z i) = P)\n    -- USER-INPUT: measurable kernel sections\n    (hφ : Measurable (kernelFun H))\n    -- USER-INPUT: finite expected kernel diagonal\n    (hP : Integrable (fun x => scalarKernel H x x) P) :\n    Var[mmdSqEstimator H Z; ν] =\n      (2 / (m * ((m : ℝ) - 1)) + 2 / (n * ((n : ℝ) - 1)) +\n        4 / (m * (n : ℝ))) *\n        interactionMoment (kernelFun H) P P",
+    "formalizationNotes": "For a common distribution the mean difference vanishes and the three pair moments in the <a href=\"#/result/np-mmd-variance\">variance formula</a> agree. Equality of the two laws is stronger than the mere vanishing of their mean discrepancy for a general kernel.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hm :",
+        "label": "first sample size",
+        "note": "The first group has size $m\\ge 2$."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hn :",
+        "label": "second sample size",
+        "note": "The second group has size $n\\ge 2$."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hi :",
+        "label": "joint independence",
+        "note": "The combined sample is jointly independent, including across groups."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hz :",
+        "label": "measurable observations",
+        "note": "Each observation is a measurable map on the joint probability space."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hlaw :",
+        "label": "common law",
+        "note": "Every observation has distribution $P$."
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hφ :",
+        "label": "measurable sections",
+        "note": "The map $x\\mapsto k(x,\\cdot)$ is measurable into the Hilbert space with its Borel sets."
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hP :",
+        "label": "diagonal under $P$",
+        "note": "The kernel diagonal $x\\mapsto k(x,x)$ is integrable under $P$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Wei, M. Jalali and D. J. Sutherland, \"Maximum Mean Discrepancy with Unequal Sample Sizes via Generalized U-Statistics,\" *Transactions on Machine Learning Research*, 2026. Version cited here is arXiv:2512.13997v2, 9 July 2026.",
+      "pointer": "Equation (1), p. 3 (estimator). Contributor derivation under a common law.",
+      "keys": [
+        "wei-jalali-sutherland2026v2"
+      ]
+    },
+    "keywords": [
+      "maximum mean discrepancy",
+      "variance"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "np-mmd-excess",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "variance_weightedKernelStatistic_eq",
+    "fullName": "StatLean.NonparametricStatistics.variance_weightedKernelStatistic_eq",
+    "title": "Exact excess variance for a change of weights",
+    "citation": "Contributor derivation. Wei et al. (2026), v2, Equation (1), p. 3 (estimator). Contributor derivation for deterministic weights.",
+    "shortRef": "Wei et al. (2026), v2",
+    "file": "StatLean/NonparametricStatistics/KernelMean/TwoSample.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/KernelMean/TwoSample.html#StatLean.NonparametricStatistics.variance_weightedKernelStatistic_eq",
+    "informal": "Let $k$ have a separable real <a href=\"#/result/np-rkhs-def\">reproducing kernel Hilbert space</a> $H$, with section $\\phi(x)=k(x,\\cdot)$ and $k(x,y)=\\langle\\phi(x),\\phi(y)\\rangle$. Take <span data-link=\"h4\">jointly independent</span>, <span data-link=\"h5\">measurable</span> observations $X_1,\\ldots,X_m,Y_1,\\ldots,Y_n$ with <span data-link=\"h6\">laws $P$ in the first group and $Q$ in the second</span>, where <span data-link=\"h1\">$m\\ge2$</span> and <span data-link=\"h2\">$n\\ge2$</span>. Assume <span data-link=\"h7\">$\\phi$ is measurable</span>, <span data-link=\"h8\">$\\mathbb E_P k(X,X)<\\infty$</span> and <span data-link=\"h9\">$\\mathbb E_Q k(Y,Y)<\\infty$</span>. In pooled order $Z=(X_1,\\ldots,X_m,Y_1,\\ldots,Y_n)$, write $S_W=\\sum_{i,j}W_{ij}k(Z_i,Z_j)$. Let $W_0$ have zero diagonal, entries $1/[m(m-1)]$ and $1/[n(n-1)]$ within the respective groups off the diagonal, and $-1/(mn)$ across groups. For <span data-link=\"h3\">a fixed symmetric real matrix $W$ with zero diagonal, total $1$ in each within-group block and total $-1$ in each cross block</span>, the excess variance is itself a variance,\n$$\\begin{aligned}\n&\\operatorname{Var}(S_W)=\\operatorname{Var}(S_{W_0})\\\\\n&+\\operatorname{Var}(S_{W-W_0}).\n\\end{aligned}$$",
+    "summary": "A change of weights with zero block totals contributes an uncorrelated term to the all-pairs estimator.",
+    "leanSignature": "theorem variance_weightedKernelStatistic_eq\n    -- USER-INPUT: first sample has at least two observations\n    (hm : 2 ≤ m)\n    -- USER-INPUT: second sample has at least two observations\n    (hn : 2 ≤ n)\n    -- USER-INPUT: block-normalized contrast weights\n    (hw : IsContrastWeight W)\n    -- USER-INPUT: joint independence of both samples\n    (hi : iIndepFun Z ν)\n    -- USER-INPUT: measurability of the observations\n    (hz : ∀ i, Measurable (Z i))\n    -- USER-INPUT: common law within each group\n    (hlaw : ∀ i, ν.map (Z i) = sampleGroup P Q i)\n    -- USER-INPUT: measurable kernel sections\n    (hφ : Measurable (kernelFun H))\n    -- USER-INPUT: finite expected first-law diagonal\n    (hP : Integrable (fun x => scalarKernel H x x) P)\n    -- USER-INPUT: finite expected second-law diagonal\n    (hQ : Integrable (fun x => scalarKernel H x x) Q) :\n    Var[weightedKernelStatistic H W Z; ν] =\n      Var[mmdSqEstimator H Z; ν] +\n      Var[weightedKernelStatistic H\n        (W - allPairsWeight m n) Z; ν]",
+    "formalizationNotes": "The perturbation has zero total in each block. In the <a href=\"#/result/np-mmd-inner-variance\">centered decomposition</a>, both the single-observation terms and the pair terms have vanishing cross contribution with the uniform weights.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hm :",
+        "label": "first sample size",
+        "note": "The first group has size $m\\ge 2$."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hn :",
+        "label": "second sample size",
+        "note": "The second group has size $n\\ge 2$."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hw :",
+        "label": "contrast weights",
+        "note": "The fixed real matrix is symmetric with zero diagonal, within-group totals $1$ and cross-group totals $-1$."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hi :",
+        "label": "joint independence",
+        "note": "The combined sample is jointly independent, including across groups."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hz :",
+        "label": "measurable observations",
+        "note": "Each observation is a measurable map on the joint probability space."
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hlaw :",
+        "label": "group laws",
+        "note": "Each first-group observation has law $P$ and each second-group observation has law $Q$."
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hφ :",
+        "label": "measurable sections",
+        "note": "The map $x\\mapsto k(x,\\cdot)$ is measurable into the Hilbert space with its Borel sets."
+      },
+      {
+        "id": "h8",
+        "leanToken": "(hP :",
+        "label": "diagonal under $P$",
+        "note": "The kernel diagonal $x\\mapsto k(x,x)$ is integrable under $P$."
+      },
+      {
+        "id": "h9",
+        "leanToken": "(hQ :",
+        "label": "diagonal under $Q$",
+        "note": "The kernel diagonal $x\\mapsto k(x,x)$ is integrable under $Q$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Wei, M. Jalali and D. J. Sutherland, \"Maximum Mean Discrepancy with Unequal Sample Sizes via Generalized U-Statistics,\" *Transactions on Machine Learning Research*, 2026. Version cited here is arXiv:2512.13997v2, 9 July 2026.",
+      "pointer": "Equation (1), p. 3 (estimator). Contributor derivation for deterministic weights.",
+      "keys": [
+        "wei-jalali-sutherland2026v2"
+      ]
+    },
+    "keywords": [
+      "maximum mean discrepancy",
+      "variance"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "np-mmd-minimum",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "variance_mmdSqEstimator_le",
+    "fullName": "StatLean.NonparametricStatistics.variance_mmdSqEstimator_le",
+    "title": "Minimum variance in a class of kernel contrasts",
+    "citation": "Contributor derivation. Wei et al. (2026), v2, Equation (1), p. 3 (estimator). Contributor derivation for deterministic weights.",
+    "shortRef": "Wei et al. (2026), v2",
+    "file": "StatLean/NonparametricStatistics/KernelMean/TwoSample.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/KernelMean/TwoSample.html#StatLean.NonparametricStatistics.variance_mmdSqEstimator_le",
+    "informal": "Let $k$ have a separable real <a href=\"#/result/np-rkhs-def\">reproducing kernel Hilbert space</a> $H$, with section $\\phi(x)=k(x,\\cdot)$ and $k(x,y)=\\langle\\phi(x),\\phi(y)\\rangle$. Take <span data-link=\"h4\">jointly independent</span>, <span data-link=\"h5\">measurable</span> observations $X_1,\\ldots,X_m,Y_1,\\ldots,Y_n$ with <span data-link=\"h6\">laws $P$ in the first group and $Q$ in the second</span>, where <span data-link=\"h1\">$m\\ge2$</span> and <span data-link=\"h2\">$n\\ge2$</span>. Assume <span data-link=\"h7\">$\\phi$ is measurable</span>, <span data-link=\"h8\">$\\mathbb E_P k(X,X)<\\infty$</span> and <span data-link=\"h9\">$\\mathbb E_Q k(Y,Y)<\\infty$</span>. In pooled order $Z=(X_1,\\ldots,X_m,Y_1,\\ldots,Y_n)$, write $S_W=\\sum_{i,j}W_{ij}k(Z_i,Z_j)$. Let $W_0$ have zero diagonal, entries $1/[m(m-1)]$ and $1/[n(n-1)]$ within the respective groups off the diagonal, and $-1/(mn)$ across groups. For <span data-link=\"h3\">a fixed symmetric real matrix $W$ with zero diagonal, total $1$ in each within-group block and total $-1$ in each cross block</span>,\n$$\\operatorname{Var}(S_{W_0})\\le\\operatorname{Var}(S_W).$$",
+    "summary": "Uniform weights minimize sampling variance within a specified class of unbiased quadratic estimators.",
+    "leanSignature": "theorem variance_mmdSqEstimator_le\n    -- USER-INPUT: first sample has at least two observations\n    (hm : 2 ≤ m)\n    -- USER-INPUT: second sample has at least two observations\n    (hn : 2 ≤ n)\n    -- USER-INPUT: block-normalized contrast weights\n    (hw : IsContrastWeight W)\n    -- USER-INPUT: joint independence of both samples\n    (hi : iIndepFun Z ν)\n    -- USER-INPUT: measurability of the observations\n    (hz : ∀ i, Measurable (Z i))\n    -- USER-INPUT: common law within each group\n    (hlaw : ∀ i, ν.map (Z i) = sampleGroup P Q i)\n    -- USER-INPUT: measurable kernel sections\n    (hφ : Measurable (kernelFun H))\n    -- USER-INPUT: finite expected first-law diagonal\n    (hP : Integrable (fun x => scalarKernel H x x) P)\n    -- USER-INPUT: finite expected second-law diagonal\n    (hQ : Integrable (fun x => scalarKernel H x x) Q) :\n    Var[mmdSqEstimator H Z; ν] ≤\n      Var[weightedKernelStatistic H W Z; ν]",
+    "formalizationNotes": "Apply nonnegativity to the <a href=\"#/result/np-mmd-excess\">variance of the weight difference</a>. The comparison covers fixed signed weights subject to these constraints. It does not assert optimality among all unbiased estimators or for data-dependent weights.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hm :",
+        "label": "first sample size",
+        "note": "The first group has size $m\\ge 2$."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hn :",
+        "label": "second sample size",
+        "note": "The second group has size $n\\ge 2$."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hw :",
+        "label": "contrast weights",
+        "note": "The fixed real matrix is symmetric with zero diagonal, within-group totals $1$ and cross-group totals $-1$."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hi :",
+        "label": "joint independence",
+        "note": "The combined sample is jointly independent, including across groups."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hz :",
+        "label": "measurable observations",
+        "note": "Each observation is a measurable map on the joint probability space."
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hlaw :",
+        "label": "group laws",
+        "note": "Each first-group observation has law $P$ and each second-group observation has law $Q$."
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hφ :",
+        "label": "measurable sections",
+        "note": "The map $x\\mapsto k(x,\\cdot)$ is measurable into the Hilbert space with its Borel sets."
+      },
+      {
+        "id": "h8",
+        "leanToken": "(hP :",
+        "label": "diagonal under $P$",
+        "note": "The kernel diagonal $x\\mapsto k(x,x)$ is integrable under $P$."
+      },
+      {
+        "id": "h9",
+        "leanToken": "(hQ :",
+        "label": "diagonal under $Q$",
+        "note": "The kernel diagonal $x\\mapsto k(x,x)$ is integrable under $Q$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Wei, M. Jalali and D. J. Sutherland, \"Maximum Mean Discrepancy with Unequal Sample Sizes via Generalized U-Statistics,\" *Transactions on Machine Learning Research*, 2026. Version cited here is arXiv:2512.13997v2, 9 July 2026.",
+      "pointer": "Equation (1), p. 3 (estimator). Contributor derivation for deterministic weights.",
+      "keys": [
+        "wei-jalali-sutherland2026v2"
+      ]
+    },
+    "keywords": [
+      "variance reduction",
+      "maximum mean discrepancy"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "np-mmd-unique",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "mmdSqEstimator_unique_iff",
+    "fullName": "StatLean.NonparametricStatistics.mmdSqEstimator_unique_iff",
+    "title": "When do the all-pairs weights uniquely minimize variance?",
+    "citation": "Contributor derivation. Wei et al. (2026), v2, Equation (1), p. 3 (estimator). Contributor derivation for deterministic weights.",
+    "shortRef": "Wei et al. (2026), v2",
+    "file": "StatLean/NonparametricStatistics/KernelMean/TwoSample.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/KernelMean/TwoSample.html#StatLean.NonparametricStatistics.mmdSqEstimator_unique_iff",
+    "informal": "Let $k$ have a separable real <a href=\"#/result/np-rkhs-def\">reproducing kernel Hilbert space</a> $H$, with section $\\phi(x)=k(x,\\cdot)$ and $k(x,y)=\\langle\\phi(x),\\phi(y)\\rangle$. Take <span data-link=\"h3\">jointly independent</span>, <span data-link=\"h4\">measurable</span> observations $X_1,\\ldots,X_m,Y_1,\\ldots,Y_n$ with <span data-link=\"h5\">laws $P$ in the first group and $Q$ in the second</span>, where <span data-link=\"h1\">$m\\ge2$</span> and <span data-link=\"h2\">$n\\ge2$</span>. Assume <span data-link=\"h6\">$\\phi$ is measurable</span>, <span data-link=\"h7\">$\\mathbb E_P k(X,X)<\\infty$</span> and <span data-link=\"h8\">$\\mathbb E_Q k(Y,Y)<\\infty$</span>. In pooled order $Z=(X_1,\\ldots,X_m,Y_1,\\ldots,Y_n)$, write $S_W=\\sum_{i,j}W_{ij}k(Z_i,Z_j)$. Let $W_0$ have zero diagonal, entries $1/[m(m-1)]$ and $1/[n(n-1)]$ within the respective groups off the diagonal, and $-1/(mn)$ across groups. Let $\\mathcal W$ consist of all fixed symmetric real matrices with zero diagonal, within-block totals $1$ and cross-block totals $-1$. Put $U=\\phi(X_1)-\\mathbb E_P\\phi$ and $V=\\phi(Y_1)-\\mathbb E_Q\\phi$. Then\n$$\\begin{aligned}\n&\\underset{W\\in\\mathcal W}{\\operatorname{argmin}}\\ \\operatorname{Var}(S_W)=\\{W_0\\}\\\\\n&\\Longleftrightarrow \\mathbb E\\langle U,V\\rangle^2>0.\n\\end{aligned}$$",
+    "summary": "The cross interaction of independent centered features exactly determines uniqueness of the minimizing matrix.",
+    "leanSignature": "theorem mmdSqEstimator_unique_iff\n    -- USER-INPUT: first sample has at least two observations\n    (hm : 2 ≤ m)\n    -- USER-INPUT: second sample has at least two observations\n    (hn : 2 ≤ n)\n    -- USER-INPUT: joint independence of both samples\n    (hi : iIndepFun Z ν)\n    -- USER-INPUT: measurability of the observations\n    (hz : ∀ i, Measurable (Z i))\n    -- USER-INPUT: common law within each group\n    (hlaw : ∀ i, ν.map (Z i) = sampleGroup P Q i)\n    -- USER-INPUT: measurable kernel sections\n    (hφ : Measurable (kernelFun H))\n    -- USER-INPUT: finite expected first-law diagonal\n    (hP : Integrable (fun x => scalarKernel H x x) P)\n    -- USER-INPUT: finite expected second-law diagonal\n    (hQ : Integrable (fun x => scalarKernel H x x) Q) :\n    (∀ W : TwoSampleIndex m n → TwoSampleIndex m n → ℝ,\n      IsContrastWeight W →\n      Var[weightedKernelStatistic H W Z; ν] =\n        Var[mmdSqEstimator H Z; ν] →\n      W = allPairsWeight m n) ↔\n      0 < interactionMoment (kernelFun H) P Q",
+    "formalizationNotes": "Use the <a href=\"#/result/np-mmd-minimum\">minimum-variance bound</a> to express uniqueness by the equality case. A positive cross moment forces both within-group moments to be positive. At zero, an alternating two-by-two cross-block perturbation and its transpose give another optimum. This includes random features with orthogonal centered directions.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hm :",
+        "label": "first sample size",
+        "note": "The first group has size $m\\ge 2$."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hn :",
+        "label": "second sample size",
+        "note": "The second group has size $n\\ge 2$."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hi :",
+        "label": "joint independence",
+        "note": "The combined sample is jointly independent, including across groups."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hz :",
+        "label": "measurable observations",
+        "note": "Each observation is a measurable map on the joint probability space."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hlaw :",
+        "label": "group laws",
+        "note": "Each first-group observation has law $P$ and each second-group observation has law $Q$."
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hφ :",
+        "label": "measurable sections",
+        "note": "The map $x\\mapsto k(x,\\cdot)$ is measurable into the Hilbert space with its Borel sets."
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hP :",
+        "label": "diagonal under $P$",
+        "note": "The kernel diagonal $x\\mapsto k(x,x)$ is integrable under $P$."
+      },
+      {
+        "id": "h8",
+        "leanToken": "(hQ :",
+        "label": "diagonal under $Q$",
+        "note": "The kernel diagonal $x\\mapsto k(x,x)$ is integrable under $Q$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Wei, M. Jalali and D. J. Sutherland, \"Maximum Mean Discrepancy with Unequal Sample Sizes via Generalized U-Statistics,\" *Transactions on Machine Learning Research*, 2026. Version cited here is arXiv:2512.13997v2, 9 July 2026.",
+      "pointer": "Equation (1), p. 3 (estimator). Contributor derivation for deterministic weights.",
+      "keys": [
+        "wei-jalali-sutherland2026v2"
+      ]
+    },
+    "keywords": [
+      "variance reduction",
+      "maximum mean discrepancy"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "np-mmd-linear-variance",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "variance_linearMmdSqEstimator",
+    "fullName": "StatLean.NonparametricStatistics.variance_linearMmdSqEstimator",
+    "title": "Sampling variance for the real linear kernel",
+    "citation": "Contributor derivation. Wei et al. (2026), v2, Equation (1), p. 3 and Theorem 3.4, p. 9 (comparison only). Contributor derivation.",
+    "shortRef": "Wei et al. (2026), v2",
+    "file": "StatLean/NonparametricStatistics/KernelMean/Linear.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/KernelMean/Linear.html#StatLean.NonparametricStatistics.variance_linearMmdSqEstimator",
+    "informal": "Take <span data-link=\"h3\">jointly independent</span>, <span data-link=\"h4\">measurable</span> real observations $X_1,\\ldots,X_m,Y_1,\\ldots,Y_n$ with <span data-link=\"h5\">laws $P$ in the first group and $Q$ in the second</span>, where <span data-link=\"h1\">$m\\ge2$</span> and <span data-link=\"h2\">$n\\ge2$</span>. Suppose <span data-link=\"h6\">$\\mathbb E_P X^2<\\infty$</span> and <span data-link=\"h7\">$\\mathbb E_Q Y^2<\\infty$</span>. Use the linear kernel $k(x,y)=xy$. Write $T$ for the <a href=\"#/result/np-mmd-estimator\">sum of the two within-group kernel averages</a> over distinct indices minus twice the kernel average over all cross pairs. Let $a,b$ be the respective means of $P,Q$ and $v,w$ their variances. Put $D=(a-b)^2$. Then\n$$\\begin{aligned}\n&\\operatorname{Var}(T)\\\\\n&=4D\\left(\\frac vm+\\frac wn\\right)\\\\\n&+\\frac{2v^2}{m(m-1)}+\\frac{2w^2}{n(n-1)}\\\\\n&+\\frac{4vw}{mn}.\n\\end{aligned}$$",
+    "summary": "Estimating a squared difference of two real means requires only the means and variances to compute the exact sampling variance.",
+    "leanSignature": "theorem variance_linearMmdSqEstimator\n    -- USER-INPUT: first sample has at least two observations\n    (hm : 2 ≤ m)\n    -- USER-INPUT: second sample has at least two observations\n    (hn : 2 ≤ n)\n    -- USER-INPUT: both samples jointly independent\n    (hi : iIndepFun Z ν)\n    -- USER-INPUT: measurability of observations\n    (hz : ∀ i, Measurable (Z i))\n    -- USER-INPUT: two groups with the indicated marginal laws\n    (hlaw : ∀ i, ν.map (Z i) = sampleGroup P Q i)\n    -- USER-INPUT: finite second moment for the first law\n    (hP : Integrable (fun x => x ^ 2) P)\n    -- USER-INPUT: finite second moment for the second law\n    (hQ : Integrable (fun x => x ^ 2) Q) :\n    let d := (∫ x, x ∂P) - ∫ x, x ∂Q\n    let v := Var[id; P]\n    let w := Var[id; Q]\n    Var[linearMmdSqEstimator Z; ν] =\n      4 * v * d ^ 2 / m + 4 * w * d ^ 2 / n +\n      2 * v ^ 2 / (m * ((m : ℝ) - 1)) +\n      2 * w ^ 2 / (n * ((n : ℝ) - 1)) +\n      4 * v * w / (m * (n : ℝ))",
+    "formalizationNotes": "In the real line the section is the identity. For independent centered observations the second moment of their product factors, reducing the <a href=\"#/result/np-mmd-variance\">five-term formula</a> to scalar moments.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hm :",
+        "label": "first sample size",
+        "note": "The first group has size $m\\ge 2$."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hn :",
+        "label": "second sample size",
+        "note": "The second group has size $n\\ge 2$."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hi :",
+        "label": "joint independence",
+        "note": "The combined sample is jointly independent, including across groups."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hz :",
+        "label": "measurable observations",
+        "note": "Each observation is a measurable map on the joint probability space."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hlaw :",
+        "label": "group laws",
+        "note": "Each first-group observation has law $P$ and each second-group observation has law $Q$."
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hP :",
+        "label": "second moment under $P$",
+        "note": "The real function $x\\mapsto x^2$ is integrable under $P$."
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hQ :",
+        "label": "second moment under $Q$",
+        "note": "The real function $x\\mapsto x^2$ is integrable under $Q$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Wei, M. Jalali and D. J. Sutherland, \"Maximum Mean Discrepancy with Unequal Sample Sizes via Generalized U-Statistics,\" *Transactions on Machine Learning Research*, 2026. Version cited here is arXiv:2512.13997v2, 9 July 2026.",
+      "pointer": "Equation (1), p. 3 and Theorem 3.4, p. 9 (comparison only). Contributor derivation.",
+      "keys": [
+        "wei-jalali-sutherland2026v2"
+      ]
+    },
+    "keywords": [
+      "maximum mean discrepancy",
+      "variance"
+    ],
+    "crossListed": [
+      "pointestimation"
+    ]
+  },
+  {
+    "id": "np-mmd-linear-gap",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "linearMmdVarianceCandidate_sub_variance",
+    "fullName": "StatLean.NonparametricStatistics.linearMmdVarianceCandidate_sub_variance",
+    "title": "Exact difference from a candidate linear-kernel variance",
+    "citation": "Contributor comparison. Wei et al. (2026), v2, Theorem 3.4, p. 9, applied to equation (1), p. 3. Scalar comparison specific to arXiv:2512.13997v2.",
+    "shortRef": "Wei et al. (2026), v2",
+    "file": "StatLean/NonparametricStatistics/KernelMean/Linear.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/KernelMean/Linear.html#StatLean.NonparametricStatistics.linearMmdVarianceCandidate_sub_variance",
+    "informal": "Take <span data-link=\"h3\">jointly independent</span>, <span data-link=\"h4\">measurable</span> real observations $X_1,\\ldots,X_m,Y_1,\\ldots,Y_n$ with <span data-link=\"h5\">laws $P$ in the first group and $Q$ in the second</span>, where <span data-link=\"h1\">$m\\ge2$</span> and <span data-link=\"h2\">$n\\ge2$</span>. Suppose <span data-link=\"h6\">$\\mathbb E_P X^2<\\infty$</span> and <span data-link=\"h7\">$\\mathbb E_Q Y^2<\\infty$</span>. Use the linear kernel $k(x,y)=xy$. Write $T$ for the <a href=\"#/result/np-mmd-estimator\">sum of the two within-group kernel averages</a> over distinct indices minus twice the kernel average over all cross pairs. Let $a,b$ be the respective means of $P,Q$ and $v,w$ their variances. Put $D=(a-b)^2$. Set $\\rho=(m-2)(n-2)/[(m-1)(n-1)]$. Consider the candidate\n$$\\begin{aligned}\n&C=\\frac{4Dv}{m}\\left(1-\\frac{4\\rho}{n}\\right)\\\\\n&+\\frac{4Dw}{n}\\left(1-\\frac{4\\rho}{m}\\right)\\\\\n&+\\frac{2v^2}{m(m-1)}+\\frac{2w^2}{n(n-1)}\\\\\n&+\\frac{4vw}{mn}\\\\\n&+\\frac{16\\rho}{mn}(a^2v+b^2w).\n\\end{aligned}$$\nIts difference from the sampling variance is\n$$\\begin{aligned}\n&C-\\operatorname{Var}(T)\\\\\n&=\\frac{16\\rho}{mn}\\Bigl(a^2v+b^2w\\\\\n&-D(v+w)\\Bigr).\n\\end{aligned}$$",
+    "summary": "A signed difference formula locates the cases where a scalar candidate and the exact sampling variance agree.",
+    "leanSignature": "theorem linearMmdVarianceCandidate_sub_variance\n    -- USER-INPUT: first sample has at least two observations\n    (hm : 2 ≤ m)\n    -- USER-INPUT: second sample has at least two observations\n    (hn : 2 ≤ n)\n    -- USER-INPUT: both samples jointly independent\n    (hi : iIndepFun Z ν)\n    -- USER-INPUT: measurability of observations\n    (hz : ∀ i, Measurable (Z i))\n    -- USER-INPUT: two groups with the indicated marginal laws\n    (hlaw : ∀ i, ν.map (Z i) = sampleGroup P Q i)\n    -- USER-INPUT: finite second moment for the first law\n    (hP : Integrable (fun x => x ^ 2) P)\n    -- USER-INPUT: finite second moment for the second law\n    (hQ : Integrable (fun x => x ^ 2) Q) :\n    let a := ∫ x, x ∂P\n    let b := ∫ x, x ∂Q\n    let v := Var[id; P]\n    let w := Var[id; Q]\n    let r :=\n      ((m : ℝ) - 2) / ((m : ℝ) - 1) *\n        (((n : ℝ) - 2) / ((n : ℝ) - 1))\n    linearMmdVarianceCandidate m n P Q -\n        Var[linearMmdSqEstimator Z; ν] =\n      16 / (m * (n : ℝ)) * r *\n        (a ^ 2 * v + b ^ 2 * w - (a - b) ^ 2 * (v + w))",
+    "formalizationNotes": "The candidate specializes the comparison formula identified in the reference block to the real linear kernel. Subtract the <a href=\"#/result/np-mmd-linear-variance\">sampling variance</a> obtained directly from the observations. The difference vanishes if either sample size equals two.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hm :",
+        "label": "first sample size",
+        "note": "The first group has size $m\\ge 2$."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hn :",
+        "label": "second sample size",
+        "note": "The second group has size $n\\ge 2$."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hi :",
+        "label": "joint independence",
+        "note": "The combined sample is jointly independent, including across groups."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hz :",
+        "label": "measurable observations",
+        "note": "Each observation is a measurable map on the joint probability space."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hlaw :",
+        "label": "group laws",
+        "note": "Each first-group observation has law $P$ and each second-group observation has law $Q$."
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hP :",
+        "label": "second moment under $P$",
+        "note": "The real function $x\\mapsto x^2$ is integrable under $P$."
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hQ :",
+        "label": "second moment under $Q$",
+        "note": "The real function $x\\mapsto x^2$ is integrable under $Q$."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Wei, M. Jalali and D. J. Sutherland, \"Maximum Mean Discrepancy with Unequal Sample Sizes via Generalized U-Statistics,\" *Transactions on Machine Learning Research*, 2026. Version cited here is arXiv:2512.13997v2, 9 July 2026.",
+      "pointer": "Theorem 3.4, p. 9, applied to equation (1), p. 3. Scalar comparison specific to arXiv:2512.13997v2.",
+      "keys": [
+        "wei-jalali-sutherland2026v2"
+      ]
+    },
+    "keywords": [
+      "maximum mean discrepancy",
+      "variance"
+    ]
+  },
+  {
+    "id": "np-mmd-sign-dirac",
+    "category": "nonparametric",
+    "kind": "theorem",
+    "leanName": "linearMmdSqEstimator_sign_dirac",
+    "fullName": "StatLean.NonparametricStatistics.linearMmdSqEstimator_sign_dirac",
+    "title": "Three fair signs versus four constant observations",
+    "citation": "Contributor example. Wei et al. (2026), v2, Theorem 3.4, p. 9, for equation (1), p. 3. Contributor example for the scalar specialization of arXiv:2512.13997v2.",
+    "shortRef": "Wei et al. (2026), v2",
+    "file": "StatLean/NonparametricStatistics/KernelMean/Linear.lean",
+    "docGenUrl": "../docs/StatLean/NonparametricStatistics/KernelMean/Linear.html#StatLean.NonparametricStatistics.linearMmdSqEstimator_sign_dirac",
+    "informal": "Draw three independent fair signs $X_1,X_2,X_3$ and take four further observations identically equal to $1$. Use the linear kernel $k(x,y)=xy$. The sum of the within-group averages over distinct pairs minus twice the all-cross-pairs average is\n$$\\begin{aligned}\n&T=\\frac{X_1X_2+X_1X_3+X_2X_3}{3}\\\\\n&+1-\\frac23\\sum_{i=1}^3 X_i.\n\\end{aligned}$$\nHere the <a href=\"#/result/np-mmd-linear-gap\">scalar variance candidate</a> reduces to $C=(4/3)(1-1/3)+1/3$. Under the joint product law,\n$$\\begin{aligned}\n&\\operatorname{Var}(T)=\\frac53, \\\\\n&C=\\frac{11}9<\\operatorname{Var}(T).\n\\end{aligned}$$",
+    "summary": "Three fair signs give a finite example in which the scalar candidate lies below the actual variance.",
+    "leanSignature": "theorem linearMmdSqEstimator_sign_dirac :\n    let P := (2 : ℝ≥0∞)⁻¹ • Measure.dirac (-1 : ℝ) +\n      (2 : ℝ≥0∞)⁻¹ • Measure.dirac (1 : ℝ)\n    let Q := Measure.dirac (1 : ℝ)\n    let R := sampleGroup (m := 3) (n := 4) P Q\n    let Z := fun i (z : TwoSampleIndex 3 4 → ℝ) => z i\n    Var[linearMmdSqEstimator Z; Measure.pi R] = 5 / 3 ∧\n      linearMmdVarianceCandidate 3 4 P Q = 11 / 9 ∧\n      linearMmdVarianceCandidate 3 4 P Q <\n        Var[linearMmdSqEstimator Z; Measure.pi R]",
+    "formalizationNotes": "The product measure specifies all seven coordinates. The sign law has mean zero and variance one. The constant law has mean one and variance zero. For a direct check, zero, one, two or three positive signs give $4,4/3,0,0$ with probabilities $1/8,3/8,3/8,1/8$, respectively.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Wei, M. Jalali and D. J. Sutherland, \"Maximum Mean Discrepancy with Unequal Sample Sizes via Generalized U-Statistics,\" *Transactions on Machine Learning Research*, 2026. Version cited here is arXiv:2512.13997v2, 9 July 2026.",
+      "pointer": "Theorem 3.4, p. 9, for equation (1), p. 3. Contributor example for the scalar specialization of arXiv:2512.13997v2.",
+      "keys": [
+        "wei-jalali-sutherland2026v2"
+      ]
+    },
+    "keywords": [
+      "maximum mean discrepancy",
+      "variance"
+    ]
+  },
+  {
     "id": "bernstein_von_mises",
     "category": "bayesian",
     "kind": "theorem",

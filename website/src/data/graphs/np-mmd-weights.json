@@ -1,0 +1,36 @@
+{
+  "root": "StatLean.NonparametricStatistics.isContrastWeight_allPairsWeight",
+  "nodes": [
+    {"id":"StatLean.NonparametricStatistics.isContrastWeight_allPairsWeight","label":"isContrastWeight_allPairsWeight","full":"StatLean.NonparametricStatistics.isContrastWeight_allPairsWeight","kind":"root","decl":"thm","module":"StatLean.NonparametricStatistics.KernelMean.TwoSample"},
+    {"id":"StatLean.NonparametricStatistics.IsContrastWeight","label":"IsContrastWeight","full":"StatLean.NonparametricStatistics.IsContrastWeight","kind":"repo","decl":"def","module":"StatLean.NonparametricStatistics.KernelMean.TwoSample"},
+    {"id":"StatLean.NonparametricStatistics.allPairsWeight","label":"allPairsWeight","full":"StatLean.NonparametricStatistics.allPairsWeight","kind":"repo","decl":"def","module":"StatLean.NonparametricStatistics.KernelMean.TwoSample"},
+    {"id":"Nat.cast_zero","label":"cast_zero","full":"Nat.cast_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"StatLean.NonparametricStatistics.IsContrastWeight.mk","label":"mk","full":"StatLean.NonparametricStatistics.IsContrastWeight.mk","kind":"repo","decl":"def","module":"StatLean.NonparametricStatistics.KernelMean.TwoSample"},
+    {"id":"StatLean.NonparametricStatistics.TwoSampleIndex","label":"TwoSampleIndex","full":"StatLean.NonparametricStatistics.TwoSampleIndex","kind":"repo","decl":"def","module":"StatLean.NonparametricStatistics.KernelMean.TwoSample"},
+    {"id":"mul_inv_rev","label":"mul_inv_rev","full":"mul_inv_rev","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.DivInvMonoid"},
+    {"id":"Finset.sum_const","label":"sum_const","full":"Finset.sum_const","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Basic"},
+    {"id":"Fintype.card_fin","label":"card_fin","full":"Fintype.card_fin","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Fintype.Card"},
+    {"id":"nsmul_eq_mul","label":"nsmul_eq_mul","full":"nsmul_eq_mul","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Ring.Defs"},
+    {"id":"mul_inv_cancel₀","label":"mul_inv_cancel₀","full":"mul_inv_cancel₀","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.GroupWithZero.Defs"},
+    {"id":"Finset.sum_congr","label":"sum_congr","full":"Finset.sum_congr","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Basic"},
+    {"id":"Finset.sum_neg_distrib","label":"sum_neg_distrib","full":"Finset.sum_neg_distrib","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.BigOperators.Group.Finset.Defs"}
+  ],
+  "edges": [
+    {"source":"StatLean.NonparametricStatistics.isContrastWeight_allPairsWeight","target":"StatLean.NonparametricStatistics.IsContrastWeight"},
+    {"source":"StatLean.NonparametricStatistics.isContrastWeight_allPairsWeight","target":"StatLean.NonparametricStatistics.allPairsWeight"},
+    {"source":"StatLean.NonparametricStatistics.isContrastWeight_allPairsWeight","target":"Nat.cast_zero"},
+    {"source":"StatLean.NonparametricStatistics.isContrastWeight_allPairsWeight","target":"StatLean.NonparametricStatistics.IsContrastWeight.mk"},
+    {"source":"StatLean.NonparametricStatistics.isContrastWeight_allPairsWeight","target":"StatLean.NonparametricStatistics.TwoSampleIndex"},
+    {"source":"StatLean.NonparametricStatistics.isContrastWeight_allPairsWeight","target":"mul_inv_rev"},
+    {"source":"StatLean.NonparametricStatistics.isContrastWeight_allPairsWeight","target":"Finset.sum_const"},
+    {"source":"StatLean.NonparametricStatistics.isContrastWeight_allPairsWeight","target":"Fintype.card_fin"},
+    {"source":"StatLean.NonparametricStatistics.isContrastWeight_allPairsWeight","target":"nsmul_eq_mul"},
+    {"source":"StatLean.NonparametricStatistics.isContrastWeight_allPairsWeight","target":"mul_inv_cancel₀"},
+    {"source":"StatLean.NonparametricStatistics.isContrastWeight_allPairsWeight","target":"Finset.sum_congr"},
+    {"source":"StatLean.NonparametricStatistics.isContrastWeight_allPairsWeight","target":"Finset.sum_neg_distrib"},
+    {"source":"StatLean.NonparametricStatistics.IsContrastWeight","target":"StatLean.NonparametricStatistics.TwoSampleIndex"},
+    {"source":"StatLean.NonparametricStatistics.allPairsWeight","target":"StatLean.NonparametricStatistics.TwoSampleIndex"},
+    {"source":"StatLean.NonparametricStatistics.IsContrastWeight.mk","target":"StatLean.NonparametricStatistics.TwoSampleIndex"},
+    {"source":"StatLean.NonparametricStatistics.IsContrastWeight.mk","target":"StatLean.NonparametricStatistics.IsContrastWeight"}
+  ]
+}

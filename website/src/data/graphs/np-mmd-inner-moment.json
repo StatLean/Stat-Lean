@@ -1,0 +1,14 @@
+{
+  "root": "StatLean.NonparametricStatistics.innerStatistic_memLp_two",
+  "nodes": [
+    {"id":"StatLean.NonparametricStatistics.innerStatistic_memLp_two","label":"innerStatistic_memLp_two","full":"StatLean.NonparametricStatistics.innerStatistic_memLp_two","kind":"root","decl":"thm","module":"StatLean.NonparametricStatistics.ForMathlib.InnerStatistic"},
+    {"id":"StatLean.NonparametricStatistics.innerStatistic","label":"innerStatistic","full":"StatLean.NonparametricStatistics.innerStatistic","kind":"repo","decl":"def","module":"StatLean.NonparametricStatistics.ForMathlib.InnerStatistic"},
+    {"id":"MeasureTheory.memLp_finsetSum","label":"memLp_finsetSum","full":"MeasureTheory.memLp_finsetSum","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality"},
+    {"id":"IsTopologicalRing.toIsSemitopologicalRing","label":"toIsSemitopologicalRing","full":"IsTopologicalRing.toIsSemitopologicalRing","kind":"mathlib","decl":"thm","module":"Mathlib.Topology.Algebra.Ring.Basic"}
+  ],
+  "edges": [
+    {"source":"StatLean.NonparametricStatistics.innerStatistic_memLp_two","target":"StatLean.NonparametricStatistics.innerStatistic"},
+    {"source":"StatLean.NonparametricStatistics.innerStatistic_memLp_two","target":"MeasureTheory.memLp_finsetSum"},
+    {"source":"StatLean.NonparametricStatistics.innerStatistic_memLp_two","target":"IsTopologicalRing.toIsSemitopologicalRing"}
+  ]
+}

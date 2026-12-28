@@ -1,5 +1,6 @@
 -- Area umbrella: StatLean.NonparametricStatistics
 import StatLean.NonparametricStatistics.ForMathlib.GaussianExpSq
+import StatLean.NonparametricStatistics.ForMathlib.InnerStatistic
 import StatLean.NonparametricStatistics.ForMathlib.MaxExpSquare
 import StatLean.NonparametricStatistics.ForMathlib.MinkowskiIntegral
 import StatLean.NonparametricStatistics.ForMathlib.TailSumRpow
@@ -19,6 +20,9 @@ import StatLean.NonparametricStatistics.KernelDensity.MISEVariance
 import StatLean.NonparametricStatistics.KernelDensity.PointwiseRate
 import StatLean.NonparametricStatistics.KernelDensity.UniformDensityBound
 import StatLean.NonparametricStatistics.KernelDensity.Variance
+import StatLean.NonparametricStatistics.KernelMean.Embedding
+import StatLean.NonparametricStatistics.KernelMean.Linear
+import StatLean.NonparametricStatistics.KernelMean.TwoSample
 import StatLean.NonparametricStatistics.LocalPolynomial.Defs
 import StatLean.NonparametricStatistics.LocalPolynomial.L2Risk
 import StatLean.NonparametricStatistics.LocalPolynomial.PointwiseRisk

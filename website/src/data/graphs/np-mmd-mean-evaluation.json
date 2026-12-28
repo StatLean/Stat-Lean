@@ -1,0 +1,34 @@
+{
+  "root": "StatLean.NonparametricStatistics.inner_kernelMean",
+  "nodes": [
+    {"id":"StatLean.NonparametricStatistics.inner_kernelMean","label":"inner_kernelMean","full":"StatLean.NonparametricStatistics.inner_kernelMean","kind":"root","decl":"thm","module":"StatLean.NonparametricStatistics.KernelMean.Embedding"},
+    {"id":"StatLean.NonparametricStatistics.kernelFun","label":"kernelFun","full":"StatLean.NonparametricStatistics.kernelFun","kind":"repo","decl":"def","module":"StatLean.NonparametricStatistics.RKHS.Basic"},
+    {"id":"StatLean.NonparametricStatistics.kernelMean","label":"kernelMean","full":"StatLean.NonparametricStatistics.kernelMean","kind":"repo","decl":"def","module":"StatLean.NonparametricStatistics.KernelMean.Embedding"},
+    {"id":"integral_inner","label":"integral_inner","full":"integral_inner","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Function.L2Space"},
+    {"id":"MeasureTheory.integral_congr_ae","label":"integral_congr_ae","full":"MeasureTheory.integral_congr_ae","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.Integral.Bochner.Basic"},
+    {"id":"MeasureTheory.ae_of_all","label":"ae_of_all","full":"MeasureTheory.ae_of_all","kind":"mathlib","decl":"thm","module":"Mathlib.MeasureTheory.OuterMeasure.AE"},
+    {"id":"real_inner_comm","label":"real_inner_comm","full":"real_inner_comm","kind":"mathlib","decl":"thm","module":"Mathlib.Analysis.InnerProductSpace.Basic"},
+    {"id":"StatLean.NonparametricStatistics.inner_kernelFun","label":"inner_kernelFun","full":"StatLean.NonparametricStatistics.inner_kernelFun","kind":"repo","decl":"thm","module":"StatLean.NonparametricStatistics.RKHS.Basic"},
+    {"id":"RKHS.kerFun_inner","label":"kerFun_inner","full":"RKHS.kerFun_inner","kind":"mathlib","decl":"thm","module":"Mathlib.Analysis.InnerProductSpace.Reproducing"},
+    {"id":"RCLike.inner_apply'","label":"inner_apply'","full":"RCLike.inner_apply'","kind":"mathlib","decl":"thm","module":"Mathlib.Analysis.InnerProductSpace.Basic"},
+    {"id":"map_one","label":"map_one","full":"map_one","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Hom.Defs"},
+    {"id":"RingHomClass.toMonoidWithZeroHomClass","label":"toMonoidWithZeroHomClass","full":"RingHomClass.toMonoidWithZeroHomClass","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Ring.Hom.Defs"},
+    {"id":"one_mul","label":"one_mul","full":"one_mul","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"}
+  ],
+  "edges": [
+    {"source":"StatLean.NonparametricStatistics.inner_kernelMean","target":"StatLean.NonparametricStatistics.kernelFun"},
+    {"source":"StatLean.NonparametricStatistics.inner_kernelMean","target":"StatLean.NonparametricStatistics.kernelMean"},
+    {"source":"StatLean.NonparametricStatistics.inner_kernelMean","target":"integral_inner"},
+    {"source":"StatLean.NonparametricStatistics.inner_kernelMean","target":"MeasureTheory.integral_congr_ae"},
+    {"source":"StatLean.NonparametricStatistics.inner_kernelMean","target":"MeasureTheory.ae_of_all"},
+    {"source":"StatLean.NonparametricStatistics.inner_kernelMean","target":"real_inner_comm"},
+    {"source":"StatLean.NonparametricStatistics.inner_kernelMean","target":"StatLean.NonparametricStatistics.inner_kernelFun"},
+    {"source":"StatLean.NonparametricStatistics.kernelMean","target":"StatLean.NonparametricStatistics.kernelFun"},
+    {"source":"StatLean.NonparametricStatistics.inner_kernelFun","target":"StatLean.NonparametricStatistics.kernelFun"},
+    {"source":"StatLean.NonparametricStatistics.inner_kernelFun","target":"RKHS.kerFun_inner"},
+    {"source":"StatLean.NonparametricStatistics.inner_kernelFun","target":"RCLike.inner_apply'"},
+    {"source":"StatLean.NonparametricStatistics.inner_kernelFun","target":"map_one"},
+    {"source":"StatLean.NonparametricStatistics.inner_kernelFun","target":"RingHomClass.toMonoidWithZeroHomClass"},
+    {"source":"StatLean.NonparametricStatistics.inner_kernelFun","target":"one_mul"}
+  ]
+}
