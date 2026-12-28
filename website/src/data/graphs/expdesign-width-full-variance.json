@@ -1,0 +1,43 @@
+{
+  "root": "StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture_report_variance",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture_report_variance","label":"mixture_report_variance","full":"StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture_report_variance","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.SurveySampling.ReportVariance"},
+    {"id":"StatLean.ExperimentalDesign.ObservationWidth.Site","label":"Site","full":"StatLean.ExperimentalDesign.ObservationWidth.Site","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.ObservationWidth"},
+    {"id":"StatLean.ExperimentalDesign.IsSampleObservable","label":"IsSampleObservable","full":"StatLean.ExperimentalDesign.IsSampleObservable","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Core.SampleObservation"},
+    {"id":"StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture","label":"mixture","full":"StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.ParityPanels"},
+    {"id":"StatLean.ExperimentalDesign.ObservationWidth.Within","label":"Within","full":"StatLean.ExperimentalDesign.ObservationWidth.Within","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.RareReports"},
+    {"id":"StatLean.ExperimentalDesign.pmfVar","label":"pmfVar","full":"StatLean.ExperimentalDesign.pmfVar","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.ForMathlib.PMFExpectation"},
+    {"id":"StatLean.ExperimentalDesign.ObservationWidth.Duo","label":"Duo","full":"StatLean.ExperimentalDesign.ObservationWidth.Duo","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.ReportVariance"},
+    {"id":"StatLean.ExperimentalDesign.SamplingDesign","label":"SamplingDesign","full":"StatLean.ExperimentalDesign.SamplingDesign","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Core.Design"},
+    {"id":"StatLean.ExperimentalDesign.htVarianceBias","label":"htVarianceBias","full":"StatLean.ExperimentalDesign.htVarianceBias","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.VarianceTables"},
+    {"id":"StatLean.ExperimentalDesign.pmfExpect","label":"pmfExpect","full":"StatLean.ExperimentalDesign.pmfExpect","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.ForMathlib.PMFExpectation"},
+    {"id":"StatLean.ExperimentalDesign.horvitzThompson","label":"horvitzThompson","full":"StatLean.ExperimentalDesign.horvitzThompson","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.HorvitzThompson"},
+    {"id":"StatLean.ExperimentalDesign.inclusionProb","label":"inclusionProb","full":"StatLean.ExperimentalDesign.inclusionProb","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.InclusionProbability"},
+    {"id":"StatLean.ExperimentalDesign.inclusionIndicator","label":"inclusionIndicator","full":"StatLean.ExperimentalDesign.inclusionIndicator","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.Core.Design"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture_report_variance","target":"StatLean.ExperimentalDesign.ObservationWidth.Site"},
+    {"source":"StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture_report_variance","target":"StatLean.ExperimentalDesign.IsSampleObservable"},
+    {"source":"StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture_report_variance","target":"StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture"},
+    {"source":"StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture_report_variance","target":"StatLean.ExperimentalDesign.ObservationWidth.Within"},
+    {"source":"StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture_report_variance","target":"StatLean.ExperimentalDesign.pmfVar"},
+    {"source":"StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture_report_variance","target":"StatLean.ExperimentalDesign.ObservationWidth.Duo"},
+    {"source":"StatLean.ExperimentalDesign.IsSampleObservable","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture","target":"StatLean.ExperimentalDesign.ObservationWidth.Site"},
+    {"source":"StatLean.ExperimentalDesign.ObservationWidth.Within","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.ObservationWidth.Within","target":"StatLean.ExperimentalDesign.ObservationWidth.Site"},
+    {"source":"StatLean.ExperimentalDesign.ObservationWidth.Within","target":"StatLean.ExperimentalDesign.htVarianceBias"},
+    {"source":"StatLean.ExperimentalDesign.pmfVar","target":"StatLean.ExperimentalDesign.pmfExpect"},
+    {"source":"StatLean.ExperimentalDesign.ObservationWidth.Duo","target":"StatLean.ExperimentalDesign.ObservationWidth.Site"},
+    {"source":"StatLean.ExperimentalDesign.htVarianceBias","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.htVarianceBias","target":"StatLean.ExperimentalDesign.pmfExpect"},
+    {"source":"StatLean.ExperimentalDesign.htVarianceBias","target":"StatLean.ExperimentalDesign.pmfVar"},
+    {"source":"StatLean.ExperimentalDesign.htVarianceBias","target":"StatLean.ExperimentalDesign.horvitzThompson"},
+    {"source":"StatLean.ExperimentalDesign.horvitzThompson","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.horvitzThompson","target":"StatLean.ExperimentalDesign.inclusionProb"},
+    {"source":"StatLean.ExperimentalDesign.inclusionProb","target":"StatLean.ExperimentalDesign.SamplingDesign"},
+    {"source":"StatLean.ExperimentalDesign.inclusionProb","target":"StatLean.ExperimentalDesign.pmfExpect"},
+    {"source":"StatLean.ExperimentalDesign.inclusionProb","target":"StatLean.ExperimentalDesign.inclusionIndicator"}
+  ]
+}

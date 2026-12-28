@@ -3058,5 +3058,20 @@
     "key": "casella-berger2002",
     "sortKey": "Casella",
     "html": "G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed., Duxbury, Pacific Grove, CA, 2002."
+  },
+  {
+    "key": "aronow-samii2013",
+    "sortKey": "Aronow",
+    "html": "P. M. Aronow and C. Samii, “Conservative variance estimation for sampling designs with zero pairwise inclusion probabilities,” Survey Methodology 39(1) (2013), 231–241."
+  },
+  {
+    "key": "harshaw-middleton-savje2026",
+    "sortKey": "Harshaw",
+    "html": "C. Harshaw, J. Middleton and F. Sävje, “Optimized variance estimation under interference and complex experimental designs,” arXiv:2112.01709v3 (2026)."
+  },
+  {
+    "html": "A. Derumigny and J. Schmidt-Hieber (2023). On Lower Bounds for the Bias-Variance Trade-off. arXiv:2006.00278v4.",
+    "key": "derumigny2023",
+    "sortKey": "Derumigny"
   }
 ]

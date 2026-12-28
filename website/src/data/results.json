@@ -33640,6 +33640,1503 @@
     ]
   },
   {
+    "id": "expdesign-width-matching-lists",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "bias_list_bound",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.bias_list_bound",
+    "title": "Matching observations give a bias lower bound",
+    "citation": "Derived here using the missing-pair calculation of Aronow and Samii (2013), Section 2.",
+    "shortRef": "Aronow and Samii (2013)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ObservationWidth.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ObservationWidth.html#StatLean.ExperimentalDesign.ObservationWidth.bias_list_bound",
+    "informal": "For a finite survey design, a report uses just the sample and its responses. Its bias is its expectation minus the design variance of the Horvitz–Thompson total. A single interval must contain every bias for responses in $[-1,1]$. Its location is free.\n\nSuppose <span data-link=\"h1\">every unit can be sampled</span>. Write $M(y)$ for the sum of $y_i y_j$ over ordered pairs with zero chance of joint observation. Take two equally long lists of <span data-link=\"h2\">populations in the box</span>, denoted by $u_k$ and $v_k$. Suppose <span data-link=\"h3\">on each possible sample the two lists give the same multiset of response records</span>. For any <span data-link=\"h4\">attainable bias interval $[a,b]$</span>, set $g_k=M(u_k)-M(v_k)$. The lists of length $m$ satisfy\n$$\n\\sum_k g_k\\le m(b-a).\n$$",
+    "summary": "Matched records cancel every observable correction, including nonlinear ones.",
+    "leanSignature": "theorem bias_list_bound (hp : ∀ i, 0 < inclusionProb D i) (l : List A)\n    (P Q : A → U → ℤ)\n    (hbox : ∀ x ∈ l, ∀ i, |(P x i : ℝ)| ≤ 1 ∧ |(Q x i : ℝ)| ≤ 1)\n    (he : ∀ s ∈ D.support, ∃ t : List U, s ⊆ t.toFinset ∧\n      List.Perm (l.map (fun x => t.map (P x))) (l.map (fun x => t.map (Q x))))\n    {a b : ℝ} (hf : Fits D a b) :\n    (l.map (fun x => missingPairSum D (fun i => P x i) -\n      missingPairSum D (fun i => Q x i))).sum ≤ l.length * (b - a)",
+    "formalizationNotes": "The formal match may use any list of coordinates covering the sample. The matching permutation can change with the sample. The argument also covers empty lists.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hp :",
+        "label": "Positive inclusion"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hbox :",
+        "label": "Bounded responses"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(he :",
+        "label": "Same records"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hf :",
+        "label": "Attainable interval"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and C. Samii, “Conservative variance estimation for sampling designs with zero pairwise inclusion probabilities,” Survey Methodology 39(1) (2013), 231–241.",
+      "pointer": "Section 2, Proposition 1. The bias identity gives the starting point for this comparison",
+      "keys": [
+        "aronow-samii2013"
+      ]
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "dual bound"
+    ]
+  },
+  {
+    "id": "expdesign-width-four-arms",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "four_arm_minimum",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.four_arm_minimum",
+    "title": "When does seeing four people reduce bias?",
+    "citation": "Derived here. For the unbiasedness criterion see Harshaw, Middleton and Sävje (2026), Proposition 1.",
+    "shortRef": "Harshaw et al. (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ObservationWidth.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ObservationWidth.html#StatLean.ExperimentalDesign.ObservationWidth.four_arm_minimum",
+    "informal": "For a finite survey design, a report uses just the sample and its responses. Its bias is its expectation minus the design variance of the Horvitz–Thompson total. A single interval must contain every bias for responses in $[-1,1]$. Its location is free.\n\nIn a nine-person population, join each of four inner units to a common center and to its own leaf. Call a quartet decisive if it chooses one unit from each inner–leaf pair and an odd number of leaves. Suppose <span data-link=\"h1\">the eight edges are exactly the pairs that cannot occur together</span>. Set <span data-link=\"h2\">$b$ to true if and only if a possible sample contains a decisive quartet</span>. The minimum width is $22$ when $b$ is true and $24$ otherwise.\n\nBoth bounds are attained by reports computed from the observations.",
+    "summary": "On a tree of missing pairs the optimum is either 22 or 24. One joint observation decides which.",
+    "leanSignature": "theorem four_arm_minimum (P : SamplingDesign Site)\n    (h : ∀ i j, pairInclusionProb P i j = 0 ↔ blocked i j) (b : Bool)\n    (hb : HasDecisivePanel P ↔ b = true) :\n    IsLeast (widths P) (if b then 22 else 24)",
+    "formalizationNotes": "The lower bound compares lists of populations. Upper bounds use observed pairs and, when available, the product of four responses. The theorem allows arbitrary positive masses on the specified support.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(h :",
+        "label": "Absent pairs"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hb :",
+        "label": "Quartet test"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "C. Harshaw, J. Middleton and F. Sävje, “Optimized variance estimation under interference and complex experimental designs,” arXiv:2112.01709v3 (2026).",
+      "pointer": "Proposition 1, p. 9. This result goes beyond the question of zero bias",
+      "keys": [
+        "harshaw-middleton-savje2026",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, expresses the bias through pairs with zero joint inclusion probability. The tree records these pairs. A product of four observed responses can provide an additional correction."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "missing pairs"
+    ]
+  },
+  {
+    "id": "expdesign-width-tree-designs",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "same_missing_different_widths",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.same_missing_different_widths",
+    "title": "The missing pairs alone can conceal a gain",
+    "citation": "Derived here. For the unbiasedness criterion see Harshaw, Middleton and Sävje (2026), Proposition 1.",
+    "shortRef": "Harshaw et al. (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ObservationWidth.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ObservationWidth.html#StatLean.ExperimentalDesign.ObservationWidth.same_missing_different_widths",
+    "informal": "For a finite survey design, a report uses just the sample and its responses. Its bias is its expectation minus the design variance of the Horvitz–Thompson total. A single interval must contain every bias for responses in $[-1,1]$. Its location is free.\n\nUse the <a href=\"#/result/expdesign-width-four-arms\">four-arm tree</a>. One design is uniform on all pairs except the eight tree edges. To form a second design, add the four samples consisting of one leaf and the three inner units on other arms. Draw uniformly from the enlarged collection.\n\nAll units have positive inclusion probability under both designs. The missing pairs agree. The minimum width falls from $24$ to $22$.",
+    "summary": "Two uniform designs agree on which pairs are absent and differ in their best attainable bias width.",
+    "leanSignature": "theorem same_missing_different_widths :\n    (∀ i, 0 < inclusionProb (treeDesign false) i ∧ 0 < inclusionProb (treeDesign true) i) ∧\n    (∀ i j, pairInclusionProb (treeDesign false) i j = 0 ↔\n      pairInclusionProb (treeDesign true) i j = 0) ∧\n    IsLeast (widths (treeDesign false)) 24 ∧ IsLeast (widths (treeDesign true)) 22",
+    "formalizationNotes": "The actual inclusion probabilities may change. A separate result on parity panels matches all distributions of three inclusion indicators as well.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "C. Harshaw, J. Middleton and F. Sävje, “Optimized variance estimation under interference and complex experimental designs,” arXiv:2112.01709v3 (2026).",
+      "pointer": "Proposition 1, p. 9. This result goes beyond the question of zero bias",
+      "keys": [
+        "harshaw-middleton-savje2026",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, expresses the bias through pairs with zero joint inclusion probability. The tree records these pairs. A product of four observed responses can provide an additional correction."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "counterexample"
+    ]
+  },
+  {
+    "id": "expdesign-width-target-change",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "variance_change",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.variance_change",
+    "title": "Estimating the difference between two variance targets",
+    "citation": "Derived here using the missing-pair calculation of Aronow and Samii (2013), Section 2.",
+    "shortRef": "Aronow and Samii (2013)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ObservationTransfer.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ObservationTransfer.html#StatLean.ExperimentalDesign.ObservationWidth.variance_change",
+    "informal": "In designs $P$ and $Q$, each unit has <span data-link=\"h1\">positive inclusion probability under $P$</span> and <span data-link=\"h2\">under $Q$</span>. Assume <span data-link=\"h3\">every pair observable under $P$ is observable under $Q$</span>.\n\nWrite $V_D(y)$ for the design variance of the Horvitz–Thompson total under design $D$. There exists a single report computed from a $Q$ sample and its observed values whose $Q$ expectation is\n$$\nV_P(y)-V_Q(y)\n$$\nfor every real response vector $y$.",
+    "summary": "An observable adjustment accounts for the change in the target when designs change.",
+    "leanSignature": "theorem variance_change (hp : ∀ i, 0 < inclusionProb P i) (hq : ∀ i, 0 < inclusionProb Q i)\n    (h : ∀ i j, pairInclusionProb Q i j = 0 → pairInclusionProb P i j = 0) :\n    Available Q (fun y => pmfVar P (horvitzThompson P y) - pmfVar Q (horvitzThompson Q y))",
+    "formalizationNotes": "The missing-pair formula isolates the products needed for the difference. The report is allowed to take either sign.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hp :",
+        "label": "Positive under P"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hq :",
+        "label": "Positive under Q"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(h :",
+        "label": "Pair coverage"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and C. Samii, “Conservative variance estimation for sampling designs with zero pairwise inclusion probabilities,” Survey Methodology 39(1) (2013), 231–241.",
+      "pointer": "Section 2, Proposition 1. The bias identity gives the starting point for this comparison",
+      "keys": [
+        "aronow-samii2013"
+      ]
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "design comparison"
+    ]
+  },
+  {
+    "id": "expdesign-width-reproduce",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "reproduce",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.reproduce",
+    "title": "Transferring an entire bias function",
+    "citation": "Derived here using the missing-pair calculation of Aronow and Samii (2013), Section 2.",
+    "shortRef": "Aronow and Samii (2013)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ObservationTransfer.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ObservationTransfer.html#StatLean.ExperimentalDesign.ObservationWidth.reproduce",
+    "informal": "In designs $P$ and $Q$, each unit has <span data-link=\"h1\">positive inclusion probability under $P$</span> and <span data-link=\"h2\">under $Q$</span>. Suppose <span data-link=\"h3\">each possible $P$ sample is contained in some possible $Q$ sample</span>. For every <span data-link=\"h4\">report $T$ based on a $P$ sample and its responses</span> there exists a report $R$ using a $Q$ sample and its responses with\n$$\nE_Q R-V_Q=E_P T-V_P\n$$\nat every real population. Here $V_D$ denotes the variance of the Horvitz–Thompson total under $D$.",
+    "summary": "More observation sets allow a design to reproduce the bias at every response vector.",
+    "leanSignature": "theorem reproduce (hp : ∀ i, 0 < inclusionProb P i) (hq : ∀ i, 0 < inclusionProb Q i)\n    (hr : Refines Q P) (ht : IsSampleObservable P T) :\n    ∃ R, IsSampleObservable Q R ∧ ∀ y, htVarianceBias Q R y = htVarianceBias P T y",
+    "formalizationNotes": "Reweight a covering sample for each original sample and adjust for the change of target. This preserves the bias function. The size of the report may change.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hp :",
+        "label": "Positive under P"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hq :",
+        "label": "Positive under Q"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hr :",
+        "label": "Sample coverage"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(ht :",
+        "label": "Observable report"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and C. Samii, “Conservative variance estimation for sampling designs with zero pairwise inclusion probabilities,” Survey Methodology 39(1) (2013), 231–241.",
+      "pointer": "Section 2, Proposition 1. The bias identity gives the starting point for this comparison",
+      "keys": [
+        "aronow-samii2013"
+      ]
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "design comparison"
+    ]
+  },
+  {
+    "id": "expdesign-width-even-transfer",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "even_transfer",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.even_transfer",
+    "title": "Even subsets suffice for a common bias interval",
+    "citation": "Derived here. For the unbiasedness criterion see Harshaw, Middleton and Sävje (2026), Proposition 1.",
+    "shortRef": "Harshaw et al. (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ObservationTransfer.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ObservationTransfer.html#StatLean.ExperimentalDesign.ObservationWidth.even_transfer",
+    "informal": "In designs $P$ and $Q$, each unit has <span data-link=\"h1\">positive inclusion probability under $P$</span> and <span data-link=\"h2\">under $Q$</span>. Assume <span data-link=\"h3\">every even-sized subset of a possible $P$ sample is contained in some possible $Q$ sample</span>.\n\nUse boxes with centers $c,d$ and the same <span data-link=\"h4\">coordinate radii $r_i\\ge0$</span>. In each design the target is its own variance of the Horvitz–Thompson total. Let <span data-link=\"h5\">$a\\le b$</span>. If <span data-link=\"h6\">the bias of an observable $P$ report stays in $[a,b]$ on the box at $c$</span>, then an observable report under $Q$ has bias in the same interval throughout $|y_i-d_i|\\le r_i$.",
+    "summary": "Reproducing a bias interval on a box needs only coverage of observable even subsets.",
+    "leanSignature": "theorem even_transfer (hp : ∀ i, 0 < inclusionProb P i) (hq : ∀ i, 0 < inclusionProb Q i)\n    (hr : EvenRefines Q P) (c d r : U → ℝ) (hn : ∀ i, 0 ≤ r i) (a b : ℝ) (hab : a ≤ b)\n    (hf : ∃ T, IsSampleObservable P T ∧ ∀ y : U → ℝ, (∀ i, |y i - c i| ≤ r i) →\n      htVarianceBias P T y ∈ Set.Icc a b) :\n    ∃ T, IsSampleObservable Q T ∧ ∀ y : U → ℝ, (∀ i, |y i - d i| ≤ r i) →\n      htVarianceBias Q T y ∈ Set.Icc a b",
+    "formalizationNotes": "Average a signed certificate with its global reflection. Odd terms cancel and the remaining even subsets transfer. This uses finite duality and allows radii equal to zero.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hp :",
+        "label": "Positive under P"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hq :",
+        "label": "Positive under Q"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hr :",
+        "label": "Even subset coverage"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hn :",
+        "label": "Nonnegative radii"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hab :",
+        "label": "Ordered interval"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hf :",
+        "label": "Feasible under P"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "C. Harshaw, J. Middleton and F. Sävje, “Optimized variance estimation under interference and complex experimental designs,” arXiv:2112.01709v3 (2026).",
+      "pointer": "Proposition 1, p. 9. This result goes beyond the question of zero bias",
+      "keys": [
+        "harshaw-middleton-savje2026",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, expresses the bias as a sum of products over pairs with zero joint inclusion probability. This motivates comparing the subsets seen under two sampling designs."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "duality"
+    ]
+  },
+  {
+    "id": "expdesign-width-even-inclusion",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "even_widths",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.even_widths",
+    "title": "Comparing the attainable sets of widths",
+    "citation": "Derived here. For the unbiasedness criterion see Harshaw, Middleton and Sävje (2026), Proposition 1.",
+    "shortRef": "Harshaw et al. (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ObservationTransfer.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ObservationTransfer.html#StatLean.ExperimentalDesign.ObservationWidth.even_widths",
+    "informal": "For a finite survey design, a report uses just the sample and its responses. Its bias is its expectation minus the design variance of the Horvitz–Thompson total. A single interval must contain every bias for responses in $[-1,1]$. Its location is free.\n\nIn designs $P$ and $Q$, each unit has <span data-link=\"h1\">positive inclusion probability under $P$</span> and <span data-link=\"h2\">under $Q$</span>. If <span data-link=\"h3\">every even subset seen together under $P$ can be seen together under $Q$</span>, all widths attainable for $P$ are attainable for $Q$.\n$$\n\\mathcal W(P)\\subseteq\\mathcal W(Q).\n$$",
+    "summary": "Observing at least the same even subsets can only enlarge the set of feasible widths.",
+    "leanSignature": "theorem even_widths (hp : ∀ i, 0 < inclusionProb P i) (hq : ∀ i, 0 < inclusionProb Q i)\n    (hr : EvenRefines Q P) : widths P ⊆ widths Q",
+    "formalizationNotes": "Specialize the transfer theorem to equal boxes centered at zero. No control on the magnitude of the new report is imposed.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hp :",
+        "label": "Positive under P"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hq :",
+        "label": "Positive under Q"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hr :",
+        "label": "Even subset coverage"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "C. Harshaw, J. Middleton and F. Sävje, “Optimized variance estimation under interference and complex experimental designs,” arXiv:2112.01709v3 (2026).",
+      "pointer": "Proposition 1, p. 9. This result goes beyond the question of zero bias",
+      "keys": [
+        "harshaw-middleton-savje2026",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, expresses the bias as a sum of products over pairs with zero joint inclusion probability. This motivates comparing the subsets seen under two sampling designs."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "information"
+    ]
+  },
+  {
+    "id": "expdesign-width-three-person",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "triples_same_widths",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.triples_same_widths",
+    "title": "When missing pairs determine all attainable widths",
+    "citation": "Derived here. For the unbiasedness criterion see Harshaw, Middleton and Sävje (2026), Proposition 1.",
+    "shortRef": "Harshaw et al. (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ObservationTransfer.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ObservationTransfer.html#StatLean.ExperimentalDesign.ObservationWidth.triples_same_widths",
+    "informal": "For a finite survey design, a report uses just the sample and its responses. Its bias is its expectation minus the design variance of the Horvitz–Thompson total. A single interval must contain every bias for responses in $[-1,1]$. Its location is free.\n\nIn designs $P$ and $Q$, each unit has <span data-link=\"h1\">positive inclusion probability under $P$</span> and <span data-link=\"h2\">under $Q$</span>. Every sample under <span data-link=\"h3\">$P$ has size at most three</span>, and <span data-link=\"h4\">the same holds under $Q$</span>. If <span data-link=\"h5\">exactly the same pairs have zero probability under the two designs</span>, their attainable widths coincide.\n\nThe size cutoff matters. <a href=\"#/result/expdesign-width-parity-designs\">Four observations can separate the two sets.</a>",
+    "summary": "Up to three observations, even nonlinear reports cannot use triples to improve the best bias width.",
+    "leanSignature": "theorem triples_same_widths (hp : ∀ i, 0 < inclusionProb P i)\n    (hq : ∀ i, 0 < inclusionProb Q i) (hs : ∀ s ∈ P.support, s.card ≤ 3)\n    (ht : ∀ s ∈ Q.support, s.card ≤ 3)\n    (he : ∀ i j, pairInclusionProb P i j = 0 ↔ pairInclusionProb Q i j = 0) :\n    widths P = widths Q",
+    "formalizationNotes": "An even subset of a sample of size at most three is either empty or a pair. Apply even-subset transfer in both directions.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hp :",
+        "label": "Positive under P"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hq :",
+        "label": "Positive under Q"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hs :",
+        "label": "Size under P"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(ht :",
+        "label": "Size under Q"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(he :",
+        "label": "Same missing pairs"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "C. Harshaw, J. Middleton and F. Sävje, “Optimized variance estimation under interference and complex experimental designs,” arXiv:2112.01709v3 (2026).",
+      "pointer": "Proposition 1, p. 9. This result goes beyond the question of zero bias",
+      "keys": [
+        "harshaw-middleton-savje2026",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, expresses the bias as a sum of products over pairs with zero joint inclusion probability. This motivates comparing the subsets seen under two sampling designs."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "missing pairs"
+    ]
+  },
+  {
+    "id": "expdesign-width-extra-mean",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "extra_width_lower",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.extra_width_lower",
+    "title": "How much must the extra samples contribute?",
+    "citation": "Panel cost derived here. Compare Derumigny and Schmidt-Hieber (2023), Section 2 for variance under a bias constraint.",
+    "shortRef": "Derumigny and Schmidt-Hieber (2023)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/RareReports.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/RareReports.html#StatLean.ExperimentalDesign.ObservationWidth.extra_width_lower",
+    "informal": "Use the <a href=\"#/result/expdesign-width-four-arms\">nine-person tree</a>. Assume <span data-link=\"h1\">both designs have exactly its eight missing pairs. The base design $Q$ sees no decisive quartet. Design $P$ retains every possible $Q$ sample, and each extra sample contains a decisive quartet</span>. Let $E$ denote an extra sample.\n\nLet <span data-link=\"h2\">$T$ use only the observations under $P$</span>. Throughout the response box $[-1,1]^9$ assume <span data-link=\"h3\">its bias for the design variance of the Horvitz–Thompson total belongs to $[a,b]$</span> and <span data-link=\"h4\">$\\lvert E_P[T\\,1_E]\\rvert\\le M$</span>. Then\n$$\nb-a\\ge\\max\\{22,24-2M\\}.\n$$",
+    "summary": "The bias width can decrease by at most twice the allowed mean contribution from the extra samples.",
+    "leanSignature": "theorem extra_width_lower (h : Extension P Q) (ht : IsSampleObservable P T)\n    (hb : Within P T a b) (hm : ∀ y : Site → ℝ, (∀ i, |y i| ≤ 1) →\n      |extraMean P Q (T y)| ≤ M) : max 22 (24 - 2 * M) ≤ b - a",
+    "formalizationNotes": "Transfer the common part of the report to the base design, allowing for its own variance target. The mean bound includes the probability of the extra samples.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(h :",
+        "label": "Added quartets"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Observable report"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hb :",
+        "label": "Uniform bias interval"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hm :",
+        "label": "Mean contribution"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Derumigny and J. Schmidt-Hieber (2023). On Lower Bounds for the Bias-Variance Trade-off. arXiv:2006.00278v4.",
+      "pointer": "Section 2, pp. 4–6, for general bounds with a bias constraint. The criterion here charges only additional observations",
+      "keys": [
+        "derumigny2023",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, identifies the bias from pairs missing in every sample. Here the probability and size of reports on additional samples affect the achievable bias interval."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "bias width"
+    ]
+  },
+  {
+    "id": "expdesign-width-extra-cap",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "capped_minimum",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.capped_minimum",
+    "title": "Optimal bias width under a reporting limit",
+    "citation": "Panel cost derived here. Compare Derumigny and Schmidt-Hieber (2023), Section 2 for variance under a bias constraint.",
+    "shortRef": "Derumigny and Schmidt-Hieber (2023)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/RareReports.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/RareReports.html#StatLean.ExperimentalDesign.ObservationWidth.capped_minimum",
+    "informal": "Use the <a href=\"#/result/expdesign-width-four-arms\">nine-person tree</a>. Assume <span data-link=\"h1\">both designs have exactly its eight missing pairs. The base design $Q$ sees no decisive quartet. Design $P$ retains every possible $Q$ sample, and each extra sample contains a decisive quartet</span>. Let $E$ denote an extra sample.\n\nThroughout $[-1,1]^9$, require the absolute report on $E$ to be at most <span data-link=\"h2\">$M\\ge0$</span>. Let $p=P(E)$. The smallest attainable width of a common bias interval for the variance of the Horvitz–Thompson total under $P$ is\n$$\n\\max\\{22,24-2pM\\}.\n$$\nThe interval may be shifted freely.",
+    "summary": "A bound on the full report at extra observations limits the improvement to twice the cap times their probability.",
+    "leanSignature": "theorem capped_minimum (h : Extension P Q) (hm : 0 ≤ M) :\n    IsLeast (cappedWidths P Q M) (max 22 (24 - 2 * (frequency P Q * M)))",
+    "formalizationNotes": "The construction reweights the contribution of a decisive product on each added sample. The formula also covers zero probability and a cap of zero.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(h :",
+        "label": "Added quartets"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hm :",
+        "label": "Report limit"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Derumigny and J. Schmidt-Hieber (2023). On Lower Bounds for the Bias-Variance Trade-off. arXiv:2006.00278v4.",
+      "pointer": "Section 2, pp. 4–6, for general bounds with a bias constraint. The criterion here charges only additional observations",
+      "keys": [
+        "derumigny2023",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, identifies the bias from pairs missing in every sample. Here the probability and size of reports on additional samples affect the achievable bias interval."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "bias width"
+    ]
+  },
+  {
+    "id": "expdesign-width-extra-second",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "power_minimum",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.power_minimum",
+    "title": "Minimum second moment spent on extra samples",
+    "citation": "Panel cost derived here. Compare Derumigny and Schmidt-Hieber (2023), Section 2 for variance under a bias constraint.",
+    "shortRef": "Derumigny and Schmidt-Hieber (2023)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/RareReports.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/RareReports.html#StatLean.ExperimentalDesign.ObservationWidth.power_minimum",
+    "informal": "Use the <a href=\"#/result/expdesign-width-four-arms\">nine-person tree</a>. Assume <span data-link=\"h1\">both designs have exactly its eight missing pairs. The base design $Q$ sees no decisive quartet. Design $P$ retains every possible $Q$ sample, and each extra sample contains a decisive quartet</span>. Let $E$ denote an extra sample. Suppose <span data-link=\"h2\">$p=P(E)>0$</span>, and take <span data-link=\"h3\">$d\\ge0$</span> with <span data-link=\"h4\">$d\\le1$</span>.\n\nRequire the bias for the variance of the Horvitz–Thompson total under $P$ to lie in one interval of width at most $24-2d$ for all $y\\in[-1,1]^9$. Among all observable reports $T$, the smallest uniform upper bound on $E_P[T^2\\,1_E]$ is\n$$\nd^2/p.\n$$",
+    "summary": "Achieving a given reduction in bias costs a second moment inversely proportional to the extra probability.",
+    "leanSignature": "theorem power_minimum (h : Extension P Q) (hp : 0 < frequency P Q)\n    (hd : 0 ≤ d) (hu : d ≤ 1) :\n    IsLeast (powerBudgets P Q d) (d ^ 2 / frequency P Q)",
+    "formalizationNotes": "Apply the mean bound and Cauchy–Schwarz for necessity. A bounded report at the threshold gives equality. This cost charges only the extra samples.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(h :",
+        "label": "Added quartets"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hp :",
+        "label": "Positive extra mass"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hd :",
+        "label": "Nonnegative gain"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hu :",
+        "label": "Maximum gain"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Derumigny and J. Schmidt-Hieber (2023). On Lower Bounds for the Bias-Variance Trade-off. arXiv:2006.00278v4.",
+      "pointer": "Section 2, pp. 4–6, for general bounds with a bias constraint. The criterion here charges only additional observations",
+      "keys": [
+        "derumigny2023",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, identifies the bias from pairs missing in every sample. Here the probability and size of reports on additional samples affect the achievable bias interval."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "bias width"
+    ]
+  },
+  {
+    "id": "expdesign-width-extra-stability",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "endpoint_stability",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.endpoint_stability",
+    "title": "Stability on an individual extra observation",
+    "citation": "Panel cost derived here. Compare Derumigny and Schmidt-Hieber (2023), Section 2 for variance under a bias constraint.",
+    "shortRef": "Derumigny and Schmidt-Hieber (2023)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/RareReports.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/RareReports.html#StatLean.ExperimentalDesign.ObservationWidth.endpoint_stability",
+    "informal": "Use the <a href=\"#/result/expdesign-width-four-arms\">nine-person tree</a>. Assume <span data-link=\"h1\">both designs have exactly its eight missing pairs. The base design $Q$ sees no decisive quartet. Design $P$ retains every possible $Q$ sample, and each extra sample contains a decisive quartet</span>. Let $E$ denote an extra sample. Assume <span data-link=\"h2\">$p=P(E)>0$</span>. Fix <span data-link=\"h3\">$d\\ge0$</span>. Let <span data-link=\"h4\">$T$ depend only on the sample and its responses</span>. Throughout the unit box, <span data-link=\"h5\">the bias for the variance of the Horvitz–Thompson total under $P$ lies in $[a,b]$</span>, with <span data-link=\"h6\">$b-a\\le24-2d$</span>. Suppose <span data-link=\"h7\">$E_P[T^2 1_E]\\le B$ throughout this box</span>.\n\nTake <span data-link=\"h8\">a possible sample $s$ under $P$</span> <span data-link=\"h9\">outside the support of $Q$</span> and <span data-link=\"h10\">a decisive quartet $L$</span> <span data-link=\"h11\">contained in $s$</span>. On <span data-link=\"h12\">each record of signs on $s$</span>, put $z=\\prod_{i\\in L}y_i$, $w=P(s)$ and $R=T(y,s)$. Then\n$$\nw(pR-dz)^2\\le 16p(pB-d^2).\n$$",
+    "summary": "A small excess second moment controls each extra sign report in proportion to its sample probability.",
+    "leanSignature": "theorem endpoint_stability (h : Extension P Q) (hp : 0 < frequency P Q)\n    (hd : 0 ≤ d) (ht : IsSampleObservable P T)\n    (hw : Within P T a b) (hv : b - a ≤ 24 - 2 * d)\n    (hb : ∀ y, (∀ i, |y i| ≤ 1) → extraPower P Q (T y) ≤ B)\n    {s : Finset Site} (hs : s ∈ P.support) (hq : s ∉ Q.support)\n    {l : List Site} (hl : l ∈ decisive) (he : l.toFinset ⊆ s)\n    (y : Site → ℝ) (hy : ∀ i ∈ s, y i = 1 ∨ y i = -1) :\n    (P s).toReal * (frequency P Q * T y s - d * monomial l y) ^ 2 ≤\n      16 * frequency P Q * (frequency P Q * B - d ^ 2)",
+    "formalizationNotes": "The data outside the selected sample may be arbitrary. The proof covers all sixteen sign assignments on the decisive quartet by projecting the matching lists.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(h :",
+        "label": "Added quartets"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hp :",
+        "label": "Positive extra mass"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hd :",
+        "label": "Nonnegative gain"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(ht :",
+        "label": "Observable report"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hw :",
+        "label": "Uniform bias interval"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hv :",
+        "label": "Width limit"
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hb :",
+        "label": "Second moment"
+      },
+      {
+        "id": "h8",
+        "leanToken": "(hs :",
+        "label": "Possible sample"
+      },
+      {
+        "id": "h9",
+        "leanToken": "(hq :",
+        "label": "Extra sample"
+      },
+      {
+        "id": "h10",
+        "leanToken": "(hl :",
+        "label": "Decisive quartet"
+      },
+      {
+        "id": "h11",
+        "leanToken": "(he :",
+        "label": "Seen together"
+      },
+      {
+        "id": "h12",
+        "leanToken": "(hy :",
+        "label": "Observed signs"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Derumigny and J. Schmidt-Hieber (2023). On Lower Bounds for the Bias-Variance Trade-off. arXiv:2006.00278v4.",
+      "pointer": "Section 2, pp. 4–6, for general bounds with a bias constraint. The criterion here charges only additional observations",
+      "keys": [
+        "derumigny2023",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, identifies the bias from pairs missing in every sample. Here the probability and size of reports on additional samples affect the achievable bias interval."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "stability"
+    ]
+  },
+  {
+    "id": "expdesign-width-extra-equality",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "endpoint_rigidity",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.endpoint_rigidity",
+    "title": "When the least second moment determines the report",
+    "citation": "Panel cost derived here. Compare Derumigny and Schmidt-Hieber (2023), Section 2 for variance under a bias constraint.",
+    "shortRef": "Derumigny and Schmidt-Hieber (2023)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/RareReports.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/RareReports.html#StatLean.ExperimentalDesign.ObservationWidth.endpoint_rigidity",
+    "informal": "Use the <a href=\"#/result/expdesign-width-four-arms\">nine-person tree</a>. Assume <span data-link=\"h1\">both designs have exactly its eight missing pairs. The base design $Q$ sees no decisive quartet. Design $P$ retains every possible $Q$ sample, and each extra sample contains a decisive quartet</span>. Let $E$ denote an extra sample. Assume <span data-link=\"h2\">$p=P(E)>0$</span>. Fix <span data-link=\"h3\">$d\\ge0$</span>. Let <span data-link=\"h4\">$T$ depend only on the sample and its responses</span>. Throughout the unit box, <span data-link=\"h5\">the bias for the variance of the Horvitz–Thompson total under $P$ lies in $[a,b]$</span>, with <span data-link=\"h6\">$b-a\\le24-2d$</span>. Suppose <span data-link=\"h7\">$E_P[T^2 1_E]\\le d^2/p$ throughout the box</span>.\n\nEvery <span data-link=\"h8\">possible sample $s$ of $P$</span> <span data-link=\"h9\">absent from $Q$</span> is itself a decisive quartet. At every record with observed responses in $\\{-1,1\\}$, the report is forced to be\n$$\nT(y,s)=\\frac d p\\prod_{i\\in s} y_i.\n$$",
+    "summary": "At the sharp extra cost all observed sign records on added samples have forced values.",
+    "leanSignature": "theorem endpoint_rigidity (h : Extension P Q) (hp : 0 < frequency P Q)\n    (hd : 0 ≤ d) (ht : IsSampleObservable P T)\n    (hw : Within P T a b) (hv : b - a ≤ 24 - 2 * d)\n    (hb : ∀ y, (∀ i, |y i| ≤ 1) → extraPower P Q (T y) ≤ d ^ 2 / frequency P Q)\n    {s : Finset Site} (hs : s ∈ P.support) (hq : s ∉ Q.support) :\n    ∃ l ∈ decisive, s = l.toFinset ∧ ∀ y : Site → ℝ,\n      (∀ i ∈ s, y i = 1 ∨ y i = -1) → T y s = d * monomial l y / frequency P Q",
+    "formalizationNotes": "Take zero excess in the stability bound. Observability extends the conclusion to arbitrary unobserved values. This determines neither all interior values nor the reports on common samples.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(h :",
+        "label": "Added quartets"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hp :",
+        "label": "Positive extra mass"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hd :",
+        "label": "Nonnegative gain"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(ht :",
+        "label": "Observable report"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hw :",
+        "label": "Uniform bias interval"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hv :",
+        "label": "Width limit"
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hb :",
+        "label": "Sharp second moment"
+      },
+      {
+        "id": "h8",
+        "leanToken": "(hs :",
+        "label": "Possible sample"
+      },
+      {
+        "id": "h9",
+        "leanToken": "(hq :",
+        "label": "Extra sample"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Derumigny and J. Schmidt-Hieber (2023). On Lower Bounds for the Bias-Variance Trade-off. arXiv:2006.00278v4.",
+      "pointer": "Section 2, pp. 4–6, for general bounds with a bias constraint. The criterion here charges only additional observations",
+      "keys": [
+        "derumigny2023",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, identifies the bias from pairs missing in every sample. Here the probability and size of reports on additional samples affect the achievable bias interval."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "equality"
+    ]
+  },
+  {
+    "id": "expdesign-width-parity-projections",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "projections",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.Parity.projections",
+    "title": "Two experiments with identical three-person observations",
+    "citation": "Derived here. For the unbiasedness criterion see Harshaw, Middleton and Sävje (2026), Proposition 1.",
+    "shortRef": "Harshaw et al. (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ParityPanels.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ParityPanels.html#StatLean.ExperimentalDesign.ObservationWidth.Parity.projections",
+    "informal": "Arrange nine people as four inner units, their four leaves and a center. Use probability $12/36$ for the inner four and $4/36$ for each sample consisting of the center and three leaves. Divide the remaining $8/36$ equally among samples taking one unit per arm. Require an even number of leaves in design $P_0$ and an odd number in $P_1$.\n\nLet $I_i$ indicate that person $i$ is selected. For every triple $i,j,k$ write $X=(I_i,I_j,I_k)$. For every real function $f$ of three indicators,\n$$\nE_{P_0} f(X)=E_{P_1} f(X).\n$$",
+    "summary": "Every three inclusion indicators have the same joint distribution under the two designs.",
+    "leanSignature": "theorem projections (i j k : Site) (f : ℝ → ℝ → ℝ → ℝ) :\n    pmfExpect (fixed false) (fun s =>\n      f (inclusionIndicator i s) (inclusionIndicator j s) (inclusionIndicator k s)) =\n    pmfExpect (fixed true) (fun s =>\n      f (inclusionIndicator i s) (inclusionIndicator j s) (inclusionIndicator k s))",
+    "formalizationNotes": "Some arm is unused by the triple. Switching that arm pairs labels of equal mass without changing the three indicators. This includes repeated indices and the center.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "C. Harshaw, J. Middleton and F. Sävje, “Optimized variance estimation under interference and complex experimental designs,” arXiv:2112.01709v3 (2026).",
+      "pointer": "Proposition 1, p. 9. This result goes beyond the question of zero bias",
+      "keys": [
+        "harshaw-middleton-savje2026",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, identifies the bias from pairs that can never be observed together. In the parity construction the two designs also have identical joint laws for every three inclusion indicators."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "inclusion probabilities"
+    ]
+  },
+  {
+    "id": "expdesign-width-parity-chances",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "equal_chances",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.Parity.equal_chances",
+    "title": "Equal selection chances in both parity designs",
+    "citation": "Derived here. For the unbiasedness criterion see Harshaw, Middleton and Sävje (2026), Proposition 1.",
+    "shortRef": "Harshaw et al. (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ParityPanels.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ParityPanels.html#StatLean.ExperimentalDesign.ObservationWidth.Parity.equal_chances",
+    "informal": "Arrange nine people as four inner units, their four leaves and a center. Use probability $12/36$ for the inner four and $4/36$ for each sample consisting of the center and three leaves. Divide the remaining $8/36$ equally among samples taking one unit per arm. Require an even number of leaves in design $P_0$ and an odd number in $P_1$.\n\nIn both designs every unit, including the center, has inclusion probability $4/9$.",
+    "summary": "The center, each inner unit and each leaf have the same chance of selection.",
+    "leanSignature": "theorem equal_chances (b : Bool) (i : Site) : inclusionProb (fixed b) i = 4 / 9",
+    "formalizationNotes": "The even design gives each unit 16 of the 36 units of mass. The matching indicator distributions give the same result for the odd design.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "C. Harshaw, J. Middleton and F. Sävje, “Optimized variance estimation under interference and complex experimental designs,” arXiv:2112.01709v3 (2026).",
+      "pointer": "Proposition 1, p. 9. This result goes beyond the question of zero bias",
+      "keys": [
+        "harshaw-middleton-savje2026",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, identifies the bias from pairs that can never be observed together. In the parity construction the two designs also have identical joint laws for every three inclusion indicators."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "inclusion probabilities"
+    ]
+  },
+  {
+    "id": "expdesign-width-parity-designs",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "different_widths",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.Parity.different_widths",
+    "title": "Four-person samples separate the bias widths",
+    "citation": "Derived here. For the unbiasedness criterion see Harshaw, Middleton and Sävje (2026), Proposition 1.",
+    "shortRef": "Harshaw et al. (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ParityPanels.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ParityPanels.html#StatLean.ExperimentalDesign.ObservationWidth.Parity.different_widths",
+    "informal": "Arrange nine people as four inner units, their four leaves and a center. Use probability $12/36$ for the inner four and $4/36$ for each sample consisting of the center and three leaves. Divide the remaining $8/36$ equally among samples taking one unit per arm. Require an even number of leaves in design $P_0$ and an odd number in $P_1$.\n\nFor a finite survey design, a report uses just the sample and its responses. Its bias is its expectation minus the design variance of the Horvitz–Thompson total. A single interval must contain every bias for responses in $[-1,1]$. Its location is free.\n\nThe least width is $24$ under $P_0$ and $22$ under $P_1$. Both sample four people and give every triple of inclusion indicators the same distribution.",
+    "summary": "Two surveys with equal sampling fractions and identical three-person inclusion laws require different bias widths.",
+    "leanSignature": "theorem different_widths :\n    IsLeast (widths (fixed false)) 24 ∧ IsLeast (widths (fixed true)) 22",
+    "formalizationNotes": "Pair probabilities, hence the entire target variance function, coincide. The even design misses every decisive quartet and the odd design includes all eight.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "C. Harshaw, J. Middleton and F. Sävje, “Optimized variance estimation under interference and complex experimental designs,” arXiv:2112.01709v3 (2026).",
+      "pointer": "Proposition 1, p. 9. This result goes beyond the question of zero bias",
+      "keys": [
+        "harshaw-middleton-savje2026",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, identifies the bias from pairs that can never be observed together. In the parity construction the two designs also have identical joint laws for every three inclusion indicators."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "counterexample"
+    ]
+  },
+  {
+    "id": "expdesign-width-parity-size",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "size_mixture",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.Parity.size_mixture",
+    "title": "Mixing the experiments keeps the sample size fixed",
+    "citation": "Derived here. For the unbiasedness criterion see Harshaw, Middleton and Sävje (2026), Proposition 1.",
+    "shortRef": "Harshaw et al. (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ParityPanels.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ParityPanels.html#StatLean.ExperimentalDesign.ObservationWidth.Parity.size_mixture",
+    "informal": "Mix the <a href=\"#/result/expdesign-width-parity-projections\">even and odd designs</a> with respective probabilities $1-t,t$, where $0\\le t<1$. Only the people selected and their responses are observed.\n\nEvery possible sample of the mixture has exactly four distinct people, including at $t=0$.",
+    "summary": "Randomizing the design does not randomize the sample size.",
+    "leanSignature": "theorem size_mixture : HasSampleSize (mixture t) 4",
+    "formalizationNotes": "The probability mass is assigned to subsets. Equal samples from different labels or components are combined.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "C. Harshaw, J. Middleton and F. Sävje, “Optimized variance estimation under interference and complex experimental designs,” arXiv:2112.01709v3 (2026).",
+      "pointer": "Proposition 1, p. 9. This result goes beyond the question of zero bias",
+      "keys": [
+        "harshaw-middleton-savje2026",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, identifies the bias from pairs that can never be observed together. In the parity construction the two designs also have identical joint laws for every three inclusion indicators."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "fixed sample size"
+    ]
+  },
+  {
+    "id": "expdesign-width-parity-laws",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "same_projections",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.Parity.same_projections",
+    "title": "A family with constant three-person inclusion laws",
+    "citation": "Derived here. For the unbiasedness criterion see Harshaw, Middleton and Sävje (2026), Proposition 1.",
+    "shortRef": "Harshaw et al. (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ParityPanels.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ParityPanels.html#StatLean.ExperimentalDesign.ObservationWidth.Parity.same_projections",
+    "informal": "Mix the <a href=\"#/result/expdesign-width-parity-projections\">even and odd designs</a> with respective probabilities $1-t,t$, where $0\\le t<1$. Only the people selected and their responses are observed.\n\nFor any three people let $I$ denote their vector of inclusion indicators. For every function $f$ of this vector,\n$$\nE_t f(I)=E_0 f(I).\n$$\nIn particular, single and joint pair inclusion probabilities are constant along the family.",
+    "summary": "The amount of information available from quartets changes while the laws of all triples stay fixed.",
+    "leanSignature": "theorem same_projections (i j k : Site) (f : ℝ → ℝ → ℝ → ℝ) :\n    pmfExpect (mixture t) (fun s =>\n      f (inclusionIndicator i s) (inclusionIndicator j s) (inclusionIndicator k s)) =\n    pmfExpect (fixed false) (fun s =>\n      f (inclusionIndicator i s) (inclusionIndicator j s) (inclusionIndicator k s))",
+    "formalizationNotes": "Expand the mixture expectation and apply the exact matching result for the two component distributions.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "C. Harshaw, J. Middleton and F. Sävje, “Optimized variance estimation under interference and complex experimental designs,” arXiv:2112.01709v3 (2026).",
+      "pointer": "Proposition 1, p. 9. This result goes beyond the question of zero bias",
+      "keys": [
+        "harshaw-middleton-savje2026",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, identifies the bias from pairs that can never be observed together. In the parity construction the two designs also have identical joint laws for every three inclusion indicators."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "inclusion probabilities"
+    ]
+  },
+  {
+    "id": "expdesign-width-parity-mass",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "mass_extra",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.Parity.mass_extra",
+    "title": "How often can a decisive quartet be observed?",
+    "citation": "Panel cost derived here. Compare Derumigny and Schmidt-Hieber (2023), Section 2 for variance under a bias constraint.",
+    "shortRef": "Derumigny and Schmidt-Hieber (2023)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ParityPanels.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ParityPanels.html#StatLean.ExperimentalDesign.ObservationWidth.Parity.mass_extra",
+    "informal": "Mix the <a href=\"#/result/expdesign-width-parity-projections\">even and odd designs</a> with respective probabilities $1-t,t$, where $0\\le t<1$. Only the people selected and their responses are observed.\n\nLet $E$ be the event that the sample could not have come from the even design. Its probability is\n$$\nP_t(E)=2t/9.\n$$",
+    "summary": "Only the eight odd panels contribute to the extra probability.",
+    "leanSignature": "theorem mass_extra : frequency (mixture t) (fixed false) = 2 * t.val / 9",
+    "formalizationNotes": "Each such sample has probability t/36 in the mixture. Common observations remain possible for every allowed value of t.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Derumigny and J. Schmidt-Hieber (2023). On Lower Bounds for the Bias-Variance Trade-off. arXiv:2006.00278v4.",
+      "pointer": "Section 2, pp. 4–6, for general bounds with a bias constraint. The criterion here charges only additional observations",
+      "keys": [
+        "derumigny2023",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, identifies the bias from pairs that can never be observed together. In the parity construction the two designs also have identical joint laws for every three inclusion indicators."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "mixture"
+    ]
+  },
+  {
+    "id": "expdesign-width-parity-cap",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "mixture_cap",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture_cap",
+    "title": "An exact trade-off between report size and bias",
+    "citation": "Panel cost derived here. Compare Derumigny and Schmidt-Hieber (2023), Section 2 for variance under a bias constraint.",
+    "shortRef": "Derumigny and Schmidt-Hieber (2023)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ParityPanels.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ParityPanels.html#StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture_cap",
+    "informal": "Mix the <a href=\"#/result/expdesign-width-parity-projections\">even and odd designs</a> with respective probabilities $1-t,t$, where $0\\le t<1$. Only the people selected and their responses are observed. An extra sample is one that the even design alone cannot draw. The target is the design variance of the Horvitz–Thompson total. One interval must cover the biases for all responses in $[-1,1]^9$.\n\nIf the absolute value of the report on every extra sample is capped at <span data-link=\"h1\">$M\\ge0$</span>, the smallest attainable width is\n$$\n\\max\\{22,24-4tM/9\\}.\n$$",
+    "summary": "At a fixed cap the attainable improvement grows linearly with the mixing probability until the width reaches 22.",
+    "leanSignature": "theorem mixture_cap {M : ℝ} (hm : 0 ≤ M) :\n    IsLeast (cappedWidths (mixture t) (fixed false) M)\n      (max 22 (24 - 2 * (2 * t.val / 9 * M)))",
+    "formalizationNotes": "Apply the general cap calculation with extra probability 2t/9. The bound applies to the full value on those samples.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hm :",
+        "label": "Nonnegative cap"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Derumigny and J. Schmidt-Hieber (2023). On Lower Bounds for the Bias-Variance Trade-off. arXiv:2006.00278v4.",
+      "pointer": "Section 2, pp. 4–6, for general bounds with a bias constraint. The criterion here charges only additional observations",
+      "keys": [
+        "derumigny2023",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, identifies the bias from pairs that can never be observed together. In the parity construction the two designs also have identical joint laws for every three inclusion indicators."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "mixture"
+    ]
+  },
+  {
+    "id": "expdesign-width-parity-power",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "mixture_power",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture_power",
+    "title": "Exact cost of a two-sided bias allowance",
+    "citation": "Panel cost derived here. Compare Derumigny and Schmidt-Hieber (2023), Section 2 for variance under a bias constraint.",
+    "shortRef": "Derumigny and Schmidt-Hieber (2023)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ParityPanels.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ParityPanels.html#StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture_power",
+    "informal": "Mix the <a href=\"#/result/expdesign-width-parity-projections\">even and odd designs</a> with respective probabilities $1-t,t$, where $0\\le t<1$. Only the people selected and their responses are observed. An extra sample is one that the even design alone cannot draw. The target is the design variance of the Horvitz–Thompson total. One interval must cover the biases for all responses in $[-1,1]^9$.\n\nAssume <span data-link=\"h1\">$t>0$</span>, fix <span data-link=\"h2\">$d\\ge0$</span> with <span data-link=\"h3\">$d\\le1$</span>, and require width at most $24-2d$. The sharp bound for the extra second moment is attained. Writing $E$ for an extra sample, it is\n$$\n\\min_T\\sup_y E_t[T^2 1_E]=\\frac{9d^2}{2t}.\n$$",
+    "summary": "Reducing the width by a fixed positive amount costs a second moment that grows like the reciprocal of the mixing probability.",
+    "leanSignature": "theorem mixture_power (ht : 0 < t.val) {d : ℝ} (hd : 0 ≤ d) (hu : d ≤ 1) :\n    IsLeast (powerBudgets (mixture t) (fixed false) d) (9 * d ^ 2 / (2 * t.val))",
+    "formalizationNotes": "The threshold is attained. A separate result bounds the variance of the full report.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(ht :",
+        "label": "Positive mixing"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hd :",
+        "label": "Nonnegative gain"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hu :",
+        "label": "Maximum gain"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Derumigny and J. Schmidt-Hieber (2023). On Lower Bounds for the Bias-Variance Trade-off. arXiv:2006.00278v4.",
+      "pointer": "Section 2, pp. 4–6, for general bounds with a bias constraint. The criterion here charges only additional observations",
+      "keys": [
+        "derumigny2023",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, identifies the bias from pairs that can never be observed together. In the parity construction the two designs also have identical joint laws for every three inclusion indicators."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "mixture"
+    ]
+  },
+  {
+    "id": "expdesign-width-record-variance",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "variance_at_record",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.variance_at_record",
+    "title": "Variance required by a value on one record",
+    "citation": "Finite observation argument related to the total variation bound in Derumigny and Schmidt-Hieber (2023), Lemma 2.1.",
+    "shortRef": "Derumigny and Schmidt-Hieber (2023)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/VarianceContrasts.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/VarianceContrasts.html#StatLean.ExperimentalDesign.ObservationWidth.variance_at_record",
+    "informal": "Let $f$ be a statistic on a finite experiment. Suppose <span data-link=\"h1\">a record $s$ has probability $w$</span> with <span data-link=\"h2\">$w<1$</span>. Then\n$$\n\\frac{w}{1-w}(f(s)-E f)^2\\le \\operatorname{Var}(f).\n$$",
+    "summary": "A known value on a common record forces variation elsewhere when it differs from the mean.",
+    "leanSignature": "theorem variance_at_record (hw : (D s).toReal = w) (hw1 : w < 1) (f : Ω → ℝ) :\n    w / (1 - w) * (f s - pmfExpect D f) ^ 2 ≤ pmfVar D f",
+    "formalizationNotes": "Center the statistic at the mean of the other records and retain just the contribution of the specified record. This calculation allows w equal to zero.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hw :",
+        "label": "Record mass"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hw1 :",
+        "label": "Nondeterministic record"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Derumigny and J. Schmidt-Hieber (2023). On Lower Bounds for the Bias-Variance Trade-off. arXiv:2006.00278v4.",
+      "pointer": "Lemma 2.1, equation (1), p. 4. Finite comparison using a common part of the two laws",
+      "keys": [
+        "derumigny2023"
+      ]
+    },
+    "keywords": [
+      "variance",
+      "finite distribution"
+    ]
+  },
+  {
+    "id": "expdesign-width-paired-variance",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "paired_variance",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.paired_variance",
+    "title": "Combining a signed contrast with a common observation",
+    "citation": "Finite observation argument related to the total variation bound in Derumigny and Schmidt-Hieber (2023), Lemma 2.1.",
+    "shortRef": "Derumigny and Schmidt-Hieber (2023)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/VarianceContrasts.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/VarianceContrasts.html#StatLean.ExperimentalDesign.ObservationWidth.paired_variance",
+    "informal": "A finite experiment has <span data-link=\"h1\">a record $s$ of probability $w$</span> with <span data-link=\"h2\">$w<1$</span>. Take $m$ pairs of reports $f_i,g_i$ with signed directions $H_i,K_i$. Each <span data-link=\"h3\">$f_i$ has variance at most $B$, and $H_i$ is centered, vanishes at $s$ and has second moment $p$</span>. Assume <span data-link=\"h4\">the same for $g_i,K_i$</span>, with <span data-link=\"h5\">$p>0$</span>.\n\nSuppose <span data-link=\"h6\">$f_i(s)=g_i(s)$</span> and <span data-link=\"h7\">$q_i\\le(Ef_i-Eg_i)^2$</span>. Let <span data-link=\"h8\">$d\\ge0$</span> and assume <span data-link=\"h9\">$\\sum_i E(H_i f_i+K_i g_i)\\ge2md$</span>. Then\n$$\nmB\\ge m\\,d^2/p+\\frac{w\\sum_i q_i}{4(1-w)}.\n$$",
+    "summary": "After accounting for one shared signed component there is still a variance cost for separating the means.",
+    "leanSignature": "theorem paired_variance (hw : (D s).toReal = w) (hw1 : w < 1)\n    (hp : 0 < p) (hd : 0 ≤ d) (l : List A) (f g H K : A → Ω → ℝ) (q : A → ℝ)\n    (hf : ∀ i ∈ l, RecordBound D s p B (f i) (H i))\n    (hg : ∀ i ∈ l, RecordBound D s p B (g i) (K i))\n    (hs : ∀ i ∈ l, f i s = g i s)\n    (hq : ∀ i ∈ l, q i ≤ (pmfExpect D (f i) - pmfExpect D (g i)) ^ 2)\n    (hc : 2 * l.length * d ≤\n      (l.map (fun i => signedMoment D (H i) (f i) + signedMoment D (K i) (g i))).sum) :\n    l.length * (d ^ 2 / p) + w / (1 - w) * (l.map q).sum / 4 ≤ l.length * B",
+    "formalizationNotes": "Subtract d/p times each direction. Bound the residual variance at the common observation and sum over the list. No independence is required between reports.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hw :",
+        "label": "Record mass"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hw1 :",
+        "label": "Mass below one"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hf :",
+        "label": "First reports"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hg :",
+        "label": "Second reports"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hp :",
+        "label": "Positive moment"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hs :",
+        "label": "Common observations"
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hq :",
+        "label": "Gaps of means"
+      },
+      {
+        "id": "h8",
+        "leanToken": "(hd :",
+        "label": "Nonnegative score"
+      },
+      {
+        "id": "h9",
+        "leanToken": "(hc :",
+        "label": "Aggregate score"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Derumigny and J. Schmidt-Hieber (2023). On Lower Bounds for the Bias-Variance Trade-off. arXiv:2006.00278v4.",
+      "pointer": "Lemma 2.1, equation (1), p. 4. Finite comparison using a common part of the two laws",
+      "keys": [
+        "derumigny2023"
+      ]
+    },
+    "keywords": [
+      "projection",
+      "contrast"
+    ]
+  },
+  {
+    "id": "expdesign-width-event-variance",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "variance_from_event",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.variance_from_event",
+    "title": "Variance of a statistic supported on an event",
+    "citation": "Finite observation argument related to the total variation bound in Derumigny and Schmidt-Hieber (2023), Lemma 2.1.",
+    "shortRef": "Derumigny and Schmidt-Hieber (2023)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/VarianceContrasts.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/VarianceContrasts.html#StatLean.ExperimentalDesign.ObservationWidth.variance_from_event",
+    "informal": "In a finite experiment let <span data-link=\"h1\">$J$ take only the values zero and one</span> with <span data-link=\"h2\">$EJ=r$</span> and <span data-link=\"h3\">$r>0$</span>. Suppose <span data-link=\"h4\">$f$ vanishes on possible records where $J=0$</span>. Then\n$$\n(1-r)(E f)^2\\le r\\operatorname{Var}(f).\n$$",
+    "summary": "If a statistic can be nonzero only rarely, it needs variance to sustain a nonzero mean.",
+    "leanSignature": "theorem variance_from_event (J f : Ω → ℝ)\n    (hj : ∀ s, J s = 0 ∨ J s = 1) (hJ : pmfExpect D J = r) (hr : 0 < r)\n    (hf : ∀ s ∈ D.support, J s = 0 → f s = 0) :\n    (1 - r) * pmfExpect D f ^ 2 ≤ r * pmfVar D f",
+    "formalizationNotes": "Apply Cauchy–Schwarz to f and the event indicator. The inequality includes the event of probability one.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hj :",
+        "label": "Event indicator"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hJ :",
+        "label": "Event mass"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hr :",
+        "label": "Positive probability"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hf :",
+        "label": "Event support"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Derumigny and J. Schmidt-Hieber (2023). On Lower Bounds for the Bias-Variance Trade-off. arXiv:2006.00278v4.",
+      "pointer": "Lemma 2.1, equation (1), p. 4. Finite comparison using a common part of the two laws",
+      "keys": [
+        "derumigny2023"
+      ]
+    },
+    "keywords": [
+      "bias width",
+      "Cauchy-Schwarz"
+    ]
+  },
+  {
+    "id": "expdesign-width-four-reports",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "rectangle_variance",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.rectangle_variance",
+    "title": "A four-population contrast for variance under bias limits",
+    "citation": "Finite observation argument related to the total variation bound in Derumigny and Schmidt-Hieber (2023), Lemma 2.1.",
+    "shortRef": "Derumigny and Schmidt-Hieber (2023)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/VarianceContrasts.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/VarianceContrasts.html#StatLean.ExperimentalDesign.ObservationWidth.rectangle_variance",
+    "informal": "Let <span data-link=\"h1\">$J$ be an indicator</span> with <span data-link=\"h2\">$EJ=r$</span>, <span data-link=\"h3\">$r>0$</span>. Suppose <span data-link=\"h4\">$f+g=h+k$ on possible records with $J=0$</span>. For targets $F,G,H,K$, assume the biases <span data-link=\"h5\">$Ef-F$</span>, <span data-link=\"h6\">$Eg-G$</span>, <span data-link=\"h7\">$Eh-H$</span> and <span data-link=\"h8\">$Ek-K$</span> all lie in $[a,b]$. The variances of <span data-link=\"h9\">$f$</span>, <span data-link=\"h10\">$g$</span>, <span data-link=\"h11\">$h$</span> and <span data-link=\"h12\">$k$</span> are at most $B$.\n\nPut $L=(F+G-H-K)/4$. If <span data-link=\"h13\">$d\\ge 0$</span> and <span data-link=\"h14\">$d\\le L-(b-a)/2$</span>, then\n$$\n(1-r)d^2\\le rB.\n$$",
+    "summary": "Four target values impose a variance lower bound through the chance of distinguishing two pairs of reports.",
+    "leanSignature": "theorem rectangle_variance (J f g h k : Ω → ℝ) {a b F G H K : ℝ}\n    (hj : ∀ s, J s = 0 ∨ J s = 1) (hJ : pmfExpect D J = r) (hr : 0 < r)\n    (hs : ∀ s ∈ D.support, J s = 0 → f s + g s = h s + k s)\n    (hf : pmfExpect D f - F ∈ Set.Icc a b) (hg : pmfExpect D g - G ∈ Set.Icc a b)\n    (hh : pmfExpect D h - H ∈ Set.Icc a b) (hk : pmfExpect D k - K ∈ Set.Icc a b)\n    (vf : pmfVar D f ≤ B) (vg : pmfVar D g ≤ B) (vh : pmfVar D h ≤ B) (vk : pmfVar D k ≤ B)\n    (hd : 0 ≤ d) (hl : d ≤ (F + G - H - K) / 4 - (b - a) / 2) :\n    (1 - r) * d ^ 2 ≤ r * B",
+    "formalizationNotes": "The alternating sum divided by four vanishes off the event. The common bias interval bounds the loss in its mean and convexity bounds its variance.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hj :",
+        "label": "Event indicator"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hJ :",
+        "label": "Event mass"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hr :",
+        "label": "Positive probability"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hs :",
+        "label": "Common sum"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hf :",
+        "label": "First bias"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hg :",
+        "label": "Second bias"
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hh :",
+        "label": "Third bias"
+      },
+      {
+        "id": "h8",
+        "leanToken": "(hk :",
+        "label": "Fourth bias"
+      },
+      {
+        "id": "h9",
+        "leanToken": "(vf :",
+        "label": "First variance"
+      },
+      {
+        "id": "h10",
+        "leanToken": "(vg :",
+        "label": "Second variance"
+      },
+      {
+        "id": "h11",
+        "leanToken": "(vh :",
+        "label": "Third variance"
+      },
+      {
+        "id": "h12",
+        "leanToken": "(vk :",
+        "label": "Fourth variance"
+      },
+      {
+        "id": "h13",
+        "leanToken": "(hd :",
+        "label": "Nonnegative gap"
+      },
+      {
+        "id": "h14",
+        "leanToken": "(hl :",
+        "label": "Adjusted gap"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Derumigny and J. Schmidt-Hieber (2023). On Lower Bounds for the Bias-Variance Trade-off. arXiv:2006.00278v4.",
+      "pointer": "Lemma 2.1, equation (1), p. 4. Finite comparison using a common part of the two laws",
+      "keys": [
+        "derumigny2023"
+      ]
+    },
+    "keywords": [
+      "contrast",
+      "bias variance"
+    ]
+  },
+  {
+    "id": "expdesign-width-sign-tables",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "signed_table_bound",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.signed_table_bound",
+    "title": "Moving the sign contrast to a new list of populations",
+    "citation": "Nine-person design calculation. See Derumigny and Schmidt-Hieber (2023), Lemma 2.1 for the two-law comparison.",
+    "shortRef": "Derumigny and Schmidt-Hieber (2023)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ReportVariance.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ReportVariance.html#StatLean.ExperimentalDesign.ObservationWidth.signed_table_bound",
+    "informal": "Use the <a href=\"#/result/expdesign-width-four-arms\">nine-person tree</a>. Assume <span data-link=\"h1\">both designs have exactly its eight missing pairs. The base design $Q$ sees no decisive quartet. Design $P$ retains every possible $Q$ sample, and each extra sample contains a decisive quartet</span>. Let $E$ denote an extra sample.\n\nLet <span data-link=\"h2\">$T$ use only observed responses and sample labels</span>. Its <span data-link=\"h3\">bias for the Horvitz–Thompson variance target lies in $[a,b]$ on the unit box</span>, with <span data-link=\"h4\">$b-a\\le24-2d$</span>. Take a list of pairs of integer populations. On <span data-link=\"h5\">each decisive quartet its pooled records are a permutation of five copies of the reference records</span>, so each sign pattern occurs five times.\n\nWrite $H_x(s)=1_E(s)\\prod_{i\\in s}x_i$. Summing over the populations in the list, with multiplicity,\n$$\n\\sum_x E_P[H_x T(x,s)]\\ge80d.\n$$",
+    "summary": "The signed lower bound depends only on the record counts at the decisive quartets.",
+    "leanSignature": "theorem signed_table_bound (h : Extension P Q) (ht : IsSampleObservable P T)\n    {a b d : ℝ} (hb : Within P T a b) (hw : b - a ≤ 24 - 2 * d)\n    (he : ∀ r ∈ decisive, List.Perm (profiles r l) (fiveCopies (profiles r anchors))) :\n    80 * d ≤ (l.map (fun z => signedMoment P (contrastSign Q z.1) (T (response z.1)) +\n      signedMoment P (contrastSign Q z.2) (T (response z.2)))).sum",
+    "formalizationNotes": "The reference records come from two lists with opposite signs on each decisive product. Observability permits a different permutation at each quartet.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(h :",
+        "label": "Added quartets"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Observable report"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hb :",
+        "label": "Uniform interval"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hw :",
+        "label": "Width limit"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(he :",
+        "label": "Matching records"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Derumigny and J. Schmidt-Hieber (2023). On Lower Bounds for the Bias-Variance Trade-off. arXiv:2006.00278v4.",
+      "pointer": "Lemma 2.1, equation (1), p. 4, gives the two-law inequality. The particular sign tables and bounds are derived here",
+      "keys": [
+        "derumigny2023",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, identifies a source of bias when pairs have zero joint inclusion probability. The signed sum here tests the correction supplied by observations of four responses."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "sign projection"
+    ]
+  },
+  {
+    "id": "expdesign-width-full-variance",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "mixture_report_variance",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture_report_variance",
+    "title": "A positive variance cost beyond the rare samples",
+    "citation": "Nine-person design calculation. See Derumigny and Schmidt-Hieber (2023), Lemma 2.1 for the two-law comparison.",
+    "shortRef": "Derumigny and Schmidt-Hieber (2023)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ReportVariance.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ReportVariance.html#StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture_report_variance",
+    "informal": "Mix the <a href=\"#/result/expdesign-width-parity-projections\">even and odd designs</a> with respective probabilities $1-t,t$, where $0\\le t<1$. Only the people selected and their responses are observed. Assume <span data-link=\"h1\">$t>0$</span>. Fix <span data-link=\"h2\">$d\\ge0$</span> with <span data-link=\"h3\">$d\\le1$</span>. For <span data-link=\"h4\">a report $T$ based on these observations</span>, assume throughout $[-1,1]^9$ that <span data-link=\"h5\">its bias for the variance of the Horvitz–Thompson total lies in $[a,b]$</span>, <span data-link=\"h6\">$b-a\\le24-2d$</span>, and <span data-link=\"h7\">the design variance of $T$ is at most $B$</span>.\n\nLet $p=2t/9$, $u=69/4+2d$ and $v=49/4+2d$. The variance bound must satisfy\n$$\nB\\ge \\frac{d^2}p +\\frac{13-t}{23+t}\\,\\frac{u^2+v^2}{20}.\n$$",
+    "summary": "The full variance has a positive lower bound left over after paying for the rare signed contrast.",
+    "leanSignature": "theorem mixture_report_variance (ht0 : 0 < t.val) (hd : 0 ≤ d) (hu : d ≤ 1)\n    (ht : IsSampleObservable (mixture t) T)\n    (hb : Within (mixture t) T a b) (hw : b - a ≤ 24 - 2 * d)\n    (hB : ∀ y, (∀ i, |y i| ≤ 1) → pmfVar (mixture t) (T y) ≤ B) :\n    d ^ 2 / (2 * t.val / 9) + (13 - t.val) / (23 + t.val) *\n      ((69 / 4 + 2 * d) ^ 2 + (49 / 4 + 2 * d) ^ 2) / 20 ≤ B",
+    "formalizationNotes": "Forty pairs of sign populations give the required record counts. Each pair shares its observation on the four inner units. The common record has probability (13−t)/36.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(ht0 :",
+        "label": "Positive mixing"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hd :",
+        "label": "Nonnegative gain"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hu :",
+        "label": "Maximum gain"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(ht :",
+        "label": "Observable report"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hb :",
+        "label": "Common bias interval"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hw :",
+        "label": "Width limit"
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hB :",
+        "label": "Variance bound"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Derumigny and J. Schmidt-Hieber (2023). On Lower Bounds for the Bias-Variance Trade-off. arXiv:2006.00278v4.",
+      "pointer": "Lemma 2.1, equation (1), p. 4, gives the two-law inequality. The particular sign tables and bounds are derived here",
+      "keys": [
+        "derumigny2023",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, identifies a source of bias when pairs have zero joint inclusion probability. The variance bounded here is the sampling variance of the report itself."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "lower bound"
+    ]
+  },
+  {
+    "id": "expdesign-width-minimal-bias-variance",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "minimum_width_variance",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.Parity.minimum_width_variance",
+    "title": "Variance at the smallest bias width",
+    "citation": "Nine-person design calculation. See Derumigny and Schmidt-Hieber (2023), Lemma 2.1 for the two-law comparison.",
+    "shortRef": "Derumigny and Schmidt-Hieber (2023)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ReportVariance.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ReportVariance.html#StatLean.ExperimentalDesign.ObservationWidth.Parity.minimum_width_variance",
+    "informal": "Mix the <a href=\"#/result/expdesign-width-parity-projections\">even and odd designs</a> with respective probabilities $1-t,t$, where $0\\le t<1$. Only the people selected and their responses are observed. Suppose <span data-link=\"h1\">$t>0$</span>. For <span data-link=\"h2\">a report $T$ based on these observations</span>, assume throughout $[-1,1]^9$ that <span data-link=\"h3\">its bias for the variance of the Horvitz–Thompson total lies in $[a,b]$</span>, <span data-link=\"h4\">$b-a\\le22$</span>, and <span data-link=\"h5\">the design variance of $T$ is at most $B$</span>.\n\nThen\n$$\nB\\ge\\frac{9}{2t}+\\frac{13-t}{23+t}\\,\\frac{4589}{160}.\n$$",
+    "summary": "At width 22 the variance exceeds the minimum extra second moment by a strictly positive amount.",
+    "leanSignature": "theorem minimum_width_variance (ht0 : 0 < t.val) (ht : IsSampleObservable (mixture t) T)\n    (hb : Within (mixture t) T a b) (hw : b - a ≤ 22)\n    (hB : ∀ y, (∀ i, |y i| ≤ 1) → pmfVar (mixture t) (T y) ≤ B) :\n    1 / (2 * t.val / 9) + (13 - t.val) / (23 + t.val) * (4589 / 160) ≤ B",
+    "formalizationNotes": "Substitute a gain of two units of width in the paired comparison. The conclusion is a lower bound on the full report variance. Equality is open here.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(ht0 :",
+        "label": "Positive mixing"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Observable report"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hb :",
+        "label": "Common bias interval"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hw :",
+        "label": "Width limit"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hB :",
+        "label": "Variance bound"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Derumigny and J. Schmidt-Hieber (2023). On Lower Bounds for the Bias-Variance Trade-off. arXiv:2006.00278v4.",
+      "pointer": "Lemma 2.1, equation (1), p. 4, gives the two-law inequality. The particular sign tables and bounds are derived here",
+      "keys": [
+        "derumigny2023",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, identifies a source of bias when pairs have zero joint inclusion probability. The variance bounded here is the sampling variance of the report itself."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "lower bound"
+    ]
+  },
+  {
+    "id": "expdesign-width-variance-interaction",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "mixture_interaction",
+    "fullName": "StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture_interaction",
+    "title": "A second lower bound from four sign populations",
+    "citation": "Nine-person design calculation. See Derumigny and Schmidt-Hieber (2023), Lemma 2.1 for the two-law comparison.",
+    "shortRef": "Derumigny and Schmidt-Hieber (2023)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ReportVariance.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ReportVariance.html#StatLean.ExperimentalDesign.ObservationWidth.Parity.mixture_interaction",
+    "informal": "Mix the <a href=\"#/result/expdesign-width-parity-projections\">even and odd designs</a> with respective probabilities $1-t,t$, where $0\\le t<1$. Only the people selected and their responses are observed. Let <span data-link=\"h1\">$d\\ge0$</span>. For <span data-link=\"h2\">a report $T$ based on these observations</span>, assume throughout $[-1,1]^9$ that <span data-link=\"h3\">its bias for the variance of the Horvitz–Thompson total lies in $[a,b]$</span>, <span data-link=\"h4\">$b-a\\le24-2d$</span>, and <span data-link=\"h5\">the design variance of $T$ is at most $B$</span>.\n\nPut $L=85/4+d$. For the full variance,\n$$\n(15-t)L^2\\le (3+t)B.\n$$\nThis bound also applies at $t=0$.",
+    "summary": "Distinguishing inner from outer responses forces variance even in the absence of the rare panels.",
+    "leanSignature": "theorem mixture_interaction {T : (Site → ℝ) → Finset Site → ℝ} {a b d B : ℝ}\n    (hd : 0 ≤ d) (ht : IsSampleObservable (mixture t) T)\n    (hb : Within (mixture t) T a b) (hw : b - a ≤ 24 - 2 * d)\n    (hB : ∀ y, (∀ i, |y i| ≤ 1) → pmfVar (mixture t) (T y) ≤ B) :\n    (15 - t.val) * (85 / 4 + d) ^ 2 ≤ (3 + t.val) * B",
+    "formalizationNotes": "Use populations constant on each side of the partition. Only samples meeting both sides can distinguish the two diagonal sums. The chance of such a sample is (3+t)/18.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hd :",
+        "label": "Nonnegative gain"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Observable report"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hb :",
+        "label": "Common bias interval"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hw :",
+        "label": "Width limit"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hB :",
+        "label": "Variance bound"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Derumigny and J. Schmidt-Hieber (2023). On Lower Bounds for the Bias-Variance Trade-off. arXiv:2006.00278v4.",
+      "pointer": "Lemma 2.1, equation (1), p. 4, gives the two-law inequality. The particular sign tables and bounds are derived here",
+      "keys": [
+        "derumigny2023",
+        "aronow-samii2013"
+      ],
+      "biblio": "Aronow and Samii (2013), Section 2, Proposition 1, identifies a source of bias when pairs have zero joint inclusion probability. The variance bounded here is the sampling variance of the report itself."
+    },
+    "keywords": [
+      "Horvitz-Thompson",
+      "variance estimation",
+      "lower bound"
+    ]
+  },
+  {
     "id": "expdesign-stratified-mean-unbiased",
     "category": "expdesign",
     "kind": "theorem",
