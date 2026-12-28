@@ -33640,6 +33640,1901 @@
     ]
   },
   {
+    "id": "expdesign-bounded-root-remainder",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "mean_root_remainder",
+    "fullName": "StatLean.ExperimentalDesign.RootRisk.mean_root_remainder",
+    "title": "An exact remainder in the root risk bound",
+    "citation": "Contributor derivation. Background on unbiased risk bounds in Aronow and Lopatto (2026), Theorem 1.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/RootBudget.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/RootBudget.html#StatLean.ExperimentalDesign.RootRisk.mean_root_remainder",
+    "informal": "Estimate a finite population total from a sample drawn under a fixed design. Assume <span data-link=\"h1\">each person can be observed</span> and <span data-link=\"h2\">all response radii are nonnegative</span>. At a sign vertex $x$ of this box, let $H_x$ be the centered Horvitz–Thompson report, $S_x$ the total and $h_x$ the root mean squared error of the centered report. Write $A$ for the uniform average of $h_x$ and $L$ for the average of $h_x^2$.\n\nLet <span data-link=\"h3\">$T$ use just the observed responses and be unbiased on the box</span>. Denote its design risk at $x$ by $R_x$. Take <span data-link=\"h4\">$tA=L$</span>. For $h_x>0$, put $F_x=S_x+(t/h_x)(H_x-S_x)$. Use $F_x=S_x$ otherwise. With a bar for the uniform vertex average and $E$ for design expectation,\n$$\n\\overline{h_x E(T_x-F_x)^2}=\\overline{h_x R_x}-t^2A .\n$$",
+    "summary": "A weighted mean squared distance measures the slack in the risk inequality.",
+    "leanSignature": "theorem mean_root_remainder (D : SamplingDesign U) (c r : U → ℝ)\n    (T : (U → ℝ) → Finset U → ℝ) (hp : ∀ i, 0 < inclusionProb D i)\n    (hr : ∀ i, 0 ≤ r i) (hT : IsUnbiasedSurveyTotal D c r T)\n    {t : ℝ} (he : t * surveyRootMean D c r = surveyRiskFloor D r) :\n    pmfExpect (PMF.uniform (U → Bool)) (alignmentLoss D c r T t) =\n      pmfExpect (PMF.uniform (U → Bool)) (fun x =>\n        vertexRoot D c r x * surveyRisk D T (surveyVertex c r x)) -\n      t ^ 2 * surveyRootMean D c r",
+    "formalizationNotes": "Sign labels receive equal weight even if zero radii produce duplicate populations. The identity uses no division by the average root.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hp :",
+        "label": "Inclusion"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hr :",
+        "label": "Box"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hT :",
+        "label": "Unbiased report"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(he :",
+        "label": "Scale"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorem 1, p. 3. We study the remainder in a related bound for a fixed design",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "unbiased estimation",
+      "Horvitz-Thompson",
+      "risk decomposition"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-root-alignment",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "vertex_alignment",
+    "fullName": "StatLean.ExperimentalDesign.RootRisk.vertex_alignment",
+    "title": "What equality forces on each observation",
+    "citation": "Contributor derivation. Background on unbiased risk bounds in Aronow and Lopatto (2026), Theorem 1.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/RootBudget.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/RootBudget.html#StatLean.ExperimentalDesign.RootRisk.vertex_alignment",
+    "informal": "Estimate a finite population total from a sample drawn under a fixed design. Assume <span data-link=\"h1\">each person can be observed</span> and <span data-link=\"h2\">all response radii are nonnegative</span>. At a sign vertex $x$ of this box, let $H_x$ be the centered Horvitz–Thompson report, $S_x$ the total and $h_x$ the root mean squared error of the centered report. Write $A$ for the uniform average of $h_x$ and $L$ for the average of $h_x^2$.\n\nLet <span data-link=\"h3\">$T$ use just the observed responses and be unbiased on the box</span>. Denote its design risk at $x$ by $R_x$. Take <span data-link=\"h4\">$t>0$</span> with <span data-link=\"h5\">$tA=L$</span>. If <span data-link=\"h6\">$R_x\\le t^2$ at every vertex</span>, then for every vertex and <span data-link=\"h7\">every sample $s$ of positive probability</span>,\n$$\nh_x(T_x-S_x)=t(H_x-S_x).\n$$",
+    "summary": "An upper bound on worst risk can fix individual reports.",
+    "leanSignature": "theorem vertex_alignment (D : SamplingDesign U) (c r : U → ℝ)\n    (T : (U → ℝ) → Finset U → ℝ) (hp : ∀ i, 0 < inclusionProb D i)\n    (hr : ∀ i, 0 ≤ r i) (hT : IsUnbiasedSurveyTotal D c r T)\n    {t : ℝ} (ht : 0 < t) (he : t * surveyRootMean D c r = surveyRiskFloor D r)\n    (h : ∀ x, surveyRisk D T (surveyVertex c r x) ≤ t ^ 2)\n    (x : U → Bool) {s : Finset U} (hs : s ∈ D.support) :\n    vertexRoot D c r x * (T (surveyVertex c r x) s - populationTotal (surveyVertex c r x)) =\n      t * (centeredHT D c (surveyVertex c r x) s - populationTotal (surveyVertex c r x))",
+    "formalizationNotes": "The conclusion is a product identity. It does not determine the report by division at zero reference risk.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hp :",
+        "label": "Inclusion"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hr :",
+        "label": "Box"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hT :",
+        "label": "Unbiased report"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(ht :",
+        "label": "Positive scale"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(he :",
+        "label": "Calibration"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(h :",
+        "label": "Risk cap"
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hs :",
+        "label": "Supported sample"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorem 1, p. 3. We study the remainder in a related bound for a fixed design",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "unbiased estimation",
+      "observability",
+      "sharp bounds"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-root-pair",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "two_vertex_penalty",
+    "fullName": "StatLean.ExperimentalDesign.RootRisk.two_vertex_penalty",
+    "title": "The cost of incompatible vertex reports",
+    "citation": "Contributor derivation. Background on unbiased risk bounds in Aronow and Lopatto (2026), Theorem 1.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/RootBudget.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/RootBudget.html#StatLean.ExperimentalDesign.RootRisk.two_vertex_penalty",
+    "informal": "Estimate a finite population total from a sample drawn under a fixed design. Assume <span data-link=\"h1\">each person can be observed</span> and <span data-link=\"h2\">all response radii are nonnegative</span>. At a sign vertex $x$ of this box, let $H_x$ be the centered Horvitz–Thompson report, $S_x$ the total and $h_x$ the root mean squared error of the centered report. Write $A$ for the uniform average of $h_x$ and $L$ for the average of $h_x^2$.\n\nLet <span data-link=\"h3\">$T$ use just the observed responses and be unbiased on the box</span>. Denote its design risk at $x$ by $R_x$. Take <span data-link=\"h4\">$tA=L$</span>. For $h_x>0$, put $F_x=S_x+(t/h_x)(H_x-S_x)$. Use $F_x=S_x$ otherwise. Let $w_x$ be $h_x$ times the uniform mass of $x$. Suppose <span data-link=\"h5\">$R_x\\le B$ everywhere on the vertices</span>. Choose <span data-link=\"h6\">two distinct sign labels $x,y$</span> and <span data-link=\"h7\">a sample $s$ with probability $p_s>0$</span> where <span data-link=\"h8\">the two sets of observed responses coincide</span>. Write $\\Delta=F_x(s)-F_y(s)$. Put $G=(B-t^2)A$. Then\n$$\np_s w_x w_y\\Delta^2\\le (w_x+w_y)G .\n$$",
+    "summary": "Two indistinguishable populations can force a cost for every report.",
+    "leanSignature": "theorem two_vertex_penalty (D : SamplingDesign U) (c r : U → ℝ)\n    (T : (U → ℝ) → Finset U → ℝ) (hp : ∀ i, 0 < inclusionProb D i)\n    (hr : ∀ i, 0 ≤ r i) (hT : IsUnbiasedSurveyTotal D c r T)\n    {t : ℝ} (he : t * surveyRootMean D c r = surveyRiskFloor D r)\n    {B : ℝ} (hB : ∀ x, surveyRisk D T (surveyVertex c r x) ≤ B)\n    {x y : U → Bool} (hxy : x ≠ y) {s : Finset U} (hs : s ∈ D.support)\n    (agree : ∀ i ∈ s, surveyVertex c r x i = surveyVertex c r y i) :\n    (D s).toReal * (rootWeight D c r x * rootWeight D c r y *\n      (rootTarget D c r t x s - rootTarget D c r t y s) ^ 2) ≤\n    (rootWeight D c r x + rootWeight D c r y) * ((B - t ^ 2) * surveyRootMean D c r)",
+    "formalizationNotes": "The product form allows a zero weight. The estimate uses the two terms of the vertex average and completes a square.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hp :",
+        "label": "Inclusion"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hr :",
+        "label": "Box"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hT :",
+        "label": "Unbiased report"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(he :",
+        "label": "Scale"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hB :",
+        "label": "Risk cap"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hxy :",
+        "label": "Distinct vertices"
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hs :",
+        "label": "Supported sample"
+      },
+      {
+        "id": "h8",
+        "leanToken": "(agree :",
+        "label": "Same record"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorem 1, p. 3. We study the remainder in a related bound for a fixed design",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "risk lower bound",
+      "indistinguishability",
+      "unbiased estimation"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-risk-table",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "box_iff_table",
+    "fullName": "StatLean.ExperimentalDesign.RootRisk.box_iff_table",
+    "title": "A finite test for a continuous response box",
+    "citation": "Contributor derivation in the rectangular model of Aronow and Lopatto (2026).",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/RootBudget.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/RootBudget.html#StatLean.ExperimentalDesign.RootRisk.box_iff_table",
+    "informal": "Fix a sampling design and response intervals with <span data-link=\"h1\">nonnegative radii</span>. A report uses the sample and its observed responses. Such a report can estimate the population total without bias and with mean squared error at most $B$ on the entire box if and only if a single table works at every vertex.\n\nEach table entry is indexed by a vertex and a sample. For each sample of positive probability, entries must agree whenever the observed responses agree. In each row the expectation must equal the vertex total and the expected squared error must be at most $B$.",
+    "summary": "Observable vertex tables suffice even for unrestricted reporting rules.",
+    "leanSignature": "theorem box_iff_table (D : SamplingDesign U) (c r : U → ℝ)\n    (hr : ∀ i, 0 ≤ r i) (B : ℝ) :\n    BoxBudget D c r B ↔ TableBudget D c r B",
+    "formalizationNotes": "Independent rounding to the interval endpoints preserves means. Averaging the table over the rounded values respects observability and does not increase the risk budget.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hr :",
+        "label": "Box"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorem 1, p. 3. The endpoint reduction here permits arbitrary observable reports",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "finite population",
+      "multilinear interpolation",
+      "unbiased estimation"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-root-test",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "box_iff_rootTest",
+    "fullName": "StatLean.ExperimentalDesign.RootRisk.box_iff_rootTest",
+    "title": "When is the average-root bound attainable?",
+    "citation": "Derived here from the bounded-total risk identities. For the marginal bound see Aronow and Lopatto (2026), Theorems 1 and 2.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/RiskRows.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/RiskRows.html#StatLean.ExperimentalDesign.RootRisk.box_iff_rootTest",
+    "informal": "Estimate a finite population total from a sample drawn under a fixed design. Assume <span data-link=\"h1\">each person can be observed</span> and <span data-link=\"h2\">all response radii are nonnegative</span>. At a sign vertex $x$ of this box, let $H_x$ be the centered Horvitz–Thompson report, $S_x$ the total and $h_x$ the root mean squared error of the centered report. Write $A$ for the uniform average of $h_x$ and $L$ for the average of $h_x^2$.\n\nTake <span data-link=\"h3\">$t>0$</span> with <span data-link=\"h4\">$tA=L$</span>. For $h_x>0$, put $F_x=S_x+(t/h_x)(H_x-S_x)$. Use $F_x=S_x$ otherwise. For a given sample and observed values, keep the value of $F$ from one compatible vertex of positive reference risk, if there is one. In each row, fill all remaining entries with a common value chosen to give the right mean. If the remaining probability is zero, set this filler to zero.\n\nAn observable, unbiased rule with risk at most $t^2$ throughout the box exists exactly when this table agrees on identical supported observations and every row has mean $S_x$ and squared risk at most $t^2$.",
+    "summary": "A prescribed completion settles equality even when some reference risks vanish.",
+    "leanSignature": "theorem box_iff_rootTest (D : SamplingDesign U) (c r : U → ℝ)\n    (hp : ∀ i, 0 < inclusionProb D i) (hr : ∀ i, 0 ≤ r i)\n    {t : ℝ} (ht : 0 < t) (he : t * surveyRootMean D c r = surveyRiskFloor D r) :\n    BoxBudget D c r (t ^ 2) ↔ RootTest D c r t",
+    "formalizationNotes": "The completion still checks the mean in rows with no free probability. Agreement uses actual observed values, so sign choices at fixed coordinates cannot convey information.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hp :",
+        "label": "Inclusion"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hr :",
+        "label": "Box"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(ht :",
+        "label": "Positive scale"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(he :",
+        "label": "Calibration"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorems 1 and 2, p. 3. The present test concerns the stronger bound involving square roots",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "risk lower bound",
+      "finite population",
+      "observability"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-root-positive",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "box_iff_observable_of_pos",
+    "fullName": "StatLean.ExperimentalDesign.RootRisk.box_iff_observable_of_pos",
+    "title": "A test using only agreement on observations",
+    "citation": "Derived here from the bounded-total risk identities. For the marginal bound see Aronow and Lopatto (2026), Theorems 1 and 2.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/RiskRows.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/RiskRows.html#StatLean.ExperimentalDesign.RootRisk.box_iff_observable_of_pos",
+    "informal": "Estimate a finite population total from a sample drawn under a fixed design. Assume <span data-link=\"h1\">each person can be observed</span> and <span data-link=\"h2\">all response radii are nonnegative</span>. At a sign vertex $x$ of this box, let $H_x$ be the centered Horvitz–Thompson report, $S_x$ the total and $h_x$ the root mean squared error of the centered report. Write $A$ for the uniform average of $h_x$ and $L$ for the average of $h_x^2$.\n\nTake <span data-link=\"h3\">$t>0$</span> with <span data-link=\"h4\">$tA=L$</span>. Suppose <span data-link=\"h5\">$h_x>0$ at every vertex</span>. Form\n$$\nF_x=S_x+(t/h_x)(H_x-S_x).\n$$\nAn observable rule unbiased on the box with risk at most $t^2$ exists if and only if $F_x(s)=F_y(s)$ whenever $s$ has positive probability and the two vertices agree on $s$.",
+    "summary": "With every reference risk positive, the remaining check is purely observational.",
+    "leanSignature": "theorem box_iff_observable_of_pos (D : SamplingDesign U) (c r : U → ℝ)\n    (hp : ∀ i, 0 < inclusionProb D i) (hr : ∀ i, 0 ≤ r i)\n    {t : ℝ} (ht : 0 < t) (he : t * surveyRootMean D c r = surveyRiskFloor D r)\n    (hpos : ∀ x, 0 < vertexRoot D c r x) :\n    BoxBudget D c r (t ^ 2) ↔ EndpointObservable D c r (rootTarget D c r t)",
+    "formalizationNotes": "The required vertex means and risks follow from rescaling the centered reference errors. General boxes can include fixed coordinates.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hp :",
+        "label": "Inclusion"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hr :",
+        "label": "Box"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(ht :",
+        "label": "Positive scale"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(he :",
+        "label": "Calibration"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hpos :",
+        "label": "Positive risks"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorems 1 and 2, p. 3. The present test concerns the stronger bound involving square roots",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "attainability",
+      "observability",
+      "Horvitz-Thompson"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-root-gap",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "certified_excess",
+    "fullName": "StatLean.ExperimentalDesign.RootRisk.certified_excess",
+    "title": "A strictly positive risk penalty from one record",
+    "citation": "Derived here from the bounded-total risk identities. For the marginal bound see Aronow and Lopatto (2026), Theorems 1 and 2.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/RiskRows.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/RiskRows.html#StatLean.ExperimentalDesign.RootRisk.certified_excess",
+    "informal": "Estimate a finite population total from a sample drawn under a fixed design. Assume <span data-link=\"h1\">each person can be observed</span> and <span data-link=\"h2\">all response radii are nonnegative</span>. At a sign vertex $x$ of this box, let $H_x$ be the centered Horvitz–Thompson report, $S_x$ the total and $h_x$ the root mean squared error of the centered report. Write $A$ for the uniform average of $h_x$ and $L$ for the average of $h_x^2$.\n\nTake <span data-link=\"h3\">$tA=L$</span>. For $h_x>0$, put $F_x=S_x+(t/h_x)(H_x-S_x)$. Use $F_x=S_x$ otherwise. Let $w_x$ be $h_x$ times the uniform mass of $x$. Choose vertices with <span data-link=\"h4\">$h_x>0$</span> and <span data-link=\"h5\">$h_z>0$</span>. For <span data-link=\"h6\">a sample $s$ with probability $p_s>0$</span>, suppose <span data-link=\"h7\">they give identical observed responses</span> and <span data-link=\"h8\">$\\Delta=F_x(s)-F_z(s)\\ne0$</span>. Set\n$$\n\\delta=\\frac{p_s w_x w_z\\Delta^2}{(w_x+w_z)A}.\n$$\nThen $\\delta>0$. Every uniform squared risk budget for observable unbiased rules is at least $t^2+\\delta$.",
+    "summary": "A discrepancy on one possible sample gives a numerical gap above the bound.",
+    "leanSignature": "theorem certified_excess (D : SamplingDesign U) (c r : U → ℝ)\n    (hp : ∀ i, 0 < inclusionProb D i) (hr : ∀ i, 0 ≤ r i)\n    {t : ℝ} (he : t * surveyRootMean D c r = surveyRiskFloor D r)\n    {x z : U → Bool} (hx : 0 < vertexRoot D c r x) (hz : 0 < vertexRoot D c r z)\n    {s : Finset U} (hs : s ∈ D.support)\n    (ha : ∀ i ∈ s, surveyVertex c r x i = surveyVertex c r z i)\n    (hne : rootTarget D c r t x s ≠ rootTarget D c r t z s) :\n    0 < excess D c r t s x z ∧\n      ∀ B, BoxBudget D c r B → t ^ 2 + excess D c r t s x z ≤ B",
+    "formalizationNotes": "Positivity is required only for the two displayed reference risks. It also ensures that the mean root and the denominator are positive.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hp :",
+        "label": "Inclusion"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hr :",
+        "label": "Box"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(he :",
+        "label": "Scale"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hx :",
+        "label": "First risk"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hz :",
+        "label": "Second risk"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hs :",
+        "label": "Supported sample"
+      },
+      {
+        "id": "h7",
+        "leanToken": "(ha :",
+        "label": "Same record"
+      },
+      {
+        "id": "h8",
+        "leanToken": "(hne :",
+        "label": "Different reports"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorems 1 and 2, p. 3. The present test concerns the stronger bound involving square roots",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "risk lower bound",
+      "finite population",
+      "indistinguishability"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-row-plane",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "row_plane",
+    "fullName": "StatLean.ExperimentalDesign.RootRisk.row_plane",
+    "title": "A supporting inequality for a risk certificate",
+    "citation": "Contributor derivation. Background on unbiased risk bounds in Aronow and Lopatto (2026), Theorem 1.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ObservableScores.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ObservableScores.html#StatLean.ExperimentalDesign.RootRisk.row_plane",
+    "informal": "On a finite distribution let $E$ denote expectation. Take <span data-link=\"h1\">$q\\ge0$ pointwise</span> and <span data-link=\"h2\">$w\\ge0$</span>. Suppose a report error satisfies <span data-link=\"h3\">$Ef=0$</span>, <span data-link=\"h4\">$E f^2\\le B$</span> and <span data-link=\"h5\">$E[q(f-d)^2]\\le A(B-R)$</span>. For arbitrary score vector $a$ and scalar $h$, put $C=E[qa^2]$ and\n$$\nK=E[2qad-(qa+h)^2].\n$$\nWith $G=B-R$ we have\n$$\nw(K-R)-w^2C\\le(A+w)G.\n$$",
+    "summary": "A linear score and a quadratic cost convert a weighted discrepancy into a budget constraint.",
+    "leanSignature": "theorem row_plane (p : PMF Ω) (q d a f : Ω → ℝ) (h : ℝ)\n    (hq : ∀ s, 0 ≤ q s) {w B R A : ℝ} (hw : 0 ≤ w)\n    (he : pmfExpect p f = 0) (hb : pmfExpect p (fun s => f s ^ 2) ≤ B)\n    (hg : pmfExpect p (fun s => q s * (f s - d s) ^ 2) ≤ A * (B - R)) :\n    w * (rowScore p q d a h - R) - w ^ 2 * rowCost p q a ≤ (A + w) * (B - R)",
+    "formalizationNotes": "The score may have either sign. Only the coordinate weights and the multiplier have sign assumptions.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hq :",
+        "label": "Weights"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hw :",
+        "label": "Multiplier"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(he :",
+        "label": "Mean"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hb :",
+        "label": "Risk"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hg :",
+        "label": "Deviation"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorem 1, p. 3. We study the remainder in a related bound for a fixed design",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "risk bound",
+      "quadratic loss",
+      "dual certificate"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-selected-row",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "box_iff_selectedRow",
+    "fullName": "StatLean.ExperimentalDesign.RootRisk.box_iff_selectedRow",
+    "title": "Checking one completed row at a time",
+    "citation": "Derived here from the bounded-total risk identities. For the marginal bound see Aronow and Lopatto (2026), Theorems 1 and 2.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ObservableScores.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ObservableScores.html#StatLean.ExperimentalDesign.RootRisk.box_iff_selectedRow",
+    "informal": "Estimate a finite population total from a sample drawn under a fixed design. Assume <span data-link=\"h1\">each person can be observed</span> and <span data-link=\"h2\">all response radii are nonnegative</span>. At a sign vertex $x$ of this box, let $H_x$ be the centered Horvitz–Thompson report, $S_x$ the total and $h_x$ the root mean squared error of the centered report. Write $A$ for the uniform average of $h_x$ and $L$ for the average of $h_x^2$.\n\nTake <span data-link=\"h3\">$tA=L$</span>. For $h_x>0$, put $F_x=S_x+(t/h_x)(H_x-S_x)$. Use $F_x=S_x$ otherwise. For each record, <span data-link=\"h4\">select a compatible vertex using that record alone, preferring one with positive reference risk whenever possible</span>. Use the selected report $F$ at all records admitting a positive extension. Fill the remaining entries in each row by one number that restores the row mean. Use zero for this number if the free probability is zero.\n\nThe budget $t^2$ is attainable by an observable rule unbiased on the entire box exactly when every completed row has mean $S_x$ and squared risk at most $t^2$.",
+    "summary": "Compatible choices remove a separate cross-row consistency test.",
+    "leanSignature": "theorem box_iff_selectedRow (D : SamplingDesign U) (c r : U → ℝ)\n    (hp : ∀ i, 0 < inclusionProb D i) (hr : ∀ i, 0 ≤ r i)\n    {t : ℝ} (he : t * surveyRootMean D c r = surveyRiskFloor D r)\n    {Z : (U → Bool) → Finset U → U → Bool} (hZ : IsSelection D c r Z) :\n    BoxBudget D c r (t ^ 2) ↔ ∀ x,\n      Meets D (selectedRow D c r t Z x) (populationTotal (surveyVertex c r x)) (t ^ 2)",
+    "formalizationNotes": "A selection can be made once for the records of the design. On a supported record with no positive extension, the reference reports determine the same total.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hp :",
+        "label": "Inclusion"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hr :",
+        "label": "Box"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(he :",
+        "label": "Scale"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hZ :",
+        "label": "Selection"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorems 1 and 2, p. 3. The present test concerns the stronger bound involving square roots",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "risk bound",
+      "observability",
+      "zero risk"
+    ]
+  },
+  {
+    "id": "expdesign-bounded-selected-gap",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "strict_excess_of_failure",
+    "fullName": "StatLean.ExperimentalDesign.RootRisk.strict_excess_of_failure",
+    "title": "Every failed equality test gives a positive margin",
+    "citation": "Derived here from the bounded-total risk identities. For the marginal bound see Aronow and Lopatto (2026), Theorems 1 and 2.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ObservableScores.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ObservableScores.html#StatLean.ExperimentalDesign.RootRisk.strict_excess_of_failure",
+    "informal": "Estimate a finite population total from a sample drawn under a fixed design. Assume <span data-link=\"h1\">each person can be observed</span> and <span data-link=\"h2\">all response radii are nonnegative</span>. At a sign vertex $x$ of this box, let $H_x$ be the centered Horvitz–Thompson report, $S_x$ the total and $h_x$ the root mean squared error of the centered report. Write $A$ for the uniform average of $h_x$ and $L$ for the average of $h_x^2$.\n\nTake <span data-link=\"h3\">$tA=L$</span>. For $h_x>0$, put $F_x=S_x+(t/h_x)(H_x-S_x)$. Use $F_x=S_x$ otherwise. For each record, <span data-link=\"h4\">select a compatible vertex using that record alone, preferring one with positive reference risk whenever possible</span>. Assume <span data-link=\"h5\">no observable rule unbiased throughout the box attains budget $t^2$</span>. There is a vertex $x$, a vector $a$ indexed by samples, and a number $b$ giving a strict certificate. Let $q$ be the selected root times the selected sign label's uniform mass and let $d$ be the selected value of $F$ minus $S_x$. With design expectation $E$ set $C=E[qa^2]$ and\n$$\nK=E[2qad-(qa+b)^2].\n$$\nDefine $w=(K-t^2)/[2(C+1)]$ and\n$$\n\\delta=\\frac{w(K-t^2)}{2(A+w)} .\n$$\nThen $K>t^2$, $\\delta>0$ and every feasible budget is at least $t^2+\\delta$.",
+    "summary": "Failure to attain the bound separates it strictly from all feasible budgets.",
+    "leanSignature": "theorem strict_excess_of_failure (D : SamplingDesign U) (c r : U → ℝ)\n    (hp : ∀ i, 0 < inclusionProb D i) (hr : ∀ i, 0 ≤ r i)\n    {t : ℝ} (he : t * surveyRootMean D c r = surveyRiskFloor D r)\n    {Z : (U → Bool) → Finset U → U → Bool} (hZ : IsSelection D c r Z)\n    (h : ¬BoxBudget D c r (t ^ 2)) :\n    ∃ x a b,\n      let K := rowScore D (selectedWeight D c r Z x) (selectedError D c r t Z x) a b\n      let C := rowCost D (selectedWeight D c r Z x) a\n      let δ := rowIncrement (surveyRootMean D c r) (t ^ 2) K C\n      t ^ 2 < K ∧ 0 < δ ∧ ∀ B, BoxBudget D c r B → t ^ 2 + δ ≤ B",
+    "formalizationNotes": "This is an existence statement for a finite certificate. It includes zero-risk vertices and requires no assumption that a minimax rule has already been found.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hp :",
+        "label": "Inclusion"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hr :",
+        "label": "Box"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(he :",
+        "label": "Scale"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hZ :",
+        "label": "Selection"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(h :",
+        "label": "Infeasibility"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorems 1 and 2, p. 3. The present test concerns the stronger bound involving square roots",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "dual certificate",
+      "attainability",
+      "risk lower bound"
+    ]
+  },
+  {
+    "id": "expdesign-thin-odd-linear",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "odd_linear",
+    "fullName": "StatLean.ExperimentalDesign.ThinSamples.odd_linear",
+    "title": "Odd unbiased reports with small sample intersections",
+    "citation": "Derived here. For existence of nonlinear unbiased estimators see Wretman (2007), p. 542.",
+    "shortRef": "Wretman (2007)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ThinSamples.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ThinSamples.html#StatLean.ExperimentalDesign.ThinSamples.odd_linear",
+    "informal": "Write $y$ for a sign vector, $S_i$ for the coordinates seen in record $i$, and $T_i$ for its report. Suppose <span data-link=\"h1\">each report uses only its own coordinates</span>, <span data-link=\"h2\">reversing all signs reverses every report</span>, and\n<span data-link=\"h3\">$\\sum_i w_i T_i(y)=\\sum_a p_a y_a$ for every sign vector</span>. If <span data-link=\"h4\">distinct records share at most two coordinates</span>, each record with <span data-link=\"h5\">$w_i>0$</span> satisfies\n$$\nT_i(y)=\\sum_a q_{ia} y_a .\n$$\nThe coefficient is half the change from flipping coordinate $a$ in the all-negative vector.",
+    "summary": "Observable odd reports become linear on the sign cube under a small-overlap condition.",
+    "leanSignature": "theorem odd_linear (ho : Observable S T)\n    (hs : ∀ i X, T i Xᶜ = -T i X) (ht : Exact w p T)\n    (hi : ∀ i j, i ≠ j → (S i ∩ S j).card ≤ 2)\n    (i : I) (hw : 0 < w i) (X : Finset U) :\n    T i X = target (coefficients T i) X",
+    "formalizationNotes": "The identities compare finite weighted sums. The linearity conclusion is per record of positive weight and concerns sign populations.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(ho :",
+        "label": "Observability"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hs :",
+        "label": "Oddness"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(ht :",
+        "label": "Weighted total"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hi :",
+        "label": "Small intersections"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hw :",
+        "label": "Positive weight"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "J. Wretman, “Unbiased nonlinear estimators of a finite population total: Do they exist?” Statistics in Transition, New Series 8(3), 539–546, 2007.",
+      "pointer": "Section 3, Result, p. 542. The comparison here concerns worst risk",
+      "keys": [
+        "wretman2007"
+      ]
+    },
+    "keywords": [
+      "sample overlap",
+      "linear estimation",
+      "unbiasedness"
+    ]
+  },
+  {
+    "id": "expdesign-thin-box-replacement",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "box_replacement",
+    "fullName": "StatLean.ExperimentalDesign.ThinSamples.box_replacement",
+    "title": "Replacing a rule by a linear rule on the box",
+    "citation": "Derived here. For existence of nonlinear unbiased estimators see Wretman (2007), p. 542.",
+    "shortRef": "Wretman (2007)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/ThinSamples.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/ThinSamples.html#StatLean.ExperimentalDesign.ThinSamples.box_replacement",
+    "informal": "For records $i$ reading sets $S_i$, suppose <span data-link=\"h1\">$F_i$ uses just $S_i$</span>, <span data-link=\"h2\">every two different records share at most two coordinates</span>, and <span data-link=\"h3\">all $w_i>0$</span>. The target is $p\\cdot y$. At each sign vector assume <span data-link=\"h4\">$\\sum_i w_i F_i(y)=p\\cdot y$</span> and <span data-link=\"h5\">$\\sum_i w_i(F_i(y)-p\\cdot y)^2\\le B$</span>.\n\nThere are vectors $q_i$ supported on $S_i$ with $\\sum_i w_i q_i=p$. The linear estimates $q_i\\cdot y$ obey the same error budget throughout the unit cube $[-1,1]^N$. Any common bound on the absolute reports at the vertices also holds for the replacements on this cube.",
+    "summary": "A vertex risk guarantee can be preserved on the entire box by a linear estimator.",
+    "leanSignature": "theorem box_replacement {F : I → (U → ℝ) → ℝ} (ho : Reads S F)\n    (hi : ∀ i j, i ≠ j → (S i ∩ S j).card ≤ 2) (hw : ∀ i, 0 < w i)\n    (ht : ∀ X, ∑ i, w i * F i (bit X) = target p X)\n    {B : ℝ} (hr : ∀ X, ∑ i, w i * (F i (bit X) - target p X) ^ 2 ≤ B) :\n    ∃ q : I → U → ℝ, Supported S q ∧ Reads S (fun i => linear (q i)) ∧\n      (∀ a, ∑ i, w i * q i a = p a) ∧\n      (∀ z, ∑ i, w i * linear (q i) z = linear p z) ∧\n      (∀ z, (∀ a, |z a| ≤ 1) → risk w p q z ≤ B) ∧\n      ∀ L, (∀ i X, |F i (bit X)| ≤ L) → ∀ i z, (∀ a, |z a| ≤ 1) → |linear (q i) z| ≤ L",
+    "formalizationNotes": "Take the odd parts, use the overlap condition to recover coefficients and then extend by convexity. The statement does not require that the weights sum to one.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(ho :",
+        "label": "Observability"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hi :",
+        "label": "Overlap"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hw :",
+        "label": "Positive weights"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(ht :",
+        "label": "Mean"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hr :",
+        "label": "Vertex risk"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "J. Wretman, “Unbiased nonlinear estimators of a finite population total: Do they exist?” Statistics in Transition, New Series 8(3), 539–546, 2007.",
+      "pointer": "Section 3, Result, p. 542. The comparison here concerns worst risk",
+      "keys": [
+        "wretman2007"
+      ]
+    },
+    "keywords": [
+      "linear estimation",
+      "sample overlap",
+      "bounded responses"
+    ]
+  },
+  {
+    "id": "expdesign-omission-symmetry",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "symmetrize",
+    "fullName": "StatLean.ExperimentalDesign.Omission.symmetrize",
+    "title": "Symmetry reduction for a single omission",
+    "citation": "Contributor derivation in the bounded-total model. Background in Aronow and Lopatto (2026), Theorem 1.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/OmissionRules.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/OmissionRules.html#StatLean.ExperimentalDesign.Omission.symmetrize",
+    "informal": "Estimate the sum of responses in $[-1,1]$ by observing all but one person. Write $D$ for the law of the omitted label.\n\nStart with <span data-link=\"h1\">a rule that ignores the omitted response, is unbiased on the box and has risk at most $B$ throughout</span>. There is such a rule $R$ that reverses sign when every response reverses sign. It also satisfies\n$$\nR(y\\circ\\sigma,i)=R(y,\\sigma(i))\n$$\nfor every permutation preserving $D$. If the starting rule is affine on each record, the new one is too.",
+    "summary": "Symmetry reduction preserves both risk feasibility and the affine comparison class.",
+    "leanSignature": "theorem symmetrize (ht : Feasible D T B) :\n    ∃ R, Feasible D R B ∧ Reflects R ∧ Invariant D R ∧ (Affine T → Affine R)",
+    "formalizationNotes": "Average over sign reversal and over the permutations that preserve the actual omission probabilities. No uniformity across labels is required.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(ht :",
+        "label": "Feasibility"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorem 1, p. 3. We specialize the bounded-total setting to a fixed omission experiment",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "symmetrization",
+      "finite population",
+      "unbiasedness"
+    ]
+  },
+  {
+    "id": "expdesign-omission-index",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "box_iff",
+    "fullName": "StatLean.ExperimentalDesign.Omission.box_iff",
+    "title": "Two ways to index an omission experiment",
+    "citation": "Contributor derivation in the bounded-total model. Background in Aronow and Lopatto (2026), Theorem 1.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/OmissionRules.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/OmissionRules.html#StatLean.ExperimentalDesign.Omission.box_iff",
+    "informal": "Estimate the sum of responses in $[-1,1]$ by observing all but one person. Write $D$ for the law of the omitted label. Suppose <span data-link=\"h1\">every label can be omitted</span>.\n\nAn observable unbiased rule with squared risk at most $B$ on the box exists exactly when there are reports $T_i$ that ignore response $i$ and, at every population $y$ with total $S$, satisfy $E_D T_i(y)=S$ and\n$$\nE_D (T_i(y)-S)^2\\le B.\n$$",
+    "summary": "Reporting by sample and reporting by the omitted person give equivalent feasibility tests.",
+    "leanSignature": "theorem box_iff (hd : ∀ i, i ∈ D.support) :\n    BoxBudget (experiment D) 0 1 B ↔ ∃ T, Feasible D T B",
+    "formalizationNotes": "Deleting different labels gives distinct samples. The reconstruction needs to agree only on samples with positive probability.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hd :",
+        "label": "Full support"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorem 1, p. 3. We specialize the bounded-total setting to a fixed omission experiment",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "survey sampling",
+      "observability",
+      "finite population"
+    ]
+  },
+  {
+    "id": "expdesign-omission-affine-index",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "affine_iff",
+    "fullName": "StatLean.ExperimentalDesign.Omission.affine_iff",
+    "title": "Reindexing affine estimators by omitted label",
+    "citation": "Contributor derivation in the bounded-total model. Background in Aronow and Lopatto (2026), Theorem 1.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/OmissionRules.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/OmissionRules.html#StatLean.ExperimentalDesign.Omission.affine_iff",
+    "informal": "Estimate the sum of responses in $[-1,1]$ by observing all but one person. Write $D$ for the law of the omitted label. Assume <span data-link=\"h1\">every label has positive probability</span>. An affine rule may choose a separate intercept and coefficients for each possible sample.\n\nThere is an observable affine report unbiased throughout the box and with worst squared risk at most $B$ exactly when the same budget can be met by affine reports indexed by the omitted person. The report for omission $i$ cannot use that person's response.",
+    "summary": "The affine restriction is unchanged by decoding a sample as its omitted label.",
+    "leanSignature": "theorem affine_iff (hd : ∀ i, i ∈ D.support) :\n    AffineBox (experiment D) B ↔ ∃ T, Feasible D T B ∧ Affine T",
+    "formalizationNotes": "Affineness is required only on the response box. The criterion allows every supported sample to use different coefficients.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hd :",
+        "label": "Full support"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorem 1, p. 3. We specialize the bounded-total setting to a fixed omission experiment",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "affine estimation",
+      "observability",
+      "survey sampling"
+    ]
+  },
+  {
+    "id": "expdesign-survey-thin-intersections",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "small_intersections",
+    "fullName": "StatLean.ExperimentalDesign.Omission.small_intersections",
+    "title": "When nonlinear estimation cannot improve worst risk",
+    "citation": "Derived here. For existence of nonlinear unbiased estimators see Wretman (2007), p. 542.",
+    "shortRef": "Wretman (2007)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/OmissionRules.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/OmissionRules.html#StatLean.ExperimentalDesign.Omission.small_intersections",
+    "informal": "For any finite sampling design suppose <span data-link=\"h1\">two different samples of positive probability always share at most two people</span>. Estimate the total of responses in $[-1,1]$. An affine rule may choose a separate intercept and coefficients for each possible sample.\n\nFor every $B$, some observable unbiased estimator has risk at most $B$ throughout the box if and only if some observable unbiased affine estimator does. Thus no nonlinear rule can have a strictly better uniform risk guarantee than every affine rule by a positive margin.",
+    "summary": "An overlap of at least three is necessary for a strict nonlinear gain.",
+    "leanSignature": "theorem small_intersections (P : SamplingDesign U)\n    (h : ∀ s ∈ P.support, ∀ t ∈ P.support, s ≠ t → (s ∩ t).card ≤ 2)\n    (B : ℝ) : BoxBudget P 0 1 B ↔ AffineBox P B",
+    "formalizationNotes": "The condition concerns distinct samples in the support. The conclusion compares the sets of possible budgets. The estimators may differ pointwise.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(h :",
+        "label": "Overlap"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "J. Wretman, “Unbiased nonlinear estimators of a finite population total: Do they exist?” Statistics in Transition, New Series 8(3), 539–546, 2007.",
+      "pointer": "Section 3, Result, p. 542. The comparison here concerns worst risk",
+      "keys": [
+        "wretman2007"
+      ]
+    },
+    "keywords": [
+      "sample overlap",
+      "minimax risk",
+      "nonlinear estimation"
+    ]
+  },
+  {
+    "id": "expdesign-four-total-prior",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "prior_bound",
+    "fullName": "StatLean.ExperimentalDesign.FourUnitRisk.prior_bound",
+    "title": "Eight populations bound a four-person risk",
+    "citation": "Derived here. See Chen, Valiant and Valiant (2020), Fact 1, for a separation with a different target and no unbiasedness requirement.",
+    "shortRef": "Chen et al. (2020)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/FourPersonTotal.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/FourPersonTotal.html#StatLean.ExperimentalDesign.FourUnitRisk.prior_bound",
+    "informal": "For a four-person total on $[-1,1]^4$, observe one of the first three people with probability $1/8$ each, those three together with probability $5/72$, or everyone with probability $5/9$. Suppose <span data-link=\"h1\">the reports are unbiased with squared risk at most $B$ throughout the box</span>. For the three-person report $g$ let $C$ be the sum of $xyz\\,g(x,y,z)$ over all eight sign triples.\n\nFor all real $a,b$ put $Q=(5a^2+40b^2)/72$. Then\n$$\nB\\ge 2+b-Q+\\frac{5(b-a)}{288} C .\n$$",
+    "summary": "One family of bounds applies to both general and affine reports.",
+    "leanSignature": "theorem prior_bound {F : Rule} {B : ℝ} (h : Feasible F B) (a b : ℝ) :\n    2 + b - (5*a^2+40*b^2)/72 + 5/288*(b-a)*contrast F ≤ B",
+    "formalizationNotes": "The fourth value in the eight test populations is the majority sign among the first three. An affine three-person report has zero cubic contrast.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(h :",
+        "label": "Feasible reports"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "J. Y. Chen, G. Valiant and P. Valiant, “Worst-Case Analysis for Randomly Collected Data,” arXiv:1911.03605v2 (2020).",
+      "pointer": "Fact 1, p. 4, and Example 4, p. 17. The examples here use a fixed total and require design unbiasedness",
+      "keys": [
+        "chen-valiant-valiant2020",
+        "wretman2007"
+      ],
+      "biblio": "Wretman (2007), Section 3, characterizes the existence of nonlinear unbiased estimators. Here the comparison asks whether they can reduce the worst squared risk."
+    },
+    "keywords": [
+      "least favorable prior",
+      "cubic contrast",
+      "survey sampling"
+    ]
+  },
+  {
+    "id": "expdesign-four-total-risk-chain",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "strict_chain",
+    "fullName": "StatLean.ExperimentalDesign.FourPeople.strict_chain",
+    "title": "Four distinct levels of risk for the same design",
+    "citation": "Derived here from the bounded-total risk identities. For the marginal bound see Aronow and Lopatto (2026), Theorems 1 and 2.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/FourPersonTotal.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/FourPersonTotal.html#StatLean.ExperimentalDesign.FourPeople.strict_chain",
+    "informal": "For a four-person total on $[-1,1]^4$, observe one of the first three people with probability $1/8$ each, those three together with probability $5/72$, or everyone with probability $5/9$. Each report can use the sample and its responses. Require design unbiasedness at every population in the box and compare the largest expected squared error.\n\nAt a uniform random sign population let $h$ be the root mean squared error of the centered Horvitz–Thompson report. Put $A=E h$ and $L=E h^2$. The root bound $G=L^2/A^2$ satisfies $L<G$ and\n$$\nG+204/625<12/5.\n$$\nFor arbitrary reports the feasible risk budgets start at $12/5$. If a separate affine rule is required on each sample, they start at $49/20$. Both endpoints are attained.",
+    "summary": "The root bound can improve on the marginal bound and still fall strictly below the minimax value.",
+    "leanSignature": "theorem strict_chain :\n    let L := surveyRiskFloor survey 1\n    let A := surveyRootMean survey 0 1\n    L < L ^ 2 / A ^ 2 ∧ L ^ 2 / A ^ 2 + 204/625 < 12/5 ∧\n    (∀ B, BoxBudget survey 0 1 B ↔ 12/5 ≤ B) ∧\n    (∀ B, AffineBudget B ↔ 49/20 ≤ B)",
+    "formalizationNotes": "The risk is for the total. The gap is proved using exact expressions and rational comparisons involving square roots.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorems 1 and 2, p. 3. The present test concerns the stronger bound involving square roots",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "strict risk gap",
+      "minimax risk",
+      "unbiased estimation"
+    ]
+  },
+  {
+    "id": "expdesign-four-total-optima",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "both_budgets",
+    "fullName": "StatLean.ExperimentalDesign.FourPeople.both_budgets",
+    "title": "Exact unrestricted and affine risks for four people",
+    "citation": "Derived here. See Chen, Valiant and Valiant (2020), Fact 1, for a separation with a different target and no unbiasedness requirement.",
+    "shortRef": "Chen et al. (2020)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/FourPersonTotal.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/FourPersonTotal.html#StatLean.ExperimentalDesign.FourPeople.both_budgets",
+    "informal": "For a four-person total on $[-1,1]^4$, observe one of the first three people with probability $1/8$ each, those three together with probability $5/72$, or everyone with probability $5/9$. Each report can use the sample and its responses. Require design unbiasedness at every population in the box and compare the largest expected squared error. An affine rule may choose a separate intercept and coefficients for each possible sample.\n\nThe budget $B$ is attainable precisely for $B\\ge12/5$ with general rules and for $B\\ge49/20$ with affine rules. For responses $x,y,z,d$, put $u=x+y+z$ and $v=xyz$. Report twice the observed response for a singleton. Report $2u-av$ for the triple. For a census report\n$$\n11u/10+av/8+9d/5.\n$$\nTake $a=4/5$ for the first optimum and $a=0$ for the second.",
+    "summary": "A cubic correction reduces the minimax squared risk by one twentieth.",
+    "leanSignature": "theorem both_budgets (B : ℝ) :\n    (BoxBudget survey 0 1 B ↔ 12/5 ≤ B) ∧ (AffineBox survey B ↔ 49/20 ≤ B)",
+    "formalizationNotes": "On the three-person sample the cubic interaction can be observed. Its census correction preserves unbiasedness at every population.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "J. Y. Chen, G. Valiant and P. Valiant, “Worst-Case Analysis for Randomly Collected Data,” arXiv:1911.03605v2 (2020).",
+      "pointer": "Fact 1, p. 4, and Example 4, p. 17. The examples here use a fixed total and require design unbiasedness",
+      "keys": [
+        "chen-valiant-valiant2020",
+        "wretman2007"
+      ],
+      "biblio": "Wretman (2007), Section 3, characterizes the existence of nonlinear unbiased estimators. Here the comparison asks whether they can reduce the worst squared risk."
+    },
+    "keywords": [
+      "nonlinear estimation",
+      "affine risk",
+      "finite population"
+    ]
+  },
+  {
+    "id": "expdesign-four-total-size",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "first_population",
+    "fullName": "StatLean.ExperimentalDesign.FourPeople.first_population",
+    "title": "How many people are needed for a strict nonlinear gain?",
+    "citation": "Derived here. See Chen, Valiant and Valiant (2020), Fact 1, for a separation with a different target and no unbiasedness requirement.",
+    "shortRef": "Chen et al. (2020)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/FourPersonTotal.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/FourPersonTotal.html#StatLean.ExperimentalDesign.FourPeople.first_population",
+    "informal": "Estimate the total of responses in $[-1,1]$. Compare rules that use the observed sample and responses and are unbiased for every population. An affine rule may choose a separate intercept and coefficients for each possible sample.\n\nIf some rule has a worst risk budget strictly below a common lower bound on every affine budget, the population has at least four people. This size suffices when sample size can vary. For a four-person total on $[-1,1]^4$, observe one of the first three people with probability $1/8$ each, those three together with probability $5/72$, or everyone with probability $5/9$. This design gives a strict gain.",
+    "summary": "With random sample size, four is the smallest population admitting strict improvement.",
+    "leanSignature": "theorem first_population :\n    (∀ {U : Type*} [Fintype U] (P : SamplingDesign U), Advantage P → 4 ≤ Fintype.card U) ∧\n      Advantage survey",
+    "formalizationNotes": "A strict advantage forces two different supported samples to overlap in at least three people. The construction uses the census as one of the two samples.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "J. Y. Chen, G. Valiant and P. Valiant, “Worst-Case Analysis for Randomly Collected Data,” arXiv:1911.03605v2 (2020).",
+      "pointer": "Fact 1, p. 4, and Example 4, p. 17. The examples here use a fixed total and require design unbiasedness",
+      "keys": [
+        "chen-valiant-valiant2020",
+        "wretman2007"
+      ],
+      "biblio": "Wretman (2007), Section 3, characterizes the existence of nonlinear unbiased estimators. Here the comparison asks whether they can reduce the worst squared risk."
+    },
+    "keywords": [
+      "sample size",
+      "nonlinear estimation",
+      "minimax risk"
+    ]
+  },
+  {
+    "id": "expdesign-five-six-losses",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "affine_minimum",
+    "fullName": "StatLean.ExperimentalDesign.FivePeople.affine_minimum",
+    "title": "A minimum for the six affine losses",
+    "citation": "Derived here. See Chen, Valiant and Valiant (2020), Fact 1, for a separation with a different target and no unbiasedness requirement.",
+    "shortRef": "Chen et al. (2020)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/SixLosses.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/SixLosses.html#StatLean.ExperimentalDesign.FivePeople.affine_minimum",
+    "informal": "Omit one of five people, each of the first three with probability $p/3$ and each of the last two with probability $q/2$, where $p,q>0$ and $p+q=1$. The target is the sum of all five responses.\n\nWrite $P(m,v,w)$ for the maximum of the following six losses, with $g(t)=(pt-2q)^2/p$ and $d=2-2m/3$,\n$$\n(m+v)^2,\\quad m^2+g(v),\n$$\n$$\n(m/3+w)^2+q(d+w-v)^2/2,\n$$\n$$\nm^2/9+2q(3-m)^2/9+g(w),\n$$\n$$\n(m-v)^2,\n$$\n$$\n(m/3-w)^2+q(d+v-w)^2/2 .\n$$\nThere are $m,v\\ge0$ for which $P(m,v,v)\\le P(x,y,y)$ for every pair of real numbers $x,y$.",
+    "summary": "An affine minimum can be chosen with both parameters nonnegative.",
+    "leanSignature": "theorem affine_minimum (s : Split) :\n    ∃ m v : ℝ, 0 ≤ m ∧ 0 ≤ v ∧ ∀ x y : ℝ, peak s m v v ≤ peak s x y y",
+    "formalizationNotes": "These are the sign-population risks divided by the odds of omitting a member of the first group. The optimization is over the entire affine parameter plane.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "J. Y. Chen, G. Valiant and P. Valiant, “Worst-Case Analysis for Randomly Collected Data,” arXiv:1911.03605v2 (2020).",
+      "pointer": "Fact 1, p. 4, and Example 4, p. 17. The examples here use a fixed total and require design unbiasedness",
+      "keys": [
+        "chen-valiant-valiant2020",
+        "wretman2007"
+      ],
+      "biblio": "Wretman (2007), Section 3, characterizes the existence of nonlinear unbiased estimators. Here the comparison asks whether they can reduce the worst squared risk."
+    },
+    "keywords": [
+      "convex minimization",
+      "affine estimation",
+      "finite population"
+    ]
+  },
+  {
+    "id": "expdesign-five-loss-improvement",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "improve",
+    "fullName": "StatLean.ExperimentalDesign.FivePeople.improve",
+    "title": "Strict improvement by separating two coefficients",
+    "citation": "Derived here. See Chen, Valiant and Valiant (2020), Fact 1, for a separation with a different target and no unbiasedness requirement.",
+    "shortRef": "Chen et al. (2020)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/SixLosses.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/SixLosses.html#StatLean.ExperimentalDesign.FivePeople.improve",
+    "informal": "Omit one of five people, each of the first three with probability $p/3$ and each of the last two with probability $q/2$, where $p,q>0$ and $p+q=1$. The target is the sum of all five responses. Let $P(m,v,w)$ be the <a href=\"#/result/expdesign-five-six-losses\">maximum of six quadratic losses</a>.\n\nIf <span data-link=\"h1\">$p\\ne3/5$</span>, there exist real $m,v,w$ such that\n$$\nP(m,v,w)<P(a,b,b)\n$$\nfor every real $a,b$. Thus one triple of coefficients improves on every point with the last two coordinates equal.",
+    "summary": "The equality constraint on the two coefficients has a strict cost for unequal omission rates.",
+    "leanSignature": "theorem improve (s : Split) (hne : s.p ≠ 3 / 5) :\n    ∃ m v w : ℝ, ∀ a b : ℝ, peak s m v w < peak s a b b",
+    "formalizationNotes": "The proof examines which losses are active at a minimum. A minimum in three dimensions lying on the affine plane would force all five omission rates to coincide.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hne :",
+        "label": "Unequal rates"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "J. Y. Chen, G. Valiant and P. Valiant, “Worst-Case Analysis for Randomly Collected Data,” arXiv:1911.03605v2 (2020).",
+      "pointer": "Fact 1, p. 4, and Example 4, p. 17. The examples here use a fixed total and require design unbiasedness",
+      "keys": [
+        "chen-valiant-valiant2020",
+        "wretman2007"
+      ],
+      "biblio": "Wretman (2007), Section 3, characterizes the existence of nonlinear unbiased estimators. Here the comparison asks whether they can reduce the worst squared risk."
+    },
+    "keywords": [
+      "convex minimization",
+      "strict improvement",
+      "nonlinear estimation"
+    ]
+  },
+  {
+    "id": "expdesign-five-estimate",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "unbiased",
+    "fullName": "StatLean.ExperimentalDesign.FivePeople.unbiased",
+    "title": "An unbiased family with a cubic interaction",
+    "citation": "Contributor derivation in the bounded-total model. Background in Aronow and Lopatto (2026), Theorem 1.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/FivePeople.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/FivePeople.html#StatLean.ExperimentalDesign.FivePeople.unbiased",
+    "informal": "Omit one of five people, each of the first three with probability $p/3$ and each of the last two with probability $q/2$, where $p,q>0$ and $p+q=1$. The target is the sum of all five responses. Take any real $m,v,w$. Put $r=p/q$, $a=(v+3w)/8$ and $b=3(v-w)/8$.\n\nIf the omitted member is in the first group, write $x,y$ for the two observed responses from that group and $Z$ for the sum in the other group. Put $u=(3-m)/2$ and report\n$$\nu(x+y)+(1+a+bxy)Z .\n$$\nOtherwise write $X$ for the first group's sum, $K$ for its three pairwise products added together and $t$ for the response observed in the second group. Put $v_K=2-2r(a+bK/3)$ and report\n$$\n(1+rm/3)X+v_K t .\n$$\nThe design expectation is exactly the target for all real populations.",
+    "summary": "The two cubic contributions cancel in the design expectation.",
+    "leanSignature": "theorem unbiased (m v w : ℝ) (y : Fin 5 → ℝ) :\n    pmfExpect (law s) (rule s m v w y) = populationTotal y",
+    "formalizationNotes": "The missing response does not enter either formula. A response bound is needed for the risk comparison only.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorem 1, p. 3. We specialize the bounded-total setting to a fixed omission experiment",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "unbiased estimation",
+      "cubic interaction",
+      "fixed sample size"
+    ]
+  },
+  {
+    "id": "expdesign-five-budget",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "budget",
+    "fullName": "StatLean.ExperimentalDesign.FivePeople.budget",
+    "title": "A uniform risk bound from six sign configurations",
+    "citation": "Derived here. See Chen, Valiant and Valiant (2020), Fact 1, for a separation with a different target and no unbiasedness requirement.",
+    "shortRef": "Chen et al. (2020)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/FivePeople.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/FivePeople.html#StatLean.ExperimentalDesign.FivePeople.budget",
+    "informal": "Omit one of five people, each of the first three with probability $p/3$ and each of the last two with probability $q/2$, where $p,q>0$ and $p+q=1$. The target is the sum of all five responses. Use the <a href=\"#/result/expdesign-five-estimate\">three-parameter report</a>. Let $P(m,v,w)$ be the <a href=\"#/result/expdesign-five-six-losses\">maximum of six quadratic losses</a>.\n\nFor all $m,v,w$ this gives an observable, unbiased rule whose risk on $[-1,1]^5$ never exceeds\n$$\n(p/q)\\,P(m,v,w).\n$$",
+    "summary": "Six quadratic expressions give a guarantee on a continuous response box.",
+    "leanSignature": "theorem budget : BoxBudget (survey s) 0 1 (odds s * peak s m v w)",
+    "formalizationNotes": "Sign reversal and relabeling within groups reduce the vertices to six cases. The reports are separately affine, so the resulting squared risks extend by convexity.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "J. Y. Chen, G. Valiant and P. Valiant, “Worst-Case Analysis for Randomly Collected Data,” arXiv:1911.03605v2 (2020).",
+      "pointer": "Fact 1, p. 4, and Example 4, p. 17. The examples here use a fixed total and require design unbiasedness",
+      "keys": [
+        "chen-valiant-valiant2020",
+        "wretman2007"
+      ],
+      "biblio": "Wretman (2007), Section 3, characterizes the existence of nonlinear unbiased estimators. Here the comparison asks whether they can reduce the worst squared risk."
+    },
+    "keywords": [
+      "multilinear interpolation",
+      "risk bound",
+      "nonlinear estimation"
+    ]
+  },
+  {
+    "id": "expdesign-five-affine-optimum",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "affine_attained",
+    "fullName": "StatLean.ExperimentalDesign.FivePeople.affine_attained",
+    "title": "The best affine risk is attained",
+    "citation": "Derived here. See Chen, Valiant and Valiant (2020), Fact 1, for a separation with a different target and no unbiasedness requirement.",
+    "shortRef": "Chen et al. (2020)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/FivePeople.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/FivePeople.html#StatLean.ExperimentalDesign.FivePeople.affine_attained",
+    "informal": "Omit one of five people, each of the first three with probability $p/3$ and each of the last two with probability $q/2$, where $p,q>0$ and $p+q=1$. The target is the sum of all five responses. Work on $[-1,1]^5$ and impose design unbiasedness at every population. An affine rule may choose a separate intercept and coefficients for each possible sample. Let $P(m,v,w)$ be the <a href=\"#/result/expdesign-five-six-losses\">maximum of six quadratic losses</a>.\n\nThe least feasible affine budget has the form $(p/q)P(m,l,l)$ for some real $m,l$. In particular, the best worst risk is attained in the two-parameter family with the last two coefficients tied.",
+    "summary": "The optimization over every sample-specific affine rule reduces to two real parameters.",
+    "leanSignature": "theorem affine_attained (s : Split) :\n    ∃ m l, IsLeast {b | AffineBox (survey s) b} (odds s * peak s m l l)",
+    "formalizationNotes": "Average over symmetries of the actual omission law and sign reversal before identifying the remaining coefficients. No equality constraint is imposed in advance on the original affine rules.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "J. Y. Chen, G. Valiant and P. Valiant, “Worst-Case Analysis for Randomly Collected Data,” arXiv:1911.03605v2 (2020).",
+      "pointer": "Fact 1, p. 4, and Example 4, p. 17. The examples here use a fixed total and require design unbiasedness",
+      "keys": [
+        "chen-valiant-valiant2020",
+        "wretman2007"
+      ],
+      "biblio": "Wretman (2007), Section 3, characterizes the existence of nonlinear unbiased estimators. Here the comparison asks whether they can reduce the worst squared risk."
+    },
+    "keywords": [
+      "affine estimation",
+      "minimax risk",
+      "symmetry"
+    ]
+  },
+  {
+    "id": "expdesign-five-advantage",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "advantage_iff",
+    "fullName": "StatLean.ExperimentalDesign.FivePeople.advantage_iff",
+    "title": "Exactly when a nonlinear rule improves the five-person design",
+    "citation": "Derived here. See Chen, Valiant and Valiant (2020), Fact 1, for a separation with a different target and no unbiasedness requirement.",
+    "shortRef": "Chen et al. (2020)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/FivePeople.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/FivePeople.html#StatLean.ExperimentalDesign.FivePeople.advantage_iff",
+    "informal": "Omit one of five people, each of the first three with probability $p/3$ and each of the last two with probability $q/2$, where $p,q>0$ and $p+q=1$. The target is the sum of all five responses. On $[-1,1]^5$ require design unbiasedness for every population. An affine rule may choose a separate intercept and coefficients for each possible sample.\n\nThere exists an observable estimator with worst squared risk strictly below a common lower bound on the affine budgets exactly when\n$$\np\\ne 3/5 .\n$$\nAt equality all five omission probabilities are $1/5$.",
+    "summary": "For this three-plus-two family the exceptional case is exactly uniform sampling.",
+    "leanSignature": "theorem advantage_iff (s : Split) : Advantage (survey s) ↔ s.p ≠ 3 / 5",
+    "formalizationNotes": "The conclusion is about a specified one-parameter family. It does not assert that arbitrary nonuniform omission probabilities give a nonlinear advantage.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "J. Y. Chen, G. Valiant and P. Valiant, “Worst-Case Analysis for Randomly Collected Data,” arXiv:1911.03605v2 (2020).",
+      "pointer": "Fact 1, p. 4, and Example 4, p. 17. The examples here use a fixed total and require design unbiasedness",
+      "keys": [
+        "chen-valiant-valiant2020",
+        "wretman2007"
+      ],
+      "biblio": "Wretman (2007), Section 3, characterizes the existence of nonlinear unbiased estimators. Here the comparison asks whether they can reduce the worst squared risk."
+    },
+    "keywords": [
+      "nonlinear estimation",
+      "affine minimax risk",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-five-gap",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "strict_example",
+    "fullName": "StatLean.ExperimentalDesign.FivePeople.strict_example",
+    "title": "A fixed-size example with an explicit gap",
+    "citation": "Derived here. See Chen, Valiant and Valiant (2020), Fact 1, for a separation with a different target and no unbiasedness requirement.",
+    "shortRef": "Chen et al. (2020)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/FivePeople.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/FivePeople.html#StatLean.ExperimentalDesign.FivePeople.strict_example",
+    "informal": "Sample four of five people. Each of the first three people is omitted with probability $3/10$ and each remaining person with probability $1/20$. Estimate the total on $[-1,1]^5$ without design bias. The <a href=\"#/result/expdesign-five-estimate\">cubic report</a> with $m=1/4$, $v=11/60$ and $w=11/108$ has worst risk at most $2437/1440$. Every observable unbiased affine rule has risk budget at least $578733/337825$. Writing $U=2437/1440$ and $L=578733/337825$ gives\n$$\nU+1/50<L.\n$$",
+    "summary": "The rational bounds certify a strict improvement exceeding one fiftieth.",
+    "leanSignature": "theorem strict_example :\n    BoxBudget (survey exampleSplit) 0 1 (2437/1440) ∧\n    (∀ B, AffineBox (survey exampleSplit) B → 578733/337825 ≤ B) ∧\n    (2437 : ℝ)/1440 + 1/50 < 578733/337825",
+    "formalizationNotes": "A nonnegative combination of three sign risks gives the affine lower bound. Neither side of the comparison needs to be the exact optimum.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "J. Y. Chen, G. Valiant and P. Valiant, “Worst-Case Analysis for Randomly Collected Data,” arXiv:1911.03605v2 (2020).",
+      "pointer": "Fact 1, p. 4, and Example 4, p. 17. The examples here use a fixed total and require design unbiasedness",
+      "keys": [
+        "chen-valiant-valiant2020",
+        "wretman2007"
+      ],
+      "biblio": "Wretman (2007), Section 3, characterizes the existence of nonlinear unbiased estimators. Here the comparison asks whether they can reduce the worst squared risk."
+    },
+    "keywords": [
+      "nonlinear estimation",
+      "risk lower bound",
+      "fixed sample size"
+    ]
+  },
+  {
+    "id": "expdesign-five-minimum-size",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "sharp_size",
+    "fullName": "StatLean.ExperimentalDesign.FivePeople.sharp_size",
+    "title": "Minimum sample and population sizes for strict improvement",
+    "citation": "Derived here. See Chen, Valiant and Valiant (2020), Fact 1, for a separation with a different target and no unbiasedness requirement.",
+    "shortRef": "Chen et al. (2020)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/FivePeople.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/FivePeople.html#StatLean.ExperimentalDesign.FivePeople.sharp_size",
+    "informal": "Estimate a population total on $[-1,1]^N$ using exactly $n$ different people on each supported sample. Require each rule to use only the observations and to be unbiased for every population. An affine rule may choose a separate intercept and coefficients for each possible sample.\n\nIf some rule has a uniform squared risk budget strictly below a common lower bound on every affine budget, then $4\\le n<N$. A design with $n=4$ and $N=5$ achieves such a strict gain.",
+    "summary": "Both size thresholds are sharp and can be attained together.",
+    "leanSignature": "theorem sharp_size :\n    (∀ {U : Type*} [Fintype U] [DecidableEq U] (P : SamplingDesign U) (n : ℕ),\n      (∀ s ∈ P.support, s.card = n) → Advantage P → 4 ≤ n ∧ n < Fintype.card U) ∧\n    (∃ P : SamplingDesign (Fin 5), (∀ s ∈ P.support, s.card = 4) ∧ Advantage P)",
+    "formalizationNotes": "A sample pair must overlap on at least three labels and differ somewhere. The explicit example attaining the thresholds has unequal omission probabilities.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "J. Y. Chen, G. Valiant and P. Valiant, “Worst-Case Analysis for Randomly Collected Data,” arXiv:1911.03605v2 (2020).",
+      "pointer": "Fact 1, p. 4, and Example 4, p. 17. The examples here use a fixed total and require design unbiasedness",
+      "keys": [
+        "chen-valiant-valiant2020",
+        "wretman2007"
+      ],
+      "biblio": "Wretman (2007), Section 3, characterizes the existence of nonlinear unbiased estimators. Here the comparison asks whether they can reduce the worst squared risk."
+    },
+    "keywords": [
+      "minimum sample size",
+      "unbiased estimation",
+      "affine minimax risk"
+    ]
+  },
+  {
+    "id": "expdesign-omission-band-moment",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "band_moment",
+    "fullName": "StatLean.ExperimentalDesign.Omission.Center.band_moment",
+    "title": "One sign against the total on a symmetric layer",
+    "citation": "Contributor derivation in the bounded-total model. Background in Aronow and Lopatto (2026), Theorem 1.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/SignProjection.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/SignProjection.html#StatLean.ExperimentalDesign.Omission.Center.band_moment",
+    "informal": "For sign vectors $y\\in\\{-1,1\\}^N$ let $S(y)$ be the total. Write $C_r$ for the set where $\\lvert S(y)\\rvert=r$. For any fixed label $i$,\n$$\nN\\sum_{y\\in C_r}S(y)y_i=\\lvert C_r\\rvert r^2.\n$$",
+    "summary": "One permutation argument gives the mixed moment at any absolute total.",
+    "leanSignature": "theorem band_moment (r : ℝ) (i : U) :\n    (Fintype.card U : ℝ) * (∑ X ∈ band r, level X * bit X i) =\n      (band (U := U) r).card * r ^ 2",
+    "formalizationNotes": "A transposition makes the sum independent of the label. Summing over the labels gives the squared total. The identity also holds for an empty layer.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorem 1, p. 3. We specialize the bounded-total setting to a fixed omission experiment",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "finite population",
+      "permutation symmetry",
+      "sign vectors"
+    ]
+  },
+  {
+    "id": "expdesign-omission-tie-cancellation",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "balance_zero",
+    "fullName": "StatLean.ExperimentalDesign.Omission.Center.balance_zero",
+    "title": "Cancellation on the tied layer",
+    "citation": "Contributor derivation in the bounded-total model. Background in Aronow and Lopatto (2026), Theorem 1.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/SignProjection.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/SignProjection.html#StatLean.ExperimentalDesign.Omission.Center.balance_zero",
+    "informal": "A sign population has <span data-link=\"h1\">$N=2k$ members</span>. For each label $i$ let $d_i(y)$ be a real number such that <span data-link=\"h2\">$\\sum_i d_i(y)=0$ for every sign population</span> and <span data-link=\"h3\">flipping $y_i$ leaves $d_i(y)$ unchanged</span>. Let $C$ consist of the populations whose signs sum to zero. Then\n$$\n\\sum_{y\\in C}\\sum_i y_i d_i(y)=0.\n$$",
+    "summary": "A contrast that ignores the omitted sign has zero aggregate interaction on ties.",
+    "leanSignature": "theorem balance_zero {k : ℕ} (hk : Fintype.card U = 2 * k)\n    (d : Finset U → U → ℝ) (hz : ∀ X, ∑ i, d X i = 0)\n    (hd : ∀ X i, d (flipAt i X) i = d X i) :\n    ∑ X ∈ band 0, ∑ i, bit X i * d X i = 0",
+    "formalizationNotes": "Pairing neighboring populations makes the sum over positive coordinates on one layer equal the sum over negative coordinates on the layer below. Induction starts at the empty positive set.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hk :",
+        "label": "Even size"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hz :",
+        "label": "Zero sum"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hd :",
+        "label": "Hidden sign"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorem 1, p. 3. We specialize the bounded-total setting to a fixed omission experiment",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "unbiasedness",
+      "observability",
+      "sign vectors"
+    ]
+  },
+  {
+    "id": "expdesign-odd-omission-bound",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "odd_budget",
+    "fullName": "StatLean.ExperimentalDesign.Omission.Center.odd_budget",
+    "title": "Risk from the two central sign layers",
+    "citation": "Derived here for a fixed omission law. The comparison with the full sign prior uses Aronow and Lopatto (2026), Theorems 1 and 2.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/OddOmission.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/OddOmission.html#StatLean.ExperimentalDesign.Omission.Center.odd_budget",
+    "informal": "Estimate the sum of responses in $[-1,1]$ by observing all but one person. Write $D$ for the law of the omitted label. Suppose <span data-link=\"h1\">the population size $N$ is odd</span>. Let <span data-link=\"h2\">each omission probability $w_i$ be strictly between zero and one, with sum one</span>. Put $G=\\sum_i w_i/(2-w_i)$ and $J=(N+1)G/[N(1-G)]$.\n\nIf <span data-link=\"h3\">an observable estimator is unbiased at every population and has uniform squared risk at most $B$</span>, then $J\\le B$.",
+    "summary": "A prior concentrated on totals of plus or minus one gives a design-specific lower bound.",
+    "leanSignature": "theorem odd_budget {D : PMF U} (h : Interior (fun i => (D i).toReal))\n    (hn : Odd (Fintype.card U)) {B : ℝ} (hb : BoxBudget (experiment D) 0 1 B) :\n    oddBound (fun i => (D i).toReal) ≤ B",
+    "formalizationNotes": "The projection keeps a sum of squared deviations as its remainder. It compares all observable rules under the given law.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Odd population"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(h :",
+        "label": "Omission law"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hb :",
+        "label": "Unbiased risk"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorems 1 and 2, p. 3. Here the prior is restricted to the middle layers of the sign cube",
+      "keys": [
+        "aronow-lopatto2026",
+        "joshi1979"
+      ],
+      "biblio": "For a fixed sample size, Joshi (1979), Theorem 1, compares strategies using average risk over label permutations. Our omission probabilities are prescribed and may differ across labels."
+    },
+    "keywords": [
+      "least favorable prior",
+      "finite population",
+      "unbiased risk"
+    ]
+  },
+  {
+    "id": "expdesign-odd-omission-construction",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "odd_affine_budget",
+    "fullName": "StatLean.ExperimentalDesign.Omission.Center.odd_affine_budget",
+    "title": "Two omission profiles with an affine optimum",
+    "citation": "Derived here for a fixed omission law. The comparison with the full sign prior uses Aronow and Lopatto (2026), Theorems 1 and 2.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/OddOmission.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/OddOmission.html#StatLean.ExperimentalDesign.Omission.Center.odd_affine_budget",
+    "informal": "Estimate the sum of responses in $[-1,1]$ by observing all but one person. Write $D$ for the law of the omitted label. Suppose <span data-link=\"h1\">$N$ is odd</span> and <span data-link=\"h2\">$N>1$</span>. Let <span data-link=\"h3\">each omission probability $w_i$ be strictly between zero and one, with sum one</span>. Put $G=\\sum_i w_i/(2-w_i)$ and $J=(N+1)G/[N(1-G)]$.\n\nAssume <span data-link=\"h4\">one may single out one person so that all other omission probabilities are equal and the distinguished probability is either the common value or $4/(2N+1)$</span>. There is an observable affine estimator, unbiased on the whole box, with risk at most $J$ everywhere.",
+    "summary": "The nonuniform profile gives an explicit case where affine rules are already optimal.",
+    "leanSignature": "theorem odd_affine_budget (h : Interior (fun i => (D i).toReal))\n    (hn : Odd (Fintype.card U)) (hu : 1 < Fintype.card U)\n    (hs : OddShape (fun i => (D i).toReal)) :\n    AffineBox (experiment D) (oddBound (fun i => (D i).toReal))",
+    "formalizationNotes": "For both profiles the reference risk on sign vectors depends only on the squared total and decreases with it. Convexity gives the box guarantee.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Parity"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hu :",
+        "label": "Size"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(h :",
+        "label": "Omission law"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hs :",
+        "label": "Profile"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorems 1 and 2, p. 3. Here the prior is restricted to the middle layers of the sign cube",
+      "keys": [
+        "aronow-lopatto2026",
+        "joshi1979"
+      ],
+      "biblio": "For a fixed sample size, Joshi (1979), Theorem 1, compares strategies using average risk over label permutations. Our omission probabilities are prescribed and may differ across labels."
+    },
+    "keywords": [
+      "affine estimation",
+      "minimax risk",
+      "omission probability"
+    ]
+  },
+  {
+    "id": "expdesign-odd-omission-equality",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "odd_sharp_iff",
+    "fullName": "StatLean.ExperimentalDesign.Omission.Center.odd_sharp_iff",
+    "title": "Which odd populations attain the central bound?",
+    "citation": "Derived here for a fixed omission law. The comparison with the full sign prior uses Aronow and Lopatto (2026), Theorems 1 and 2.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/OddOmission.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/OddOmission.html#StatLean.ExperimentalDesign.Omission.Center.odd_sharp_iff",
+    "informal": "Estimate the sum of responses in $[-1,1]$ by observing all but one person. Write $D$ for the law of the omitted label. Let <span data-link=\"h1\">$N$ be odd</span> with <span data-link=\"h2\">$N\\ge5$</span>. Let <span data-link=\"h3\">each omission probability $w_i$ be strictly between zero and one, with sum one</span>. Put $G=\\sum_i w_i/(2-w_i)$ and $J=(N+1)G/[N(1-G)]$.\n\nAn observable estimator can be unbiased at every population and have maximum squared risk at most $J$ if and only if one may single out one person so that all other omission probabilities are equal and the distinguished probability is either the common value or $4/(2N+1)$.",
+    "summary": "Uniform omission and a single exceptional probability exhaust equality for odd sizes from five.",
+    "leanSignature": "theorem odd_sharp_iff (h : Interior (fun i => (D i).toReal))\n    (hn : Odd (Fintype.card U)) (hu : 5 ≤ Fintype.card U) :\n    BoxBudget (experiment D) 0 1 (oddBound (fun i => (D i).toReal)) ↔\n      OddShape (fun i => (D i).toReal)",
+    "formalizationNotes": "Equality forces a constant reference risk on a fixed subset size. Two successive exchanges show that at most one weight can differ. Failure of this bound alone does not imply a nonlinear gain.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Parity"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hu :",
+        "label": "Size"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(h :",
+        "label": "Omission law"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorems 1 and 2, p. 3. Here the prior is restricted to the middle layers of the sign cube",
+      "keys": [
+        "aronow-lopatto2026",
+        "joshi1979"
+      ],
+      "biblio": "For a fixed sample size, Joshi (1979), Theorem 1, compares strategies using average risk over label permutations. Our omission probabilities are prescribed and may differ across labels."
+    },
+    "keywords": [
+      "minimax risk",
+      "equality conditions",
+      "sampling design"
+    ]
+  },
+  {
+    "id": "expdesign-even-omission-bound",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "even_budget",
+    "fullName": "StatLean.ExperimentalDesign.Omission.Center.even_budget",
+    "title": "A risk lower bound from tied populations",
+    "citation": "Derived here for a fixed omission law. The comparison with the full sign prior uses Aronow and Lopatto (2026), Theorems 1 and 2.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/EvenOmission.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/EvenOmission.html#StatLean.ExperimentalDesign.Omission.Center.even_budget",
+    "informal": "Estimate the sum of responses in $[-1,1]$ by observing all but one person. Write $D$ for the law of the omitted label. Suppose <span data-link=\"h1\">$N$ is even</span> and <span data-link=\"h2\">$N>1$</span>. Let <span data-link=\"h3\">the probabilities $w_i$ sum to one and lie strictly between zero and one</span>. Put\n$$\nJ=\\frac{N}{(N-1)(1-\\sum_i w_i^2)}.\n$$\n\nIf <span data-link=\"h4\">an observable estimator is unbiased on the box and has squared risk at most $B$ everywhere</span>, then $J\\le B$.",
+    "summary": "The minimum average risk on ties depends on the sum of squared omission probabilities.",
+    "leanSignature": "theorem even_budget (h : Interior (fun i => (D i).toReal))\n    (hn : Even (Fintype.card U)) (hu : 1 < Fintype.card U)\n    {B : ℝ} (hb : BoxBudget (experiment D) 0 1 B) :\n    evenBound (fun i => (D i).toReal) ≤ B",
+    "formalizationNotes": "On ties the responses sum to zero. The argument still uses unbiasedness at populations outside the tied layer, via the cancellation identity.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Parity"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hu :",
+        "label": "Size"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(h :",
+        "label": "Omission law"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hb :",
+        "label": "Unbiased risk"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorems 1 and 2, p. 3. Here the prior is restricted to the middle layers of the sign cube",
+      "keys": [
+        "aronow-lopatto2026",
+        "joshi1979"
+      ],
+      "biblio": "For a fixed sample size, Joshi (1979), Theorem 1, compares strategies using average risk over label permutations. Our omission probabilities are prescribed and may differ across labels."
+    },
+    "keywords": [
+      "minimax risk",
+      "unbiased estimation",
+      "balanced populations"
+    ]
+  },
+  {
+    "id": "expdesign-even-omission-construction",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "even_affine_budget",
+    "fullName": "StatLean.ExperimentalDesign.Omission.Center.even_affine_budget",
+    "title": "An affine rule up to the omission threshold",
+    "citation": "Derived here for a fixed omission law. The comparison with the full sign prior uses Aronow and Lopatto (2026), Theorems 1 and 2.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/EvenOmission.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/EvenOmission.html#StatLean.ExperimentalDesign.Omission.Center.even_affine_budget",
+    "informal": "Estimate the sum of responses in $[-1,1]$ by observing all but one person. Write $D$ for the law of the omitted label. Suppose <span data-link=\"h1\">$N$ is even</span> and <span data-link=\"h2\">$N>1$</span>. Let <span data-link=\"h3\">the probabilities $w_i$ sum to one and lie strictly between zero and one</span>. Put\n$$\nJ=\\frac{N}{(N-1)(1-\\sum_i w_i^2)}.\n$$\n\nAssume <span data-link=\"h4\">one may single out one person so that all other omission probabilities are equal and the distinguished probability is at most $2/N$</span>. There is an affine report unbiased on the box with risk at most $J$. For total $S$ and omission $i$, use\n$$\n\\frac{\\sum_j w_j y_j+(1-w_i)S-y_i}{1-\\sum_j w_j^2}.\n$$\nThe coefficient of the missing response cancels.",
+    "summary": "The threshold includes the boundary where one person is omitted twice as often as under uniform sampling.",
+    "leanSignature": "theorem even_affine_budget (h : Interior (fun i => (D i).toReal))\n    (hn : Even (Fintype.card U)) (hu : 1 < Fintype.card U)\n    (hs : EvenShape (fun i => (D i).toReal)) :\n    AffineBox (experiment D) (evenBound (fun i => (D i).toReal))",
+    "formalizationNotes": "The risk is checked first at all vertices using even parity and then throughout the box by convexity.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Parity"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hu :",
+        "label": "Size"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(h :",
+        "label": "Omission law"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hs :",
+        "label": "Profile"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorems 1 and 2, p. 3. Here the prior is restricted to the middle layers of the sign cube",
+      "keys": [
+        "aronow-lopatto2026",
+        "joshi1979"
+      ],
+      "biblio": "For a fixed sample size, Joshi (1979), Theorem 1, compares strategies using average risk over label permutations. Our omission probabilities are prescribed and may differ across labels."
+    },
+    "keywords": [
+      "affine estimation",
+      "sampling design",
+      "attainability"
+    ]
+  },
+  {
+    "id": "expdesign-even-omission-equality",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "even_sharp_iff",
+    "fullName": "StatLean.ExperimentalDesign.Omission.Center.even_sharp_iff",
+    "title": "A necessary threshold beyond constant risk on ties",
+    "citation": "Derived here for a fixed omission law. The comparison with the full sign prior uses Aronow and Lopatto (2026), Theorems 1 and 2.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/EvenOmission.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/EvenOmission.html#StatLean.ExperimentalDesign.Omission.Center.even_sharp_iff",
+    "informal": "Estimate the sum of responses in $[-1,1]$ by observing all but one person. Write $D$ for the law of the omitted label. Let <span data-link=\"h1\">$N$ be even</span> and <span data-link=\"h2\">$N\\ge4$</span>. Let <span data-link=\"h3\">the probabilities $w_i$ sum to one and lie strictly between zero and one</span>. Put\n$$\nJ=\\frac{N}{(N-1)(1-\\sum_i w_i^2)}.\n$$\n\nAn observable estimator can be unbiased throughout the box and have risk at most $J$ everywhere exactly when one may single out one person so that all other omission probabilities are equal and the distinguished probability is at most $2/N$.",
+    "summary": "An adjacent observation imposes an extra restriction on the exceptional probability.",
+    "leanSignature": "theorem even_sharp_iff (h : Interior (fun i => (D i).toReal))\n    (hn : Even (Fintype.card U)) (hu : 4 ≤ Fintype.card U) :\n    BoxBudget (experiment D) 0 1 (evenBound (fun i => (D i).toReal)) ↔\n      EvenShape (fun i => (D i).toReal)",
+    "formalizationNotes": "Constancy of the tied-layer risk forces all but one rate to coincide. Moving to total two and using the reports fixed on ties gives the threshold even for nonlinear competitors.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Parity"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hu :",
+        "label": "Size"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(h :",
+        "label": "Omission law"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorems 1 and 2, p. 3. Here the prior is restricted to the middle layers of the sign cube",
+      "keys": [
+        "aronow-lopatto2026",
+        "joshi1979"
+      ],
+      "biblio": "For a fixed sample size, Joshi (1979), Theorem 1, compares strategies using average risk over label permutations. Our omission probabilities are prescribed and may differ across labels."
+    },
+    "keywords": [
+      "minimax risk",
+      "equality conditions",
+      "omission probability"
+    ]
+  },
+  {
+    "id": "expdesign-tied-sign-contrast",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "tie_contrast",
+    "fullName": "StatLean.ExperimentalDesign.Omission.Center.tie_contrast",
+    "title": "A finite population contrast on ties",
+    "citation": "Contributor derivation in the bounded-total model. Background in Aronow and Lopatto (2026), Theorem 1.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/OmissionPrior.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/OmissionPrior.html#StatLean.ExperimentalDesign.Omission.Center.tie_contrast",
+    "informal": "Assume <span data-link=\"h1\">$N>1$</span>. Let $C$ be the sign vectors with sum zero. For any <span data-link=\"h2\">real coefficients with $\\sum_j v_j=0$</span>,\n$$\n\\sum_{y\\in C}(v\\cdot y)^2=\n\\lvert C\\rvert\\frac{N}{N-1}\\sum_j v_j^2 .\n$$",
+    "summary": "The squared length of a change of probabilities controls its effect on tied populations.",
+    "leanSignature": "theorem tie_contrast (hn : 1 < Fintype.card U) (v : U → ℝ) (hz : ∑ j, v j = 0) :\n    ∑ X ∈ band 0, signSum v X ^ 2 =\n      (band (U := U) 0).card * ((Fintype.card U : ℝ) / (Fintype.card U - 1)) *\n        ∑ j, v j ^ 2",
+    "formalizationNotes": "The identity follows from the exchangeable pair moment. The unnormalized statement remains true when the tied layer is empty.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Size"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hz :",
+        "label": "Contrast"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorem 1, p. 3. We specialize the bounded-total setting to a fixed omission experiment",
+      "keys": [
+        "aronow-lopatto2026"
+      ]
+    },
+    "keywords": [
+      "finite population",
+      "second moment",
+      "contrasts"
+    ]
+  },
+  {
+    "id": "expdesign-prescribed-sign-penalty",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "prescribed_gap",
+    "fullName": "StatLean.ExperimentalDesign.Omission.Center.prescribed_gap",
+    "title": "A quadratic design penalty on sign populations",
+    "citation": "Derived here with one probability fixed. For the marginal risk bound see Aronow and Lopatto (2026), Theorem 1.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/OmissionPrior.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/OmissionPrior.html#StatLean.ExperimentalDesign.Omission.Center.prescribed_gap",
+    "informal": "Omit one person from <span data-link=\"h1\">$N=2k$ people</span> with <span data-link=\"h2\">$N>1$</span>. Fix $i$ and write $p=u_i$. Use <span data-link=\"h3\">a vector $u$ summing to one with $p<1$, $(1-p)b=1$, and $c u_j=(1-p)(c-1)$ for $j\\ne i$</span>. Put $A=2c-1$ and assume <span data-link=\"h4\">$A>0$</span> and <span data-link=\"h5\">$A\\le b$</span>.\n\nTake <span data-link=\"h6\">$w_j\\ge0$</span> with <span data-link=\"h7\">$\\sum_j w_j=1$</span> and <span data-link=\"h8\">$w_i=u_i$</span>. A rule <span data-link=\"h9\">that never reads the omitted response</span>, <span data-link=\"h10\">has mean equal to the total on every sign population</span>, and <span data-link=\"h11\">has squared risk at most $W$ there</span> pays a penalty. Put $Z=\\sum_j(w_j-u_j)^2$ and $V=pb+(1-p)A$. Then\n$$\nW\\ge V+\\frac{Nc^2}{N-1}Z.\n$$",
+    "summary": "Fixed omission odds give a lower bound even if some other labels are always observed.",
+    "leanSignature": "theorem prescribed_gap {k : ℕ} (hk : Fintype.card U = 2 * k) (hn : 1 < Fintype.card U)\n    (h : SplitLaw u i c b) (ha : 0 < 2 * c - 1) (hb : 2 * c - 1 ≤ b)\n    (hw : ∀ j, 0 ≤ w j) (ht : ∑ j, w j = 1) (he : w i = u i)\n    (hv : Visible T) (hm : Correct w T) {W : ℝ} (hr : ∀ X, riskAt w T X ≤ W) :\n    splitValue (u i) c b + designPenalty c w u ≤ W",
+    "formalizationNotes": "Pair a tied population with the one obtained by flipping the designated sign. The paired prior cancels the change of probability-weighted reports under two different designs.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hk :",
+        "label": "Parity"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hn :",
+        "label": "Size"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(h :",
+        "label": "Reference equations"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(ha :",
+        "label": "Positive slope"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hb :",
+        "label": "Prior weights"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hw :",
+        "label": "Nonnegative law"
+      },
+      {
+        "id": "h7",
+        "leanToken": "(ht :",
+        "label": "Normalization"
+      },
+      {
+        "id": "h8",
+        "leanToken": "(he :",
+        "label": "Fixed entry"
+      },
+      {
+        "id": "h9",
+        "leanToken": "(hv :",
+        "label": "Observability"
+      },
+      {
+        "id": "h10",
+        "leanToken": "(hm :",
+        "label": "Unbiasedness"
+      },
+      {
+        "id": "h11",
+        "leanToken": "(hr :",
+        "label": "Risk limit"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorem 1, p. 3. Here we optimize over omission laws with one specified coordinate",
+      "keys": [
+        "aronow-lopatto2026",
+        "joshi1979"
+      ],
+      "biblio": "Joshi (1979), Theorem 1, compares strategies over all label permutations. Here the design must keep the omission probability of one designated person fixed."
+    },
+    "keywords": [
+      "design stability",
+      "unbiased risk",
+      "omission probability"
+    ]
+  },
+  {
+    "id": "expdesign-prescribed-omission-stability",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "fixed_stability",
+    "fullName": "StatLean.ExperimentalDesign.Omission.Center.fixed_stability",
+    "title": "How far a nearly optimal omission law can move",
+    "citation": "Derived here with one probability fixed. For the marginal risk bound see Aronow and Lopatto (2026), Theorem 1.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/PrescribedOmission.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/PrescribedOmission.html#StatLean.ExperimentalDesign.Omission.Center.fixed_stability",
+    "informal": "Sample all but one of <span data-link=\"h1\">an even number $N$</span> of people with <span data-link=\"h2\">$N\\ge4$</span>. Estimate their total on $[-1,1]^N$ without design bias. For person $i$ prescribe an omission probability with <span data-link=\"h3\">$p>0$</span> and <span data-link=\"h4\">$p<1$</span>. Write $q=1-p$ and define $u_i=p$ and $u_j=q/(N-1)$ for $j\\ne i$.\n\nFor $Np\\le2$ set $c=(1-\\sum_j u_j^2)^{-1}$ and $V=Nc/(N-1)$. For $Np>2$ set $c=(N-1)/(N-2)$ and\n$$\nV=\\frac{p}{q}+\\frac{qN}{N-2}.\n$$\nLet $w$ be a competing omission law with <span data-link=\"h5\">$w_i=p$</span>. If <span data-link=\"h6\">some observable unbiased rule under that law has squared risk at most $W$ on the whole box</span>, then for $Z=\\sum_j(w_j-u_j)^2$ we have\n$$\nV+\\frac{Nc^2}{N-1}Z\\le W.\n$$",
+    "summary": "The excess risk pays for the squared distance of the omission law from its optimum.",
+    "leanSignature": "theorem fixed_stability (i : U) (hp : 0 < p) (hp' : p < 1)\n    (hn : Even (Fintype.card U)) (hu : 4 ≤ Fintype.card U)\n    (hd : (D i).toReal = p) (hb : BoxBudget (experiment D) 0 1 W) :\n    fixedValue i p + designPenalty (fixedScale i p)\n      (fun j => (D j).toReal) (profile i p) ≤ W",
+    "formalizationNotes": "Tied populations suffice in the first case. The upper range uses a mixture of ties and their neighbors. The competing estimator need not be affine and some omission probabilities may vanish.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Parity"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hu :",
+        "label": "Size"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hp :",
+        "label": "Positive probability"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hp' :",
+        "label": "Positive inclusion"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hd :",
+        "label": "Fixed entry"
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hb :",
+        "label": "Risk budget"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorem 1, p. 3. Here we optimize over omission laws with one specified coordinate",
+      "keys": [
+        "aronow-lopatto2026",
+        "joshi1979"
+      ],
+      "biblio": "Joshi (1979), Theorem 1, compares strategies over all label permutations. Here the design must keep the omission probability of one designated person fixed."
+    },
+    "keywords": [
+      "design stability",
+      "minimax risk",
+      "finite population"
+    ]
+  },
+  {
+    "id": "expdesign-prescribed-omission-law",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "fixed_design",
+    "fullName": "StatLean.ExperimentalDesign.Omission.Center.fixed_design",
+    "title": "An optimal sampling law with one probability fixed",
+    "citation": "Derived here with one probability fixed. For the marginal risk bound see Aronow and Lopatto (2026), Theorem 1.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/PrescribedOmission.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/PrescribedOmission.html#StatLean.ExperimentalDesign.Omission.Center.fixed_design",
+    "informal": "Sample all but one of <span data-link=\"h1\">an even number $N$</span> of people with <span data-link=\"h2\">$N\\ge4$</span>. Estimate their total on $[-1,1]^N$ without design bias. For person $i$ prescribe an omission probability with <span data-link=\"h3\">$p>0$</span> and <span data-link=\"h4\">$p<1$</span>. Write $q=1-p$ and define $u_i=p$ and $u_j=q/(N-1)$ for $j\\ne i$.\n\nFor $Np\\le2$ set $c=(1-\\sum_j u_j^2)^{-1}$ and $V=Nc/(N-1)$. For $Np>2$ set $c=(N-1)/(N-2)$ and\n$$\nV=\\frac{p}{q}+\\frac{qN}{N-2}.\n$$\nThere is an omission law with probabilities $u$ and an observable affine estimator whose squared risk never exceeds $V$. In the high-probability case, report the sum observed if $i$ is omitted. Otherwise multiply the observed sum excluding $i$ by $c$ and add $y_i/q$.",
+    "summary": "The equal allocation of the remaining mass has an affine rule at the sharp bound.",
+    "leanSignature": "theorem fixed_design (i : U) (hp : 0 < p) (hp' : p < 1)\n    (hn : Even (Fintype.card U)) (hu : 4 ≤ Fintype.card U) :\n    ∃ E : PMF U, (∀ j, (E j).toReal = profile i p j) ∧\n      AffineBox (experiment E) (fixedValue i p)",
+    "formalizationNotes": "The lower bound is given by the design stability inequality. The low-probability case uses the affine rule for tied populations. Both constructions work for every response in the box.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Parity"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hu :",
+        "label": "Size"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hp :",
+        "label": "Positive probability"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hp' :",
+        "label": "Positive inclusion"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorem 1, p. 3. Here we optimize over omission laws with one specified coordinate",
+      "keys": [
+        "aronow-lopatto2026",
+        "joshi1979"
+      ],
+      "biblio": "Joshi (1979), Theorem 1, compares strategies over all label permutations. Here the design must keep the omission probability of one designated person fixed."
+    },
+    "keywords": [
+      "optimal design",
+      "affine estimation",
+      "minimax risk"
+    ]
+  },
+  {
+    "id": "expdesign-prescribed-omission-unique",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "fixed_design_iff",
+    "fullName": "StatLean.ExperimentalDesign.Omission.Center.fixed_design_iff",
+    "title": "Uniqueness of the optimal omission law",
+    "citation": "Derived here with one probability fixed. For the marginal risk bound see Aronow and Lopatto (2026), Theorem 1.",
+    "shortRef": "Aronow and Lopatto (2026)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/PrescribedOmission.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/PrescribedOmission.html#StatLean.ExperimentalDesign.Omission.Center.fixed_design_iff",
+    "informal": "Sample all but one of <span data-link=\"h1\">an even number $N$</span> of people with <span data-link=\"h2\">$N\\ge4$</span>. Estimate their total on $[-1,1]^N$ without design bias. For person $i$ prescribe an omission probability with <span data-link=\"h3\">$p>0$</span> and <span data-link=\"h4\">$p<1$</span>. Write $q=1-p$ and define $u_i=p$ and $u_j=q/(N-1)$ for $j\\ne i$.\n\nFor $Np\\le2$ set $c=(1-\\sum_j u_j^2)^{-1}$ and $V=Nc/(N-1)$. For $Np>2$ set $c=(N-1)/(N-2)$ and\n$$\nV=\\frac{p}{q}+\\frac{qN}{N-2}.\n$$\nFor every omission law $w$ satisfying <span data-link=\"h5\">$w_i=p$</span>, an observable unbiased estimator can have risk at most $V$ throughout the box if and only if $w=u$.",
+    "summary": "The designated probability fixes the only design that can attain the minimax risk.",
+    "leanSignature": "theorem fixed_design_iff (i : U) (hp : 0 < p) (hp' : p < 1)\n    (hn : Even (Fintype.card U)) (hu : 4 ≤ Fintype.card U) (hd : (D i).toReal = p) :\n    BoxBudget (experiment D) 0 1 (fixedValue i p) ↔ ∀ j, (D j).toReal = profile i p j",
+    "formalizationNotes": "Zero penalty requires every coordinate discrepancy to vanish. The theorem does not assert uniqueness of estimates at interior responses.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Parity"
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hu :",
+        "label": "Size"
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hp :",
+        "label": "Positive probability"
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hp' :",
+        "label": "Positive inclusion"
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hd :",
+        "label": "Fixed entry"
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026).",
+      "pointer": "Theorem 1, p. 3. Here we optimize over omission laws with one specified coordinate",
+      "keys": [
+        "aronow-lopatto2026",
+        "joshi1979"
+      ],
+      "biblio": "Joshi (1979), Theorem 1, compares strategies over all label permutations. Here the design must keep the omission probability of one designated person fixed."
+    },
+    "keywords": [
+      "unique design",
+      "minimax risk",
+      "unbiased estimation"
+    ]
+  },
+  {
     "id": "expdesign-stratified-mean-unbiased",
     "category": "expdesign",
     "kind": "theorem",

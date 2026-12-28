@@ -3058,5 +3058,25 @@
     "key": "casella-berger2002",
     "sortKey": "Casella",
     "html": "G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed., Duxbury, Pacific Grove, CA, 2002."
+  },
+  {
+    "key": "aronow-lopatto2026",
+    "sortKey": "Aronow",
+    "html": "P. M. Aronow and P. Lopatto, “Minimax unbiased estimation for finite populations with bounded outcomes,” arXiv:2605.20572v1 (2026)."
+  },
+  {
+    "key": "wretman2007",
+    "sortKey": "Wretman",
+    "html": "J. Wretman, “Unbiased nonlinear estimators of a finite population total: Do they exist?” *Statistics in Transition, New Series* **8**(3), 539–546, 2007."
+  },
+  {
+    "key": "chen-valiant-valiant2020",
+    "sortKey": "Chen",
+    "html": "J. Y. Chen, G. Valiant and P. Valiant, “Worst-Case Analysis for Randomly Collected Data,” arXiv:1911.03605v2 (2020)."
+  },
+  {
+    "key": "joshi1979",
+    "sortKey": "Joshi",
+    "html": "V. M. Joshi, “The Best Strategy for Estimating the Mean of a Finite Population,” *The Annals of Statistics* **7**(3), 531–536, 1979."
   }
 ]

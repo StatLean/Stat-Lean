@@ -1,0 +1,40 @@
+{
+  "root": "StatLean.ExperimentalDesign.FourUnitRisk.prior_bound",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.FourUnitRisk.prior_bound","label":"prior_bound","full":"StatLean.ExperimentalDesign.FourUnitRisk.prior_bound","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.SurveySampling.FourPersonTotal"},
+    {"id":"StatLean.ExperimentalDesign.FourUnitRisk.Rule","label":"Rule","full":"StatLean.ExperimentalDesign.FourUnitRisk.Rule","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.FourPersonTotal"},
+    {"id":"StatLean.ExperimentalDesign.FourUnitRisk.Feasible","label":"Feasible","full":"StatLean.ExperimentalDesign.FourUnitRisk.Feasible","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.FourPersonTotal"},
+    {"id":"StatLean.ExperimentalDesign.FourUnitRisk.contrast","label":"contrast","full":"StatLean.ExperimentalDesign.FourUnitRisk.contrast","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.FourPersonTotal"},
+    {"id":"Nat.cast_one","label":"cast_one","full":"Nat.cast_one","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"StatLean.ExperimentalDesign.FourUnitRisk.average","label":"average","full":"StatLean.ExperimentalDesign.FourUnitRisk.average","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.FourPersonTotal"},
+    {"id":"pow_one","label":"pow_one","full":"pow_one","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"},
+    {"id":"mul_one","label":"mul_one","full":"mul_one","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"},
+    {"id":"add_zero","label":"add_zero","full":"add_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"},
+    {"id":"le_of_not_gt","label":"le_of_not_gt","full":"le_of_not_gt","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Defs.LinearOrder"},
+    {"id":"Nat.cast_zero","label":"cast_zero","full":"Nat.cast_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"StatLean.ExperimentalDesign.FourUnitRisk.estimate","label":"estimate","full":"StatLean.ExperimentalDesign.FourUnitRisk.estimate","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.FourPersonTotal"},
+    {"id":"StatLean.ExperimentalDesign.FourUnitRisk.risk","label":"risk","full":"StatLean.ExperimentalDesign.FourUnitRisk.risk","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.FourPersonTotal"},
+    {"id":"StatLean.ExperimentalDesign.FourUnitRisk.loss","label":"loss","full":"StatLean.ExperimentalDesign.FourUnitRisk.loss","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.FourPersonTotal"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.FourUnitRisk.prior_bound","target":"StatLean.ExperimentalDesign.FourUnitRisk.Rule"},
+    {"source":"StatLean.ExperimentalDesign.FourUnitRisk.prior_bound","target":"StatLean.ExperimentalDesign.FourUnitRisk.Feasible"},
+    {"source":"StatLean.ExperimentalDesign.FourUnitRisk.prior_bound","target":"StatLean.ExperimentalDesign.FourUnitRisk.contrast"},
+    {"source":"StatLean.ExperimentalDesign.FourUnitRisk.prior_bound","target":"Nat.cast_one"},
+    {"source":"StatLean.ExperimentalDesign.FourUnitRisk.prior_bound","target":"StatLean.ExperimentalDesign.FourUnitRisk.average"},
+    {"source":"StatLean.ExperimentalDesign.FourUnitRisk.prior_bound","target":"pow_one"},
+    {"source":"StatLean.ExperimentalDesign.FourUnitRisk.prior_bound","target":"mul_one"},
+    {"source":"StatLean.ExperimentalDesign.FourUnitRisk.prior_bound","target":"add_zero"},
+    {"source":"StatLean.ExperimentalDesign.FourUnitRisk.prior_bound","target":"le_of_not_gt"},
+    {"source":"StatLean.ExperimentalDesign.FourUnitRisk.prior_bound","target":"Nat.cast_zero"},
+    {"source":"StatLean.ExperimentalDesign.FourUnitRisk.Feasible","target":"StatLean.ExperimentalDesign.FourUnitRisk.Rule"},
+    {"source":"StatLean.ExperimentalDesign.FourUnitRisk.Feasible","target":"StatLean.ExperimentalDesign.FourUnitRisk.estimate"},
+    {"source":"StatLean.ExperimentalDesign.FourUnitRisk.Feasible","target":"StatLean.ExperimentalDesign.FourUnitRisk.risk"},
+    {"source":"StatLean.ExperimentalDesign.FourUnitRisk.contrast","target":"StatLean.ExperimentalDesign.FourUnitRisk.Rule"},
+    {"source":"StatLean.ExperimentalDesign.FourUnitRisk.estimate","target":"StatLean.ExperimentalDesign.FourUnitRisk.Rule"},
+    {"source":"StatLean.ExperimentalDesign.FourUnitRisk.estimate","target":"StatLean.ExperimentalDesign.FourUnitRisk.average"},
+    {"source":"StatLean.ExperimentalDesign.FourUnitRisk.risk","target":"StatLean.ExperimentalDesign.FourUnitRisk.Rule"},
+    {"source":"StatLean.ExperimentalDesign.FourUnitRisk.risk","target":"StatLean.ExperimentalDesign.FourUnitRisk.loss"},
+    {"source":"StatLean.ExperimentalDesign.FourUnitRisk.loss","target":"StatLean.ExperimentalDesign.FourUnitRisk.average"}
+  ]
+}

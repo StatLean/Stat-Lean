@@ -1,0 +1,30 @@
+{
+  "root": "StatLean.ExperimentalDesign.ThinSamples.odd_linear",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.ThinSamples.odd_linear","label":"odd_linear","full":"StatLean.ExperimentalDesign.ThinSamples.odd_linear","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.SurveySampling.ThinSamples"},
+    {"id":"StatLean.ExperimentalDesign.ThinSamples.Observable","label":"Observable","full":"StatLean.ExperimentalDesign.ThinSamples.Observable","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.ThinSamples"},
+    {"id":"StatLean.ExperimentalDesign.ThinSamples.Exact","label":"Exact","full":"StatLean.ExperimentalDesign.ThinSamples.Exact","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.ThinSamples"},
+    {"id":"StatLean.ExperimentalDesign.ThinSamples.target","label":"target","full":"StatLean.ExperimentalDesign.ThinSamples.target","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.ThinSamples"},
+    {"id":"StatLean.ExperimentalDesign.ThinSamples.coefficients","label":"coefficients","full":"StatLean.ExperimentalDesign.ThinSamples.coefficients","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.ThinSamples"},
+    {"id":"Finset.induction_on","label":"induction_on","full":"Finset.induction_on","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Finset.Insert"},
+    {"id":"StatLean.ExperimentalDesign.ThinSamples.increment","label":"increment","full":"StatLean.ExperimentalDesign.ThinSamples.increment","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.ThinSamples"},
+    {"id":"Nat.cast_zero","label":"cast_zero","full":"Nat.cast_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"neg_eq_zero","label":"neg_eq_zero","full":"neg_eq_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Basic"},
+    {"id":"sub_eq_zero_of_eq","label":"sub_eq_zero_of_eq","full":"sub_eq_zero_of_eq","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Basic"},
+    {"id":"StatLean.ExperimentalDesign.ThinSamples.bit","label":"bit","full":"StatLean.ExperimentalDesign.ThinSamples.bit","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.ThinSamples"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.ThinSamples.odd_linear","target":"StatLean.ExperimentalDesign.ThinSamples.Observable"},
+    {"source":"StatLean.ExperimentalDesign.ThinSamples.odd_linear","target":"StatLean.ExperimentalDesign.ThinSamples.Exact"},
+    {"source":"StatLean.ExperimentalDesign.ThinSamples.odd_linear","target":"StatLean.ExperimentalDesign.ThinSamples.target"},
+    {"source":"StatLean.ExperimentalDesign.ThinSamples.odd_linear","target":"StatLean.ExperimentalDesign.ThinSamples.coefficients"},
+    {"source":"StatLean.ExperimentalDesign.ThinSamples.odd_linear","target":"Finset.induction_on"},
+    {"source":"StatLean.ExperimentalDesign.ThinSamples.odd_linear","target":"StatLean.ExperimentalDesign.ThinSamples.increment"},
+    {"source":"StatLean.ExperimentalDesign.ThinSamples.odd_linear","target":"Nat.cast_zero"},
+    {"source":"StatLean.ExperimentalDesign.ThinSamples.odd_linear","target":"neg_eq_zero"},
+    {"source":"StatLean.ExperimentalDesign.ThinSamples.odd_linear","target":"sub_eq_zero_of_eq"},
+    {"source":"StatLean.ExperimentalDesign.ThinSamples.Exact","target":"StatLean.ExperimentalDesign.ThinSamples.target"},
+    {"source":"StatLean.ExperimentalDesign.ThinSamples.target","target":"StatLean.ExperimentalDesign.ThinSamples.bit"},
+    {"source":"StatLean.ExperimentalDesign.ThinSamples.coefficients","target":"StatLean.ExperimentalDesign.ThinSamples.increment"}
+  ]
+}
