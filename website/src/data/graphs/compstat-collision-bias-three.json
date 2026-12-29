@@ -1,0 +1,33 @@
+{
+  "root": "StatLean.ComputationalStatistics.SmallSample.threeDrawBias_le_iff",
+  "nodes": [
+    {"id":"StatLean.ComputationalStatistics.SmallSample.threeDrawBias_le_iff","label":"threeDrawBias_le_iff","full":"StatLean.ComputationalStatistics.SmallSample.threeDrawBias_le_iff","kind":"root","decl":"thm","module":"StatLean.ComputationalStatistics.Resampling.SmallSampleBias"},
+    {"id":"StatLean.ComputationalStatistics.SmallSample.threeDrawBias","label":"threeDrawBias","full":"StatLean.ComputationalStatistics.SmallSample.threeDrawBias","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.SmallSampleBias"},
+    {"id":"StatLean.ComputationalStatistics.collisionVarianceBias","label":"collisionVarianceBias","full":"StatLean.ComputationalStatistics.collisionVarianceBias","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.CollisionBiasTarget"},
+    {"id":"StatLean.ComputationalStatistics.SmallSample.threeDrawReport","label":"threeDrawReport","full":"StatLean.ComputationalStatistics.SmallSample.threeDrawReport","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.SmallSampleBias"},
+    {"id":"LE.le.trans","label":"trans","full":"LE.le.trans","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Basic"},
+    {"id":"StatLean.ComputationalStatistics.SmallSample.Law","label":"Law","full":"StatLean.ComputationalStatistics.SmallSample.Law","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.SmallSampleBias"},
+    {"id":"StatLean.ComputationalStatistics.SmallSample.Valid","label":"Valid","full":"StatLean.ComputationalStatistics.SmallSample.Valid","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.SmallSampleBias"},
+    {"id":"StatLean.ComputationalStatistics.SmallSample.criticalContrast","label":"criticalContrast","full":"StatLean.ComputationalStatistics.SmallSample.criticalContrast","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.SmallSampleBias"},
+    {"id":"StatLean.ComputationalStatistics.categorical","label":"categorical","full":"StatLean.ComputationalStatistics.categorical","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Core.Defs"},
+    {"id":"StatLean.ComputationalStatistics.simpsonEstimate","label":"simpsonEstimate","full":"StatLean.ComputationalStatistics.simpsonEstimate","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.CollisionBiasTarget"},
+    {"id":"StatLean.ComputationalStatistics.SmallSample.constantDraw","label":"constantDraw","full":"StatLean.ComputationalStatistics.SmallSample.constantDraw","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.SmallSampleBias"},
+    {"id":"StatLean.ComputationalStatistics.categoricalCounts","label":"categoricalCounts","full":"StatLean.ComputationalStatistics.categoricalCounts","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.CategoricalCounts"}
+  ],
+  "edges": [
+    {"source":"StatLean.ComputationalStatistics.SmallSample.threeDrawBias_le_iff","target":"StatLean.ComputationalStatistics.SmallSample.threeDrawBias"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.threeDrawBias_le_iff","target":"StatLean.ComputationalStatistics.collisionVarianceBias"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.threeDrawBias_le_iff","target":"StatLean.ComputationalStatistics.SmallSample.threeDrawReport"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.threeDrawBias_le_iff","target":"LE.le.trans"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.threeDrawBias_le_iff","target":"StatLean.ComputationalStatistics.SmallSample.Law"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.threeDrawBias_le_iff","target":"StatLean.ComputationalStatistics.SmallSample.Valid"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.threeDrawBias","target":"StatLean.ComputationalStatistics.SmallSample.criticalContrast"},
+    {"source":"StatLean.ComputationalStatistics.collisionVarianceBias","target":"StatLean.ComputationalStatistics.categorical"},
+    {"source":"StatLean.ComputationalStatistics.collisionVarianceBias","target":"StatLean.ComputationalStatistics.simpsonEstimate"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.threeDrawReport","target":"StatLean.ComputationalStatistics.simpsonEstimate"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.threeDrawReport","target":"StatLean.ComputationalStatistics.SmallSample.constantDraw"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.threeDrawReport","target":"StatLean.ComputationalStatistics.SmallSample.threeDrawBias"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.Valid","target":"StatLean.ComputationalStatistics.SmallSample.Law"},
+    {"source":"StatLean.ComputationalStatistics.simpsonEstimate","target":"StatLean.ComputationalStatistics.categoricalCounts"}
+  ]
+}

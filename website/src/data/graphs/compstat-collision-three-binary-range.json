@@ -1,0 +1,20 @@
+{
+  "root": "StatLean.ComputationalStatistics.SmallSample.binaryThreeVariance_range",
+  "nodes": [
+    {"id":"StatLean.ComputationalStatistics.SmallSample.binaryThreeVariance_range","label":"binaryThreeVariance_range","full":"StatLean.ComputationalStatistics.SmallSample.binaryThreeVariance_range","kind":"root","decl":"thm","module":"StatLean.ComputationalStatistics.Resampling.BoundedVarianceReport"},
+    {"id":"StatLean.ComputationalStatistics.simpsonEstimate","label":"simpsonEstimate","full":"StatLean.ComputationalStatistics.simpsonEstimate","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.CollisionBiasTarget"},
+    {"id":"StatLean.ComputationalStatistics.categorical","label":"categorical","full":"StatLean.ComputationalStatistics.categorical","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Core.Defs"},
+    {"id":"le_rfl","label":"le_rfl","full":"le_rfl","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Defs.PartialOrder"},
+    {"id":"Nat.cast_zero","label":"cast_zero","full":"Nat.cast_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"Nat.cast_one","label":"cast_one","full":"Nat.cast_one","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"StatLean.ComputationalStatistics.categoricalCounts","label":"categoricalCounts","full":"StatLean.ComputationalStatistics.categoricalCounts","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.CategoricalCounts"}
+  ],
+  "edges": [
+    {"source":"StatLean.ComputationalStatistics.SmallSample.binaryThreeVariance_range","target":"StatLean.ComputationalStatistics.simpsonEstimate"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.binaryThreeVariance_range","target":"StatLean.ComputationalStatistics.categorical"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.binaryThreeVariance_range","target":"le_rfl"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.binaryThreeVariance_range","target":"Nat.cast_zero"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.binaryThreeVariance_range","target":"Nat.cast_one"},
+    {"source":"StatLean.ComputationalStatistics.simpsonEstimate","target":"StatLean.ComputationalStatistics.categoricalCounts"}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "root": "StatLean.ComputationalStatistics.SmallSample.twoDrawVariance_range",
+  "nodes": [
+    {"id":"StatLean.ComputationalStatistics.SmallSample.twoDrawVariance_range","label":"twoDrawVariance_range","full":"StatLean.ComputationalStatistics.SmallSample.twoDrawVariance_range","kind":"root","decl":"thm","module":"StatLean.ComputationalStatistics.Resampling.BoundedVarianceReport"},
+    {"id":"StatLean.ComputationalStatistics.simpsonEstimate","label":"simpsonEstimate","full":"StatLean.ComputationalStatistics.simpsonEstimate","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.CollisionBiasTarget"},
+    {"id":"StatLean.ComputationalStatistics.categorical","label":"categorical","full":"StatLean.ComputationalStatistics.categorical","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Core.Defs"},
+    {"id":"sub_zero","label":"sub_zero","full":"sub_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Basic"},
+    {"id":"one_pow","label":"one_pow","full":"one_pow","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"},
+    {"id":"le_rfl","label":"le_rfl","full":"le_rfl","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Defs.PartialOrder"},
+    {"id":"zero_lt_one","label":"zero_lt_one","full":"zero_lt_one","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.ZeroLEOne"},
+    {"id":"NeZero.charZero_one","label":"charZero_one","full":"NeZero.charZero_one","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.CharZero.Defs"},
+    {"id":"StatLean.ComputationalStatistics.categoricalCounts","label":"categoricalCounts","full":"StatLean.ComputationalStatistics.categoricalCounts","kind":"repo","decl":"def","module":"StatLean.ComputationalStatistics.Resampling.CategoricalCounts"}
+  ],
+  "edges": [
+    {"source":"StatLean.ComputationalStatistics.SmallSample.twoDrawVariance_range","target":"StatLean.ComputationalStatistics.simpsonEstimate"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.twoDrawVariance_range","target":"StatLean.ComputationalStatistics.categorical"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.twoDrawVariance_range","target":"sub_zero"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.twoDrawVariance_range","target":"one_pow"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.twoDrawVariance_range","target":"le_rfl"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.twoDrawVariance_range","target":"zero_lt_one"},
+    {"source":"StatLean.ComputationalStatistics.SmallSample.twoDrawVariance_range","target":"NeZero.charZero_one"},
+    {"source":"StatLean.ComputationalStatistics.simpsonEstimate","target":"StatLean.ComputationalStatistics.categoricalCounts"}
+  ]
+}

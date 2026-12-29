@@ -38830,6 +38830,673 @@
     ]
   },
   {
+    "id": "compstat-collision-bias-two",
+    "category": "compstat",
+    "kind": "theorem",
+    "leanName": "twoDrawBias_le_iff",
+    "fullName": "StatLean.ComputationalStatistics.SmallSample.twoDrawBias_le_iff",
+    "title": "Sharp bias for variance estimation from two draws",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(3) for the target. Statement derived here.",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/SmallSampleBias.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/SmallSampleBias.html#StatLean.ComputationalStatistics.SmallSample.twoDrawBias_le_iff",
+    "informal": "<p>Draw two independent observations from one probability vector $q$ on <span data-link=\"hm\">$m\\ge 2$ labels</span>. Zero probabilities are allowed. Write $U$ for the indicator that the two observations agree and $V(q)=\\operatorname{Var}_q(U)$.</p><p>A report $T$ assigns a real number to each ordered sample. It may use the labels and their order. It uses the same rule at every $q$. Its bias is $b_q(T)=\\mathbb E_q[T]-V(q)$.</p><p>Put $a=1/m$, $B_2=(1-a)^2/8$ and $T_2=B_2+a(1-U)$.</p><p>For a real bound $B$, some report satisfies $|b_q(T)|\\le B$ for every $q$ exactly when $B\\ge B_2$. The rule $T_2$ attains this threshold.</p>",
+    "summary": "The smallest uniform bound on absolute bias can be attained by a symmetric function of the sample.",
+    "leanSignature": "theorem twoDrawBias_le_iff (m : ℕ) (hm : 2 ≤ m) (B : ℝ) :\n    twoDrawBias m ≤ B ↔\n      ∃ T : (Fin 2 → Fin m) → ℝ, ∀ q : Fin m → ℝ, (∀ i, 0 ≤ q i) →\n        (∑ i, q i) = 1 → |collisionVarianceBias q T| ≤ B",
+    "formalizationNotes": "The quantifier over reports precedes the quantifier over probability vectors. The matching indicator is determined by the ordered pair.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Number of labels",
+        "note": "Counts include labels whose probability can be zero."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(3) for the variance target. The theorem is a contributor-provided statement.",
+      "keys": [
+        "tiffeau-mayer2024"
+      ],
+      "biblio": "The formulation and the argument for this result are supplied with the contribution."
+    },
+    "keywords": [
+      "collision probability",
+      "variance estimation",
+      "absolute bias"
+    ]
+  },
+  {
+    "id": "compstat-collision-bias-three",
+    "category": "compstat",
+    "kind": "theorem",
+    "leanName": "threeDrawBias_le_iff",
+    "fullName": "StatLean.ComputationalStatistics.SmallSample.threeDrawBias_le_iff",
+    "title": "Sharp bias for variance estimation from three draws",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(3) for the target. Statement derived here.",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/SmallSampleBias.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/SmallSampleBias.html#StatLean.ComputationalStatistics.SmallSample.threeDrawBias_le_iff",
+    "informal": "<p>Draw three independent observations from one probability vector $q$ on <span data-link=\"hm\">$m\\ge 2$ labels</span>. Zero probabilities are allowed. Write $U$ for the fraction of the three unordered pairs with matching labels and $V(q)=\\operatorname{Var}_q(U)$.</p><p>A report $T$ assigns a real number to each ordered sample. It may use the labels and their order. It uses the same rule at every $q$. Its bias is $b_q(T)=\\mathbb E_q[T]-V(q)$.</p><p>Let $J$ indicate that all three labels agree. Set $a=1/m$, $d=1-a$ and define $$F(t)=d t^2(1-t)(a+d t).$$ Write $B_3=\\max_{0\\le t\\le1} F(t)/2$ and $T_3=U^2-J+B_3$.</p><p>With $u=1-2a$, the maximizer is $$t_* = \\frac{3u+\\sqrt{9u^2+32ad}}{8d}.$$</p><p>For a real bound $B$, some report satisfies $|b_q(T)|\\le B$ for every $q$ exactly when $B\\ge B_3$. The rule $T_3$ attains this threshold.</p>",
+    "summary": "The smallest uniform bound on absolute bias can be attained by a symmetric function of the sample.",
+    "leanSignature": "theorem threeDrawBias_le_iff (m : ℕ) (hm : 2 ≤ m) (B : ℝ) :\n    threeDrawBias m ≤ B ↔\n      ∃ T : (Fin 3 → Fin m) → ℝ, ∀ q : Fin m → ℝ, (∀ i, 0 ≤ q i) →\n        (∑ i, q i) = 1 → |collisionVarianceBias q T| ≤ B",
+    "formalizationNotes": "The quantifier over reports precedes the quantifier over probability vectors. The Lean constant evaluates the displayed curve at its maximizing point.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Number of labels",
+        "note": "Counts include labels whose probability can be zero."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(3) for the variance target. The theorem is a contributor-provided statement.",
+      "keys": [
+        "tiffeau-mayer2024",
+        "sakai-iwata2016"
+      ],
+      "biblio": "Sakai and Iwata (2016), Theorem 1, p. 22, Eqs. (244) and (246), give the related norm bound at orders two and three. The bias problem and sampling argument here are separate derivations."
+    },
+    "keywords": [
+      "collision probability",
+      "variance estimation",
+      "absolute bias"
+    ]
+  },
+  {
+    "id": "compstat-collision-orders-two",
+    "category": "compstat",
+    "kind": "theorem",
+    "leanName": "optimal_two_iff",
+    "fullName": "StatLean.ComputationalStatistics.SmallSample.optimal_two_iff",
+    "title": "All optimal reports from two ordered draws",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(3) for the target. Statement derived here.",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/SmallSampleBias.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/SmallSampleBias.html#StatLean.ComputationalStatistics.SmallSample.optimal_two_iff",
+    "informal": "<p>Draw two independent observations from one probability vector $q$ on <span data-link=\"hm\">$m\\ge 2$ labels</span>. Zero probabilities are allowed. Write $U$ for the indicator that the two observations agree and $V(q)=\\operatorname{Var}_q(U)$.</p><p>A report $T$ assigns a real number to each ordered sample. It may use the labels and their order. It uses the same rule at every $q$. Its bias is $b_q(T)=\\mathbb E_q[T]-V(q)$.</p><p>Put $a=1/m$, $B_2=(1-a)^2/8$ and $T_2=B_2+a(1-U)$.</p><p>The bound $|b_q(T)|\\le B_2$ holds for every $q$ exactly when $T-T_2$ sums to zero over the two orderings of each pair. Count each permutation of the positions once, including when labels coincide.</p>",
+    "summary": "A report is optimal precisely when averaging over positions gives the canonical report.",
+    "leanSignature": "theorem optimal_two_iff (m : ℕ) (hm : 2 ≤ m) (T : (Fin 2 → Fin m) → ℝ) :\n    (∀ q : Fin m → ℝ, (∀ i, 0 ≤ q i) → (∑ i, q i) = 1 →\n      |collisionVarianceBias q T| ≤ twoDrawBias m) ↔\n      ∀ i j, twoOrderSum (fun x => T x - twoDrawReport m x) i j = 0",
+    "formalizationNotes": "The condition applies separately to every tuple. It preserves the freedom to change individual ordered values while keeping their average fixed.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Number of labels",
+        "note": "Counts include labels whose probability can be zero."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(3) for the variance target. The theorem is a contributor-provided statement.",
+      "keys": [
+        "tiffeau-mayer2024"
+      ],
+      "biblio": "The formulation and the argument for this result are supplied with the contribution."
+    },
+    "keywords": [
+      "collision probability",
+      "variance estimation",
+      "absolute bias"
+    ]
+  },
+  {
+    "id": "compstat-collision-orders-three",
+    "category": "compstat",
+    "kind": "theorem",
+    "leanName": "optimal_three_iff",
+    "fullName": "StatLean.ComputationalStatistics.SmallSample.optimal_three_iff",
+    "title": "All optimal reports from three ordered draws",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(3) for the target. Statement derived here.",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/SmallSampleBias.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/SmallSampleBias.html#StatLean.ComputationalStatistics.SmallSample.optimal_three_iff",
+    "informal": "<p>Draw three independent observations from one probability vector $q$ on <span data-link=\"hm\">$m\\ge 2$ labels</span>. Zero probabilities are allowed. Write $U$ for the fraction of the three unordered pairs with matching labels and $V(q)=\\operatorname{Var}_q(U)$.</p><p>A report $T$ assigns a real number to each ordered sample. It may use the labels and their order. It uses the same rule at every $q$. Its bias is $b_q(T)=\\mathbb E_q[T]-V(q)$.</p><p>Let $J$ indicate that all three labels agree. Set $a=1/m$, $d=1-a$ and define $$F(t)=d t^2(1-t)(a+d t).$$ Write $B_3=\\max_{0\\le t\\le1} F(t)/2$ and $T_3=U^2-J+B_3$.</p><p>The bound $|b_q(T)|\\le B_3$ holds for every $q$ exactly when $T-T_3$ sums to zero over the six orderings of each triple. Count each permutation of the positions once, including when labels coincide.</p>",
+    "summary": "A report is optimal precisely when averaging over positions gives the canonical report.",
+    "leanSignature": "theorem optimal_three_iff (m : ℕ) (hm : 2 ≤ m) (T : (Fin 3 → Fin m) → ℝ) :\n    (∀ q : Fin m → ℝ, (∀ i, 0 ≤ q i) → (∑ i, q i) = 1 →\n      |collisionVarianceBias q T| ≤ threeDrawBias m) ↔\n      ∀ i j k, threeOrderSum (fun x => T x - threeDrawReport m x) i j k = 0",
+    "formalizationNotes": "The condition applies separately to every tuple. It preserves the freedom to change individual ordered values while keeping their average fixed.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Number of labels",
+        "note": "Counts include labels whose probability can be zero."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(3) for the variance target. The theorem is a contributor-provided statement.",
+      "keys": [
+        "tiffeau-mayer2024"
+      ],
+      "biblio": "The formulation and the argument for this result are supplied with the contribution."
+    },
+    "keywords": [
+      "collision probability",
+      "variance estimation",
+      "absolute bias"
+    ]
+  },
+  {
+    "id": "compstat-collision-mean-two",
+    "category": "compstat",
+    "kind": "theorem",
+    "leanName": "optimal_two_expectation",
+    "fullName": "StatLean.ComputationalStatistics.SmallSample.optimal_two_expectation",
+    "title": "Expectation shared by optimal two-draw reports",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(3) for the target. Statement derived here.",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/SmallSampleBias.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/SmallSampleBias.html#StatLean.ComputationalStatistics.SmallSample.optimal_two_expectation",
+    "informal": "<p>Draw two independent observations from one probability vector $q$ on <span data-link=\"hm\">$m\\ge 2$ labels</span>. Zero probabilities are allowed. Write $U$ for the indicator that the two observations agree and $V(q)=\\operatorname{Var}_q(U)$.</p><p>A report $T$ assigns a real number to each ordered sample. It may use the labels and their order. It uses the same rule at every $q$. Its bias is $b_q(T)=\\mathbb E_q[T]-V(q)$.</p><p>Put $a=1/m$, $B_2=(1-a)^2/8$ and $T_2=B_2+a(1-U)$.</p><p>Suppose <span data-link=\"ht\">$|b_p(T)|\\le B_2$ for every probability vector $p$</span>. For any $q$ with <span data-link=\"h0\">$q_i\\ge0$ for all $i$</span> and <span data-link=\"h1\">$\\sum_i q_i=1$</span>, $$\\mathbb E_q[T]=\\mathbb E_q[T_2].$$</p>",
+    "summary": "All optimal reports have the same expectation at each distribution, including distributions with zero masses.",
+    "leanSignature": "theorem optimal_two_expectation (m : ℕ) (hm : 2 ≤ m) (T : (Fin 2 → Fin m) → ℝ)\n    (ht : ∀ q : Fin m → ℝ, (∀ i, 0 ≤ q i) → (∑ i, q i) = 1 →\n      |collisionVarianceBias q T| ≤ twoDrawBias m)\n    (q : Fin m → ℝ) (h0 : ∀ i, 0 ≤ q i) (h1 : ∑ i, q i = 1) :\n    (∫ x, T x ∂(Measure.pi fun _ : Fin 2 => categorical q)) =\n      ∫ x, twoDrawReport m x ∂(Measure.pi fun _ : Fin 2 => categorical q)",
+    "formalizationNotes": "The two integrals are taken under the same product law. No symmetry of the report is assumed.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Number of labels",
+        "note": "Counts include labels whose probability can be zero."
+      },
+      {
+        "id": "ht",
+        "leanToken": "(ht :",
+        "label": "Uniform bias bound",
+        "note": "The same ordered-sample rule attains the bound for every probability vector."
+      },
+      {
+        "id": "h0",
+        "leanToken": "(h0 :",
+        "label": "Nonnegative masses",
+        "note": "Every category has nonnegative probability."
+      },
+      {
+        "id": "h1",
+        "leanToken": "(h1 :",
+        "label": "Unit mass",
+        "note": "The probabilities sum to one."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(3) for the variance target. The theorem is a contributor-provided statement.",
+      "keys": [
+        "tiffeau-mayer2024"
+      ],
+      "biblio": "The formulation and the argument for this result are supplied with the contribution."
+    },
+    "keywords": [
+      "collision probability",
+      "variance estimation",
+      "absolute bias"
+    ]
+  },
+  {
+    "id": "compstat-collision-mean-three",
+    "category": "compstat",
+    "kind": "theorem",
+    "leanName": "optimal_three_expectation",
+    "fullName": "StatLean.ComputationalStatistics.SmallSample.optimal_three_expectation",
+    "title": "Expectation shared by optimal three-draw reports",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(3) for the target. Statement derived here.",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/SmallSampleBias.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/SmallSampleBias.html#StatLean.ComputationalStatistics.SmallSample.optimal_three_expectation",
+    "informal": "<p>Draw three independent observations from one probability vector $q$ on <span data-link=\"hm\">$m\\ge 2$ labels</span>. Zero probabilities are allowed. Write $U$ for the fraction of the three unordered pairs with matching labels and $V(q)=\\operatorname{Var}_q(U)$.</p><p>A report $T$ assigns a real number to each ordered sample. It may use the labels and their order. It uses the same rule at every $q$. Its bias is $b_q(T)=\\mathbb E_q[T]-V(q)$.</p><p>Let $J$ indicate that all three labels agree. Set $a=1/m$, $d=1-a$ and define $$F(t)=d t^2(1-t)(a+d t).$$ Write $B_3=\\max_{0\\le t\\le1} F(t)/2$ and $T_3=U^2-J+B_3$.</p><p>Suppose <span data-link=\"ht\">$|b_p(T)|\\le B_3$ for every probability vector $p$</span>. For any $q$ with <span data-link=\"h0\">$q_i\\ge0$ for all $i$</span> and <span data-link=\"h1\">$\\sum_i q_i=1$</span>, $$\\mathbb E_q[T]=\\mathbb E_q[T_3].$$</p>",
+    "summary": "All optimal reports have the same expectation at each distribution, including distributions with zero masses.",
+    "leanSignature": "theorem optimal_three_expectation (m : ℕ) (hm : 2 ≤ m) (T : (Fin 3 → Fin m) → ℝ)\n    (ht : ∀ q : Fin m → ℝ, (∀ i, 0 ≤ q i) → (∑ i, q i) = 1 →\n      |collisionVarianceBias q T| ≤ threeDrawBias m)\n    (q : Fin m → ℝ) (h0 : ∀ i, 0 ≤ q i) (h1 : ∑ i, q i = 1) :\n    (∫ x, T x ∂(Measure.pi fun _ : Fin 3 => categorical q)) =\n      ∫ x, threeDrawReport m x ∂(Measure.pi fun _ : Fin 3 => categorical q)",
+    "formalizationNotes": "The two integrals are taken under the same product law. No symmetry of the report is assumed.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Number of labels",
+        "note": "Counts include labels whose probability can be zero."
+      },
+      {
+        "id": "ht",
+        "leanToken": "(ht :",
+        "label": "Uniform bias bound",
+        "note": "The same ordered-sample rule attains the bound for every probability vector."
+      },
+      {
+        "id": "h0",
+        "leanToken": "(h0 :",
+        "label": "Nonnegative masses",
+        "note": "Every category has nonnegative probability."
+      },
+      {
+        "id": "h1",
+        "leanToken": "(h1 :",
+        "label": "Unit mass",
+        "note": "The probabilities sum to one."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(3) for the variance target. The theorem is a contributor-provided statement.",
+      "keys": [
+        "tiffeau-mayer2024"
+      ],
+      "biblio": "The formulation and the argument for this result are supplied with the contribution."
+    },
+    "keywords": [
+      "collision probability",
+      "variance estimation",
+      "absolute bias"
+    ]
+  },
+  {
+    "id": "compstat-collision-unique-two",
+    "category": "compstat",
+    "kind": "theorem",
+    "leanName": "symmetric_two_optimal_iff",
+    "fullName": "StatLean.ComputationalStatistics.SmallSample.symmetric_two_optimal_iff",
+    "title": "Unique symmetric report for two draws",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(3) for the target. Statement derived here.",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/SmallSampleBias.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/SmallSampleBias.html#StatLean.ComputationalStatistics.SmallSample.symmetric_two_optimal_iff",
+    "informal": "<p>Draw two independent observations from one probability vector $q$ on <span data-link=\"hm\">$m\\ge 2$ labels</span>. Zero probabilities are allowed. Write $U$ for the indicator that the two observations agree and $V(q)=\\operatorname{Var}_q(U)$.</p><p>A report $T$ assigns a real number to each ordered sample. It may use the labels and their order. It uses the same rule at every $q$. Its bias is $b_q(T)=\\mathbb E_q[T]-V(q)$.</p><p>Put $a=1/m$, $B_2=(1-a)^2/8$ and $T_2=B_2+a(1-U)$.</p><p>Suppose <span data-link=\"ht\">swapping the first two positions preserves $T$</span>. Then $|b_q(T)|\\le B_2$ for every $q$ exactly when $T=T_2$ on every ordered sample.</p>",
+    "summary": "Symmetry turns the restriction on position averages into pointwise uniqueness.",
+    "leanSignature": "theorem symmetric_two_optimal_iff (m : ℕ) (hm : 2 ≤ m) (T : (Fin 2 → Fin m) → ℝ)\n    (ht : ∀ i j, T ![i, j] = T ![j, i]) :\n    (∀ q : Fin m → ℝ, (∀ i, 0 ≤ q i) → (∑ i, q i) = 1 →\n      |collisionVarianceBias q T| ≤ twoDrawBias m) ↔ T = twoDrawReport m",
+    "formalizationNotes": "The symmetry is in the positions, with no requirement to impose symmetry in the category labels.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Number of labels",
+        "note": "Counts include labels whose probability can be zero."
+      },
+      {
+        "id": "ht",
+        "leanToken": "(ht :",
+        "label": "First exchange",
+        "note": "Exchanging the first two sample positions leaves the report unchanged."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(3) for the variance target. The theorem is a contributor-provided statement.",
+      "keys": [
+        "tiffeau-mayer2024"
+      ],
+      "biblio": "The formulation and the argument for this result are supplied with the contribution."
+    },
+    "keywords": [
+      "collision probability",
+      "variance estimation",
+      "absolute bias"
+    ]
+  },
+  {
+    "id": "compstat-collision-unique-three",
+    "category": "compstat",
+    "kind": "theorem",
+    "leanName": "symmetric_three_optimal_iff",
+    "fullName": "StatLean.ComputationalStatistics.SmallSample.symmetric_three_optimal_iff",
+    "title": "Unique symmetric report for three draws",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(3) for the target. Statement derived here.",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/SmallSampleBias.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/SmallSampleBias.html#StatLean.ComputationalStatistics.SmallSample.symmetric_three_optimal_iff",
+    "informal": "<p>Draw three independent observations from one probability vector $q$ on <span data-link=\"hm\">$m\\ge 2$ labels</span>. Zero probabilities are allowed. Write $U$ for the fraction of the three unordered pairs with matching labels and $V(q)=\\operatorname{Var}_q(U)$.</p><p>A report $T$ assigns a real number to each ordered sample. It may use the labels and their order. It uses the same rule at every $q$. Its bias is $b_q(T)=\\mathbb E_q[T]-V(q)$.</p><p>Let $J$ indicate that all three labels agree. Set $a=1/m$, $d=1-a$ and define $$F(t)=d t^2(1-t)(a+d t).$$ Write $B_3=\\max_{0\\le t\\le1} F(t)/2$ and $T_3=U^2-J+B_3$.</p><p>Suppose <span data-link=\"ht\">swapping the first two positions preserves $T$</span> and <span data-link=\"hs\">swapping the last two positions also preserves $T$</span>. Then $|b_q(T)|\\le B_3$ for every $q$ exactly when $T=T_3$ on every ordered sample.</p>",
+    "summary": "Symmetry turns the restriction on position averages into pointwise uniqueness.",
+    "leanSignature": "theorem symmetric_three_optimal_iff (m : ℕ) (hm : 2 ≤ m) (T : (Fin 3 → Fin m) → ℝ)\n    (ht : ∀ i j k, T ![i, j, k] = T ![j, i, k])\n    (hs : ∀ i j k, T ![i, j, k] = T ![i, k, j]) :\n    (∀ q : Fin m → ℝ, (∀ i, 0 ≤ q i) → (∑ i, q i) = 1 →\n      |collisionVarianceBias q T| ≤ threeDrawBias m) ↔ T = threeDrawReport m",
+    "formalizationNotes": "The symmetry is in the positions, with no requirement to impose symmetry in the category labels.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Number of labels",
+        "note": "Counts include labels whose probability can be zero."
+      },
+      {
+        "id": "ht",
+        "leanToken": "(ht :",
+        "label": "First exchange",
+        "note": "Exchanging the first two sample positions leaves the report unchanged."
+      },
+      {
+        "id": "hs",
+        "leanToken": "(hs :",
+        "label": "Last exchange",
+        "note": "Exchange of the second and third positions preserves the report."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(3) for the variance target. The theorem is a contributor-provided statement.",
+      "keys": [
+        "tiffeau-mayer2024"
+      ],
+      "biblio": "The formulation and the argument for this result are supplied with the contribution."
+    },
+    "keywords": [
+      "collision probability",
+      "variance estimation",
+      "absolute bias"
+    ]
+  },
+  {
+    "id": "compstat-collision-two-variance-range",
+    "category": "compstat",
+    "kind": "theorem",
+    "leanName": "twoDrawVariance_range",
+    "fullName": "StatLean.ComputationalStatistics.SmallSample.twoDrawVariance_range",
+    "title": "Range of the two-draw sampling variance",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(3) for the target. Statement derived here.",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/BoundedVarianceReport.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/BoundedVarianceReport.html#StatLean.ComputationalStatistics.SmallSample.twoDrawVariance_range",
+    "informal": "<p>Draw two independent observations from one probability vector $q$ on <span data-link=\"hm\">$m\\ge 2$ labels</span>. Zero probabilities are allowed. Write $U$ for the indicator that the two observations agree and $V(q)=\\operatorname{Var}_q(U)$.</p><p>A real number $v$ equals $V(q)$ for some $q$ exactly when $0\\le v\\le 1/4$.</p>",
+    "summary": "The full variance range is the same for all alphabets of at least two labels.",
+    "leanSignature": "theorem twoDrawVariance_range (m : ℕ) (hm : 2 ≤ m) (v : ℝ) :\n    (∃ q : Fin m → ℝ, (∀ i, 0 ≤ q i) ∧ (∑ i, q i) = 1 ∧\n      variance simpsonEstimate (Measure.pi fun _ : Fin 2 => categorical q) = v) ↔\n        v ∈ Set.Icc (0 : ℝ) (1 / 4)",
+    "formalizationNotes": "Endpoints are included. The lower endpoint is possible at a point mass.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Number of labels",
+        "note": "Counts include labels whose probability can be zero."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(3) for the variance target. The theorem is a contributor-provided statement.",
+      "keys": [
+        "tiffeau-mayer2024"
+      ],
+      "biblio": "The formulation and the argument for this result are supplied with the contribution."
+    },
+    "keywords": [
+      "collision probability",
+      "variance estimation",
+      "absolute bias"
+    ]
+  },
+  {
+    "id": "compstat-collision-three-binary-range",
+    "category": "compstat",
+    "kind": "theorem",
+    "leanName": "binaryThreeVariance_range",
+    "fullName": "StatLean.ComputationalStatistics.SmallSample.binaryThreeVariance_range",
+    "title": "Range of the three-draw variance with two labels",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(3) for the target. Statement derived here.",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/BoundedVarianceReport.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/BoundedVarianceReport.html#StatLean.ComputationalStatistics.SmallSample.binaryThreeVariance_range",
+    "informal": "<p>Draw three independent observations from one probability vector $q$ on two labels. Zero probabilities are allowed. Write $U$ for the fraction of the three unordered pairs with matching labels and $V(q)=\\operatorname{Var}_q(U)$.</p><p>A real number $v$ equals $V(q)$ for some $q$ exactly when $0\\le v\\le 1/9$.</p>",
+    "summary": "For three draws from two labels, every variance between zero and one ninth occurs.",
+    "leanSignature": "theorem binaryThreeVariance_range (v : ℝ) :\n    (∃ q : Fin 2 → ℝ, (∀ i, 0 ≤ q i) ∧ (∑ i, q i) = 1 ∧\n      variance simpsonEstimate (Measure.pi fun _ : Fin 3 => categorical q) = v) ↔\n        v ∈ Set.Icc (0 : ℝ) (1 / 9)",
+    "formalizationNotes": "Probability vectors may have a zero coordinate. The range concerns the variance of the matching fraction.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(3) for the variance target. The theorem is a contributor-provided statement.",
+      "keys": [
+        "tiffeau-mayer2024"
+      ],
+      "biblio": "The formulation and the argument for this result are supplied with the contribution."
+    },
+    "keywords": [
+      "collision probability",
+      "variance estimation",
+      "absolute bias"
+    ]
+  },
+  {
+    "id": "compstat-collision-two-range-bias",
+    "category": "compstat",
+    "kind": "theorem",
+    "leanName": "twoDrawRangeBias_le_iff",
+    "fullName": "StatLean.ComputationalStatistics.SmallSample.twoDrawRangeBias_le_iff",
+    "title": "Sharp bias of a range-constrained report from two draws",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(3) for the target. Statement derived here.",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/BoundedVarianceReport.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/BoundedVarianceReport.html#StatLean.ComputationalStatistics.SmallSample.twoDrawRangeBias_le_iff",
+    "informal": "<p>Draw two independent observations from one probability vector $q$ on <span data-link=\"hm\">$m\\ge 2$ labels</span>. Zero probabilities are allowed. Write $U$ for the indicator that the two observations agree and $V(q)=\\operatorname{Var}_q(U)$.</p><p>A report $T$ assigns a real number to each ordered sample. It may use the labels and their order. It uses the same rule at every $q$. Its bias is $b_q(T)=\\mathbb E_q[T]-V(q)$.</p><p>Require $0\\le T(x)\\le 1/4$ at every ordered sample. For real $B$ one such report has $|b_q(T)|\\le B$ for every $q$ exactly when $$B\\ge\\begin{cases}13/4-\\sqrt{10}&m\\le6,\\\\(1-1/m)^2/8&m\\ge7.\\end{cases}$$</p>",
+    "summary": "The best uniform bias guarantee for reports in the variance range changes at seven labels.",
+    "leanSignature": "theorem twoDrawRangeBias_le_iff (m : ℕ) (hm : 2 ≤ m) (B : ℝ) :\n    (if m ≤ 6 then 13 / 4 - Real.sqrt 10 else twoDrawBias m) ≤ B ↔\n      ∃ T : (Fin 2 → Fin m) → ℝ, (∀ x, T x ∈ Set.Icc (0 : ℝ) (1 / 4)) ∧\n        ∀ q : Fin m → ℝ, (∀ i, 0 ≤ q i) → (∑ i, q i) = 1 →\n          |collisionVarianceBias q T| ≤ B",
+    "formalizationNotes": "The restriction is imposed on each output before taking expectations. The criterion also covers the optimal boundary value.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Number of labels",
+        "note": "Counts include labels whose probability can be zero."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(3) for the variance target. The theorem is a contributor-provided statement.",
+      "keys": [
+        "tiffeau-mayer2024",
+        "hoeffding1984"
+      ],
+      "biblio": "Hoeffding (1984), abstract, considers range preservation for unbiased estimators. Here a range constraint is imposed while optimizing absolute bias."
+    },
+    "keywords": [
+      "collision probability",
+      "variance estimation",
+      "absolute bias"
+    ]
+  },
+  {
+    "id": "compstat-collision-three-range-binary",
+    "category": "compstat",
+    "kind": "theorem",
+    "leanName": "binaryThreeRangeBias_le_iff",
+    "fullName": "StatLean.ComputationalStatistics.SmallSample.binaryThreeRangeBias_le_iff",
+    "title": "Sharp bias of a bounded three-draw report for two labels",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(3) for the target. Statement derived here.",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/BoundedVarianceReport.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/BoundedVarianceReport.html#StatLean.ComputationalStatistics.SmallSample.binaryThreeRangeBias_le_iff",
+    "informal": "<p>Draw three independent observations from one probability vector $q$ on two labels. Zero probabilities are allowed. Write $U$ for the fraction of the three unordered pairs with matching labels and $V(q)=\\operatorname{Var}_q(U)$.</p><p>A report $T$ assigns a real number to each ordered sample. It may use the labels and their order. It uses the same rule at every $q$. Its bias is $b_q(T)=\\mathbb E_q[T]-V(q)$.</p><p>Require $0\\le T(x)\\le 1/9$ at every ordered sample. For real $B$, such a report has $|b_q(T)|\\le B$ for every $q$ if and only if $$B\\ge\\frac49\\left(\\frac{13}{4}-\\sqrt{10}\\right).$$</p>",
+    "summary": "The sharp bias price for a three-draw binary report is explicit when the outputs stay in the variance range.",
+    "leanSignature": "theorem binaryThreeRangeBias_le_iff (B : ℝ) :\n    (4 / 9) * (13 / 4 - Real.sqrt 10) ≤ B ↔\n      ∃ T : (Fin 3 → Fin 2) → ℝ, (∀ x, T x ∈ Set.Icc (0 : ℝ) (1 / 9)) ∧\n        ∀ q : Fin 2 → ℝ, (∀ i, 0 ≤ q i) → (∑ i, q i) = 1 →\n          |collisionVarianceBias q T| ≤ B",
+    "formalizationNotes": "The rule may depend on order and on the identities of the labels. Both endpoints of the output interval are allowed.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(3) for the variance target. The theorem is a contributor-provided statement.",
+      "keys": [
+        "tiffeau-mayer2024",
+        "hoeffding1984"
+      ],
+      "biblio": "Hoeffding (1984), abstract, considers range preservation for unbiased estimators. Here a range constraint is imposed while optimizing absolute bias."
+    },
+    "keywords": [
+      "collision probability",
+      "variance estimation",
+      "absolute bias"
+    ]
+  },
+  {
+    "id": "compstat-collision-small-range-cost",
+    "category": "compstat",
+    "kind": "theorem",
+    "leanName": "twoDrawBias_lt_rangePrice",
+    "fullName": "StatLean.ComputationalStatistics.SmallSample.twoDrawBias_lt_rangePrice",
+    "title": "Strict cost of range preservation for small alphabets",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(3) for the target. Statement derived here.",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/BoundedVarianceReport.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/BoundedVarianceReport.html#StatLean.ComputationalStatistics.SmallSample.twoDrawBias_lt_rangePrice",
+    "informal": "<p>Draw two independent observations from one probability vector $q$ on <span data-link=\"hm\">$m\\ge 2$ labels</span> with <span data-link=\"hu\">$m\\le6$</span>. Zero probabilities are allowed. Write $U$ for the indicator that the two observations agree and $V(q)=\\operatorname{Var}_q(U)$.</p><p>A report $T$ assigns a real number to each ordered sample. It may use the labels and their order. It uses the same rule at every $q$. Its bias is $b_q(T)=\\mathbb E_q[T]-V(q)$.</p><p>Put $a=1/m$, $B_2=(1-a)^2/8$ and $T_2=B_2+a(1-U)$.</p><p>For the optimal absolute bias bounds with unrestricted reports and with reports confined to $[0,1/4]$, respectively, $$B_2<13/4-\\sqrt{10}.$$</p>",
+    "summary": "Two to six labels give a strictly larger optimal bias when every report must stay within the attainable variance range.",
+    "leanSignature": "theorem twoDrawBias_lt_rangePrice (m : ℕ) (hm : 2 ≤ m) (hu : m ≤ 6) :\n    twoDrawBias m < 13 / 4 - Real.sqrt 10",
+    "formalizationNotes": "This theorem compares the two numerical thresholds. The separate attainability results identify each threshold with its reporting problem.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Number of labels",
+        "note": "Counts include labels whose probability can be zero."
+      },
+      {
+        "id": "hu",
+        "leanToken": "(hu :",
+        "label": "Small alphabet",
+        "note": "The number of labels is at most six."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(3) for the variance target. The theorem is a contributor-provided statement.",
+      "keys": [
+        "tiffeau-mayer2024",
+        "hoeffding1984"
+      ],
+      "biblio": "Hoeffding (1984), abstract, considers range preservation for unbiased estimators. Here a range constraint is imposed while optimizing absolute bias."
+    },
+    "keywords": [
+      "collision probability",
+      "variance estimation",
+      "absolute bias"
+    ]
+  },
+  {
+    "id": "compstat-collision-three-max",
+    "category": "compstat",
+    "kind": "theorem",
+    "leanName": "attained_three_variance",
+    "fullName": "StatLean.ComputationalStatistics.SmallSample.attained_three_variance",
+    "title": "A one-dimensional maximum for the three-draw variance",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(3) for the target. Statement derived here.",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/ThreeDrawReport.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/ThreeDrawReport.html#StatLean.ComputationalStatistics.SmallSample.attained_three_variance",
+    "informal": "<p>Draw three independent observations from one probability vector $q$ on <span data-link=\"hm\">$m\\ge 2$ labels</span>. Zero probabilities are allowed. Write $U$ for the fraction of the three unordered pairs with matching labels and $V(q)=\\operatorname{Var}_q(U)$.</p><p>Put $a=1/m$ and $d=1-a$. Define $$\\begin{aligned} H(t)&=d\\big[a/3+t^2/3\\\\&\\quad+2(1-2a)t^3/3\\\\&\\quad-dt^4\\big].\\end{aligned}$$ This is the variance at the law with one mass $a+dt$ and $m-1$ masses $a(1-t)$.</p><p>There exists a real $M$ that is the greatest value both of $H(t)$ on $0\\le t\\le 1$ and of $V(q)$ over all probability vectors.</p>",
+    "summary": "A probability vector with one distinguished mass attains the largest sampling variance.",
+    "leanSignature": "theorem attained_three_variance (m : ℕ) (hm : 2 ≤ m) :\n    ∃ M : ℝ, IsGreatest (threeVarianceCurve m '' Set.Icc (0 : ℝ) 1) M ∧\n      IsGreatest {v : ℝ | ∃ q : Fin m → ℝ, (∀ i, 0 ≤ q i) ∧ (∑ i, q i) = 1 ∧\n        variance simpsonEstimate (Measure.pi fun _ : Fin 3 => categorical q) = v} M",
+    "formalizationNotes": "The Lean statement asserts a common greatest value. It makes no uniqueness claim about the maximizing distributions.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Number of labels",
+        "note": "Counts include labels whose probability can be zero."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(3) for the variance target. The theorem is a contributor-provided statement.",
+      "keys": [
+        "tiffeau-mayer2024",
+        "sakai-iwata2016"
+      ],
+      "biblio": "Theorem 1 of Sakai and Iwata (2016), p. 22, yields the associated power-sum bound at orders two and three. The variance statement and its proof are supplied here."
+    },
+    "keywords": [
+      "collision probability",
+      "variance estimation",
+      "absolute bias"
+    ]
+  },
+  {
+    "id": "compstat-collision-three-range",
+    "category": "compstat",
+    "kind": "theorem",
+    "leanName": "threeDrawVariance_values",
+    "fullName": "StatLean.ComputationalStatistics.SmallSample.threeDrawVariance_values",
+    "title": "Every attainable variance from three categorical draws",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(3) for the target. Statement derived here.",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/ThreeDrawReport.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/ThreeDrawReport.html#StatLean.ComputationalStatistics.SmallSample.threeDrawVariance_values",
+    "informal": "<p>Draw three independent observations from one probability vector $q$ on <span data-link=\"hm\">$m\\ge 2$ labels</span>. Zero probabilities are allowed. Write $U$ for the fraction of the three unordered pairs with matching labels and $V(q)=\\operatorname{Var}_q(U)$.</p><p>Put $a=1/m$ and $d=1-a$. Define $$\\begin{aligned} H(t)&=d\\big[a/3+t^2/3\\\\&\\quad+2(1-2a)t^3/3\\\\&\\quad-dt^4\\big].\\end{aligned}$$ This is the variance at the law with one mass $a+dt$ and $m-1$ masses $a(1-t)$.</p><p>Let <span data-link=\"hM\">$M=\\max_{0\\le t\\le1} H(t)$</span>. Then a real number $v$ is $V(q)$ for some $q$ exactly when $0\\le v\\le M$.</p>",
+    "summary": "Every variance from zero to the one-dimensional maximum occurs.",
+    "leanSignature": "theorem threeDrawVariance_values (m : ℕ) (hm : 2 ≤ m) {M : ℝ}\n    (hM : IsGreatest (threeVarianceCurve m '' Set.Icc (0 : ℝ) 1) M) (v : ℝ) :\n    (∃ q : Fin m → ℝ, (∀ i, 0 ≤ q i) ∧ (∑ i, q i) = 1 ∧\n      variance simpsonEstimate (Measure.pi fun _ : Fin 3 => categorical q) = v) ↔\n        v ∈ Set.Icc 0 M",
+    "formalizationNotes": "The maximum is supplied as a hypothesis. Its existence is proved separately.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Number of labels",
+        "note": "Counts include labels whose probability can be zero."
+      },
+      {
+        "id": "hM",
+        "leanToken": "(hM :",
+        "label": "Attained maximum",
+        "note": "The curve has greatest value $M$ on the closed unit interval."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(3) for the variance target. The theorem is a contributor-provided statement.",
+      "keys": [
+        "tiffeau-mayer2024",
+        "sakai-iwata2016"
+      ],
+      "biblio": "Theorem 1 of Sakai and Iwata (2016), p. 22, yields the associated power-sum bound at orders two and three. The variance statement and its proof are supplied here."
+    },
+    "keywords": [
+      "collision probability",
+      "variance estimation",
+      "absolute bias"
+    ]
+  },
+  {
+    "id": "compstat-collision-three-range-price",
+    "category": "compstat",
+    "kind": "theorem",
+    "leanName": "sharp_three_range_bias",
+    "fullName": "StatLean.ComputationalStatistics.SmallSample.sharp_three_range_bias",
+    "title": "Sharp cost of bounded variance reports from three draws",
+    "citation": "Tiffeau-Mayer (2024), p. 2, (2)–(3) for the target. Statement derived here.",
+    "shortRef": "Tiffeau-Mayer (2024), p. 2",
+    "file": "StatLean/ComputationalStatistics/Resampling/ThreeDrawReport.lean",
+    "docGenUrl": "../docs/StatLean/ComputationalStatistics/Resampling/ThreeDrawReport.html#StatLean.ComputationalStatistics.SmallSample.sharp_three_range_bias",
+    "informal": "<p>Draw three independent observations from one probability vector $q$ on <span data-link=\"hm\">$m\\ge 3$ labels</span>. Zero probabilities are allowed. Write $U$ for the fraction of the three unordered pairs with matching labels and $V(q)=\\operatorname{Var}_q(U)$.</p><p>A report $T$ assigns a real number to each ordered sample. It may use the labels and their order. It uses the same rule at every $q$. Its bias is $b_q(T)=\\mathbb E_q[T]-V(q)$.</p><p>Put $a=1/m$ and $d=1-a$. Define $$\\begin{aligned} H(t)&=d\\big[a/3+t^2/3\\\\&\\quad+2(1-2a)t^3/3\\\\&\\quad-dt^4\\big].\\end{aligned}$$ This is the variance at the law with one mass $a+dt$ and $m-1$ masses $a(1-t)$.</p><p>Let $J$ indicate that all three observations agree. Put $F(t)=dt^2(1-t)(a+dt)$ and $j(t)=3dt^2(1-t)$. The following maxima are attained on $[0,1]$.</p>$$\\begin{aligned}M&=\\max_t H(t),\\\\ B&=\\max_t\\tfrac{F(t)+j(t)(1/9-M)}{2-j(t)}.\\end{aligned}$$<p>For real $b$, there is a report taking values in $[0,M]$ on every sample with $|b_q(T)|\\le b$ for every $q$ exactly when $b\\ge B$. This exceeds the unrestricted optimum, $B>\\max_t F(t)/2$.</p><p>An attaining report uses $r=3(B+1/9-M)/(m-2)$ and is given by</p>$$\\begin{aligned}T={}&U^2-J+B\\\\ &-r\\big((m+1)U\\\\ &\\qquad-mJ-1\\big).\\end{aligned}$$",
+    "summary": "Two one-dimensional maxima specify the attainable variance range and the smallest worst-case bias within it.",
+    "leanSignature": "theorem sharp_three_range_bias (m : ℕ) (hm : 3 ≤ m) :\n    ∃ M B : ℝ,\n      IsGreatest (threeVarianceCurve m '' Set.Icc (0 : ℝ) 1) M ∧\n      IsGreatest (threeRangeBound m M '' Set.Icc (0 : ℝ) 1) B ∧\n      threeDrawBias m < B ∧\n      (∀ x, threeRangeReport m M B x ∈ Set.Icc 0 M) ∧\n      (∀ q : Fin m → ℝ, (∀ i, 0 ≤ q i) → (∑ i, q i) = 1 →\n        |collisionVarianceBias q (threeRangeReport m M B)| ≤ B) ∧\n      ∀ b : ℝ, B ≤ b ↔\n        ∃ T : (Fin 3 → Fin m) → ℝ, (∀ x, T x ∈ Set.Icc 0 M) ∧\n          ∀ q : Fin m → ℝ, (∀ i, 0 ≤ q i) → (∑ i, q i) = 1 →\n            |collisionVarianceBias q T| ≤ b",
+    "formalizationNotes": "The displayed rule is feasible at the threshold. The lower bound covers all reports on ordered samples with the stated output constraint.",
+    "hypotheses": [
+      {
+        "id": "hm",
+        "leanToken": "(hm :",
+        "label": "Number of labels",
+        "note": "Counts include labels whose probability can be zero."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024).",
+      "pointer": "p. 2, (2)–(3) for the variance target. The theorem is a contributor-provided statement.",
+      "keys": [
+        "tiffeau-mayer2024",
+        "sakai-iwata2016"
+      ],
+      "biblio": "Sakai and Iwata (2016), Theorem 1, p. 22, Eqs. (244) and (246), give the related norm bound at orders two and three. The bias problem and sampling argument here are separate derivations."
+    },
+    "keywords": [
+      "collision probability",
+      "variance estimation",
+      "absolute bias"
+    ]
+  },
+  {
     "id": "compstat-particle-resampling",
     "category": "compstat",
     "kind": "theorem",

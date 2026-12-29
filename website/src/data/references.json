@@ -3058,5 +3058,20 @@
     "key": "casella-berger2002",
     "sortKey": "Casella",
     "html": "G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed., Duxbury, Pacific Grove, CA, 2002."
+  },
+  {
+    "key": "tiffeau-mayer2024",
+    "sortKey": "Tiffeau-Mayer",
+    "html": "A. Tiffeau-Mayer, \"Unbiased estimation of sampling variance for Simpson’s diversity index,\" arXiv:2310.03439v3 (2024)."
+  },
+  {
+    "key": "hoeffding1984",
+    "sortKey": "Hoeffding",
+    "html": "W. Hoeffding, \"Range Preserving Unbiased Estimators in the Multinomial Case,\" Journal of the American Statistical Association 79(387) (1984), doi:10.1080/01621459.1984.10478101."
+  },
+  {
+    "key": "sakai-iwata2016",
+    "sortKey": "Sakai",
+    "html": "Y. Sakai and K. Iwata, \"Sharp Bounds Between Two Rényi Entropies of Distinct Positive Orders,\" arXiv:1605.00019v2 (2016)."
   }
 ]
