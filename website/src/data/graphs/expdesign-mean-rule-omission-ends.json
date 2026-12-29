@@ -1,0 +1,32 @@
+{
+  "root": "StatLean.ExperimentalDesign.TwoOmissions.localBound_iff_endpoints",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.TwoOmissions.localBound_iff_endpoints","label":"localBound_iff_endpoints","full":"StatLean.ExperimentalDesign.TwoOmissions.localBound_iff_endpoints","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.SurveySampling.OmissionPredictions"},
+    {"id":"StatLean.ExperimentalDesign.TwoOmissions.LocalBound","label":"LocalBound","full":"StatLean.ExperimentalDesign.TwoOmissions.LocalBound","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.OmissionPredictions"},
+    {"id":"StatLean.ExperimentalDesign.TwoOmissions.loss","label":"loss","full":"StatLean.ExperimentalDesign.TwoOmissions.loss","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.OmissionPredictions"},
+    {"id":"sub_zero","label":"sub_zero","full":"sub_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Basic"},
+    {"id":"mul_one","label":"mul_one","full":"mul_one","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"},
+    {"id":"sub_self","label":"sub_self","full":"sub_self","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Defs"},
+    {"id":"le_total","label":"le_total","full":"le_total","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Defs.LinearOrder"},
+    {"id":"abs_of_nonneg","label":"abs_of_nonneg","full":"abs_of_nonneg","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Group.Unbundled.Abs"},
+    {"id":"IsOrderedAddMonoid.toAddLeftMono","label":"toAddLeftMono","full":"IsOrderedAddMonoid.toAddLeftMono","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Defs"},
+    {"id":"Nat.cast_one","label":"cast_one","full":"Nat.cast_one","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"Nat.cast_zero","label":"cast_zero","full":"Nat.cast_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"le_refl","label":"le_refl","full":"le_refl","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Defs.PartialOrder"},
+    {"id":"abs_of_nonpos","label":"abs_of_nonpos","full":"abs_of_nonpos","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Group.Unbundled.Abs"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.localBound_iff_endpoints","target":"StatLean.ExperimentalDesign.TwoOmissions.LocalBound"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.localBound_iff_endpoints","target":"StatLean.ExperimentalDesign.TwoOmissions.loss"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.localBound_iff_endpoints","target":"sub_zero"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.localBound_iff_endpoints","target":"mul_one"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.localBound_iff_endpoints","target":"sub_self"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.localBound_iff_endpoints","target":"le_total"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.localBound_iff_endpoints","target":"abs_of_nonneg"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.localBound_iff_endpoints","target":"IsOrderedAddMonoid.toAddLeftMono"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.localBound_iff_endpoints","target":"Nat.cast_one"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.localBound_iff_endpoints","target":"Nat.cast_zero"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.localBound_iff_endpoints","target":"le_refl"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.localBound_iff_endpoints","target":"abs_of_nonpos"}
+  ]
+}

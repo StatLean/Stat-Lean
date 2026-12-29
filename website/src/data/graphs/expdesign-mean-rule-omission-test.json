@@ -1,0 +1,27 @@
+{
+  "root": "StatLean.ExperimentalDesign.TwoOmissions.optimal_iff_local",
+  "nodes": [
+    {"id":"StatLean.ExperimentalDesign.TwoOmissions.optimal_iff_local","label":"optimal_iff_local","full":"StatLean.ExperimentalDesign.TwoOmissions.optimal_iff_local","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.SurveySampling.OmissionPredictions"},
+    {"id":"StatLean.ExperimentalDesign.TwoOmissions.Optimal","label":"Optimal","full":"StatLean.ExperimentalDesign.TwoOmissions.Optimal","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.OmissionPredictions"},
+    {"id":"StatLean.ExperimentalDesign.TwoOmissions.LocalBound","label":"LocalBound","full":"StatLean.ExperimentalDesign.TwoOmissions.LocalBound","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.OmissionPredictions"},
+    {"id":"StatLean.ExperimentalDesign.TwoOmissions.loss","label":"loss","full":"StatLean.ExperimentalDesign.TwoOmissions.loss","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.OmissionPredictions"},
+    {"id":"add_le_add","label":"add_le_add","full":"add_le_add","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Basic"},
+    {"id":"IsOrderedAddMonoid.toAddLeftMono","label":"toAddLeftMono","full":"IsOrderedAddMonoid.toAddLeftMono","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Defs"},
+    {"id":"IsOrderedAddMonoid.toAddRightMono","label":"toAddRightMono","full":"IsOrderedAddMonoid.toAddRightMono","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Defs"},
+    {"id":"Nat.cast_one","label":"cast_one","full":"Nat.cast_one","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"le_refl","label":"le_refl","full":"le_refl","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Defs.PartialOrder"},
+    {"id":"Nat.cast_zero","label":"cast_zero","full":"Nat.cast_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"}
+  ],
+  "edges": [
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.optimal_iff_local","target":"StatLean.ExperimentalDesign.TwoOmissions.Optimal"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.optimal_iff_local","target":"StatLean.ExperimentalDesign.TwoOmissions.LocalBound"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.optimal_iff_local","target":"StatLean.ExperimentalDesign.TwoOmissions.loss"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.optimal_iff_local","target":"add_le_add"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.optimal_iff_local","target":"IsOrderedAddMonoid.toAddLeftMono"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.optimal_iff_local","target":"IsOrderedAddMonoid.toAddRightMono"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.optimal_iff_local","target":"Nat.cast_one"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.optimal_iff_local","target":"le_refl"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.optimal_iff_local","target":"Nat.cast_zero"},
+    {"source":"StatLean.ExperimentalDesign.TwoOmissions.Optimal","target":"StatLean.ExperimentalDesign.TwoOmissions.loss"}
+  ]
+}

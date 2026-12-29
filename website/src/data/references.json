@@ -3058,5 +3058,15 @@
     "key": "casella-berger2002",
     "sortKey": "Casella",
     "html": "G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed., Duxbury, Pacific Grove, CA, 2002."
+  },
+  {
+    "key": "aggarwal1959",
+    "sortKey": "Aggarwal",
+    "html": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376."
+  },
+  {
+    "key": "blackwell-macqueen1973",
+    "sortKey": "Blackwell",
+    "html": "D. Blackwell and J. B. MacQueen, “Ferguson Distributions via Pólya Urn Schemes,” Annals of Statistics 1 (1973), 353–355."
   }
 ]

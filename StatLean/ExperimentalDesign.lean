@@ -9,6 +9,16 @@ import StatLean.ExperimentalDesign.Randomization.Blocked
 import StatLean.ExperimentalDesign.SurveySampling.InclusionProbability
 import StatLean.ExperimentalDesign.SurveySampling.HorvitzThompson
 import StatLean.ExperimentalDesign.SurveySampling.SimpleRandomSampling
+import StatLean.ExperimentalDesign.ForMathlib.PMFSupport
+import StatLean.ExperimentalDesign.Core.SampleObservation
+import StatLean.ExperimentalDesign.SurveySampling.MeanDesign
+import StatLean.ExperimentalDesign.ForMathlib.ClippedSquare
+import StatLean.ExperimentalDesign.SurveySampling.MeanRuleUniqueness
+import StatLean.ExperimentalDesign.SurveySampling.OmissionPredictions
+import StatLean.ExperimentalDesign.SurveySampling.AdditiveMean
+import StatLean.ExperimentalDesign.SurveySampling.CompanionEffects
+import StatLean.ExperimentalDesign.SurveySampling.MeanComparison
+import StatLean.ExperimentalDesign.SurveySampling.SevenPointPriors
 import StatLean.ExperimentalDesign.Factorial.TwoLevel
 import StatLean.ExperimentalDesign.Analysis.OneWayANOVA
 import StatLean.ExperimentalDesign.Stratified.ProductDesign

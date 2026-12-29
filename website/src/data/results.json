@@ -33640,6 +33640,1213 @@
     ]
   },
   {
+    "id": "expdesign-mean-rule-continuum",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "exists_injective_mean_rules",
+    "fullName": "StatLean.ExperimentalDesign.exists_injective_mean_rules",
+    "title": "A continuum of optimal mean estimators",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MeanRuleUniqueness.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MeanRuleUniqueness.html#StatLean.ExperimentalDesign.exists_injective_mean_rules",
+    "informal": "<p>Estimate the mean of $N$ responses in $[0,1]$. A design draws a subset $s$ independently of the responses. A rule uses the sample labels and their observed responses. Risk is expected squared error at a fixed population.</p><p>Take <span data-link=\"h1\">$n>0$</span> with <span data-link=\"h2\">$n<N$</span>. Assume <span data-link=\"h3\">the expected sample size is at most $n$</span>.</p><p>Write $d=\\sqrt{n(N-n)/(N-1)}$, $V=d^2/[4(n+d)^2]$, and $$T_0=\\frac{\\sum_{i\\in s}y_i+d/2}{n+d}.$$ A rule attains the bound if it is observable and its risk is at most $V$ throughout the box.</p><p>Suppose <span data-link=\"h4\">at least one rule attains the bound</span>.</p><p>If <span data-link=\"h5\">two different samples have positive probability</span>, there are a supported sample and a family of optimal rules indexed by $r\\in[0,1]$. On that same sample at the constant population $1/2$, different indices give different reports.</p>",
+    "summary": "One interior population and one possible sample separate a whole interval of optimal rules.",
+    "leanSignature": "theorem exists_injective_mean_rules (D : SamplingDesign U) (n : ℕ)\n    (hn : 0 < n) (h : n < Fintype.card U)\n    (hb : pmfExpect D (fun s => (s.card : ℝ)) ≤ n)\n    (ha : ∃ T, AttainsMeanBound D n T)\n    (hd : ∃ s ∈ D.support, ∃ t ∈ D.support, s ≠ t) :\n    ∃ s ∈ D.support, ∃ F : Set.Icc (0 : ℝ) 1 → (U → ℝ) → Finset U → ℝ,\n      (∀ r, AttainsMeanBound D n (F r)) ∧\n        Function.Injective (fun r => F r (fun _ => 1 / 2) s)",
+    "formalizationNotes": "The family is constructed for the fixed design. Differences outside the response box play no role.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "Take a positive integer sample-size parameter."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(h :",
+        "label": "Below census",
+        "note": "The sample-size parameter is smaller than the population size."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hb :",
+        "label": "Mean budget",
+        "note": "The expected number of units sampled is at most the stated budget."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(ha :",
+        "label": "Attainment",
+        "note": "At least one observable rule satisfies the uniform squared risk bound."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hd :",
+        "label": "Genuine design variation",
+        "note": "At least two distinct samples each have positive probability."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-rule-unique",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "uniqueOptimalMean_iff",
+    "fullName": "StatLean.ExperimentalDesign.uniqueOptimalMean_iff",
+    "title": "When the minimax mean rule is unique",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MeanRuleUniqueness.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MeanRuleUniqueness.html#StatLean.ExperimentalDesign.uniqueOptimalMean_iff",
+    "informal": "<p>Estimate the mean of $N$ responses in $[0,1]$. A design draws a subset $s$ independently of the responses. A rule uses the sample labels and their observed responses. Risk is expected squared error at a fixed population.</p><p>Take <span data-link=\"h1\">$n>0$</span> with <span data-link=\"h2\">$n<N$</span>. Assume <span data-link=\"h3\">the expected sample size is at most $n$</span>.</p><p>Write $d=\\sqrt{n(N-n)/(N-1)}$, $V=d^2/[4(n+d)^2]$, and $$T_0=\\frac{\\sum_{i\\in s}y_i+d/2}{n+d}.$$ A rule attains the bound if it is observable and its risk is at most $V$ throughout the box.</p><p>Suppose <span data-link=\"h4\">at least one rule attains the bound</span>.</p><p>Every rule attaining the bound agrees with $T_0$ at every possible sample throughout the box if and only if $n=N-1$ and the design uses a single fixed sample.</p>",
+    "summary": "An optimal design determines a unique decision on the box precisely for a deterministic single omission.",
+    "leanSignature": "theorem uniqueOptimalMean_iff (D : SamplingDesign U) (n : ℕ)\n    (hn : 0 < n) (h : n < Fintype.card U)\n    (hb : pmfExpect D (fun s => (s.card : ℝ)) ≤ n)\n    (ha : ∃ T, AttainsMeanBound D n T) :\n    UniqueOptimalMean D n ↔\n      n + 1 = Fintype.card U ∧ ∃ s, D.support = {s}",
+    "formalizationNotes": "The uniqueness statement is on the support of the design. There is no unbiasedness restriction.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "Take a positive integer sample-size parameter."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(h :",
+        "label": "Below census",
+        "note": "The sample-size parameter is smaller than the population size."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hb :",
+        "label": "Mean budget",
+        "note": "The expected number of units sampled is at most the stated budget."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(ha :",
+        "label": "Attainment",
+        "note": "At least one observable rule satisfies the uniform squared risk bound."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-rule-slack",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "meanSlack_of_matches",
+    "fullName": "StatLean.ExperimentalDesign.meanSlack_of_matches",
+    "title": "An exact risk margin from matching inclusion probabilities",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MeanRuleUniqueness.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MeanRuleUniqueness.html#StatLean.ExperimentalDesign.meanSlack_of_matches",
+    "informal": "<p>Estimate the mean of $N$ responses in $[0,1]$. A design draws a subset $s$ independently of the responses. A rule uses the sample labels and their observed responses. Risk is expected squared error at a fixed population.</p><p>Take <span data-link=\"h1\">$n>0$</span> with <span data-link=\"h2\">$n<N$</span>. Suppose <span data-link=\"h3\">the first and second inclusion probabilities match simple random sampling of $n$ units</span>.</p><p>Write $d=\\sqrt{n(N-n)/(N-1)}$, $V=d^2/[4(n+d)^2]$, and $$T_0=\\frac{\\sum_{i\\in s}y_i+d/2}{n+d}.$$ A rule attains the bound if it is observable and its risk is at most $V$ throughout the box.</p><p>For every real response vector the risk $R$ of $T_0$ satisfies $$V-R=\\sum_i w_i y_i(1-y_i),$$ where $w_i=4V/N$ for all units.</p>",
+    "summary": "The margin below the binary risk is a sum of coordinate contributions on the unit box.",
+    "leanSignature": "theorem meanSlack_of_matches (D : SamplingDesign U) (n : ℕ)\n    (hn : 0 < n) (h : n < Fintype.card U) (hm : MatchesSRSInclusions D n) :\n    MeanSlack D n (fun _ => 4 * minimaxMeanValue (Fintype.card U) n / Fintype.card U)",
+    "formalizationNotes": "The polynomial identity holds at all real response vectors. Its interpretation as a nonnegative margin uses the box.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "Take a positive integer sample-size parameter."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(h :",
+        "label": "Below census",
+        "note": "The sample-size parameter is smaller than the population size."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hm :",
+        "label": "Inclusion rates",
+        "note": "Each inclusion and each distinct pair inclusion agree with simple random sampling without replacement."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-rule-omitted",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "meanSlack_of_one_omission",
+    "fullName": "StatLean.ExperimentalDesign.meanSlack_of_one_omission",
+    "title": "A risk margin weighted by omission probabilities",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MeanRuleUniqueness.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MeanRuleUniqueness.html#StatLean.ExperimentalDesign.meanSlack_of_one_omission",
+    "informal": "<p>Estimate the mean of $N$ responses in $[0,1]$. A design draws a subset $s$ independently of the responses. A rule uses the sample labels and their observed responses. Risk is expected squared error at a fixed population.</p><p>Take <span data-link=\"h1\">$n>0$</span> with <span data-link=\"h2\">$n+1=N$</span> and suppose <span data-link=\"h3\">every possible sample has size $n$</span>.</p><p>Write $d=\\sqrt{n(N-n)/(N-1)}$, $V=d^2/[4(n+d)^2]$, and $$T_0=\\frac{\\sum_{i\\in s}y_i+d/2}{n+d}.$$ A rule attains the bound if it is observable and its risk is at most $V$ throughout the box.</p><p>For every real response vector the risk $R$ of $T_0$ satisfies $$V-R=\\sum_i w_i y_i(1-y_i),$$ where $w_i=(1-\\pi_i)/N^2$ and $\\pi_i$ is the probability that unit $i$ is included.</p>",
+    "summary": "When one unit is missed, the risk margin records which coordinates can be omitted.",
+    "leanSignature": "theorem meanSlack_of_one_omission (D : SamplingDesign U) (n : ℕ)\n    (hn : 0 < n) (hc : n + 1 = Fintype.card U)\n    (hf : ∀ s ∈ D.support, s.card = n) :\n    MeanSlack D n (fun i => (1 - inclusionProb D i) / (Fintype.card U : ℝ) ^ 2)",
+    "formalizationNotes": "Omission probabilities may vanish and need not be equal.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "Take a positive integer sample-size parameter."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hc :",
+        "label": "One omission",
+        "note": "Exactly one unit is left out by a sample of the prescribed size."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hf :",
+        "label": "Fixed size",
+        "note": "Every sample of positive probability contains exactly the prescribed number of units."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-rule-adjust",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "attainsMeanBound_slackAdjustedMean",
+    "fullName": "StatLean.ExperimentalDesign.attainsMeanBound_slackAdjustedMean",
+    "title": "Changing the mean estimator with observable risk margins",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MeanRuleUniqueness.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MeanRuleUniqueness.html#StatLean.ExperimentalDesign.attainsMeanBound_slackAdjustedMean",
+    "informal": "<p>Estimate the mean of $N$ responses in $[0,1]$. A design draws a subset $s$ independently of the responses. A rule uses the sample labels and their observed responses. Risk is expected squared error at a fixed population.</p><p>Take <span data-link=\"h1\">$n>0$</span> and suppose <span data-link=\"h2\">every possible sample has size $n$</span>.</p><p>Write $d=\\sqrt{n(N-n)/(N-1)}$, $V=d^2/[4(n+d)^2]$, and $$T_0=\\frac{\\sum_{i\\in s}y_i+d/2}{n+d}.$$ For $N=n=1$ use $d=0$. A rule attains the bound if it is observable and its risk is at most $V$ throughout the box.</p><p>Let <span data-link=\"h3\">$w_i\\ge0$ for every unit</span>, and suppose <span data-link=\"h4\">$V-R(T_0)=\\sum_i w_i y_i(1-y_i)$ for every real population</span>. For any <span data-link=\"h5\">$r_i\\in[0,1]$</span>, the following rule attains the bound $$T_0+\\frac14\\sum_{i\\in s}r_i w_i y_i(1-y_i).$$</p>",
+    "summary": "The report may use a separate fraction of the available risk margin on each sampled coordinate.",
+    "leanSignature": "theorem attainsMeanBound_slackAdjustedMean (D : SamplingDesign U) (n : ℕ)\n    (hn : 0 < n) (hf : ∀ s ∈ D.support, s.card = n)\n    (w : U → ℝ) (hw : ∀ i, 0 ≤ w i) (ha : MeanSlack D n w)\n    (r : U → ℝ) (hr : ∀ i, r i ∈ Set.Icc (0 : ℝ) 1) :\n    AttainsMeanBound D n (slackAdjustedMean n w r)",
+    "formalizationNotes": "The adjustment is made to the estimator itself. The displayed sum runs over visible coordinates only.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "Take a positive integer sample-size parameter."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hf :",
+        "label": "Fixed size",
+        "note": "Every sample of positive probability contains exactly the prescribed number of units."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hw :",
+        "label": "Nonnegative weights",
+        "note": "Each weight is nonnegative."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(ha :",
+        "label": "Exact identity",
+        "note": "The risk of shrinkage plus the sum over all coordinates is the same constant at every real population."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hr :",
+        "label": "Free fractions",
+        "note": "Each multiplier belongs to the closed unit interval."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-rule-forced",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "forced_shrunkenSampleMean_iff",
+    "fullName": "StatLean.ExperimentalDesign.forced_shrunkenSampleMean_iff",
+    "title": "Observations that force the shrinkage report",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MeanRuleUniqueness.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MeanRuleUniqueness.html#StatLean.ExperimentalDesign.forced_shrunkenSampleMean_iff",
+    "informal": "<p>Estimate the mean of $N$ responses in $[0,1]$. A design draws a subset $s$ independently of the responses. A rule uses the sample labels and their observed responses. Risk is expected squared error at a fixed population.</p><p>Take <span data-link=\"h1\">$n>0$</span> with <span data-link=\"h2\">$n<N$</span>. Assume <span data-link=\"h3\">the expected sample size is at most $n$</span>.</p><p>Write $d=\\sqrt{n(N-n)/(N-1)}$, $V=d^2/[4(n+d)^2]$, and $$T_0=\\frac{\\sum_{i\\in s}y_i+d/2}{n+d}.$$ A rule attains the bound if it is observable and its risk is at most $V$ throughout the box.</p><p>Suppose <span data-link=\"h4\">at least one rule attains the bound</span>.</p><p>Fix <span data-link=\"h5\">a supported sample $s$</span> and <span data-link=\"h6\">a population $y$ in the box</span>. Every attaining rule agrees with $T_0$ here exactly when each observed unit that can be missed by another possible sample has response zero or one.</p>",
+    "summary": "An interior observed coordinate matters for uniqueness only if another sample can omit it.",
+    "leanSignature": "theorem forced_shrunkenSampleMean_iff (D : SamplingDesign U) (n : ℕ)\n    (hn : 0 < n) (h : n < Fintype.card U)\n    (hb : pmfExpect D (fun s => (s.card : ℝ)) ≤ n)\n    (ha : ∃ T, AttainsMeanBound D n T) {s : Finset U} (hs : s ∈ D.support)\n    (y : U → ℝ) (hy : ∀ i, y i ∈ Set.Icc (0 : ℝ) 1) :\n    (∀ T, AttainsMeanBound D n T → T y s = shrunkenSampleMean n y s) ↔\n      ∀ i ∈ s, ∀ t ∈ D.support, i ∉ t → y i = 0 ∨ y i = 1",
+    "formalizationNotes": "The criterion fixes a particular record. Always observed coordinates may take interior values.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "Take a positive integer sample-size parameter."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(h :",
+        "label": "Below census",
+        "note": "The sample-size parameter is smaller than the population size."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hb :",
+        "label": "Mean budget",
+        "note": "The expected number of units sampled is at most the stated budget."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(ha :",
+        "label": "Attainment",
+        "note": "At least one observable rule satisfies the uniform squared risk bound."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hs :",
+        "label": "Possible sample",
+        "note": "The sample has positive probability under this design."
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hy :",
+        "label": "Bounded responses",
+        "note": "All population entries belong to the closed unit interval."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-rule-omission-test",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "optimal_iff_local",
+    "fullName": "StatLean.ExperimentalDesign.TwoOmissions.optimal_iff_local",
+    "title": "Two separate tests for predicting one of two missing values",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/OmissionPredictions.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/OmissionPredictions.html#StatLean.ExperimentalDesign.TwoOmissions.optimal_iff_local",
+    "informal": "<p>On the unit square one action misses $x$ and predicts it by $1/2+a(y)$ with conditional variance $v(y)$. The other misses $y$ and predicts it by $1/2+b(x)$ with variance $w(x)$. Write $L(x,y)=(1/2+a(y)-x)^2+v(y)$, and let $H(y,x)$ use $b,w$ in place of $a,v$.</p><p>Take <span data-link=\"h1\">$p>0$</span> and <span data-link=\"h2\">$q>0$</span>. Suppose <span data-link=\"h3\">$v\\ge0$</span> and <span data-link=\"h4\">$w\\ge0$</span> on $[0,1]$. The bound $$\\begin{gathered}pL(x,y)+qH(y,x)\\\\ \\le(p+q)/4\\end{gathered}$$ holds throughout the square exactly when, throughout $[0,1]$, $$\\begin{gathered}p(a(y)^2+v(y)+|a(y)|)\\\\ \\le qy(1-y)\\end{gathered}$$ and the corresponding inequality holds after exchanging the actions and their weights.</p>",
+    "summary": "Separate one-dimensional constraints exactly characterize the joint risk bound.",
+    "leanSignature": "theorem optimal_iff_local (hp : 0 < p) (hq : 0 < q)\n    (hv : ∀ y ∈ Set.Icc (0 : ℝ) 1, 0 ≤ v y)\n    (hw : ∀ x ∈ Set.Icc (0 : ℝ) 1, 0 ≤ w x) :\n    Optimal p q a v b w ↔ LocalBound p q a v ∧ LocalBound q p b w",
+    "formalizationNotes": "The two weights need not sum to one. The comparison is on the prediction scale.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hp :",
+        "label": "First weight",
+        "note": "The weight for predicting the first missing value is positive."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hq :",
+        "label": "Second weight",
+        "note": "The other action has positive weight."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hv :",
+        "label": "First variance",
+        "note": "The variance conditional on the second response is nonnegative throughout the unit interval."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hw :",
+        "label": "Second variance",
+        "note": "The variance conditional on the first response is nonnegative throughout the unit interval."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-rule-omission-ends",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "localBound_iff_endpoints",
+    "fullName": "StatLean.ExperimentalDesign.TwoOmissions.localBound_iff_endpoints",
+    "title": "Endpoint checks for a missing response",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/OmissionPredictions.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/OmissionPredictions.html#StatLean.ExperimentalDesign.TwoOmissions.localBound_iff_endpoints",
+    "informal": "<p>On the unit square one action misses $x$ and predicts it by $1/2+a(y)$ with conditional variance $v(y)$. The other misses $y$ and predicts it by $1/2+b(x)$ with variance $w(x)$. Write $L(x,y)=(1/2+a(y)-x)^2+v(y)$, and let $H(y,x)$ use $b,w$ in place of $a,v$.</p><p>For <span data-link=\"h1\">$p>0$</span> and any real $q$, the inequality $$\\begin{gathered}p(a(y)^2+v(y)+|a(y)|)\\\\ \\le qy(1-y)\\end{gathered}$$ for every $y\\in[0,1]$ is equivalent to $pL(x,y)\\le p/4+qy(1-y)$ for every such $y$ at both $x=0$ and $x=1$.</p>",
+    "summary": "Two endpoint losses encode the absolute conditional shift.",
+    "leanSignature": "theorem localBound_iff_endpoints (hp : 0 < p) :\n    LocalBound p q a v ↔ ∀ y ∈ Set.Icc (0 : ℝ) 1,\n      p * loss a v 0 y ≤ p / 4 + q * (y * (1 - y)) ∧\n      p * loss a v 1 y ≤ p / 4 + q * (y * (1 - y))",
+    "formalizationNotes": "The equivalence is algebraic. Nonnegativity of the variance function is unnecessary for this step.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hp :",
+        "label": "First weight",
+        "note": "The weight for predicting the first missing value is positive."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-profile-test",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "estimate_iff_of_matches",
+    "fullName": "StatLean.ExperimentalDesign.AdditiveMean.estimate_iff_of_matches",
+    "title": "Sharp tests for signed coordinate corrections",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/AdditiveMean.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/AdditiveMean.html#StatLean.ExperimentalDesign.AdditiveMean.estimate_iff_of_matches",
+    "informal": "<p>Estimate the mean of $N$ responses in $[0,1]$. A design draws a subset $s$ independently of the responses. A rule uses the sample labels and their observed responses. Risk is expected squared error at a fixed population.</p><p>Take <span data-link=\"h1\">$n>0$</span>, <span data-link=\"h2\">$n<N$</span> and assume <span data-link=\"h3\">every possible sample has size $n$</span>. Suppose <span data-link=\"h4\">the first and second inclusion probabilities match simple random sampling of $n$ units</span>.</p><p>Write $d=\\sqrt{n(N-n)/(N-1)}$, $V=d^2/[4(n+d)^2]$, and $$T_0=\\frac{\\sum_{i\\in s}y_i+d/2}{n+d}.$$ A rule attains the bound if it is observable and its risk is at most $V$ throughout the box.</p><p>Add $\\sum_{i\\in s} F_i(y_i)$ to the numerator of $T_0$. The fixed functions satisfy <span data-link=\"h5\">$F_i(0)=0$</span> and <span data-link=\"h6\">$F_i(1)=0$</span> for each unit.</p><p>Put $p=n/N$, $w=d^2/N$, $c=2(1-(n+d)/N)$ and $$\\begin{aligned}G(x,z)&=p(z^2+(d+cx)z)\\\\&\\quad-wx(1-x).\\end{aligned}$$ The modified rule attains the bound if and only if for every $i$ and $x\\in[0,1]$ both $G(x,F_i(x))$ and $G(1-x,-F_i(x))$ are nonpositive.</p>",
+    "summary": "Two scalar comparisons per coordinate suffice for all simultaneous changes.",
+    "leanSignature": "theorem estimate_iff_of_matches (D : SamplingDesign U) (n : ℕ)\n    (hn : 0 < n) (h : n < Fintype.card U) (hf : ∀ s ∈ D.support, s.card = n)\n    (hm : MatchesSRSInclusions D n) (F : U → ℝ → ℝ)\n    (h0 : ∀ i, F i 0 = 0) (h1 : ∀ i, F i 1 = 0) :\n    let d := meanShrinkage (Fintype.card U) n\n    AttainsMeanBound D n (estimate n F) ↔ ∀ i x, x ∈ Set.Icc (0 : ℝ) 1 →\n      Fits ((n : ℝ) / Fintype.card U) (d ^ 2 / Fintype.card U)\n        d (2 * (1 - (n + d) / Fintype.card U)) x (F i x)",
+    "formalizationNotes": "Each coordinate uses the same function regardless of the other labels sampled. The adjustment is divided by the shrinkage denominator.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "Take a positive integer sample-size parameter."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(h :",
+        "label": "Below census",
+        "note": "The sample-size parameter is smaller than the population size."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hf :",
+        "label": "Fixed size",
+        "note": "Every sample of positive probability contains exactly the prescribed number of units."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hm :",
+        "label": "Inclusion rates",
+        "note": "Each inclusion and each distinct pair inclusion agree with simple random sampling without replacement."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(h0 :",
+        "label": "Lower endpoint",
+        "note": "Every coordinate correction vanishes at zero."
+      },
+      {
+        "id": "h6",
+        "leanToken": "(h1 :",
+        "label": "Upper endpoint",
+        "note": "Every coordinate correction vanishes at one."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-profile-omitted",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "estimate_iff_of_one_omission",
+    "fullName": "StatLean.ExperimentalDesign.AdditiveMean.estimate_iff_of_one_omission",
+    "title": "Coordinate corrections under one omission",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/AdditiveMean.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/AdditiveMean.html#StatLean.ExperimentalDesign.AdditiveMean.estimate_iff_of_one_omission",
+    "informal": "<p>Estimate the mean of $N$ responses in $[0,1]$. A design draws a subset $s$ independently of the responses. A rule uses the sample labels and their observed responses. Risk is expected squared error at a fixed population.</p><p>Take <span data-link=\"h1\">$n>0$</span>, <span data-link=\"h2\">$n+1=N$</span> and assume <span data-link=\"h3\">every possible sample has size $n$</span>.</p><p>Write $d=\\sqrt{n(N-n)/(N-1)}$, $V=d^2/[4(n+d)^2]$, and $$T_0=\\frac{\\sum_{i\\in s}y_i+d/2}{n+d}.$$ A rule attains the bound if it is observable and its risk is at most $V$ throughout the box.</p><p>Add $\\sum_{i\\in s} F_i(y_i)$ to the numerator of $T_0$. The fixed functions satisfy <span data-link=\"h4\">$F_i(0)=0$</span> and <span data-link=\"h5\">$F_i(1)=0$</span> for each unit.</p><p>Let $\\pi_i$ denote the inclusion probability. The modified rule attains the bound exactly when for every unit $i$ and $x\\in[0,1]$, $$\\begin{gathered}\\pi_i(F_i(x)^2+|F_i(x)|)\\\\ \\le (1-\\pi_i)x(1-x).\\end{gathered}$$</p>",
+    "summary": "An always observed unit cannot contribute a nonzero correction of this kind.",
+    "leanSignature": "theorem estimate_iff_of_one_omission (D : SamplingDesign U) (n : ℕ)\n    (hn : 0 < n) (hc : n + 1 = Fintype.card U)\n    (hf : ∀ s ∈ D.support, s.card = n) (F : U → ℝ → ℝ)\n    (h0 : ∀ i, F i 0 = 0) (h1 : ∀ i, F i 1 = 0) :\n    AttainsMeanBound D n (estimate n F) ↔ ∀ i x, x ∈ Set.Icc (0 : ℝ) 1 →\n      inclusionProb D i * ((F i x) ^ 2 + |F i x|) ≤\n        (1 - inclusionProb D i) * (x * (1 - x))",
+    "formalizationNotes": "Each coordinate uses the same function regardless of the other labels sampled. The adjustment is divided by the shrinkage denominator.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "Take a positive integer sample-size parameter."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hc :",
+        "label": "One omission",
+        "note": "Exactly one unit is left out by a sample of the prescribed size."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hf :",
+        "label": "Fixed size",
+        "note": "Every sample of positive probability contains exactly the prescribed number of units."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(h0 :",
+        "label": "Lower endpoint",
+        "note": "Every coordinate correction vanishes at zero."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(h1 :",
+        "label": "Upper endpoint",
+        "note": "Every coordinate correction vanishes at one."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-profile-radius",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "quadratic_estimate_iff",
+    "fullName": "StatLean.ExperimentalDesign.AdditiveMean.quadratic_estimate_iff",
+    "title": "Exact coefficient radius for quadratic adjustments",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/AdditiveMean.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/AdditiveMean.html#StatLean.ExperimentalDesign.AdditiveMean.quadratic_estimate_iff",
+    "informal": "<p>Estimate the mean of $N$ responses in $[0,1]$. A design draws a subset $s$ independently of the responses. A rule uses the sample labels and their observed responses. Risk is expected squared error at a fixed population.</p><p>Take <span data-link=\"h1\">$n>0$</span>, <span data-link=\"h2\">$n<N$</span> and assume <span data-link=\"h3\">every possible sample has size $n$</span>. Suppose <span data-link=\"h4\">the first and second inclusion probabilities match simple random sampling of $n$ units</span>.</p><p>Write $d=\\sqrt{n(N-n)/(N-1)}$, $V=d^2/[4(n+d)^2]$, and $$T_0=\\frac{\\sum_{i\\in s}y_i+d/2}{n+d}.$$ A rule attains the bound if it is observable and its risk is at most $V$ throughout the box.</p><p>Add $\\sum_{i\\in s} F_i(y_i)$ to the numerator of $T_0$. Take $F_i(x)=v_i x(1-x)$.</p><p>Set $r=d^2/n$, $c=2(1-(n+d)/N)$. The adjusted rule attains the bound exactly when every $|v_i|$ is at most $R$. For $r\\le c(d+c)$ use $R=r/(d+c)$. Otherwise $$R=2(\\sqrt{d^2+dc+r}-d)-c.$$</p>",
+    "summary": "The largest allowed absolute coefficient changes formula when the scalar extremum moves away from an endpoint.",
+    "leanSignature": "theorem quadratic_estimate_iff (D : SamplingDesign U) (n : ℕ)\n    (hn : 0 < n) (h : n < Fintype.card U) (hf : ∀ s ∈ D.support, s.card = n)\n    (hm : MatchesSRSInclusions D n) (v : U → ℝ) :\n    let d := meanShrinkage (Fintype.card U) n\n    let c := 2 * (1 - (n + d) / Fintype.card U)\n    AttainsMeanBound D n (estimate n (quadratic v)) ↔\n      ∀ i, |v i| ≤ radius d c (d ^ 2 / n)",
+    "formalizationNotes": "Each coordinate uses the same function regardless of the other labels sampled. The adjustment is divided by the shrinkage denominator.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "Take a positive integer sample-size parameter."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(h :",
+        "label": "Below census",
+        "note": "The sample-size parameter is smaller than the population size."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hf :",
+        "label": "Fixed size",
+        "note": "Every sample of positive probability contains exactly the prescribed number of units."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hm :",
+        "label": "Inclusion rates",
+        "note": "Each inclusion and each distinct pair inclusion agree with simple random sampling without replacement."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-profile-midpoint",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "quadratic_estimate_iff_of_one_omission",
+    "fullName": "StatLean.ExperimentalDesign.AdditiveMean.quadratic_estimate_iff_of_one_omission",
+    "title": "Quadratic adjustments with one unit omitted",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/AdditiveMean.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/AdditiveMean.html#StatLean.ExperimentalDesign.AdditiveMean.quadratic_estimate_iff_of_one_omission",
+    "informal": "<p>Estimate the mean of $N$ responses in $[0,1]$. A design draws a subset $s$ independently of the responses. A rule uses the sample labels and their observed responses. Risk is expected squared error at a fixed population.</p><p>Take <span data-link=\"h1\">$n>0$</span>, <span data-link=\"h2\">$n+1=N$</span> and assume <span data-link=\"h3\">every possible sample has size $n$</span>.</p><p>Write $d=\\sqrt{n(N-n)/(N-1)}$, $V=d^2/[4(n+d)^2]$, and $$T_0=\\frac{\\sum_{i\\in s}y_i+d/2}{n+d}.$$ A rule attains the bound if it is observable and its risk is at most $V$ throughout the box.</p><p>Add $\\sum_{i\\in s} F_i(y_i)$ to the numerator of $T_0$. Take $F_i(x)=v_i x(1-x)$.</p><p>For inclusion probabilities $\\pi_i$, the adjusted rule attains the bound exactly when $$\\pi_i(|v_i|+v_i^2/4)\\le1-\\pi_i$$ for every unit.</p>",
+    "summary": "The midpoint test is sufficient for every quadratic coordinate correction under a single omission.",
+    "leanSignature": "theorem quadratic_estimate_iff_of_one_omission (D : SamplingDesign U) (n : ℕ)\n    (hn : 0 < n) (hc : n + 1 = Fintype.card U)\n    (hf : ∀ s ∈ D.support, s.card = n) (v : U → ℝ) :\n    AttainsMeanBound D n (estimate n (quadratic v)) ↔\n      ∀ i, inclusionProb D i * (|v i| + v i ^ 2 / 4) ≤ 1 - inclusionProb D i",
+    "formalizationNotes": "Each coordinate uses the same function regardless of the other labels sampled. The adjustment is divided by the shrinkage denominator.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Positive budget",
+        "note": "Take a positive integer sample-size parameter."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hc :",
+        "label": "One omission",
+        "note": "Exactly one unit is left out by a sample of the prescribed size."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hf :",
+        "label": "Fixed size",
+        "note": "Every sample of positive probability contains exactly the prescribed number of units."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-companion-pass",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "risk_report_le",
+    "fullName": "StatLean.ExperimentalDesign.AdditiveExample.risk_report_le",
+    "title": "A companion-dependent rule passes every single-coordinate test",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/CompanionEffects.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/CompanionEffects.html#StatLean.ExperimentalDesign.AdditiveExample.risk_report_le",
+    "informal": "<p>Draw three of five labels $0,1,2,3,4$ uniformly without replacement. Use $N=5,n=3$ in the mean problem.</p><p>Write $d=\\sqrt{n(N-n)/(N-1)}$, $V=d^2/[4(n+d)^2]$, and $$T_0=\\frac{\\sum_{i\\in s}y_i+d/2}{n+d}.$$ A rule attains the bound if it is observable and its risk is at most $V$ throughout the box.</p><p>Let $I_i$ indicate inclusion, $q(x)=x(1-x)$, and $a_{ij}=I_i(I_j-I_4)(I_2-I_3)$. Add $$\\frac85\\left(q(y_0)a_{01}+q(y_1)a_{10}\\right)$$ to the numerator of the mean report $T_0$. Denote the resulting squared risk by $R$.</p><p>For <span data-link=\"h1\">$y\\in[0,1]^5$</span> with <span data-link=\"h2\">at least one of $y_0,y_1$ equal to zero or one</span>, the risk satisfies $R\\le V$.</p>",
+    "summary": "Each coefficient can depend on other sample labels, even when only the corresponding response enters its term.",
+    "leanSignature": "theorem risk_report_le (y : Fin 5 → ℝ) (hy : ∀ i, y i ∈ Set.Icc (0 : ℝ) 1)\n    (hb : y 0 = 0 ∨ y 0 = 1 ∨ y 1 = 0 ∨ y 1 = 1) :\n    surveyMeanRisk design report y ≤ minimaxMeanValue 5 3",
+    "formalizationNotes": "The condition includes all populations with at most one nonbinary coordinate.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hy :",
+        "label": "Bounded responses",
+        "note": "All population entries belong to the closed unit interval."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hb :",
+        "label": "An endpoint value",
+        "note": "One of the two corrected coordinates has a binary response."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-companion-excess",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "witness_excess",
+    "fullName": "StatLean.ExperimentalDesign.AdditiveExample.witness_excess",
+    "title": "Two interior responses reveal the exact excess",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/CompanionEffects.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/CompanionEffects.html#StatLean.ExperimentalDesign.AdditiveExample.witness_excess",
+    "informal": "<p>Draw three of five labels $0,1,2,3,4$ uniformly without replacement. Use $N=5,n=3$ in the mean problem.</p><p>Write $d=\\sqrt{n(N-n)/(N-1)}$, $V=d^2/[4(n+d)^2]$, and $$T_0=\\frac{\\sum_{i\\in s}y_i+d/2}{n+d}.$$ A rule attains the bound if it is observable and its risk is at most $V$ throughout the box.</p><p>Let $I_i$ indicate inclusion, $q(x)=x(1-x)$, and $a_{ij}=I_i(I_j-I_4)(I_2-I_3)$. Add $$\\frac85\\left(q(y_0)a_{01}+q(y_1)a_{10}\\right)$$ to the numerator of the mean report $T_0$. Denote the resulting squared risk by $R$.</p><p>At $y=(1/2,1/2,0,0,0)$ the excess satisfies $$(3+d)^2(R-V)=21/500.$$</p>",
+    "summary": "The joint contribution of two interior coordinates breaks the risk bound.",
+    "leanSignature": "theorem witness_excess :\n    scale ^ 2 * (surveyMeanRisk design report witness - minimaxMeanValue 5 3) =\n      21 / 500",
+    "formalizationNotes": "The displayed value uses the squared shrinkage denominator as a scale factor.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-companion-fails",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "report_not_optimal",
+    "fullName": "StatLean.ExperimentalDesign.AdditiveExample.report_not_optimal",
+    "title": "A limitation of testing responses separately",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/CompanionEffects.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/CompanionEffects.html#StatLean.ExperimentalDesign.AdditiveExample.report_not_optimal",
+    "informal": "<p>Draw three of five labels $0,1,2,3,4$ uniformly without replacement. Use $N=5,n=3$ in the mean problem.</p><p>Write $d=\\sqrt{n(N-n)/(N-1)}$, $V=d^2/[4(n+d)^2]$, and $$T_0=\\frac{\\sum_{i\\in s}y_i+d/2}{n+d}.$$ A rule attains the bound if it is observable and its risk is at most $V$ throughout the box.</p><p>Let $I_i$ indicate inclusion, $q(x)=x(1-x)$, and $a_{ij}=I_i(I_j-I_4)(I_2-I_3)$. Add $$\\frac85\\left(q(y_0)a_{01}+q(y_1)a_{10}\\right)$$ to the numerator of the mean report $T_0$. The rule uses only the sample and the responses it contains.</p><p>This observable rule fails to attain the uniform risk bound on $[0,1]^5$.</p>",
+    "summary": "Passing all one-interior-coordinate tests can fail when coefficients depend on the sampled companions.",
+    "leanSignature": "theorem report_not_optimal : ¬ AttainsMeanBound design 3 report",
+    "formalizationNotes": "The witness takes the first two responses equal to one half and all others zero.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-forecast-comparison",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "rigid_forecast",
+    "fullName": "StatLean.ExperimentalDesign.MeanComparison.rigid_forecast",
+    "title": "Admissibility under an average inspection budget",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MeanComparison.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MeanComparison.html#StatLean.ExperimentalDesign.MeanComparison.rigid_forecast",
+    "informal": "<p>Estimate the mean of <span data-link=\"h1\">$N>0$</span> responses in $[0,1]$. Compare designs $D,F$ using expected squared error at each fixed population.</p><p>Take <span data-link=\"h2\">$t>0$</span> and <span data-link=\"h3\">$t<1$</span>, with <span data-link=\"h4\">$A>0$</span> and <span data-link=\"h5\">$b\\ge0$</span>. Given a sample $s$ the reference rule is $$\\begin{gathered}M(s)=t\\\\ +\\frac{A+bN}{N(A+b|s|)}\\sum_{i\\in s}(y_i-t).\\end{gathered}$$</p><p>Assume <span data-link=\"h6\">$D$ draws exactly $n$ units</span> and <span data-link=\"h7\">$F$ draws at most $n$ in expectation</span>.</p><p>If <span data-link=\"h8\">an observable rule $T$ under $F$</span> has <span data-link=\"h9\">risk no larger throughout the box than the reference under $D$</span>, both risks agree everywhere in the box. For every possible sample under $F$, $T$ agrees with the reference rule there.</p>",
+    "summary": "A competitor cannot lower risk at one population without raising risk somewhere else.",
+    "leanSignature": "theorem rigid_forecast {t A b : ℝ} (ht : 0 < t) (ht' : t < 1)\n    (hN : 0 < Fintype.card U) (hA : 0 < A) (hb : 0 ≤ b)\n    (D F : SamplingDesign U) (n : ℕ) (hD : ∀ s ∈ D.support, s.card = n)\n    (hF : pmfExpect F (fun s => (s.card : ℝ)) ≤ n)\n    (T : (U → ℝ) → Finset U → ℝ) (hts : UsesSampleResponses F T)\n    (hle : ∀ y, (∀ i, y i ∈ Set.Icc (0 : ℝ) 1) →\n      surveyMeanRisk F T y ≤ surveyMeanRisk D (forecast t A b) y) :\n    Rigid D F (forecast t A b) T",
+    "formalizationNotes": "The finite prior can depend on the population where a strict improvement is being tested. There is no continuity assumption on the report.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hN :",
+        "label": "Positive population",
+        "note": "There is at least one unit."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Positive target",
+        "note": "The imputation value is above the lower endpoint."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(ht' :",
+        "label": "Interior target",
+        "note": "The imputation value is below the upper endpoint."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hA :",
+        "label": "Initial mass",
+        "note": "The parameter giving the initial mass is positive."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hb :",
+        "label": "Reinforcement",
+        "note": "The reinforcement parameter may be zero."
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hD :",
+        "label": "Reference sample size",
+        "note": "Every possible sample under the reference design has size $n$."
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hF :",
+        "label": "Competing budget",
+        "note": "The competing design has expected size at most the reference budget."
+      },
+      {
+        "id": "h8",
+        "leanToken": "(hts :",
+        "label": "Observed data",
+        "note": "The competing report uses only sampled labels and their observed values."
+      },
+      {
+        "id": "h9",
+        "leanToken": "(hle :",
+        "label": "Risk comparison",
+        "note": "The risk inequality must hold at every response vector in the box."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959",
+        "blackwell-macqueen1973"
+      ],
+      "biblio": "Blackwell and MacQueen (1973), p. 353, describe the urn scheme. The survey risk comparison here is a separate derivation."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-imputation-comparison",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "rigid_imputation",
+    "fullName": "StatLean.ExperimentalDesign.MeanComparison.rigid_imputation",
+    "title": "Constant imputation with an arbitrary design",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MeanComparison.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MeanComparison.html#StatLean.ExperimentalDesign.MeanComparison.rigid_imputation",
+    "informal": "<p>Estimate the mean of <span data-link=\"h1\">$N>0$</span> responses in $[0,1]$. Compare designs $D,F$ using expected squared error at each fixed population.</p><p>For <span data-link=\"h2\">$t>0$</span> and <span data-link=\"h3\">$t<1$</span>, let the reference rule fill each unobserved response with $t$ and average over all $N$ units. Allow any design $D$. Suppose <span data-link=\"h4\">the expected size under $F$ is no greater than under $D$</span>.</p><p>If <span data-link=\"h5\">an observable rule $T$ under $F$</span> has <span data-link=\"h6\">risk no larger throughout the box than the reference under $D$</span>, both risks agree everywhere in the box. For every possible sample under $F$, $T$ agrees with the reference rule there.</p>",
+    "summary": "With constant imputation the reference design can itself have random size.",
+    "leanSignature": "theorem rigid_imputation {t : ℝ} (ht : 0 < t) (ht' : t < 1)\n    (hN : 0 < Fintype.card U) (D F : SamplingDesign U)\n    (hF : pmfExpect F (fun s => (s.card : ℝ)) ≤ pmfExpect D (fun s => (s.card : ℝ)))\n    (T : (U → ℝ) → Finset U → ℝ) (hts : UsesSampleResponses F T)\n    (hle : ∀ y, (∀ i, y i ∈ Set.Icc (0 : ℝ) 1) →\n      surveyMeanRisk F T y ≤ surveyMeanRisk D (forecast t 1 0) y) :\n    Rigid D F (forecast t 1 0) T",
+    "formalizationNotes": "The averaging budget includes both empty and census samples.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hN :",
+        "label": "Positive population",
+        "note": "There is at least one unit."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht :",
+        "label": "Positive target",
+        "note": "The imputation value is above the lower endpoint."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(ht' :",
+        "label": "Interior target",
+        "note": "The imputation value is below the upper endpoint."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hF :",
+        "label": "Competing budget",
+        "note": "The competing design has expected size at most the reference budget."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hts :",
+        "label": "Observed data",
+        "note": "The competing report uses only sampled labels and their observed values."
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hle :",
+        "label": "Risk comparison",
+        "note": "The risk inequality must hold at every response vector in the box."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959",
+        "blackwell-macqueen1973"
+      ],
+      "biblio": "Blackwell and MacQueen (1973), p. 353, describe the urn scheme. The survey risk comparison here is a separate derivation."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-randomized-comparison",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "rigid_randomized",
+    "fullName": "StatLean.ExperimentalDesign.MeanComparison.rigid_randomized",
+    "title": "Transferring a risk comparison to randomized reports",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MeanComparison.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MeanComparison.html#StatLean.ExperimentalDesign.MeanComparison.rigid_randomized",
+    "informal": "<p>Estimate the mean of <span data-link=\"h1\">$N>0$</span> responses in $[0,1]$. Compare designs $D,F$ using expected squared error at each fixed population.</p><p>Take a reference $M$ under $D$. Assume <span data-link=\"h2\">every observable deterministic competitor under $F$ with no larger risk throughout the box has exactly the same risks and agrees with $M$ on every possible $F$ sample there</span>.</p><p>Under $F$ allow <span data-link=\"h3\">a probability law of real reports at each population and sample</span>. Assume <span data-link=\"h4\">the law depends only on the visible responses and labels on supported samples</span>, with <span data-link=\"h5\">expected loss no larger than for $M$ under $D$ everywhere in the box</span>. Then the risks agree, and for each population in the box and each supported $F$ sample the report equals $M$ almost surely.</p>",
+    "summary": "A deterministic equality criterion also rules out extra random noise on any supported observation.",
+    "leanSignature": "theorem rigid_randomized (hN : 0 < Fintype.card U)\n    (D F : SamplingDesign U) (M : (U → ℝ) → Finset U → ℝ)\n    (hrigid : ∀ T, UsesSampleResponses F T →\n      (∀ y, (∀ i, y i ∈ Set.Icc (0 : ℝ) 1) →\n        surveyMeanRisk F T y ≤ surveyMeanRisk D M y) → Rigid D F M T)\n    (L : (U → ℝ) → Finset U → Measure ℝ) (hp : ∀ y s, IsProbabilityMeasure (L y s))\n    (hobs : ∀ s ∈ F.support, ∀ y z, (∀ i ∈ s, y i = z i) → L y s = L z s)\n    (hle : ∀ y, (∀ i, y i ∈ Set.Icc (0 : ℝ) 1) →\n      randomizedRisk F L y ≤ ENNReal.ofReal (surveyMeanRisk D M y)) :\n    ∀ y, (∀ i, y i ∈ Set.Icc (0 : ℝ) 1) →\n      randomizedRisk F L y = ENNReal.ofReal (surveyMeanRisk D M y) ∧\n      ∀ s ∈ F.support, ∀ᵐ x ∂(L y s), x = M y s",
+    "formalizationNotes": "Loss is allowed to take extended values. The proof compares with the mean of the clipped report at each record.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hN :",
+        "label": "Positive population",
+        "note": "There is at least one unit."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hrigid :",
+        "label": "Deterministic comparison",
+        "note": "Equal risk and equality on the competing support follow from uniform weak domination by an observable deterministic rule."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hp :",
+        "label": "Probability laws",
+        "note": "Each output law is a probability measure on the real line."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hobs :",
+        "label": "Observation constraint",
+        "note": "Two identical observed response vectors on a possible sample must give the same law."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hle :",
+        "label": "Risk comparison",
+        "note": "The risk inequality must hold at every response vector in the box."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-forecast-characterization",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "risk_le_iff",
+    "fullName": "StatLean.ExperimentalDesign.MeanComparison.risk_le_iff",
+    "title": "Recovering the design from the risk comparison",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/MeanComparison.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/MeanComparison.html#StatLean.ExperimentalDesign.MeanComparison.risk_le_iff",
+    "informal": "<p>Estimate the mean of $N$ responses in $[0,1]$ under squared loss. Compare sampling designs $D,F$.</p><p>Take <span data-link=\"h1\">$t>0$</span> and <span data-link=\"h2\">$t<1$</span>, with <span data-link=\"h3\">$A>0$</span> and <span data-link=\"h4\">$b\\ge0$</span>. Given a sample $s$ the reference rule is $$\\begin{gathered}M(s)=t\\\\ +\\frac{A+bN}{N(A+b|s|)}\\sum_{i\\in s}(y_i-t).\\end{gathered}$$</p><p>Take <span data-link=\"h5\">$n<N$</span>. Assume <span data-link=\"h6\">$D$ draws exactly $n$ units</span> and <span data-link=\"h7\">$F$ draws at most $n$ in expectation</span> and that <span data-link=\"h8\">$T$ uses only the observations under $F$</span>.</p><p>The rule $T$ under $F$ has risk no larger on the box than $M$ under $D$ exactly when $F$ always draws $n$ units, $T$ equals $M$ on the support of $F$ throughout the box, and the two designs agree on every individual and pair inclusion probability.</p>",
+    "summary": "Fixed sample size and the two lowest orders of inclusion probabilities are forced by weak domination.",
+    "leanSignature": "theorem risk_le_iff {t A b : ℝ} (ht : 0 < t) (ht' : t < 1)\n    (hA : 0 < A) (hb : 0 ≤ b) (D F : SamplingDesign U) (n : ℕ)\n    (hn : n < Fintype.card U) (hD : ∀ s ∈ D.support, s.card = n)\n    (hF : pmfExpect F (fun s => (s.card : ℝ)) ≤ n)\n    (T : (U → ℝ) → Finset U → ℝ) (hT : UsesSampleResponses F T) :\n    (∀ y, (∀ i, y i ∈ Set.Icc (0 : ℝ) 1) →\n      surveyMeanRisk F T y ≤ surveyMeanRisk D (forecast t A b) y) ↔\n    (∀ s ∈ F.support, s.card = n) ∧\n    (∀ y, (∀ i, y i ∈ Set.Icc (0 : ℝ) 1) →\n      ∀ s ∈ F.support, T y s = forecast t A b y s) ∧\n    (∀ i, inclusionProb F i = inclusionProb D i) ∧\n      ∀ i j, pairInclusionProb F i j = pairInclusionProb D i j",
+    "formalizationNotes": "The designs may differ on other features of the sample law. The comparison does not assert equality of the full designs.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(ht :",
+        "label": "Positive target",
+        "note": "The imputation value is above the lower endpoint."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(ht' :",
+        "label": "Interior target",
+        "note": "The imputation value is below the upper endpoint."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hA :",
+        "label": "Initial mass",
+        "note": "The parameter giving the initial mass is positive."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hb :",
+        "label": "Reinforcement",
+        "note": "The reinforcement parameter may be zero."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hn :",
+        "label": "Below census",
+        "note": "The reference design always misses at least one unit."
+      },
+      {
+        "id": "h6",
+        "leanToken": "(hD :",
+        "label": "Reference sample size",
+        "note": "Every possible sample under the reference design has size $n$."
+      },
+      {
+        "id": "h7",
+        "leanToken": "(hF :",
+        "label": "Competing budget",
+        "note": "The competing design has expected size at most the reference budget."
+      },
+      {
+        "id": "h8",
+        "leanToken": "(hT :",
+        "label": "Observed data",
+        "note": "The competing report uses only sampled labels and their observed values."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959",
+        "blackwell-macqueen1973"
+      ],
+      "biblio": "Blackwell and MacQueen (1973), p. 353, describe the urn scheme. The survey risk comparison here is a separate derivation."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-fano-records",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "exact_record_region",
+    "fullName": "StatLean.ExperimentalDesign.SevenPoint.exact_record_region",
+    "title": "The exact feasible region of two Fano records",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/SevenPointPriors.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/SevenPointPriors.html#StatLean.ExperimentalDesign.SevenPoint.exact_record_region",
+    "informal": "<p>Seven binary responses are encoded as signs. Draw one of the seven lines of a Fano plane uniformly and observe its three labelled signs. Estimate the signed total. For mean risk on the zero-one scale divide squared error by $14^2$ before averaging over lines.</p><p>Put $\\rho=3-\\sqrt2$. The reference report is $\\rho$ times the observed sign sum. Call a prior calibrated if this is the posterior mean of the signed total on every record of positive probability.</p><p>Fix the first line. Let $a,b$ be the prior probabilities of the two specified triples $(+,+,+)$ and $(+,+,-)$ on that line.</p><p>A calibrated prior with these two probabilities exists exactly when</p>$$\\begin{gathered}a+b=\\frac{1+\\sqrt2}{8},\\\\ 0\\le b\\le\\frac{3-\\sqrt2}{8}.\\end{gathered}$$",
+    "summary": "Two specified record masses vary over a closed line segment. Both endpoints are achievable.",
+    "leanSignature": "theorem exact_record_region (a b : ℝ) :\n    (∃ p, Calibrated p ∧ record p .first (true, true, true) = a ∧\n      record p .first (true, true, false) = b) ↔\n    a + b = (1 + Real.sqrt 2) / 8 ∧ b ∈ Set.Icc 0 ((3 - Real.sqrt 2) / 8)",
+    "formalizationNotes": "These are probabilities for a specified line. A joint probability that includes drawing the line would also carry the factor one seventh.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-fano-risk",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "risk_shrink",
+    "fullName": "StatLean.ExperimentalDesign.SevenPoint.risk_shrink",
+    "title": "Constant risk on the seven-point binary cube",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/SevenPointPriors.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/SevenPointPriors.html#StatLean.ExperimentalDesign.SevenPoint.risk_shrink",
+    "informal": "<p>Seven binary responses are encoded as signs. Draw one of the seven lines of a Fano plane uniformly and observe its three labelled signs. Estimate the signed total. For mean risk on the zero-one scale divide squared error by $14^2$ before averaging over lines.</p><p>Put $\\rho=3-\\sqrt2$. The reference report is $\\rho$ times the observed sign sum. Call a prior calibrated if this is the posterior mean of the signed total on every record of positive probability.</p><p>At every sign population the rule has mean risk $$B=\\rho^2/98.$$</p>",
+    "summary": "The same risk is attained at all 128 binary populations.",
+    "leanSignature": "theorem risk_shrink (w : World) : risk shrink w = bound",
+    "formalizationNotes": "The averaging is over the randomly selected line. The decision uses the signs on that line.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-fano-certificates",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "certifies_iff",
+    "fullName": "StatLean.ExperimentalDesign.SevenPoint.certifies_iff",
+    "title": "Which priors certify the seven-point risk bound?",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/SevenPointPriors.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/SevenPointPriors.html#StatLean.ExperimentalDesign.SevenPoint.certifies_iff",
+    "informal": "<p>Seven binary responses are encoded as signs. Draw one of the seven lines of a Fano plane uniformly and observe its three labelled signs. Estimate the signed total. For mean risk on the zero-one scale divide squared error by $14^2$ before averaging over lines.</p><p>Put $\\rho=3-\\sqrt2$. The reference report is $\\rho$ times the observed sign sum. Call a prior calibrated if this is the posterior mean of the signed total on every record of positive probability.</p><p>A prior certifies $B=\\rho^2/98$ if every deterministic rule using the sampled line and its labelled triple has prior mean risk at least $B$.</p><p>A prior certifies the bound if and only if it is calibrated.</p>",
+    "summary": "The constant risk of shrinkage turns posterior calibration into an exact test for a least favourable prior.",
+    "leanSignature": "theorem certifies_iff (p : World → ℝ) : Certifies p ↔ Calibrated p",
+    "formalizationNotes": "The finite prior equations are written without division. They impose no prediction condition on null records.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
+    "id": "expdesign-mean-fano-least-favourable",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "least_favourable_records",
+    "fullName": "StatLean.ExperimentalDesign.SevenPoint.least_favourable_records",
+    "title": "Record masses under least favourable priors",
+    "citation": "Aggarwal (1959), pp. 209–211 for background. Statement derived here.",
+    "shortRef": "Aggarwal (1959), pp. 209–211",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/SevenPointPriors.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/SevenPointPriors.html#StatLean.ExperimentalDesign.SevenPoint.least_favourable_records",
+    "informal": "<p>Seven binary responses are encoded as signs. Draw one of the seven lines of a Fano plane uniformly and observe its three labelled signs. Estimate the signed total. For mean risk on the zero-one scale divide squared error by $14^2$ before averaging over lines.</p><p>Put $\\rho=3-\\sqrt2$. The reference report is $\\rho$ times the observed sign sum. Call a prior calibrated if this is the posterior mean of the signed total on every record of positive probability.</p><p>A prior certifies $B=\\rho^2/98$ if every deterministic rule using the sampled line and its labelled triple has prior mean risk at least $B$.</p><p>Fix the first line. Let $a,b$ be the prior probabilities of the two specified triples $(+,+,+)$ and $(+,+,-)$ on that line.</p><p>A prior certifying the bound with these two masses exists if and only if</p>$$\\begin{gathered}a+b=\\frac{1+\\sqrt2}{8},\\\\ 0\\le b\\le\\frac{3-\\sqrt2}{8}.\\end{gathered}$$",
+    "summary": "The least favourable prior need not be unique, even when the design and the reference rule are fixed.",
+    "leanSignature": "theorem least_favourable_records (a b : ℝ) :\n    (∃ p, Certifies p ∧ record p .first (true, true, true) = a ∧\n      record p .first (true, true, false) = b) ↔\n    a + b = (1 + Real.sqrt 2) / 8 ∧ b ∈ Set.Icc 0 ((3 - Real.sqrt 2) / 8)",
+    "formalizationNotes": "These are probabilities for a specified line. A joint probability that includes drawing the line would also carry the factor one seventh.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "O. P. Aggarwal, “Bayes and Minimax Procedures in Sampling From Finite and Infinite Populations—I,” Annals of Mathematical Statistics 30 (1959), 206–218. DOI 10.1214/aoms/1177706376.",
+      "pointer": "pp. 209–211 for a related finite-population minimax problem.",
+      "keys": [
+        "aggarwal1959"
+      ],
+      "biblio": "The comparison and the proof are supplied here. Aggarwal treats sampling with costs."
+    },
+    "keywords": [
+      "finite population",
+      "mean estimation",
+      "decision theory"
+    ]
+  },
+  {
     "id": "expdesign-stratified-mean-unbiased",
     "category": "expdesign",
     "kind": "theorem",
