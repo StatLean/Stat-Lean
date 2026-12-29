@@ -9,6 +9,11 @@ import StatLean.ExperimentalDesign.Randomization.Blocked
 import StatLean.ExperimentalDesign.SurveySampling.InclusionProbability
 import StatLean.ExperimentalDesign.SurveySampling.HorvitzThompson
 import StatLean.ExperimentalDesign.SurveySampling.SimpleRandomSampling
+import StatLean.ExperimentalDesign.ForMathlib.PMFSupport
+import StatLean.ExperimentalDesign.SurveySampling.FollowUpSampling
+import StatLean.ExperimentalDesign.SurveySampling.FollowUpPair
+import StatLean.ExperimentalDesign.SurveySampling.RandomFollowUp
+import StatLean.ExperimentalDesign.SurveySampling.FollowUpMixture
 import StatLean.ExperimentalDesign.Factorial.TwoLevel
 import StatLean.ExperimentalDesign.Analysis.OneWayANOVA
 import StatLean.ExperimentalDesign.Stratified.ProductDesign

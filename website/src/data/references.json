@@ -3058,5 +3058,10 @@
     "key": "casella-berger2002",
     "sortKey": "Casella",
     "html": "G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed., Duxbury, Pacific Grove, CA, 2002."
+  },
+  {
+    "key": "lohr2010",
+    "sortKey": "Lohr",
+    "html": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010)."
   }
 ]

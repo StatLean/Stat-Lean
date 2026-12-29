@@ -1,0 +1,42 @@
+{
+  "root": "FollowUpPair.solution_risk",
+  "nodes": [
+    {"id":"FollowUpPair.solution_risk","label":"solution_risk","full":"FollowUpPair.solution_risk","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.SurveySampling.FollowUpPair"},
+    {"id":"FollowUpPair.risk","label":"risk","full":"FollowUpPair.risk","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.FollowUpPair"},
+    {"id":"FollowUpPair.solution","label":"solution","full":"FollowUpPair.solution","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.FollowUpPair"},
+    {"id":"congr_arg₂","label":"congr_arg₂","full":"congr_arg₂","kind":"mathlib","decl":"thm","module":"Batteries.Logic"},
+    {"id":"congr_arg","label":"congr_arg","full":"congr_arg","kind":"mathlib","decl":"thm","module":"Batteries.Logic"},
+    {"id":"one_mul","label":"one_mul","full":"one_mul","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"},
+    {"id":"div_one","label":"div_one","full":"div_one","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Basic"},
+    {"id":"Nat.cast_zero","label":"cast_zero","full":"Nat.cast_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"ne_of_gt","label":"ne_of_gt","full":"ne_of_gt","kind":"mathlib","decl":"thm","module":"Mathlib.Order.Defs.PartialOrder"},
+    {"id":"add_pos'","label":"add_pos'","full":"add_pos'","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Unbundled.Basic"},
+    {"id":"IsOrderedAddMonoid.toAddLeftMono","label":"toAddLeftMono","full":"IsOrderedAddMonoid.toAddLeftMono","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Order.Monoid.Defs"},
+    {"id":"Nat.cast_one","label":"cast_one","full":"Nat.cast_one","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"mul_one","label":"mul_one","full":"mul_one","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"},
+    {"id":"one_ne_zero","label":"one_ne_zero","full":"one_ne_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.NeZero"},
+    {"id":"NeZero.one","label":"one","full":"NeZero.one","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.GroupWithZero.NeZero"},
+    {"id":"FollowUpPair.Plan","label":"Plan","full":"FollowUpPair.Plan","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.FollowUpPair"},
+    {"id":"FollowUpPair.Plan.mk","label":"mk","full":"FollowUpPair.Plan.mk","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.FollowUpPair"}
+  ],
+  "edges": [
+    {"source":"FollowUpPair.solution_risk","target":"FollowUpPair.risk"},
+    {"source":"FollowUpPair.solution_risk","target":"FollowUpPair.solution"},
+    {"source":"FollowUpPair.solution_risk","target":"congr_arg₂"},
+    {"source":"FollowUpPair.solution_risk","target":"congr_arg"},
+    {"source":"FollowUpPair.solution_risk","target":"one_mul"},
+    {"source":"FollowUpPair.solution_risk","target":"div_one"},
+    {"source":"FollowUpPair.solution_risk","target":"Nat.cast_zero"},
+    {"source":"FollowUpPair.solution_risk","target":"ne_of_gt"},
+    {"source":"FollowUpPair.solution_risk","target":"add_pos'"},
+    {"source":"FollowUpPair.solution_risk","target":"IsOrderedAddMonoid.toAddLeftMono"},
+    {"source":"FollowUpPair.solution_risk","target":"Nat.cast_one"},
+    {"source":"FollowUpPair.solution_risk","target":"mul_one"},
+    {"source":"FollowUpPair.solution_risk","target":"one_ne_zero"},
+    {"source":"FollowUpPair.solution_risk","target":"NeZero.one"},
+    {"source":"FollowUpPair.risk","target":"FollowUpPair.Plan"},
+    {"source":"FollowUpPair.solution","target":"FollowUpPair.Plan"},
+    {"source":"FollowUpPair.solution","target":"FollowUpPair.Plan.mk"},
+    {"source":"FollowUpPair.Plan.mk","target":"FollowUpPair.Plan"}
+  ]
+}

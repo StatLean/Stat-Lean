@@ -1,0 +1,34 @@
+{
+  "root": "FollowUpPair.solution_risk_zero",
+  "nodes": [
+    {"id":"FollowUpPair.solution_risk_zero","label":"solution_risk_zero","full":"FollowUpPair.solution_risk_zero","kind":"root","decl":"thm","module":"StatLean.ExperimentalDesign.SurveySampling.FollowUpPair"},
+    {"id":"FollowUpPair.risk","label":"risk","full":"FollowUpPair.risk","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.FollowUpPair"},
+    {"id":"FollowUpPair.solution","label":"solution","full":"FollowUpPair.solution","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.FollowUpPair"},
+    {"id":"FollowUpPair.Plan.mk","label":"mk","full":"FollowUpPair.Plan.mk","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.FollowUpPair"},
+    {"id":"FollowUpPair.Plan","label":"Plan","full":"FollowUpPair.Plan","kind":"repo","decl":"def","module":"StatLean.ExperimentalDesign.SurveySampling.FollowUpPair"},
+    {"id":"Nat.cast_one","label":"cast_one","full":"Nat.cast_one","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"Nat.cast_zero","label":"cast_zero","full":"Nat.cast_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Data.Nat.Cast.Defs"},
+    {"id":"div_one","label":"div_one","full":"div_one","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Basic"},
+    {"id":"div_zero","label":"div_zero","full":"div_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.GroupWithZero.Basic"},
+    {"id":"zero_sub","label":"zero_sub","full":"zero_sub","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.DivInvMonoid"},
+    {"id":"Even.neg_pow","label":"neg_pow","full":"Even.neg_pow","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Ring.Parity"},
+    {"id":"add_zero","label":"add_zero","full":"add_zero","kind":"mathlib","decl":"thm","module":"Mathlib.Algebra.Group.Monoid"}
+  ],
+  "edges": [
+    {"source":"FollowUpPair.solution_risk_zero","target":"FollowUpPair.risk"},
+    {"source":"FollowUpPair.solution_risk_zero","target":"FollowUpPair.solution"},
+    {"source":"FollowUpPair.solution_risk_zero","target":"FollowUpPair.Plan.mk"},
+    {"source":"FollowUpPair.solution_risk_zero","target":"FollowUpPair.Plan"},
+    {"source":"FollowUpPair.solution_risk_zero","target":"Nat.cast_one"},
+    {"source":"FollowUpPair.solution_risk_zero","target":"Nat.cast_zero"},
+    {"source":"FollowUpPair.solution_risk_zero","target":"div_one"},
+    {"source":"FollowUpPair.solution_risk_zero","target":"div_zero"},
+    {"source":"FollowUpPair.solution_risk_zero","target":"zero_sub"},
+    {"source":"FollowUpPair.solution_risk_zero","target":"Even.neg_pow"},
+    {"source":"FollowUpPair.solution_risk_zero","target":"add_zero"},
+    {"source":"FollowUpPair.risk","target":"FollowUpPair.Plan"},
+    {"source":"FollowUpPair.solution","target":"FollowUpPair.Plan"},
+    {"source":"FollowUpPair.solution","target":"FollowUpPair.Plan.mk"},
+    {"source":"FollowUpPair.Plan.mk","target":"FollowUpPair.Plan"}
+  ]
+}

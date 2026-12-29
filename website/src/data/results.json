@@ -33640,6 +33640,593 @@
     ]
   },
   {
+    "id": "expdesign-follow-pair-lower",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "lower",
+    "fullName": "FollowUpPair.lower",
+    "title": "A lower bound for two-unit follow-up",
+    "citation": "Lohr (2010), §12.2, Eq. (12.7) for background. Statement derived here.",
+    "shortRef": "Lohr (2010), §12.2, Eq. (12.7)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/FollowUpPair.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/FollowUpPair.html#FollowUpPair.lower",
+    "informal": "<p>Both members of a population need follow-up. A draw, independent of the responses $x,y$, reveals the first response, the second response or both. A report may be any function of the visible data for that action. Loss is squared error for $(x+y)/2$.</p><p>Take <span data-link=\"h1\">$h\\ge0$</span>. Suppose <span data-link=\"h2\">the expected number of visits is at most $1+h^2$ and the report is unbiased with risk at most $L$ throughout $[-1,1]^2$</span>. Then $L\\ge(1-h)/(1+h)$.</p>",
+    "summary": "A common risk bound has to hold at all four corners, even for asymmetric action probabilities.",
+    "leanSignature": "theorem lower {F : Plan} {h L : ℝ} (hf : Feasible F h L) (hh : 0 ≤ h) :\n    (1-h)/(1+h) ≤ L",
+    "formalizationNotes": "The lower bound permits all response functions. Only the interval up to one for the parameter gives the sharp budget problem.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hh :",
+        "label": "Budget parameter",
+        "note": "The nonnegative parameter determines the permitted probability of a double visit."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hf :",
+        "label": "Uniform guarantee",
+        "note": "The design and the same three reporting functions must work for every population in the box."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "§12.2, p. 475, Eq. (12.7) for fixed-count follow-up.",
+      "keys": [
+        "lohr2010"
+      ],
+      "biblio": "The fixed-count variance formula motivates the problem. The random follow-up result and argument are supplied here."
+    },
+    "keywords": [
+      "survey sampling",
+      "nonresponse",
+      "randomized follow-up"
+    ]
+  },
+  {
+    "id": "expdesign-follow-pair-risk",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "solution_risk",
+    "fullName": "FollowUpPair.solution_risk",
+    "title": "Risk when both responses can be observed",
+    "citation": "Lohr (2010), §12.2, Eq. (12.7) for background. Statement derived here.",
+    "shortRef": "Lohr (2010), §12.2, Eq. (12.7)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/FollowUpPair.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/FollowUpPair.html#FollowUpPair.solution_risk",
+    "informal": "<p>Both members of a population need follow-up. A draw, independent of the responses $x,y$, reveals the first response, the second response or both. A report may be any function of the visible data for that action. Loss is squared error for $(x+y)/2$.</p><p>Give each singleton probability $(1-h^2)/2$ and joint observation probability $h^2$. On a singleton $z$ report $z/(1+h)$, and on the pair report $(x+y)/(2h)$ when $h>0$.</p><p>For <span data-link=\"h1\">$h>0$</span> the weighted sum of squared errors equals $$\\frac{1-h}{1+h}\\frac{x^2+y^2}{2}.$$ This identity holds for all real responses. The weights define a probability distribution when $h\\le1$.</p>",
+    "summary": "Positive joint mass gives a risk formula depending on the two squared responses.",
+    "leanSignature": "theorem solution_risk {h : ℝ} (hh : 0 < h) (x y : ℝ) :\n    risk (solution h) x y = (1-h)/(1+h) * ((x^2+y^2)/2)",
+    "formalizationNotes": "Beyond the probabilistic range this is an identity for signed weights.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hh :",
+        "label": "Positive parameter",
+        "note": "The algebraic formula for the complete observation uses division by a positive number."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "§12.2, p. 475, Eq. (12.7) for fixed-count follow-up.",
+      "keys": [
+        "lohr2010"
+      ],
+      "biblio": "The fixed-count variance formula motivates the problem. The random follow-up result and argument are supplied here."
+    },
+    "keywords": [
+      "survey sampling",
+      "nonresponse",
+      "randomized follow-up"
+    ]
+  },
+  {
+    "id": "expdesign-follow-pair-single",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "solution_risk_zero",
+    "fullName": "FollowUpPair.solution_risk_zero",
+    "title": "The risk of following one of two units",
+    "citation": "Lohr (2010), §12.2, Eq. (12.7) for background. Statement derived here.",
+    "shortRef": "Lohr (2010), §12.2, Eq. (12.7)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/FollowUpPair.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/FollowUpPair.html#FollowUpPair.solution_risk_zero",
+    "informal": "<p>Both members of a population need follow-up. A draw, independent of the responses $x,y$, reveals the first response, the second response or both. A report may be any function of the visible data for that action. Loss is squared error for $(x+y)/2$.</p><p>Choose just one of the two units uniformly and report its response. The exact risk for all real $x,y$ is $((x-y)/2)^2$.</p>",
+    "summary": "At expected cost one the risk depends on the difference of the two responses.",
+    "leanSignature": "theorem solution_risk_zero (x y : ℝ) :\n    risk (solution 0) x y = ((x-y)/2)^2",
+    "formalizationNotes": "The zero-probability joint action has no effect on the risk.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "§12.2, p. 475, Eq. (12.7) for fixed-count follow-up.",
+      "keys": [
+        "lohr2010"
+      ],
+      "biblio": "The fixed-count variance formula motivates the problem. The random follow-up result and argument are supplied here."
+    },
+    "keywords": [
+      "survey sampling",
+      "nonresponse",
+      "randomized follow-up"
+    ]
+  },
+  {
+    "id": "expdesign-follow-pair-minimum",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "minimax",
+    "fullName": "FollowUpPair.minimax",
+    "title": "Exact minimax risk for two-unit follow-up",
+    "citation": "Lohr (2010), §12.2, Eq. (12.7) for background. Statement derived here.",
+    "shortRef": "Lohr (2010), §12.2, Eq. (12.7)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/FollowUpPair.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/FollowUpPair.html#FollowUpPair.minimax",
+    "informal": "<p>Both members of a population need follow-up. A draw, independent of the responses $x,y$, reveals the first response, the second response or both. A report may be any function of the visible data for that action. Loss is squared error for $(x+y)/2$.</p><p>For <span data-link=\"h1\">$h\\ge0$</span> with <span data-link=\"h2\">$h\\le1$</span>, require expected cost at most $1+h^2$ and unbiasedness throughout $[-1,1]^2$. The least attainable upper bound on squared risk over this box is $(1-h)/(1+h)$.</p><p>Give each singleton probability $(1-h^2)/2$ and joint observation probability $h^2$. On a singleton $z$ report $z/(1+h)$, and on the pair report $(x+y)/(2h)$ when $h>0$.</p>",
+    "summary": "A rare complete visit can reduce worst-case squared error even if the singleton reports are shrunk.",
+    "leanSignature": "theorem minimax {h : ℝ} (hh : 0 ≤ h) (hu : h ≤ 1) :\n    IsLeast {L : ℝ | ∃ F : Plan, Feasible F h L} ((1-h)/(1+h))",
+    "formalizationNotes": "The endpoint with only singleton visits has risk one at opposite signs. At the other endpoint the survey observes both units.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hh :",
+        "label": "Budget parameter",
+        "note": "The nonnegative parameter determines the permitted probability of a double visit."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hu :",
+        "label": "Probability range",
+        "note": "The allowed probability of a double visit is at most one."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "§12.2, p. 475, Eq. (12.7) for fixed-count follow-up.",
+      "keys": [
+        "lohr2010"
+      ],
+      "biblio": "The fixed-count variance formula motivates the problem. The random follow-up result and argument are supplied here."
+    },
+    "keywords": [
+      "survey sampling",
+      "nonresponse",
+      "randomized follow-up"
+    ]
+  },
+  {
+    "id": "expdesign-follow-pair-variance",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "varianceRule_valid",
+    "fullName": "FollowUpPair.varianceRule_valid",
+    "title": "Estimating variance from the double visit alone",
+    "citation": "Lohr (2010), §12.2, Eq. (12.7) for background. Statement derived here.",
+    "shortRef": "Lohr (2010), §12.2, Eq. (12.7)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/FollowUpPair.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/FollowUpPair.html#FollowUpPair.varianceRule_valid",
+    "informal": "<p>Both members of a population need follow-up. A draw, independent of the responses $x,y$, reveals the first response, the second response or both. A report may be any function of the visible data for that action. Loss is squared error for $(x+y)/2$.</p><p>Give each singleton probability $(1-h^2)/2$ and joint observation probability $h^2$. On a singleton $z$ report $z/(1+h)$, and on the pair report $(x+y)/(2h)$ when $h>0$.</p><p>For <span data-link=\"h1\">$h>0$</span> and <span data-link=\"h2\">$h\\le1$</span>, pay zero on a singleton. With both responses, pay $$\\frac{1-h}{1+h}\\frac{x^2+y^2}{2h^2}.$$ The amount is nonnegative and its expectation equals the mean report’s risk at every real pair $x,y$.</p>",
+    "summary": "An observable payout estimates the risk of the unbiased mean report.",
+    "leanSignature": "theorem varianceRule_valid {h : ℝ} (hh : 0 < h) (hu : h ≤ 1) (x y : ℝ) :\n    0 ≤ (varianceRule h).both x y ∧\n    estimate (varianceRule h) x y = risk (solution h) x y",
+    "formalizationNotes": "The construction uses positive probability of observing both units. Its calibration is an equality in expectation.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hh :",
+        "label": "Positive parameter",
+        "note": "The algebraic formula for the complete observation uses division by a positive number."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hu :",
+        "label": "Probability range",
+        "note": "The allowed probability of a double visit is at most one."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "§12.2, p. 475, Eq. (12.7) for fixed-count follow-up.",
+      "keys": [
+        "lohr2010"
+      ],
+      "biblio": "The fixed-count variance formula motivates the problem. The random follow-up result and argument are supplied here."
+    },
+    "keywords": [
+      "survey sampling",
+      "nonresponse",
+      "randomized follow-up"
+    ]
+  },
+  {
+    "id": "expdesign-follow-pair-impossible",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "single_no_variance",
+    "fullName": "FollowUpPair.single_no_variance",
+    "title": "One visit cannot estimate the two-unit variance without bias",
+    "citation": "Lohr (2010), §12.2, Eq. (12.7) for background. Statement derived here.",
+    "shortRef": "Lohr (2010), §12.2, Eq. (12.7)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/FollowUpPair.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/FollowUpPair.html#FollowUpPair.single_no_variance",
+    "informal": "<p>Both members of a population need follow-up. A draw, independent of the responses $x,y$, reveals the first response, the second response or both. A report may be any function of the visible data for that action. Loss is squared error for $(x+y)/2$.</p><p>Choose just one unit uniformly and report its response. There are no real functions $A,B$ such that $[A(x)+B(y)]/2$ equals the squared risk $((x-y)/2)^2$ throughout $[-1,1]^2$.</p>",
+    "summary": "The mixed response term cannot be produced by averaging two singleton reports.",
+    "leanSignature": "theorem single_no_variance :\n    ¬ ∃ A B : ℝ → ℝ, ∀ x y : ℝ, |x| ≤ 1 → |y| ≤ 1 →\n      (A x+B y)/2 = risk (solution 0) x y",
+    "formalizationNotes": "The negative statement concerns the stated single-visit design and the risk of its sample mean. Reports may have either sign.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "§12.2, p. 475, Eq. (12.7) for fixed-count follow-up.",
+      "keys": [
+        "lohr2010"
+      ],
+      "biblio": "The fixed-count variance formula motivates the problem. The random follow-up result and argument are supplied here."
+    },
+    "keywords": [
+      "survey sampling",
+      "nonresponse",
+      "randomized follow-up"
+    ]
+  },
+  {
+    "id": "expdesign-follow-random-mean",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "unbiased",
+    "fullName": "StatLean.ExperimentalDesign.RandomFollowUp.unbiased",
+    "title": "Unbiasedness under a random follow-up law",
+    "citation": "Lohr (2010), §12.2, Eq. (12.7) for background. Statement derived here.",
+    "shortRef": "Lohr (2010), §12.2, Eq. (12.7)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/RandomFollowUp.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/RandomFollowUp.html#StatLean.ExperimentalDesign.RandomFollowUp.unbiased",
+    "informal": "<p>Draw a simple random sample $s$ without replacement from $N$ people with real responses. Take <span data-link=\"h1\">$n\\le N$</span> people with <span data-link=\"h2\">$n>0$</span>. Write $M$ for a fixed hidden group of nonrespondents and $B=s\\cap M$. Given $B$, draw the follow-up set $t$ from a specified distribution $Q_B$. The report $g$ sees the record and the values on $(s\\setminus B)\\cup t$.</p><p>Assume <span data-link=\"h3\">the conditional expectation of the report at each first sample and missing subset is the first-sample mean for every population</span>. Then its overall expectation is the population mean for every fixed hidden group and population.</p>",
+    "summary": "Calibration on every first sample suffices for design unbiasedness.",
+    "leanSignature": "theorem unbiased (hn : n ≤ Fintype.card U) (hn0 : n ≠ 0) {Q : Kernel U}\n    {g : Report U} (hc : Calibrated Q g) (M : Finset U) (y : U → ℝ) :\n    pmfExpect (law n hn Q M) (observe g y) = populationMean y",
+    "formalizationNotes": "The law may depend on which units in the first sample did not respond.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Possible first draw",
+        "note": "The first sample has at most as many units as the population."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hn0 :",
+        "label": "Positive count",
+        "note": "The initial sample contains at least one unit."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hc :",
+        "label": "Conditional calibration",
+        "note": "For every possible first sample and missing subset, average over follow-up at any fixed population. The result must be the first-sample mean."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "§12.2, p. 475, Eq. (12.7) for fixed-count follow-up.",
+      "keys": [
+        "lohr2010"
+      ],
+      "biblio": "The fixed-count variance formula motivates the problem. The random follow-up result and argument are supplied here."
+    },
+    "keywords": [
+      "survey sampling",
+      "nonresponse",
+      "randomized follow-up"
+    ]
+  },
+  {
+    "id": "expdesign-follow-random-split",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "split_variance",
+    "fullName": "StatLean.ExperimentalDesign.RandomFollowUp.split_variance",
+    "title": "Separating first-stage and follow-up variance",
+    "citation": "Lohr (2010), §12.2, Eq. (12.7) for background. Statement derived here.",
+    "shortRef": "Lohr (2010), §12.2, Eq. (12.7)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/RandomFollowUp.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/RandomFollowUp.html#StatLean.ExperimentalDesign.RandomFollowUp.split_variance",
+    "informal": "<p>Draw a simple random sample $s$ without replacement from $N$ people with real responses. Take <span data-link=\"h1\">$n\\le N$</span> people. Write $M$ for a fixed hidden group of nonrespondents and $B=s\\cap M$. Given $B$, draw the follow-up set $t$ from a specified distribution $Q_B$. The report $g$ sees the record and the values on $(s\\setminus B)\\cup t$.</p><p>Assume <span data-link=\"h2\">the conditional expectation of the report at each first sample and missing subset is the first-sample mean for every population</span>. Then $$\\begin{aligned}\\operatorname{Var}(g)&=\\operatorname{Var}(\\bar y_s)\\\\&+E_s[\\operatorname{Var}_{Q_B}(g\\mid s,B)].\\end{aligned}$$ The mean of an empty set is taken to be zero.</p>",
+    "summary": "The excess variance over complete response is the average conditional variance.",
+    "leanSignature": "theorem split_variance (hn : n ≤ Fintype.card U) {Q : Kernel U}\n    {g : Report U} (hc : Calibrated Q g) (M : Finset U) (y : U → ℝ) :\n    pmfVar (law n hn Q M) (observe g y) =\n      pmfVar (simpleRandomSampling n hn) (sampleMean y) +\n      pmfExpect (simpleRandomSampling n hn) (fun s => rowVar Q g y s (s ∩ M))",
+    "formalizationNotes": "The decomposition uses the full law conditional on the visible missing set.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Possible first draw",
+        "note": "The first sample has at most as many units as the population."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hc :",
+        "label": "Conditional calibration",
+        "note": "For every possible first sample and missing subset, average over follow-up at any fixed population. The result must be the first-sample mean."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "§12.2, p. 475, Eq. (12.7) for fixed-count follow-up.",
+      "keys": [
+        "lohr2010"
+      ],
+      "biblio": "The fixed-count variance formula motivates the problem. The random follow-up result and argument are supplied here."
+    },
+    "keywords": [
+      "survey sampling",
+      "nonresponse",
+      "randomized follow-up"
+    ]
+  },
+  {
+    "id": "expdesign-follow-random-variance",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "report_unbiased",
+    "fullName": "StatLean.ExperimentalDesign.RandomFollowUp.report_unbiased",
+    "title": "A complete-record estimator of design variance",
+    "citation": "Lohr (2010), §12.2, Eq. (12.7) for background. Statement derived here.",
+    "shortRef": "Lohr (2010), §12.2, Eq. (12.7)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/RandomFollowUp.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/RandomFollowUp.html#StatLean.ExperimentalDesign.RandomFollowUp.report_unbiased",
+    "informal": "<p>Draw a simple random sample $s$ without replacement from $N$ people with real responses. Take <span data-link=\"h1\">$n\\le N$</span> people with <span data-link=\"h2\">$n\\ge2$</span>. Write $M$ for a fixed hidden group of nonrespondents and $B=s\\cap M$. Given $B$, draw the follow-up set $t$ from a specified distribution $Q_B$. The report $g$ sees the record and the values on $(s\\setminus B)\\cup t$.</p><p>Assume <span data-link=\"h3\">$t\\subseteq B$ on the support of every follow-up law</span>, <span data-link=\"h4\">$Q_B(B)>0$ for every $B$</span>, and <span data-link=\"h5\">the conditional expectation of $g$ is the first-sample mean at every first sample, missing subset and population</span>.</p><p>Pay zero unless $t=B$. On completion, add the usual first-stage estimate of the sampling variance of the mean to the conditional variance of $g$, then divide by $Q_B(B)$. The expected payment equals the full design variance of $g$.</p>",
+    "summary": "A complete record makes the responses needed to compute every permissible follow-up report available.",
+    "leanSignature": "theorem report_unbiased (hn : n ≤ Fintype.card U) (hn2 : 2 ≤ n)\n    {Q : Kernel U} (hi : Inside Q) (hc : Complete Q)\n    {g : Report U} (he : Calibrated Q g) (M : Finset U) (y : U → ℝ) :\n    pmfExpect (law n hn Q M) (observe (varianceReport Q g) y) =\n      pmfVar (law n hn Q M) (observe g y)",
+    "formalizationNotes": "The first-stage term uses the ordinary finite-population correction. The positive completion condition suffices for this construction.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Possible first draw",
+        "note": "The first sample has at most as many units as the population."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hn2 :",
+        "label": "First-stage sample size",
+        "note": "At least two units are needed for the first-stage variance report."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hi :",
+        "label": "Follow-up support",
+        "note": "Additional responses come from the missing set on each possible record."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hc :",
+        "label": "Positive completion chance",
+        "note": "For every missing set the follow-up law has positive mass on the set itself."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(he :",
+        "label": "Conditional calibration",
+        "note": "For every possible first sample and missing subset, average over follow-up at any fixed population. The result must be the first-sample mean."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "§12.2, p. 475, Eq. (12.7) for fixed-count follow-up.",
+      "keys": [
+        "lohr2010"
+      ],
+      "biblio": "The fixed-count variance formula motivates the problem. The random follow-up result and argument are supplied here."
+    },
+    "keywords": [
+      "survey sampling",
+      "nonresponse",
+      "randomized follow-up"
+    ]
+  },
+  {
+    "id": "expdesign-follow-random-uniform",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "uniform_report",
+    "fullName": "StatLean.ExperimentalDesign.RandomFollowUp.uniform_report",
+    "title": "One nonnegative variance report for every hidden group",
+    "citation": "Lohr (2010), §12.2, Eq. (12.7) for background. Statement derived here.",
+    "shortRef": "Lohr (2010), §12.2, Eq. (12.7)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/RandomFollowUp.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/RandomFollowUp.html#StatLean.ExperimentalDesign.RandomFollowUp.uniform_report",
+    "informal": "<p>Draw a simple random sample $s$ without replacement from $N$ people with real responses. Take <span data-link=\"h1\">$n\\le N$</span> people with <span data-link=\"h2\">$n\\ge2$</span>. Write $M$ for a fixed hidden group of nonrespondents and $B=s\\cap M$. Given $B$, draw the follow-up set $t$ from a specified distribution $Q_B$. The report $g$ sees the record and the values on $(s\\setminus B)\\cup t$.</p><p>Assume <span data-link=\"h3\">$t\\subseteq B$ on the support of every follow-up law</span>, <span data-link=\"h4\">$Q_B(B)>0$ for every $B$</span>, and <span data-link=\"h5\">the conditional expectation of $g$ is the first-sample mean at every first sample, missing subset and population</span>.</p><p>There is a single observable function $V$ such that for every $M$ and response vector its expectation is the design variance of $g$ and it is nonnegative on every supported record.</p>",
+    "summary": "The variance report is fixed before the nonresponse group and the responses are specified.",
+    "leanSignature": "theorem uniform_report (hn : n ≤ Fintype.card U) (hn2 : 2 ≤ n)\n    {Q : Kernel U} (hi : Inside Q) (hc : Complete Q)\n    {g : Report U} (he : Calibrated Q g) :\n    ∃ V : Report U, ∀ (M : Finset U) (y : U → ℝ),\n      pmfExpect (law n hn Q M) (observe V y) =\n        pmfVar (law n hn Q M) (observe g y) ∧\n      ∀ w ∈ (law n hn Q M).support, 0 ≤ observe V y w",
+    "formalizationNotes": "The proof constructs the same complete-record report at every population. This is a sufficient condition.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Possible first draw",
+        "note": "The first sample has at most as many units as the population."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hn2 :",
+        "label": "First-stage sample size",
+        "note": "At least two units are needed for the first-stage variance report."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hi :",
+        "label": "Follow-up support",
+        "note": "Additional responses come from the missing set on each possible record."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hc :",
+        "label": "Positive completion chance",
+        "note": "For every missing set the follow-up law has positive mass on the set itself."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(he :",
+        "label": "Conditional calibration",
+        "note": "For every possible first sample and missing subset, average over follow-up at any fixed population. The result must be the first-sample mean."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "§12.2, p. 475, Eq. (12.7) for fixed-count follow-up.",
+      "keys": [
+        "lohr2010"
+      ],
+      "biblio": "The fixed-count variance formula motivates the problem. The random follow-up result and argument are supplied here."
+    },
+    "keywords": [
+      "survey sampling",
+      "nonresponse",
+      "randomized follow-up"
+    ]
+  },
+  {
+    "id": "expdesign-follow-hidden-gap",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "weight_gap",
+    "fullName": "StatLean.ExperimentalDesign.RandomFollowUp.weight_gap",
+    "title": "Second-moment reduction from observing a count",
+    "citation": "Lohr (2010), §12.2, Eq. (12.7) for background. Statement derived here.",
+    "shortRef": "Lohr (2010), §12.2, Eq. (12.7)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/FollowUpMixture.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/FollowUpMixture.html#StatLean.ExperimentalDesign.RandomFollowUp.weight_gap",
+    "informal": "<p>Draw an index $I$ from a distribution on a finite set. Assign it a real coefficient $c_I$ and a nonnegative integer count $K=k(I)$. Let $w(K)=E[c_I\\mid K]$, defined to be zero for a count of zero probability.</p><p>For any real function $f$ of the count, $$\\begin{aligned}&E[(c_I f(K))^2]\\\\&\\quad-E[(w(K)f(K))^2]\\\\&=E[((c_I-w(K))f(K))^2].\\end{aligned}$$</p>",
+    "summary": "The second-moment reduction equals the mean squared residual left by conditioning on the count.",
+    "leanSignature": "theorem weight_gap (P : PMF ι) (c : ι → ℝ) (k : ι → ℕ) (f : ℕ → ℝ) :\n    pmfExpect P (fun i => (c i * f (k i))^2) -\n      pmfExpect P (fun i => (weight P c k (k i) * f (k i))^2) =\n    pmfExpect P (fun i => ((c i - weight P c k (k i)) * f (k i))^2)",
+    "formalizationNotes": "All expectations are finite sums. Unattained count values have no contribution.",
+    "hypotheses": [],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "§12.2, p. 475, Eq. (12.7) for fixed-count follow-up.",
+      "keys": [
+        "lohr2010"
+      ],
+      "biblio": "The fixed-count variance formula motivates the problem. The random follow-up result and argument are supplied here."
+    },
+    "keywords": [
+      "survey sampling",
+      "nonresponse",
+      "randomized follow-up"
+    ]
+  },
+  {
+    "id": "expdesign-follow-hidden-mean",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "scaled_calibrated",
+    "fullName": "StatLean.ExperimentalDesign.RandomFollowUp.scaled_calibrated",
+    "title": "Calibrating an estimator without the policy label",
+    "citation": "Lohr (2010), §12.2, Eq. (12.7) for background. Statement derived here.",
+    "shortRef": "Lohr (2010), §12.2, Eq. (12.7)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/FollowUpMixture.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/FollowUpMixture.html#StatLean.ExperimentalDesign.RandomFollowUp.scaled_calibrated",
+    "informal": "<p>For a first sample $s$ and a missing subset $B$ of size $b$, draw a latent policy $I$ from a finite law. Each policy uses <span data-link=\"h1\">an integer count $k_i(b)$ between one and $b$ when $b>0$ and zero when $b=0$</span>. Draw a uniform subset $t$ of $B$ of the selected size $K$.</p><p>Assign real coefficients with <span data-link=\"h2\">$E[c_I]=1$</span>. Multiply the ordinary follow-up mean $$\\frac{1}{|s|}\\left(\\sum_{i\\in s\\setminus B}y_i+b\\,\\bar y_t\\right)$$ by $E[c_I\\mid k_I(b)=K]$. Empty means are zero.</p><p>The conditional expectation over the realized follow-up set equals the mean on $s$ for every response vector.</p>",
+    "summary": "A count-dependent weight preserves conditional unbiasedness after the policy label is forgotten.",
+    "leanSignature": "theorem scaled_calibrated (P : PMF ι) (k : ι → ℕ → ℕ)\n    (hk : ∀ i, ValidFollowUp (k i)) (c : ι → ℝ) (hc : pmfExpect P c = 1) :\n    Calibrated (U := U) (mixture P k hk) (scaledMean P k c)",
+    "formalizationNotes": "The rule uses the missing and observed counts to compute a conditional mean coefficient.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hk :",
+        "label": "Permissible counts",
+        "note": "For every positive missing count the rule must follow at least one and at most all missing units."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hc :",
+        "label": "Mean coefficient",
+        "note": "The real policy coefficients have mean one under the mixing distribution."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "§12.2, p. 475, Eq. (12.7) for fixed-count follow-up.",
+      "keys": [
+        "lohr2010"
+      ],
+      "biblio": "The fixed-count variance formula motivates the problem. The random follow-up result and argument are supplied here."
+    },
+    "keywords": [
+      "survey sampling",
+      "nonresponse",
+      "randomized follow-up"
+    ]
+  },
+  {
+    "id": "expdesign-follow-hidden-variance",
+    "category": "expdesign",
+    "kind": "theorem",
+    "leanName": "mixture_report",
+    "fullName": "StatLean.ExperimentalDesign.RandomFollowUp.mixture_report",
+    "title": "Variance estimation for a mixture of integer policies",
+    "citation": "Lohr (2010), §12.2, Eq. (12.7) for background. Statement derived here.",
+    "shortRef": "Lohr (2010), §12.2, Eq. (12.7)",
+    "file": "StatLean/ExperimentalDesign/SurveySampling/FollowUpMixture.lean",
+    "docGenUrl": "../docs/StatLean/ExperimentalDesign/SurveySampling/FollowUpMixture.html#StatLean.ExperimentalDesign.RandomFollowUp.mixture_report",
+    "informal": "<p>Take a simple random sample without replacement of <span data-link=\"h1\">$n\\le N$</span> out of $N$ people, with <span data-link=\"h2\">$n\\ge2$</span>. Its missing set is the intersection with a fixed unknown group.</p><p>For a first sample $s$ and a missing subset $B$ of size $b$, draw a latent policy $I$ from a finite law. Each policy uses <span data-link=\"h3\">an integer count $k_i(b)$ between one and $b$ when $b>0$ and zero when $b=0$</span>. Draw a uniform subset $t$ of $B$ of the selected size $K$.</p><p>Assign real coefficients with <span data-link=\"h4\">$E[c_I]=1$</span>. Multiply the ordinary follow-up mean $$\\frac{1}{|s|}\\left(\\sum_{i\\in s\\setminus B}y_i+b\\,\\bar y_t\\right)$$ by $E[c_I\\mid k_I(b)=K]$. Empty means are zero.</p><p>Assume <span data-link=\"h5\">one policy of positive probability follows every missing unit at every count</span>. The mean report is unbiased for the population mean. One observable variance report is unbiased and nonnegative on all supported records, uniformly over the hidden group and all real response vectors.</p>",
+    "summary": "Including a full follow-up policy can support nonnegative variance estimation even if some other policies observe a single missing response.",
+    "leanSignature": "theorem mixture_report {n : ℕ} (hn : n ≤ Fintype.card U) (hn2 : 2 ≤ n)\n    (P : PMF ι) (k : ι → ℕ → ℕ) (hk : ∀ i, ValidFollowUp (k i))\n    (hall : ∃ i ∈ P.support, ∀ b, k i b = b)\n    (c : ι → ℝ) (hc : pmfExpect P c = 1) :\n    ∃ V : Report U, ∀ (M : Finset U) (y : U → ℝ),\n      let D := law n hn (mixture P k hk) M\n      let T := observe (scaledMean P k c) y\n      pmfExpect D T = populationMean y ∧ pmfExpect D (observe V y) = pmfVar D T ∧\n      ∀ w ∈ D.support, 0 ≤ observe V y w",
+    "formalizationNotes": "The mixture is over valid count rules. The full policy assumption is sufficient and the variance report never needs the latent policy index.",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "leanToken": "(hn :",
+        "label": "Possible first draw",
+        "note": "The first sample has at most as many units as the population."
+      },
+      {
+        "id": "h2",
+        "leanToken": "(hn2 :",
+        "label": "First-stage sample size",
+        "note": "At least two units are needed for the first-stage variance report."
+      },
+      {
+        "id": "h3",
+        "leanToken": "(hk :",
+        "label": "Permissible counts",
+        "note": "For every positive missing count the rule must follow at least one and at most all missing units."
+      },
+      {
+        "id": "h4",
+        "leanToken": "(hc :",
+        "label": "Mean coefficient",
+        "note": "The real policy coefficients have mean one under the mixing distribution."
+      },
+      {
+        "id": "h5",
+        "leanToken": "(hall :",
+        "label": "Full follow-up policy",
+        "note": "One policy of positive mass follows every missing unit for all possible counts."
+      }
+    ],
+    "hasGraph": true,
+    "reference": {
+      "formal": "S. L. Lohr, Sampling: Design and Analysis, 2nd ed. Brooks/Cole, Cengage Learning (2010).",
+      "pointer": "§12.2, p. 475, Eq. (12.7) for fixed-count follow-up.",
+      "keys": [
+        "lohr2010"
+      ],
+      "biblio": "The fixed-count variance formula motivates the problem. The random follow-up result and argument are supplied here."
+    },
+    "keywords": [
+      "survey sampling",
+      "nonresponse",
+      "randomized follow-up"
+    ]
+  },
+  {
     "id": "expdesign-stratified-mean-unbiased",
     "category": "expdesign",
     "kind": "theorem",
